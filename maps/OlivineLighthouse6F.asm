@@ -7,16 +7,15 @@ OlivineLighthouse6F_MapScriptHeader:
 	warp_event  9, 15, OLIVINE_LIGHTHOUSE_5F, 1
 	warp_event 16,  5, OLIVINE_LIGHTHOUSE_5F, 6
 	warp_event 17,  5, OLIVINE_LIGHTHOUSE_5F, 7
-	warp_event  9,  3, OLIVINE_LIGHTHOUSE_ROOF, 1
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  8,  8, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineLighthouseJasmine, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
-	object_event  9,  8, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, AMPHAROS, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, OlivineLighthouseAmphy, -1
-	itemball_event  3,  4, SUPER_POTION, 1, EVENT_OLIVINE_LIGHTHOUSE_6F_SUPER_POTION
+	object_event  8,  8, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineLighthouseJasmine, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
+	object_event  9,  8, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, AMPHAROS, -1, PAL_MON_BROWN, OBJECTTYPE_SCRIPT, NO_FORM, OlivineLighthouseAmphy, -1
+	itemball_event  3,  4, WIDE_LENS, 1, EVENT_OLIVINE_LIGHTHOUSE_6F_WIDE_LENS
 
 	object_const_def
 	const OLIVINELIGHTHOUSE6F_JASMINE
@@ -26,19 +25,24 @@ OlivineLighthouseJasmine:
 	faceplayer
 	opentext
 	checkkeyitem SECRETPOTION
-	iftrue UnknownScript_0x60bab
+	iftruefwd .BroughtSecretpotion
 	checkevent EVENT_JASMINE_EXPLAINED_AMPHYS_SICKNESS
-	iftrue UnknownScript_0x60ba5
+	iftruefwd .ExplainedSickness
 	writetext JasmineCianwoodPharmacyText
 	promptbutton
 	setevent EVENT_JASMINE_EXPLAINED_AMPHYS_SICKNESS
-UnknownScript_0x60ba5:
-	jumpopenedtext JasmineGetSomeMedicineText
+.ExplainedSickness:
+	jumpthisopenedtext
 
-UnknownScript_0x60bab:
+	text "…May I ask you to"
+	line "get some medicine"
+	cont "for me? Please?"
+	done
+
+.BroughtSecretpotion:
 	writetext JasmineCureAmphyText
 	yesorno
-	iffalse UnknownScript_0x60c25
+	iffalsefwd .Refused
 	writetext PlayerHandedSecretpotionText
 	promptbutton
 	takekeyitem SECRETPOTION
@@ -58,56 +62,64 @@ UnknownScript_0x60bab:
 	special FadeOutPalettes
 	special LoadMapPalettes
 	pause 10
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	showtext AmphyPaluPaluluText
 	showemote EMOTE_BOLT, OLIVINELIGHTHOUSE6F_AMPHAROS, 15
+	setlasttalked OLIVINELIGHTHOUSE6F_JASMINE
 	showtextfaceplayer JasmineThankYouText
 	setevent EVENT_JASMINE_RETURNED_TO_GYM
 	clearevent EVENT_OLIVINE_GYM_JASMINE
 	readvar VAR_FACING
-	ifequal DOWN, UnknownScript_0x60c17
-	ifequal RIGHT, UnknownScript_0x60c1e
+	ifequalfwd DOWN, .FacingDown
+	ifequalfwd RIGHT, .FacingRight
 	applymovement OLIVINELIGHTHOUSE6F_JASMINE, OlivineLighthouseJasmineLeavesUpMovement
 	disappear OLIVINELIGHTHOUSE6F_JASMINE
 	end
 
-UnknownScript_0x60c17:
+.FacingDown:
 	applymovement OLIVINELIGHTHOUSE6F_JASMINE, OlivineLighthouseJasmineLeavesDownMovement
 	disappear OLIVINELIGHTHOUSE6F_JASMINE
 	end
 
-UnknownScript_0x60c1e:
+.FacingRight:
 	applymovement OLIVINELIGHTHOUSE6F_JASMINE, OlivineLighthouseJasmineLeavesRightMovement
 	disappear OLIVINELIGHTHOUSE6F_JASMINE
 	end
 
-UnknownScript_0x60c25:
+.Refused:
 	writetext JasmineISeeText
 	waitbutton
 	closetext
 	turnobject OLIVINELIGHTHOUSE6F_JASMINE, RIGHT
 	pause 15
-	jumptext JasmineAmphyHangOnText
+	jumpthistext
+
+	text "…Amphy, hang on!"
+	done
 
 OlivineLighthouseAmphy:
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
-	iftrue UnknownScript_0x60c51
+	iftruefwd .HealthyNow
 	faceplayer
 	opentext
 	writetext AmphyPalPalooText
-	setval AMPHAROS
+	setmonval AMPHAROS
 	special PlaySlowCry
 	promptbutton
-	jumpopenedtext AmphyBreathingLaboredText
+	jumpthisopenedtext
 
-UnknownScript_0x60c51:
+	text "Its breathing is"
+	line "terribly labored…"
+	done
+
+.HealthyNow:
 	showcrytext AmphyPaluPaluluText, AMPHAROS
 	special FadeOutPalettes
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	special FadeOutPalettes
 	special LoadMapPalettes
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	end
 
 OlivineLighthouseJasmineLeavesUpMovement:
@@ -142,8 +154,8 @@ OlivineLighthouseJasmineLeavesRightMovement:
 	step_end
 
 JasmineCianwoodPharmacyText:
-	text "JASMINE: …This"
-	line "#MON always"
+	text "Jasmine: …This"
+	line "#mon always"
 
 	para "kept the sea lit"
 	line "at night."
@@ -155,53 +167,48 @@ JasmineCianwoodPharmacyText:
 	para "…I understand"
 	line "that there is a"
 
-	para "wonderful PHARMACY"
-	line "in CIANWOOD…"
+	para "wonderful Pharmacy"
+	line "in Cianwood…"
 
 	para "But that's across"
 	line "the sea…"
 
 	para "And I can't leave"
-	line "AMPHY unattended…"
+	line "Amphy unattended…"
 	done
 
-JasmineGetSomeMedicineText:
-	text "…May I ask you to"
-	line "get some medicine"
-	cont "for me? Please?"
-	done
 
 JasmineCureAmphyText:
-	text "JASMINE: …Will"
+	text "Jasmine: …Will"
 	line "that medicine cure"
-	cont "AMPHY?"
+	cont "Amphy?"
 	done
 
 PlayerHandedSecretpotionText:
 	text "<PLAYER> handed the"
-	line "SECRETPOTION to"
-	cont "JASMINE."
+	line "SecretPotion to"
+	cont "Jasmine."
 	done
 
 JasmineDontBeOffendedText:
-	text "JASMINE: …Um,"
+	text "Jasmine: …Um,"
 	line "please don't be"
 	cont "offended…"
 
-	para "…AMPHY will not"
+	para "…Amphy will not"
 	line "take anything from"
 	cont "anyone but me…"
 	done
 
 JasmineAmphyHowAreYouFeelingText:
-	text "JASMINE: …"
+	text "Jasmine: …"
 
-	para "AMPHY, how are you"
+	para "Amphy, how are you"
 	line "feeling?"
 	done
 
 JasmineThankYouText:
-	text "JASMINE: …Oh, I'm"
+	text "Jasmine: …Oh, I'm"
 	line "so relieved…"
 
 	para "This is just so"
@@ -211,28 +218,21 @@ JasmineThankYouText:
 	line "very much."
 
 	para "…I will return to"
-	line "the GYM…"
+	line "the Gym…"
 	done
 
 JasmineISeeText:
-	text "JASMINE: …I see…"
+	text "Jasmine: …I see…"
 	done
 
-JasmineAmphyHangOnText:
-	text "…AMPHY, hang on!"
-	done
 
 AmphyPalPalooText:
-	text "AMPHY: …"
+	text "Amphy: …"
 	line "…Pa… paloo…"
 	done
 
-AmphyBreathingLaboredText:
-	text "Its breathing is"
-	line "terribly labored…"
-	done
 
 AmphyPaluPaluluText:
-	text "AMPHY: Palu!"
+	text "Amphy: Palu!"
 	line "Palulu!"
 	done

@@ -4,8 +4,8 @@ PokemonFanClub_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  2,  7, VERMILION_CITY, 3
-	warp_event  3,  7, VERMILION_CITY, 3
+	warp_event  4,  7, VERMILION_CITY, 3
+	warp_event  5,  7, VERMILION_CITY, 3
 
 	def_coord_events
 
@@ -15,12 +15,12 @@ PokemonFanClub_MapScriptHeader:
 	bg_event  0,  1, BGEVENT_READ, PokemonJournalGreenScript
 
 	def_object_events
-	object_event  3,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, CLEFAIRY, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptext, ClefairyDollText, EVENT_VERMILION_FAN_CLUB_DOLL
-	object_event  5,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubChairmanScript, -1
-	object_event  6,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubReceptionistText, -1
-	object_event  3,  4, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
-	object_event  7,  2, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubTeacherText, -1
-	pokemon_event  7,  3, ODDISH, -1, -1, PAL_NPC_GREEN, FanClubOddishText, -1
+	object_event  2,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, CLEFAIRY, -1, PAL_MON_PINK, OBJECTTYPE_SCRIPT, NO_FORM, ClefairyDollScript, EVENT_VERMILION_FAN_CLUB_DOLL
+	object_event  4,  1, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubChairmanScript, -1
+	object_event  6,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubReceptionistText, -1
+	object_event  2,  4, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PokemonFanClubClefairyGuyScript, -1
+	object_event  7,  2, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PokemonFanClubTeacherText, -1
+	pokemon_event  7,  3, ODDISH, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_GREEN, FanClubOddishText, -1
 
 	object_const_def
 	const POKEMONFANCLUB_CLEFAIRY_DOLL
@@ -31,19 +31,29 @@ PokemonFanClubChairmanScript:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT_BUT_BAG_WAS_FULL
-	iftrue UnknownScript_0x191802
+	iftruefwd .HeardSpeech
 	writetext PokemonFanClubChairmanDidYouVisitToHearAboutMyMonText
 	yesorno
 	iffalse_jumpopenedtext PokemonFanClubChairmanHowDisappointingText
 	writetext PokemonFanClubChairmanRapidashText
 	promptbutton
-UnknownScript_0x191802:
+.HeardSpeech:
 	writetext PokemonFanClubChairmanIWantYouToHaveThisText
 	promptbutton
-	verbosegiveitem RARE_CANDY
-	iffalse_endtext
+	verbosegiveitem RARE_CANDY, iffalse_endtext
 	setevent EVENT_LISTENED_TO_FAN_CLUB_PRESIDENT
-	jumpopenedtext PokemonFanClubChairmanItsARareCandyText
+	jumpthisopenedtext
+
+	text "It's a Rare Candy"
+	line "that makes #mon"
+	cont "stronger."
+
+	para "I prefer making my"
+	line "#mon stronger"
+
+	para "by battling, so"
+	line "you can have it."
+	done
 
 PokemonFanClubClefairyGuyScript:
 	checkevent EVENT_GOT_LOST_ITEM_FROM_FAN_CLUB
@@ -54,9 +64,9 @@ PokemonFanClubClefairyGuyScript:
 	opentext
 	writetext PokemonFanClubClefairyGuyMakingDoWithADollIFoundText
 	checkevent EVENT_MET_COPYCAT_FOUND_OUT_ABOUT_LOST_ITEM
-	iftrue UnknownScript_0x191844
+	iftruefwd .FoundClefairyDoll
 	waitendtext
-UnknownScript_0x191844:
+.FoundClefairyDoll:
 	promptbutton
 	writetext PokemonFanClubClefairyGuyTakeThisDollBackToGirlText
 	promptbutton
@@ -70,35 +80,46 @@ PokemonJournalGreenScript:
 	setflag ENGINE_READ_GREEN_JOURNAL
 	jumpthistext
 
-	text "#MON JOURNAL"
+	text "#mon Journal"
 
-	para "SPECIAL FEATURE:"
-	line "<PK><MN> TRAINER GREEN!"
+	para "Special Feature:"
+	line "<PK><MN> Trainer Leaf!"
 
 	para "In addition to"
 	line "being a powerful"
-	cont "trainer, GREEN is"
+	cont "trainer, Leaf is"
 
 	para "said to be fascin-"
 	line "ated by legendary"
-	cont "#MON."
+	cont "#mon."
+	done
+
+ClefairyDollScript:
+	jumpthistext
+
+	text "It's a Clefairy!"
+	line "Huh?"
+
+	para "Oh, right. It's a"
+	line "Clefairy #"
+	cont "Doll."
 	done
 
 PokemonFanClubChairmanDidYouVisitToHearAboutMyMonText:
-	text "I'm the CHAIRMAN"
-	line "of the #MON FAN"
-	cont "CLUB."
+	text "I'm the Chairman"
+	line "of the #mon Fan"
+	cont "Club."
 
 	para "I've raised over"
-	line "150 #MON."
+	line "150 #mon."
 
 	para "I'm very fussy"
 	line "when it comes to"
-	cont "#MON."
+	cont "#mon."
 
 	para "Did you visit just"
 	line "to hear about my"
-	cont "#MON?"
+	cont "#mon?"
 	done
 
 PokemonFanClubChairmanRapidashText:
@@ -106,7 +127,7 @@ PokemonFanClubChairmanRapidashText:
 	line "Then listen up!"
 
 	para "So… my favorite"
-	line "RAPIDASH…"
+	line "Rapidash…"
 
 	para "It… cute… lovely…"
 	line "smart… unbearably…"
@@ -133,24 +154,13 @@ PokemonFanClubChairmanIWantYouToHaveThisText:
 	cont "to have this!"
 	done
 
-PokemonFanClubChairmanItsARareCandyText:
-	text "It's a RARE CANDY"
-	line "that makes #MON"
-	cont "stronger."
-
-	para "I prefer making my"
-	line "#MON stronger"
-
-	para "by battling, so"
-	line "you can have it."
-	done
 
 PokemonFanClubChairmanMoreTalesToTellText:
 	text "Hello, <PLAYER>!"
 
 	para "Did you come see"
 	line "me about my #-"
-	cont "MON again?"
+	cont "mon again?"
 
 	para "No? Oh… I had more"
 	line "tales to tell…"
@@ -164,30 +174,30 @@ PokemonFanClubChairmanHowDisappointingText:
 	done
 
 PokemonFanClubReceptionistText:
-	text "Our CHAIRMAN is"
+	text "Our Chairman is"
 	line "very vocal when it"
-	cont "comes to #MON…"
+	cont "comes to #mon…"
 	done
 
 PokemonFanClubClefairyGuyClefairyIsSoAdorableText:
 	text "I love the way"
-	line "CLEFAIRY waggles"
+	line "Clefairy waggles"
 
 	para "its finger when"
 	line "it's trying to use"
 
-	para "METRONOME."
+	para "Metronome."
 	line "It's so adorable!"
 	done
 
 PokemonFanClubClefairyGuyMakingDoWithADollIFoundText:
-	text "I love CLEFAIRY,"
+	text "I love Clefairy,"
 	line "but I could never"
 
 	para "catch one. So I'm"
 	line "making do with a"
 
-	para "# DOLL that I"
+	para "# Doll that I"
 	line "found."
 	done
 
@@ -195,16 +205,16 @@ PokemonFanClubClefairyGuyTakeThisDollBackToGirlText:
 	text "Oh, I see now. The"
 	line "girl who lost this"
 
-	para "# DOLL is sad…"
+	para "# Doll is sad…"
 
 	para "OK. Could you take"
-	line "this # DOLL"
+	line "this # Doll"
 
 	para "back to that poor"
 	line "little girl?"
 
 	para "I'll befriend a"
-	line "real CLEFAIRY on"
+	line "real Clefairy on"
 
 	para "my own one day."
 	line "No worries!"
@@ -214,29 +224,20 @@ PokemonFanClubClefairyGuyGoingToGetARealClefairyText:
 	text "You watch. I'm"
 	line "going to get a"
 
-	para "real CLEFAIRY as"
+	para "real Clefairy as"
 	line "my friend."
 	done
 
 PokemonFanClubTeacherText:
 	text "Look at my darling"
-	line "ODDISH!"
+	line "Oddish!"
 
 	para "The leaves on its"
 	line "head are so cute!"
 	done
 
-ClefairyDollText:
-	text "It's a CLEFAIRY!"
-	line "Huh?"
-
-	para "Oh, right. It's a"
-	line "CLEFAIRY #"
-	cont "DOLL."
-	done
-
 FanClubOddishText:
-	text "ODDISH: Diish!"
+	text "Oddish: Diish!"
 	done
 
 PokemonFanClubListenSignText:

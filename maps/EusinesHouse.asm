@@ -2,6 +2,7 @@ EusinesHouse_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, EusinesHouseEusineCallback
 
 	def_warp_events
 	warp_event  2,  7, CELADON_CITY, 14
@@ -12,64 +13,32 @@ EusinesHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  3, SPRITE_EUSINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonEusine, EVENT_SET_WHEN_FOUGHT_HO_OH
-	object_event  5,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EusinesHouseGrampsScript, -1
+	object_event  2,  3, SPRITE_EUSINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonEusine, EVENT_EUSINES_HOUSE_EUSINE
+	object_event  5,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, EusinesHouseGrampsScript, -1
 
 	object_const_def
 	const EUSINESHOUSE_EUSINE
 
+EusinesHouseEusineCallback:
+	special UpdateEusineVisibility
+	endcallback
+
 CeladonEusine:
+	special UpdateEusineVisibility
+	ifnotequal EUSINE_RESEARCHING, .Gone
 	faceplayer
 	opentext
 	writetext CeladonEusineText1
 	promptbutton
 	special SpecialBeastsCheck
-	iftrue .HoOh
-	writetext EusineNoBeastsText
-	waitbutton
-	closetext
-	setval RAIKOU
-	special SpecialMonCheck
-	iftrue .OwnRaikou
-	showtext EusineShowsRaikouText
-	refreshscreen
-	pokepic RAIKOU
-	cry RAIKOU
-	waitbutton
-	closepokepic
-	setval RAIKOU
-	special SpecialSeenMon
-.OwnRaikou
-	setval ENTEI
-	special SpecialMonCheck
-	iftrue .OwnEntei
-	showtext EusineShowsEnteiText
-	refreshscreen
-	pokepic ENTEI
-	cry ENTEI
-	waitbutton
-	closepokepic
-	setval ENTEI
-	special SpecialSeenMon
-.OwnEntei
-	setval SUICUNE
-	special SpecialMonCheck
-	iftrue .OwnSuicune
-	showtext EusineShowsSuicuneText
-	refreshscreen
-	pokepic SUICUNE
-	cry SUICUNE
-	waitbutton
-	closepokepic
-	setval SUICUNE
-	special SpecialSeenMon
-.OwnSuicune
-	jumptext EusineQuestHintText
+	iffalsefwd .NoBeasts
 
 .HoOh:
 	writetext EusineLeavesCeladonText
 	waitbutton
 	closetext
+	setevent EVENT_EUSINE_LEFT_CELADON
+	special UpdateEusineVisibility
 	readvar VAR_FACING
 	ifnotequal UP, .PathClear
 	applymovement PLAYER, .PlayerStepsAsideMovement
@@ -78,6 +47,57 @@ CeladonEusine:
 	disappear EUSINESHOUSE_EUSINE
 	playsound SFX_EXIT_BUILDING
 	waitsfx
+	end
+
+.NoBeasts:
+	writetext EusineNoBeastsText
+	waitbutton
+	closetext
+	checkflag ENGINE_PLAYER_CAUGHT_RAIKOU
+	iftruefwd .OwnRaikou
+	showtext EusineShowsRaikouText
+	reanchormap
+	pokepic RAIKOU
+	cry RAIKOU
+	waitbutton
+	closepokepic
+	setmonval RAIKOU
+	special SpecialSeenMon
+.OwnRaikou
+	checkflag ENGINE_PLAYER_CAUGHT_ENTEI
+	iftruefwd .OwnEntei
+	showtext EusineShowsEnteiText
+	reanchormap
+	pokepic ENTEI
+	cry ENTEI
+	waitbutton
+	closepokepic
+	setmonval ENTEI
+	special SpecialSeenMon
+.OwnEntei
+	checkflag ENGINE_PLAYER_CAUGHT_SUICUNE
+	iftruefwd .OwnSuicune
+	showtext EusineShowsSuicuneText
+	reanchormap
+	pokepic SUICUNE
+	cry SUICUNE
+	waitbutton
+	closepokepic
+	setmonval SUICUNE
+	special SpecialSeenMon
+.OwnSuicune
+	jumpthistext
+
+	text "If you catch even"
+	line "one, I hope that"
+	cont "you'll inform me."
+
+	para "I'm counting on"
+	line "you, <PLAYER>!"
+	done
+
+.Gone:
+	disappear EUSINESHOUSE_EUSINE
 	end
 
 .PlayerStepsAsideMovement:
@@ -93,12 +113,72 @@ CeladonEusine:
 	step_end
 
 EusinesHouseGrampsScript:
-	checkevent EVENT_SET_WHEN_FOUGHT_HO_OH
-	iftrue_jumptextfaceplayer EusinesHouseGrampsText2
-	jumptextfaceplayer EusinesHouseGrampsText1
+	special UpdateEusineVisibility
+	ifequalfwd EUSINE_RESEARCHING, .Home
+	ifequalfwd EUSINE_SEARCHING, .Searching
+	ifequalfwd EUSINE_TRAVELING, .AfterFarewell
+	jumpthistextfaceplayer
+
+	text "My grandson Eusine"
+	line "is on another"
+	cont "adventure."
+
+	para "He left to visit"
+	line "Bell Tower in"
+	cont "Ecruteak City."
+	done
+
+.Home:
+	jumpthistextfaceplayer
+
+	text "My grandson came"
+	line "home!"
+	cont "I'm overjoyed!"
+	done
+
+.Searching:
+	jumpthistextfaceplayer
+
+	text "My grandson Eusine"
+	line "is in Johto,"
+
+	para "searching far and"
+	line "wide for Suicune."
+
+	para "I taught him all"
+	line "about the legend-"
+	cont "ary #mon!"
+	done
+
+.AfterFarewell:
+	checkevent EVENT_DECO_ABRA_DOLL
+	iftrue_jumptextfaceplayer EusinesHouseGrampsEusineTravelingWorldText
+	faceplayer
+	opentext
+	writetext EusinesHouseGrampsThankYouGiftText
+	waitbutton
+	writetext ReceivedAbraDollText
+	playsound SFX_ITEM
+	pause 60
+	waitbutton
+	writetext AbraDollSentHomeText
+	setevent EVENT_DECO_ABRA_DOLL
+	waitbutton
+	closetext
+	end
+
+ReceivedAbraDollText:
+	text "<PLAYER> received"
+	line "Abra Doll."
+	done
+
+AbraDollSentHomeText:
+	text "Abra Doll"
+	line "was sent home."
+	done
 
 CeladonEusineText1:
-	text "EUSINE: Hi!"
+	text "Eusine: Hi!"
 
 	para "I'm back visiting"
 	line "my hometown."
@@ -115,14 +195,14 @@ EusineLeavesCeladonText:
 	line "fresh rumors of a"
 
 	para "rainbow-colored"
-	line "#MON appearing"
-	cont "at BELL TOWER."
+	line "#mon appearing"
+	cont "at Bell Tower."
 
 	para "I've just had my"
 	line "party healed, so"
 
 	para "now I'm headed to"
-	line "ECRUTEAK."
+	line "Ecruteak."
 
 	para "I'll be seeing"
 	line "you, <PLAYER>!"
@@ -134,7 +214,7 @@ EusineNoBeastsText:
 
 	para "Have you caught"
 	line "the legendary"
-	cont "beast #MON?"
+	cont "beast #mon?"
 
 	para "………………"
 
@@ -145,41 +225,39 @@ EusineNoBeastsText:
 	done
 
 EusineShowsRaikouText:
-	text "This is RAIKOU:"
+	text "This is Raikou:"
 	done
 
 EusineShowsEnteiText:
-	text "This is ENTEI:"
+	text "This is Entei:"
 	done
 
 EusineShowsSuicuneText:
 	text "This, of course,"
-	line "is SUICUNE:"
+	line "is Suicune:"
 	done
 
-EusineQuestHintText:
-	text "If you catch even"
-	line "one, I hope that"
-	cont "you'll inform me."
+EusinesHouseGrampsThankYouGiftText:
+	text "My grandson Eusine"
+	line "called."
 
-	para "I'm counting on"
-	line "you, <PLAYER>!"
+	para "He's doing well."
+	line "I'm happy for him!"
+
+	para "Thank you for"
+	line "checking on me,"
+	cont "<PLAYER>!"
+
+	para "Please take this"
+	line "to show my"
+	cont "appreciation."
 	done
 
-EusinesHouseGrampsText1:
-	text "My grandson came"
-	line "home!"
-	cont "I'm overjoyed!"
-	done
+EusinesHouseGrampsEusineTravelingWorldText:
+	text "Eusine is out"
+	line "traveling the"
+	cont "world."
 
-EusinesHouseGrampsText2:
-	text "My grandson EUSINE"
-	line "is in JOHTO,"
-
-	para "searching far and"
-	line "wide for SUICUNE."
-
-	para "I taught him all"
-	line "about the legend-"
-	cont "ary #MON!"
+	para "I'm so proud of"
+	line "him!"
 	done

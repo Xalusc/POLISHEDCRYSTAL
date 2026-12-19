@@ -14,26 +14,26 @@ Route40_MapScriptHeader:
 	bg_event  7,  8, BGEVENT_ITEM + HYPER_POTION, EVENT_ROUTE_40_HIDDEN_HYPER_POTION
 
 	def_object_events
-	object_event  8, 10, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MonicaScript, EVENT_ROUTE_40_MONICA_OF_MONDAY
-	object_event 13, 16, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSwimmermSimon, -1
-	object_event 18, 33, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, GenericTrainerSwimmermRandall, -1
-	object_event  3, 19, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSwimmerfElaine, -1
-	object_event  9, 25, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfPaula, -1
-	smashrock_event  7, 11
+	object_event  7, 11, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MonicaScript, EVENT_ROUTE_40_MONICA_OF_MONDAY
+	object_event 13, 16, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSwimmermSimon, -1
+	object_event 18, 33, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 5, GenericTrainerSwimmermRandall, -1
+	object_event  3, 19, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSwimmerfElaine, -1
+	object_event  9, 25, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfPaula, -1
+	object_event 11, 13, SPRITE_BEACH_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route40BeachGirlText, -1
+	object_event  7,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route40PokefanMScript, -1
+	object_event 13,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route40PicnickerText, -1
+	object_event 14,  8, SPRITE_BEACH_GUY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route40BeachGuyScript, -1
+	object_event 16, 27, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route40FisherScript, -1
+	smashrock_event  8, 10
 	smashrock_event  6, 9
 	smashrock_event  7, 8
-	object_event 11, 13, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route40Lass1Text, -1
-	object_event  7,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route40PokefanMScript, -1
-	object_event 13,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route40Lass2Text, -1
-	object_event 14,  8, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route40YoungsterScript, -1
-	object_event 16, 27, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route40FisherScript, -1
 
 	object_const_def
 	const ROUTE40_MONICA
 
 MonicaCallback:
 	readvar VAR_WEEKDAY
-	ifequal MONDAY, .MonicaAppears
+	ifequalfwd MONDAY, .MonicaAppears
 	disappear ROUTE40_MONICA
 	endcallback
 
@@ -60,7 +60,7 @@ GenericTrainerSwimmerfPaula:
 GenericTrainerSwimmermSimon:
 	generictrainer SWIMMERM, SIMON, EVENT_BEAT_SWIMMERM_SIMON, SwimmermSimonSeenText, SwimmermSimonBeatenText
 
-	text "CIANWOOD CITY is"
+	text "Cianwood City is"
 	line "a good distance"
 	cont "away from here."
 	done
@@ -76,31 +76,48 @@ GenericTrainerSwimmermRandall:
 Route40PokefanMScript:
 	checkevent EVENT_BATTLE_TOWER_OPEN
 	iftrue_jumptextfaceplayer Route40PokefanMText2
-	jumptextfaceplayer Route40PokefanMText
+	jumpthistextfaceplayer
 
-Route40YoungsterScript:
+	text "Hm! There's a big"
+	line "building up ahead!"
+
+	para "What is it?"
+	done
+
+Route40BeachGuyScript:
 	checkevent EVENT_BATTLE_TOWER_OPEN
-	iftrue_jumptextfaceplayer Route40StandingYoungsterText
-	jumptextfaceplayer Route40YoungsterText
+	iftrue_jumptextfaceplayer Route40BeachGuyText2
+	jumpthistextfaceplayer
+
+	text "The Battle Tower"
+	line "is almost ready!"
+
+	para "Trainers are head-"
+	line "ing to Olivine"
+
+	para "from all over the"
+	line "world to test"
+	cont "their strength."
+	done
 
 Route40FisherScript:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_KNOCK_OFF_INTRO
-	iftrue .HeardIntro
+	iftruefwd .HeardIntro
 	writetext .IntroText
 	waitbutton
 	setevent EVENT_LISTENED_TO_KNOCK_OFF_INTRO
 .HeardIntro:
 	writetext .QuestionText
 	checkitem SILVER_LEAF
-	iffalse .NoSilverLeaf
+	iffalsefwd .NoSilverLeaf
 	yesorno
-	iffalse .TutorRefused
+	iffalsefwd .TutorRefused
 	setval KNOCK_OFF
 	writetext ClearText
 	special Special_MoveTutor
-	ifequal $0, .TeachMove
+	ifequalfwd $0, .TeachMove
 .TutorRefused
 	jumpthisopenedtext
 
@@ -110,10 +127,10 @@ Route40FisherScript:
 
 .IntroText:
 	text "I was fishing when"
-	line "some #MON leap-"
+	line "some #mon leap-"
 	cont "ed up and knocked"
 
-	para "my ROD into the"
+	para "my Rod into the"
 	line "water!"
 
 	para "How will I catch"
@@ -126,10 +143,10 @@ Route40FisherScript:
 
 .QuestionText:
 	text "You give me a"
-	line "SILVER LEAF and"
+	line "Silver Leaf and"
 
 	para "I'll teach your"
-	line "#MON KNOCK OFF."
+	line "#mon Knock Off."
 
 	para "How about that?"
 	done
@@ -138,7 +155,7 @@ Route40FisherScript:
 	waitbutton
 	jumpthisopenedtext
 
-	text "No LEAF, no move."
+	text "No Leaf, no move."
 	line "My time isn't free."
 	done
 
@@ -146,7 +163,7 @@ Route40FisherScript:
 	takeitem SILVER_LEAF
 	jumpthisopenedtext
 
-	text "KNOCK OFF knocks"
+	text "Knock Off knocks"
 	line "a held item away"
 
 	para "so it can't be used"
@@ -164,20 +181,35 @@ MonicaScript:
 	faceplayer
 	opentext
 	checkevent EVENT_MET_MONICA_OF_MONDAY
-	iftrue .MetMonica
+	iftruefwd .MetMonica
 	writetext MeetMonicaText
 	promptbutton
 	setevent EVENT_MET_MONICA_OF_MONDAY
 .MetMonica:
 	writetext MonicaGivesGiftText
 	promptbutton
-	verbosegiveitem SHARP_BEAK
-	iffalse MonicaDoneScript
+	verbosegiveitem SHARP_BEAK, iffalsefwd MonicaDoneScript
 	setevent EVENT_GOT_SHARP_BEAK_FROM_MONICA
-	jumpopenedtext MonicaGaveGiftText
+	jumpthisopenedtext
+
+	text "Monica: It's an"
+	line "item that raises"
+
+	para "the power of Fly-"
+	line "ing-type moves."
+
+	para "You should equip a"
+	line "bird #mon with"
+	cont "that item."
+	done
 
 MonicaNotMondayScript:
-	jumptextfaceplayer MonicaNotMondayText
+	jumpthistextfaceplayer
+
+	text "Monica: I don't"
+	line "think today is"
+	cont "Monday. How sad…"
+	done
 
 MonicaDoneScript:
 	end
@@ -199,7 +231,7 @@ SwimmermRandallSeenText:
 	line "and fit!"
 
 	para "Don't ride your"
-	line "#MON! Swim!"
+	line "#mon! Swim!"
 	done
 
 SwimmermRandallBeatenText:
@@ -208,7 +240,7 @@ SwimmermRandallBeatenText:
 
 SwimmerfElaineSeenText:
 	text "Are you going to"
-	line "CIANWOOD?"
+	line "Cianwood?"
 
 	para "How about a quick"
 	line "battle first?"
@@ -223,7 +255,7 @@ SwimmerfPaulaSeenText:
 	line "me."
 
 	para "I'm hanging on to"
-	line "a sea #MON!"
+	line "a sea #mon!"
 	done
 
 SwimmerfPaulaBeatenText:
@@ -231,20 +263,14 @@ SwimmerfPaulaBeatenText:
 	line "dizzy!"
 	done
 
-Route40Lass1Text:
-	text "Although you can't"
-	line "see it from here,"
+Route40BeachGirlText:
+	text "I just ate at the"
+	line "Olivine Café, so"
 
-	para "CIANWOOD is across"
-	line "the sea."
+	para "I'm taking a break"
+	line "before swimming."
 	done
 
-Route40PokefanMText:
-	text "Hm! There's a big"
-	line "building up ahead!"
-
-	para "What is it?"
-	done
 
 Route40PokefanMText2:
 	text "Hm! Look at all"
@@ -255,8 +281,8 @@ Route40PokefanMText2:
 	para "What? What?"
 	done
 
-Route40Lass2Text:
-	text "I came to OLIVINE"
+Route40PicnickerText:
+	text "I came to Olivine"
 	line "by ship to see the"
 
 	para "sights and soak up"
@@ -267,21 +293,10 @@ Route40Lass2Text:
 	cont "from a big city."
 	done
 
-Route40YoungsterText:
-	text "The BATTLE TOWER"
-	line "is almost ready!"
 
-	para "Trainers are head-"
-	line "ing to OLIVINE"
-
-	para "from all over the"
-	line "world to test"
-	cont "their strength."
-	done
-
-Route40StandingYoungsterText:
+Route40BeachGuyText2:
 	text "Have you gone to"
-	line "the BATTLE TOWER?"
+	line "the Battle Tower?"
 
 	para "I think a lot of"
 	line "tough trainers"
@@ -290,17 +305,17 @@ Route40StandingYoungsterText:
 	line "there already."
 
 	para "But since you have"
-	line "so many BADGES,"
+	line "so many Badges,"
 
 	para "you shouldn't do"
 	line "badly at all."
 	done
 
 MeetMonicaText:
-	text "MONICA: Glad to"
+	text "Monica: Glad to"
 	line "meet you. I'm"
 
-	para "MONICA of Monday."
+	para "Monica of Monday."
 	done
 
 MonicaGivesGiftText:
@@ -309,20 +324,9 @@ MonicaGivesGiftText:
 	cont "a gift for you!"
 	done
 
-MonicaGaveGiftText:
-	text "MONICA: It's an"
-	line "item that raises"
-
-	para "the power of fly-"
-	line "ing-type moves."
-
-	para "You should equip a"
-	line "bird #MON with"
-	cont "that item."
-	done
 
 MonicaMondayText:
-	text "MONICA: My broth-"
+	text "Monica: My broth-"
 	line "ers and sisters"
 
 	para "are all over the"
@@ -332,15 +336,10 @@ MonicaMondayText:
 	line "find them all!"
 	done
 
-MonicaNotMondayText:
-	text "MONICA: I don't"
-	line "think today is"
-	cont "Monday. How sad…"
-	done
 
 Route40SignText:
-	text "ROUTE 40"
+	text "Route 40"
 
-	para "CIANWOOD CITY -"
-	line "OLIVINE CITY"
+	para "Cianwood City -"
+	line "Olivine City"
 	done

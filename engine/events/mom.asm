@@ -33,9 +33,9 @@ Special_BankOfMom:
 
 .CheckIfBankInitialized:
 	ld a, [wMomSavingMoney]
-	bit 7, a
+	bit MOM_ACTIVE_F, a
 	jr nz, .savingmoneyalready
-	set 7, a
+	set MOM_ACTIVE_F, a
 	ld [wMomSavingMoney], a
 	ld a, $1
 	jr .done_0
@@ -54,11 +54,11 @@ Special_BankOfMom:
 	jr c, .DontSaveMoney
 	ld hl, MomLeavingText2
 	call PrintText
-	ld a, %10000001
+	ld a, (1 << MOM_ACTIVE_F) | (1 << MOM_SAVING_SOME_MONEY_F)
 	jr .done_1
 
 .DontSaveMoney:
-	ld a, %10000000
+	ld a, 1 << MOM_ACTIVE_F
 
 .done_1
 	ld [wMomSavingMoney], a
@@ -94,11 +94,11 @@ Special_BankOfMom:
 	call CloseWindow
 	jr c, .cancel
 	ld a, [wMenuCursorY]
-	cp $1
+	dec a ; 1?
 	jr z, .withdraw
-	cp $2
+	dec a ; 2?
 	jr z, .deposit
-	cp $3
+	dec a ; 3?
 	jr z, .stopsaving
 
 .cancel
@@ -253,7 +253,7 @@ Special_BankOfMom:
 	call PrintText
 	call YesNoBox
 	jr c, .StopSavingMoney
-	ld a, $81
+	ld a, (1 << MOM_ACTIVE_F) | (1 << MOM_SAVING_SOME_MONEY_F)
 	ld [wMomSavingMoney], a
 	ld hl, MomStartSavingMoneyText
 	call PrintText
@@ -262,7 +262,7 @@ Special_BankOfMom:
 	ret
 
 .StopSavingMoney:
-	ld a, $80
+	ld a, 1 << MOM_ACTIVE_F
 	ld [wMomSavingMoney], a
 	ld a, $7
 	ld [wJumptableIndex], a
@@ -368,35 +368,23 @@ DSTChecks:
 
 .Text_AdjustClock:
 	; Do you want to adjust your clock for Daylight Saving Time?
-	text_far _TimesetAskAdjustDSTText
-	text_end
-
+	text_farend _TimesetAskAdjustDSTText
 .Text_LostInstructionBooklet:
 	; I lost the instruction booklet for the POKéGEAR.
 	; Come back again in a while.
-	text_far _MomLostGearBookletText
-	text_end
-
+	text_farend _MomLostGearBookletText
 .Text_SwitchToDST:
 	; Do you want to switch to Daylight Saving Time?
-	text_far _TimesetAskDSTText
-	text_end
-
+	text_farend _TimesetAskDSTText
 .Text_SetClockForward:
 	; I set the clock forward by one hour.
-	text_far _TimesetDSTText
-	text_end
-
+	text_farend _TimesetDSTText
 .Text_IsDSTOver:
 	; Is Daylight Saving Time over?
-	text_far _TimesetAskNotDSTText
-	text_end
-
+	text_farend _TimesetAskNotDSTText
 .Text_SetClockBack:
 	; I put the clock back one hour.
-	text_far _TimesetNotDSTText
-	text_end
-
+	text_farend _TimesetNotDSTText
 Mom_SetUpWithdrawMenu:
 	ld de, Mom_WithdrawString
 	jr Mom_ContinueMenuSetup
@@ -407,6 +395,7 @@ Mom_SetUpDepositMenu:
 Mom_ContinueMenuSetup:
 	push de
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	hlcoord 0, 0
 	lb bc, 6, 18
@@ -444,17 +433,18 @@ Mom_WithdrawDepositMenuJoypad:
 	call JoyTextDelay
 	ld hl, hJoyPressed
 	ld a, [hl]
-	and B_BUTTON
+	and PAD_B
 	jr nz, .pressedB
 	ld a, [hl]
-	and A_BUTTON
+	and PAD_A
 	jr nz, .pressedA
 	call .dpadaction
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	hlcoord 11, 6
 	ld bc, 8
-	ld a, " "
+	ld a, ' '
 	rst ByteFill
 	hlcoord 11, 6
 	ld de, wStringBuffer2
@@ -468,7 +458,7 @@ Mom_WithdrawDepositMenuJoypad:
 	ld c, a
 	ld b, 0
 	add hl, bc
-	ld [hl], " "
+	ld [hl], ' '
 
 .skip
 	call ApplyTilemapInVBlank
@@ -485,16 +475,16 @@ Mom_WithdrawDepositMenuJoypad:
 .dpadaction
 	ld hl, hJoyLast
 	ld a, [hl]
-	and D_UP
+	and PAD_UP
 	jr nz, .incrementdigit
 	ld a, [hl]
-	and D_DOWN
+	and PAD_DOWN
 	jr nz, .decrementdigit
 	ld a, [hl]
-	and D_LEFT
+	and PAD_LEFT
 	jr nz, .movecursorleft
 	ld a, [hl]
-	and D_RIGHT
+	and PAD_RIGHT
 	jr nz, .movecursorright
 	and a
 	ret
@@ -569,84 +559,52 @@ Mom_WithdrawDepositMenuJoypad:
 
 MomLeavingText1:
 	; Wow, that's a cute #MON. Where did you get it? … So, you're leaving on an adventure… OK! I'll help too. But what can I do for you? I know! I'll save money for you. On a long journey, money's important. Do you want me to save your money?
-	text_far _MomLeavingText1
-	text_end
-
+	text_farend _MomLeavingText1
 MomLeavingText2:
 	; OK, I'll take care of your money.
-	text_far _MomLeavingText2
-	text_end
-
+	text_farend _MomLeavingText2
 MomLeavingText3:
 	; Be careful. #MON are your friends. You need to work as a team. Now, go on!
-	text_far _MomLeavingText3
-	text_end
-
+	text_farend _MomLeavingText3
 MomIsThisAboutYourMoneyText:
 	; Hi! Welcome home! You're trying very hard, I see. I've kept your room tidy. Or is this about your money?
-	text_far _MomIsThisAboutYourMoneyText
-	text_end
-
+	text_farend _MomIsThisAboutYourMoneyText
 MomBankWhatDoYouWantToDoText:
 	; What do you want to do?
-	text_far _MomBankWhatDoYouWantToDoText
-	text_end
-
+	text_farend _MomBankWhatDoYouWantToDoText
 MomStoreMoneyText:
 	; How much do you want to save?
-	text_far _MomStoreMoneyText
-	text_end
-
+	text_farend _MomStoreMoneyText
 MomTakeMoneyText:
 	; How much do you want to take?
-	text_far _MomTakeMoneyText
-	text_end
-
+	text_farend _MomTakeMoneyText
 MomSaveMoneyText:
 	; Do you want to save some money?
-	text_far _MomSaveMoneyText
-	text_end
-
+	text_farend _MomSaveMoneyText
 MomHaventSavedThatMuchText:
 	; You haven't saved that much.
-	text_far _MomHaventSavedThatMuchText
-	text_end
-
+	text_farend _MomHaventSavedThatMuchText
 MomNotEnoughRoomInWalletText:
 	; You can't take that much.
-	text_far _MomNotEnoughRoomInWalletText
-	text_end
-
+	text_farend _MomNotEnoughRoomInWalletText
 MomInsufficientFundsInWalletText:
 	; You don't have that much.
-	text_far _MomInsufficientFundsInWalletText
-	text_end
-
+	text_farend _MomInsufficientFundsInWalletText
 MomNotEnoughRoomInBankText:
 	; You can't save that much.
-	text_far _MomNotEnoughRoomInBankText
-	text_end
-
+	text_farend _MomNotEnoughRoomInBankText
 MomStartSavingMoneyText:
 	; OK, I'll save your money. Trust me! , stick with it!
-	text_far _MomStartSavingMoneyText
-	text_end
-
+	text_farend _MomStartSavingMoneyText
 MomStoredMoneyText:
 	; Your money's safe here! Get going!
-	text_far _MomStoredMoneyText
-	text_end
-
+	text_farend _MomStoredMoneyText
 MomTakenMoneyText:
 	; , don't give up!
-	text_far _MomTakenMoneyText
-	text_end
-
+	text_farend _MomTakenMoneyText
 MomJustDoWhatYouCanText:
 	; Just do what you can.
-	text_far _MomJustDoWhatYouCanText
-	text_end
-
+	text_farend _MomJustDoWhatYouCanText
 Mom_SavedString:
 	db "SAVED@"
 
@@ -660,9 +618,8 @@ Mom_HeldString:
 	db "HELD@"
 
 BankOfMom_MenuHeader:
-	db $40 ; flags
-	db 00, 00 ; start coords
-	db 10, 10 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 10, 10
 	dw .MenuData
 	db 1 ; default option
 

@@ -27,6 +27,17 @@ NPCTrade::
 	ld a, TRADE_DIALOG_WRONG
 	jr nz, .done
 
+	inc hl
+	ld a, [hl]
+	and ~EXTSPECIES_MASK
+	ld a, [wCurForm]
+	jr nz, .check_form ; if NO_FORM specified, then accept any mon of this species
+	and EXTSPECIES_MASK
+.check_form
+	cp [hl]
+	ld a, TRADE_DIALOG_WRONG
+	jr nz, .done
+
 	ld b, SET_FLAG
 	call TradeFlagAction
 
@@ -53,7 +64,7 @@ NPCTrade::
 	push af
 	ld a, [wTradeDialog]
 	push af
-	predef TradeAnimation
+	farcall TradeAnimation
 	pop af
 	ld [wTradeDialog], a
 	pop af
@@ -64,7 +75,7 @@ TradeFlagAction:
 	ld hl, wTradeFlags
 	ld a, [wJumptableIndex]
 	ld c, a
-	predef FlagPredef
+	farcall SmallFlagAction
 	ld a, c
 	and a
 	ret
@@ -77,22 +88,32 @@ Trade_GetDialog:
 	ret
 
 DoNPCTrade:
-	ld e, NPCTRADE_GIVEMON
-	call GetTradeAttribute
-	ld a, [hl]
+	; Don't use NPCTRADE_GIVEMON in case the given mon is of a nonstandard form.
+	ld a, MON_SPECIES
+	call GetPartyParamLocationAndValue
+	ld c, a
 	ld [wPlayerTrademonSpecies], a
+	ld a, MON_FORM
+	call GetPartyParamLocationAndValue
+	ld b, a
+	ld [wPlayerTrademonForm], a
 
 	ld e, NPCTRADE_GETMON
 	call GetTradeAttribute
-	ld a, [hl]
+	ld a, [hli]
 	ld [wOTTrademonSpecies], a
+	ld a, [hl]
+	ld [wOTTrademonForm], a
 
-	ld a, [wPlayerTrademonSpecies]
+	; bc = wPlayerTrademonSpecies+Form
 	ld de, wPlayerTrademonSpeciesName
 	call GetTradeMonName
 	call CopyTradeName
 
 	ld a, [wOTTrademonSpecies]
+	ld c, a
+	ld a, [wOTTrademonForm]
+	ld b, a
 	ld de, wOTTrademonSpeciesName
 	call GetTradeMonName
 	call CopyTradeName
@@ -125,16 +146,12 @@ DoNPCTrade:
 	ld de, wPlayerTrademonPersonality
 	call Trade_CopyTwoBytes
 
-	ld hl, wPartyMon1Species
+	ld hl, wPartyMon1CaughtBall
 	ld bc, PARTYMON_STRUCT_LENGTH
 	call Trade_GetAttributeOfCurrentPartymon
-	ld b, h
-	ld c, l
-	call GetCaughtGender
-	ld [wPlayerTrademonCaughtData], a
-
-	xor a
-	ld [wOTTrademonCaughtData], a
+	ld a, [hl]
+	and CAUGHT_BALL_MASK
+	ld [wPlayerTrademonCaughtBall], a
 
 	ld hl, wPartyMon1Level
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -146,8 +163,8 @@ DoNPCTrade:
 	xor a
 	ld [wMonType], a
 	ld [wPokemonWithdrawDepositParameter], a
-	predef RemoveMonFromParty
-	predef TryAddMonToParty
+	farcall RemoveMonFromParty
+	farcall TryAddMonToParty
 
 	ld e, NPCTRADE_DIALOG
 	call GetTradeAttribute
@@ -200,10 +217,12 @@ DoNPCTrade:
 	ld hl, wOTTrademonDVs
 	call Trade_CopyThreeBytes
 
+	; NPCTRADE_PERSONALITY only has the first personality byte.
+	; The second (form+extspecies) is part of the species word.
 	ld e, NPCTRADE_PERSONALITY
 	call GetTradeAttribute
-	ld de, wOTTrademonPersonality
-	call Trade_CopyTwoBytes
+	ld a, [hl]
+	ld [wOTTrademonPersonality], a
 
 	ld hl, wPartyMon1Personality
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -211,10 +230,15 @@ DoNPCTrade:
 	ld hl, wOTTrademonPersonality
 	call Trade_CopyTwoBytes
 
-	ld e, NPCTRADE_OT_ID + 1
+	ld e, NPCTRADE_BALL
 	call GetTradeAttribute
-	ld de, wOTTrademonID + 1
-	call Trade_CopyTwoBytesReverseEndian
+	ld a, [hl]
+	ld [wOTTrademonCaughtBall], a
+
+	ld e, NPCTRADE_OT_ID
+	call GetTradeAttribute
+	ld de, wOTTrademonID
+	call Trade_CopyTwoBytes
 
 	ld hl, wPartyMon1ID
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -241,23 +265,19 @@ DoNPCTrade:
 	ld a, [wPartyCount]
 	dec a
 	ld [wCurPartyMon], a
-	farcall ComputeNPCTrademonStats
+	farcall ComputeNPCTrademonStatsAndEggSteps
 	pop af
 	ld [wCurPartyMon], a
 	jmp PopAFBCDEHL
 
 GetTradeAttribute:
-	ld d, 0
-	push de
-	ld a, [wJumptableIndex]
-	and $f
-	swap a
-	ld e, a
-	ld d, 0
+	push bc
 	ld hl, NPCTrades
-	add hl, de
-	add hl, de
-	pop de
+	ld a, [wJumptableIndex]
+	ld bc, NPCTRADE_STRUCT_LENGTH
+	rst AddNTimes
+	pop bc
+	ld d, a ; 0 after AddNTimes
 	add hl, de
 	ret
 
@@ -276,7 +296,10 @@ Trade_GetAttributeOfLastPartymon:
 
 GetTradeMonName:
 	push de
-	ld [wNamedObjectIndex], a
+	ld hl, wNamedObjectIndex
+	ld a, c
+	ld [hli], a
+	ld [hl], b
 	call GetBasePokemonName
 	ld hl, wStringBuffer1
 	pop de
@@ -289,36 +312,22 @@ CopyTradeName:
 
 CopyTradeOT:
 ; Copy trade name, blanking the 3 unused bytes past the OT name
-	ld bc, NAME_LENGTH - 3
+	ld bc, NAME_LENGTH - 4
 	rst CopyBytes
+	ld a, '@'
+	ld [de], a
 	xor a
 rept 3
-	ld [de], a
 	inc de
-	inc hl
+	ld [de], a
 endr
-	ret
-
-Trade_CopyTwoBytes:
-	ld a, [hli]
-	ld [de], a
-	inc de
-	ld a, [hl]
-	ld [de], a
-	ret
-
-Trade_CopyTwoBytesReverseEndian:
-	ld a, [hli]
-	ld [de], a
-	dec de
-	ld a, [hl]
-	ld [de], a
 	ret
 
 Trade_CopyThreeBytes:
 	ld a, [hli]
 	ld [de], a
 	inc de
+Trade_CopyTwoBytes:
 	ld a, [hli]
 	ld [de], a
 	inc de
@@ -329,7 +338,9 @@ Trade_CopyThreeBytes:
 GetTradeMonNames:
 	ld e, NPCTRADE_GETMON
 	call GetTradeAttribute
-	ld a, [hl]
+	ld a, [hli]
+	ld c, a
+	ld b, [hl]
 	call GetTradeMonName
 
 	ld de, wStringBuffer2
@@ -337,7 +348,9 @@ GetTradeMonNames:
 
 	ld e, NPCTRADE_GIVEMON
 	call GetTradeAttribute
-	ld a, [hl]
+	ld a, [hli]
+	ld c, a
+	ld b, [hl]
 	call GetTradeMonName
 
 	ld de, wMonOrItemNameBuffer
@@ -346,18 +359,10 @@ GetTradeMonNames:
 	ld hl, wStringBuffer1
 .loop
 	ld a, [hli]
-	cp "@"
+	cp '@'
 	jr nz, .loop
 
 	ld [hl], a ; "@"
-	ret
-
-GetCaughtGender:
-	ld hl, MON_CAUGHTGENDER
-	add hl, bc
-	ld a, [hl]
-	and CAUGHT_GENDER_MASK
-	rla
 	ret
 
 INCLUDE "data/events/npc_trades.asm"
@@ -411,14 +416,12 @@ TradeTexts:
 
 ConnectLinkCableText:
 	; OK, connect the Game Link Cable.
-	text_far _NPCTradeCableText
-	text_end
-
+	text_farend _NPCTradeCableText
 TradedForText:
 	; traded givemon for getmon
 	text_far Text_NPCTraded
 	text_asm
-	ld de, MUSIC_NONE
+	ld e, MUSIC_NONE
 	call PlayMusic
 	call DelayFrame
 	ld hl, .done
@@ -427,93 +430,58 @@ TradedForText:
 .done
 	; text_sound SFX_DEX_FANFARE_80_109
 	; text_pause
-	text_far _NPCTradeFanfareText
-	text_end
-
+	text_farend _NPCTradeFanfareText
 TradeIntroText1:
 	; I collect #MON. Do you have @ ? Want to trade it for my @ ?
-	text_far _NPCTradeIntroText1
-	text_end
-
+	text_farend _NPCTradeIntroText1
 TradeCancelText1:
 	; You don't want to trade? Aww…
-	text_far _NPCTradeCancelText1
-	text_end
-
+	text_farend _NPCTradeCancelText1
 TradeWrongText1:
 	; Huh? That's not @ .  What a letdown…
-	text_far _NPCTradeWrongText1
-	text_end
-
+	text_farend _NPCTradeWrongText1
 TradeCompleteText1:
 	; Yay! I got myself @ ! Thanks!
-	text_far _NPCTradeCompleteText1
-	text_end
-
+	text_farend _NPCTradeCompleteText1
 TradeAfterText1:
 	; Hi, how's my old @  doing?
-	text_far _NPCTradeAfterText1
-	text_end
-
+	text_farend _NPCTradeAfterText1
 TradeIntroText2:
 TradeIntroText3:
 	; Hi, I'm looking for this #MON. If you have @ , would you trade it for my @ ?
-	text_far _NPCTradeIntroText2
-	text_end
-
+	text_farend _NPCTradeIntroText2
 TradeCancelText2:
 TradeCancelText3:
 	; You don't have one either? Gee, that's really disappointing…
-	text_far _NPCTradeCancelText2
-	text_end
-
+	text_farend _NPCTradeCancelText2
 TradeWrongText2:
 TradeWrongText3:
 	; You don't have @ ? That's too bad, then.
-	text_far _NPCTradeWrongText2
-	text_end
-
+	text_farend _NPCTradeWrongText2
 TradeCompleteText2:
 	; Great! Thank you! I finally got @ .
-	text_far _NPCTradeCompleteText2
-	text_end
-
+	text_farend _NPCTradeCompleteText2
 TradeAfterText2:
 	; Hi! The @ you traded me is doing great!
-	text_far _NPCTradeAfterText2
-	text_end
-
+	text_farend _NPCTradeAfterText2
 TradeIntroText4:
 	; 's cute, but I don't have it. Do you have @ ? Want to trade it for my @ ?
-	text_far _NPCTradeIntroText3
-	text_end
-
+	text_farend _NPCTradeIntroText3
 TradeCancelText4:
 	; You don't want to trade? Oh, darn…
-	text_far _NPCTradeCancelText3
-	text_end
-
+	text_farend _NPCTradeCancelText3
 TradeWrongText4:
 	; That's not @ . Please trade with me if you get one.
-	text_far _NPCTradeWrongText3
-	text_end
-
+	text_farend _NPCTradeWrongText3
 TradeCompleteText4:
 	; Wow! Thank you! I always wanted @ !
-	text_far _NPCTradeCompleteText3
-	text_end
-
+	text_farend _NPCTradeCompleteText3
 TradeAfterText4:
 	; How is that @  I traded you doing? Your @ 's so cute!
-	text_far _NPCTradeAfterText3
-	text_end
-
+	text_farend _NPCTradeAfterText3
 TradeCompleteText3:
 	; Uh? What happened?
-	text_far _NPCTradeCompleteText4
-	text_end
-
+	text_farend _NPCTradeCompleteText4
 TradeAfterText3:
 	; Trading is so odd… I still have a lot to learn about it.
-	text_far _NPCTradeAfterText4
-	text_end
+	text_farend _NPCTradeAfterText4

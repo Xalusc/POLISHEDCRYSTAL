@@ -1,7 +1,7 @@
 ; Johto Pokémon in grass
 
 	def_grass_wildmons SPROUT_TOWER_2F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 3, RATTATA
 	wildmon 4, RATTATA
@@ -29,35 +29,35 @@
 	end_grass_wildmons
 
 	def_grass_wildmons SPROUT_TOWER_3F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
-	wildmon 3, RATTATA
 	wildmon 4, RATTATA
 	wildmon 5, RATTATA
-	wildmon 3, BELLSPROUT
 	wildmon 6, RATTATA
-	wildmon 5, BELLSPROUT
+	wildmon 4, BELLSPROUT
+	wildmon 7, RATTATA
 	wildmon 6, BELLSPROUT
+	wildmon 7, BELLSPROUT
 	; day
-	wildmon 3, RATTATA
 	wildmon 4, RATTATA
 	wildmon 5, RATTATA
-	wildmon 3, BELLSPROUT
 	wildmon 6, RATTATA
-	wildmon 5, BELLSPROUT
+	wildmon 4, BELLSPROUT
+	wildmon 7, RATTATA
 	wildmon 6, BELLSPROUT
+	wildmon 7, BELLSPROUT
 	; nite
-	wildmon 3, RATTATA
 	wildmon 4, RATTATA
-	wildmon 5, GASTLY
-	wildmon 3, BELLSPROUT
+	wildmon 5, RATTATA
 	wildmon 6, GASTLY
-	wildmon 5, BELLSPROUT
+	wildmon 4, BELLSPROUT
+	wildmon 7, GASTLY
 	wildmon 6, BELLSPROUT
+	wildmon 7, BELLSPROUT
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_2F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -85,7 +85,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_3F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -113,7 +113,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_4F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -141,7 +141,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_5F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -169,7 +169,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_6F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -197,7 +197,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_7F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -225,7 +225,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_8F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -253,7 +253,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_9F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -281,7 +281,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons TIN_TOWER_10F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 20, RATTATA
 	wildmon 21, RATTATA
@@ -309,7 +309,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons BURNED_TOWER_1F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 13, RATTATA
 	wildmon 14, KOFFING
@@ -337,7 +337,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons BURNED_TOWER_B1F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 14, KOFFING
 	wildmon 14, RATTATA
@@ -365,20 +365,20 @@
 	end_grass_wildmons
 
 	def_grass_wildmons NATIONAL_PARK
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 12, NIDORAN_M
 	wildmon 13, NIDORAN_F
 	wildmon 14, LEDYBA
-	wildmon 15, PIDGEY
+	wildmon 14, PIDGEY
 	wildmon 10, CATERPIE
 	wildmon 12, WEEDLE
 	wildmon 12, WEEDLE
 	; day
 	wildmon 12, NIDORAN_F
 	wildmon 13, NIDORAN_M
-	wildmon 14, SENTRET
-	wildmon 15, PIDGEY
+	wildmon 14, SUNKERN
+	wildmon 14, PIDGEY
 	wildmon 10, CATERPIE
 	wildmon 12, WEEDLE
 	wildmon 12, WEEDLE
@@ -386,14 +386,14 @@
 	wildmon 12, PSYDUCK
 	wildmon 13, HOOTHOOT
 	wildmon 14, SPINARAK
-	wildmon 15, HOOTHOOT
+	wildmon 14, HOOTHOOT
 	wildmon 10, VENONAT
 	wildmon 12, VENONAT
 	wildmon 12, VENONAT
 	end_grass_wildmons
 
 	def_grass_wildmons RUINS_OF_ALPH_OUTSIDE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 20, NATU
 	wildmon 22, NATU
@@ -421,7 +421,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons RUINS_OF_ALPH_ENTRANCE_CHAMBER
-	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	db 6 percent ; encounter rate
 	; morn
 	wildmon 10, UNOWN
 	wildmon 5, UNOWN
@@ -449,7 +449,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons RUINS_OF_ALPH_INNER_CHAMBER
-	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	db 6 percent ; encounter rate
 	; morn
 	wildmon 10, UNOWN
 	wildmon 5, UNOWN
@@ -477,35 +477,35 @@
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_1F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
-	wildmon 6, GEODUDE
-	wildmon 6, SANDSHREW
-	wildmon 5, ZUBAT
-	wildmon 4, RATTATA
+	wildmon 8, GEODUDE
+	wildmon 8, SANDSHREW
 	wildmon 7, ZUBAT
-	wildmon 6, ONIX
-	wildmon 6, ONIX
-	; day
-	wildmon 6, GEODUDE
-	wildmon 6, SANDSHREW
-	wildmon 5, ZUBAT
-	wildmon 4, RATTATA
-	wildmon 7, ZUBAT
-	wildmon 6, ONIX
-	wildmon 6, ONIX
-	; nite
-	wildmon 6, GEODUDE
 	wildmon 6, RATTATA
-	wildmon 5, WOOPER
-	wildmon 4, RATTATA
+	wildmon 9, ZUBAT
+	wildmon 8, ONIX
+	wildmon 8, ONIX
+	; day
+	wildmon 8, GEODUDE
+	wildmon 8, SANDSHREW
 	wildmon 7, ZUBAT
-	wildmon 6, ONIX
-	wildmon 6, ONIX
+	wildmon 6, RATTATA
+	wildmon 9, ZUBAT
+	wildmon 8, ONIX
+	wildmon 8, ONIX
+	; nite
+	wildmon 8, GEODUDE
+	wildmon 8, RATTATA
+	wildmon 7, WOOPER
+	wildmon 6, RATTATA
+	wildmon 9, ZUBAT
+	wildmon 8, ONIX
+	wildmon 8, ONIX
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_B1F_NORTH
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 8, GEODUDE
 	wildmon 6, ZUBAT
@@ -533,7 +533,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_B1F_SOUTH
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 21, ZUBAT
 	wildmon 21, GOLBAT
@@ -561,7 +561,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons UNION_CAVE_B2F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 22, ZUBAT
 	wildmon 22, GOLBAT
@@ -589,7 +589,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons SLOWPOKE_WELL_ENTRANCE
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 5, ZUBAT
 	wildmon 6, ZUBAT
@@ -617,7 +617,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons SLOWPOKE_WELL_B1F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 5, ZUBAT
 	wildmon 6, ZUBAT
@@ -645,7 +645,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons SLOWPOKE_WELL_B2F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 21, ZUBAT
 	wildmon 23, ZUBAT
@@ -673,35 +673,35 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ILEX_FOREST
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
-	wildmon 7, CATERPIE
-	wildmon 7, WEEDLE
-	wildmon 9, METAPOD
-	wildmon 9, KAKUNA
-	wildmon 9, PIDGEY
-	wildmon 8, PARAS
-	wildmon 8, PARAS
+	wildmon 9, CATERPIE
+	wildmon 9, WEEDLE
+	wildmon 10, METAPOD
+	wildmon 10, KAKUNA
+	wildmon 10, PIDGEY
+	wildmon 9, PARAS
+	wildmon 10, PARAS
 	; day
-	wildmon 7, CATERPIE
-	wildmon 7, WEEDLE
-	wildmon 9, METAPOD
-	wildmon 9, KAKUNA
-	wildmon 8, PARAS
-	wildmon 7, ODDISH
-	wildmon 9, PIDGEY
+	wildmon 9, CATERPIE
+	wildmon 9, WEEDLE
+	wildmon 10, METAPOD
+	wildmon 10, KAKUNA
+	wildmon 9, PARAS
+	wildmon 8, ODDISH
+	wildmon 10, PIDGEY
 	; nite
-	wildmon 7, ODDISH
-	wildmon 7, VENONAT
 	wildmon 9, ODDISH
-	wildmon 9, PSYDUCK
-	wildmon 9, HOOTHOOT
-	wildmon 8, PARAS
-	wildmon 8, PARAS
+	wildmon 9, VENONAT
+	wildmon 10, ODDISH
+	wildmon 10, PSYDUCK
+	wildmon 10, HOOTHOOT
+	wildmon 9, PARAS
+	wildmon 10, PARAS
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_OUTSIDE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 21, ZUBAT
 	wildmon 22, MACHOP
@@ -729,7 +729,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_INSIDE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 21, GEODUDE
 	wildmon 23, MACHOP
@@ -757,7 +757,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_2F_INSIDE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 34, GRAVELER
 	wildmon 35, MACHOKE
@@ -785,7 +785,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_B1F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 15, ZUBAT
 	wildmon 16, MACHOP
@@ -813,7 +813,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_1F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 30, SWINUB
 	wildmon 32, ZUBAT
@@ -821,7 +821,7 @@
 	wildmon 32, SWINUB
 	wildmon 34, GOLBAT
 	wildmon 32, GOLBAT
-	wildmon 32, NINETALES, ALOLAN_FORM
+	wildmon 34, VULPIX, ALOLAN_FORM
 	; day
 	wildmon 30, SWINUB
 	wildmon 32, ZUBAT
@@ -829,26 +829,26 @@
 	wildmon 32, SWINUB
 	wildmon 34, GOLBAT
 	wildmon 32, GOLBAT
-	wildmon 32, NINETALES, ALOLAN_FORM
+	wildmon 34, VULPIX, ALOLAN_FORM
 	; nite
-	wildmon 30, ZUBAT
+	wildmon 30, DELIBIRD
 	wildmon 31, ZUBAT
 	wildmon 32, GOLBAT
-	wildmon 33, GOLBAT
+	wildmon 33, DELIBIRD
 	wildmon 34, GOLBAT
 	wildmon 32, GOLBAT
 	wildmon 32, GOLBAT
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B1F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 32, SWINUB
 	wildmon 33, ZUBAT
 	wildmon 33, VULPIX, ALOLAN_FORM
 	wildmon 34, SWINUB
 	wildmon 35, GOLBAT
-	wildmon 33, NINETALES, ALOLAN_FORM
+	wildmon 35, VULPIX, ALOLAN_FORM
 	wildmon 32, JYNX
 	; day
 	wildmon 32, SWINUB
@@ -856,26 +856,26 @@
 	wildmon 33, VULPIX, ALOLAN_FORM
 	wildmon 34, SWINUB
 	wildmon 35, GOLBAT
-	wildmon 33, NINETALES, ALOLAN_FORM
+	wildmon 35, VULPIX, ALOLAN_FORM
 	wildmon 32, JYNX
 	; nite
-	wildmon 32, ZUBAT
+	wildmon 32, DELIBIRD
 	wildmon 33, ZUBAT
 	wildmon 33, GOLBAT
-	wildmon 34, GOLBAT
+	wildmon 34, DELIBIRD
 	wildmon 35, GOLBAT
 	wildmon 33, GOLBAT
 	wildmon 32, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B2F_MAHOGANY_SIDE
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 33, SWINUB
 	wildmon 34, ZUBAT
 	wildmon 34, VULPIX, ALOLAN_FORM
 	wildmon 35, SWINUB
-	wildmon 35, NINETALES, ALOLAN_FORM
+	wildmon 35, VULPIX, ALOLAN_FORM
 	wildmon 32, JYNX
 	wildmon 34, JYNX
 	; day
@@ -883,27 +883,27 @@
 	wildmon 34, ZUBAT
 	wildmon 34, VULPIX, ALOLAN_FORM
 	wildmon 35, SWINUB
-	wildmon 35, NINETALES, ALOLAN_FORM
+	wildmon 35, VULPIX, ALOLAN_FORM
 	wildmon 32, JYNX
 	wildmon 34, JYNX
 	; nite
-	wildmon 33, ZUBAT
+	wildmon 33, DELIBIRD
 	wildmon 34, ZUBAT
 	wildmon 34, GOLBAT
-	wildmon 35, GOLBAT
+	wildmon 35, DELIBIRD
 	wildmon 35, GOLBAT
 	wildmon 32, SNEASEL
 	wildmon 34, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B2F_BLACKTHORN_SIDE
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 33, SWINUB
 	wildmon 34, ZUBAT
 	wildmon 34, VULPIX, ALOLAN_FORM
 	wildmon 35, SWINUB
-	wildmon 35, NINETALES, ALOLAN_FORM
+	wildmon 35, VULPIX, ALOLAN_FORM
 	wildmon 32, JYNX
 	wildmon 34, JYNX
 	; day
@@ -911,21 +911,21 @@
 	wildmon 34, ZUBAT
 	wildmon 34, VULPIX, ALOLAN_FORM
 	wildmon 35, SWINUB
-	wildmon 35, NINETALES, ALOLAN_FORM
+	wildmon 35, VULPIX, ALOLAN_FORM
 	wildmon 32, JYNX
 	wildmon 34, JYNX
 	; nite
-	wildmon 33, ZUBAT
+	wildmon 33, DELIBIRD
 	wildmon 34, ZUBAT
 	wildmon 34, GOLBAT
-	wildmon 35, GOLBAT
+	wildmon 35, DELIBIRD
 	wildmon 35, GOLBAT
 	wildmon 32, SNEASEL
 	wildmon 34, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B3F
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 34, SWINUB
 	wildmon 35, ZUBAT
@@ -943,7 +943,7 @@
 	wildmon 34, JYNX
 	wildmon 36, JYNX
 	; nite
-	wildmon 34, ZUBAT
+	wildmon 34, DELIBIRD
 	wildmon 35, ZUBAT
 	wildmon 35, GOLBAT
 	wildmon 35, GOLBAT
@@ -953,7 +953,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_NW
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 32, KRABBY
 	wildmon 33, ZUBAT
@@ -981,7 +981,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_NE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 32, KRABBY
 	wildmon 33, ZUBAT
@@ -1009,7 +1009,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_SW
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 32, KRABBY
 	wildmon 33, ZUBAT
@@ -1037,7 +1037,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_CAVE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 32, KRABBY
 	wildmon 33, ZUBAT
@@ -1065,7 +1065,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_SE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 32, KRABBY
 	wildmon 33, ZUBAT
@@ -1093,7 +1093,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_B1F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 33, KRABBY
 	wildmon 34, ZUBAT
@@ -1121,7 +1121,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_B2F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 34, KRABBY
 	wildmon 35, ZUBAT
@@ -1149,7 +1149,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_LUGIA_CHAMBER
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 35, KRABBY
 	wildmon 36, ZUBAT
@@ -1177,119 +1177,119 @@
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ROOM_1
-	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	db 6 percent ; encounter rate
 	; morn
+	wildmon 70, GOLBAT
 	wildmon 72, GRAVELER
-	wildmon 72, URSARING
-	wildmon 70, ONIX
-	wildmon 74, MAGMAR
-	wildmon 74, GOLBAT
-	wildmon 75, PUPITAR
-	wildmon 75, PUPITAR
+	wildmon 72, ONIX
+	wildmon 74, URSARING
+	wildmon 74, DONPHAN
+	wildmon 75, MAGMAR
+	wildmon 70, LARVITAR
 	; day
+	wildmon 70, GOLBAT
 	wildmon 72, GRAVELER
-	wildmon 72, URSARING
-	wildmon 70, ONIX
-	wildmon 74, MAGMAR
-	wildmon 74, GOLBAT
-	wildmon 75, PUPITAR
-	wildmon 75, PUPITAR
+	wildmon 72, ONIX
+	wildmon 74, DONPHAN
+	wildmon 74, URSARING
+	wildmon 75, MAGMAR
+	wildmon 70, LARVITAR
 	; nite
+	wildmon 70, GOLBAT
 	wildmon 72, GRAVELER
-	wildmon 72, GOLBAT
-	wildmon 70, ONIX
+	wildmon 72, ONIX
+	wildmon 75, GOLDUCK
 	wildmon 74, GOLBAT
-	wildmon 74, GOLDUCK
-	wildmon 75, GOLBAT
-	wildmon 75, GOLBAT
+	wildmon 74, GOLBAT
+	wildmon 70, LARVITAR
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ROOM_2
-	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	db 6 percent ; encounter rate
 	; morn
-	wildmon 74, GOLBAT
-	wildmon 74, MACHOKE
-	wildmon 72, URSARING
-	wildmon 76, PARASECT
-	wildmon 76, PARASECT
-	wildmon 77, STEELIX
+	wildmon 72, GOLBAT
+	wildmon 74, PARASECT
+	wildmon 74, QUAGSIRE
+	wildmon 76, URSARING
+	wildmon 76, DONPHAN
+	wildmon 77, MACHOKE
 	wildmon 77, PUPITAR
 	; day
-	wildmon 74, GOLBAT
-	wildmon 74, MACHOKE
-	wildmon 72, URSARING
-	wildmon 76, PARASECT
-	wildmon 76, PARASECT
-	wildmon 77, STEELIX
+	wildmon 72, GOLBAT
+	wildmon 74, PARASECT
+	wildmon 74, QUAGSIRE
+	wildmon 76, DONPHAN
+	wildmon 76, URSARING
+	wildmon 77, MACHOKE
 	wildmon 77, PUPITAR
 	; nite
-	wildmon 74, GOLBAT
-	wildmon 74, GOLDUCK
 	wildmon 72, GOLBAT
-	wildmon 76, PARASECT
-	wildmon 76, PARASECT
-	wildmon 77, MISDREAVUS
-	wildmon 77, MISDREAVUS
+	wildmon 74, PARASECT
+	wildmon 74, QUAGSIRE
+	wildmon 76, MISDREAVUS
+	wildmon 76, MISDREAVUS
+	wildmon 77, GOLDUCK
+	wildmon 77, PUPITAR
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ROOM_3
-	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	db 3 percent ; encounter rate
 	; morn
-	wildmon 76, CROBAT
-	wildmon 76, ONIX
-	wildmon 74, GOLEM
+	wildmon 74, CROBAT
+	wildmon 76, GOLEM
+	wildmon 76, STEELIX
+	wildmon 79, SNEASEL
 	wildmon 78, URSARING
-	wildmon 78, STEELIX
-	wildmon 79, PUPITAR
+	wildmon 78, DONPHAN
 	wildmon 80, TYRANITAR
 	; day
-	wildmon 76, CROBAT
-	wildmon 76, ONIX
-	wildmon 74, GOLEM
+	wildmon 74, CROBAT
+	wildmon 76, GOLEM
+	wildmon 76, STEELIX
+	wildmon 79, SNEASEL
+	wildmon 78, DONPHAN
 	wildmon 78, URSARING
-	wildmon 78, STEELIX
-	wildmon 79, PUPITAR
 	wildmon 80, TYRANITAR
 	; nite
-	wildmon 76, CROBAT
-	wildmon 76, MISDREAVUS
-	wildmon 74, GOLEM
-	wildmon 78, CROBAT
-	wildmon 78, STEELIX
+	wildmon 74, CROBAT
+	wildmon 76, GOLEM
+	wildmon 76, STEELIX
 	wildmon 79, GOLDUCK
+	wildmon 78, SNEASEL
+	wildmon 78, SNEASEL
 	wildmon 80, TYRANITAR
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ITEM_ROOMS
-	db 6 percent, 6 percent, 6 percent ; encounter rates: morn/day/nite
+	db 6 percent ; encounter rate
 	; morn
 	wildmon 72, GOLBAT
-	wildmon 72, GOLBAT
-	wildmon 74, CROBAT
-	wildmon 76, PARASECT
-	wildmon 76, GRAVELER
-	wildmon 77, GRAVELER
-	wildmon 77, PARASECT
+	wildmon 74, PARASECT
+	wildmon 74, QUAGSIRE
+	wildmon 76, URSARING
+	wildmon 76, DONPHAN
+	wildmon 77, STEELIX
+	wildmon 77, PUPITAR
 	; day
 	wildmon 72, GOLBAT
-	wildmon 72, GOLBAT
-	wildmon 74, CROBAT
-	wildmon 76, PARASECT
-	wildmon 76, GRAVELER
-	wildmon 77, GRAVELER
-	wildmon 77, PARASECT
+	wildmon 74, PARASECT
+	wildmon 74, QUAGSIRE
+	wildmon 76, DONPHAN
+	wildmon 76, URSARING
+	wildmon 77, STEELIX
+	wildmon 77, PUPITAR
 	; nite
-	wildmon 75, MISDREAVUS
 	wildmon 72, GOLBAT
-	wildmon 74, CROBAT
-	wildmon 76, PARASECT
-	wildmon 76, GRAVELER
-	wildmon 77, GRAVELER
-	wildmon 77, PARASECT
+	wildmon 74, PARASECT
+	wildmon 74, QUAGSIRE
+	wildmon 76, MISDREAVUS
+	wildmon 76, MISDREAVUS
+	wildmon 77, GOLDUCK
+	wildmon 77, PUPITAR
 	end_grass_wildmons
 
 	def_grass_wildmons DARK_CAVE_VIOLET_ENTRANCE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 3, GEODUDE
 	wildmon 2, ZUBAT
@@ -1317,7 +1317,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons DARK_CAVE_BLACKTHORN_ENTRANCE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
 	wildmon 23, GEODUDE
 	wildmon 23, ZUBAT
@@ -1345,23 +1345,23 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_29
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 2, PIDGEY
 	wildmon 2, SENTRET
 	wildmon 3, PIDGEY
 	wildmon 3, SENTRET
 	wildmon 2, RATTATA
-	wildmon 3, SUNKERN
-	wildmon 3, SUNKERN
+	wildmon 3, HOPPIP
+	wildmon 3, HOPPIP
 	; day
 	wildmon 2, PIDGEY
 	wildmon 2, SENTRET
 	wildmon 3, PIDGEY
 	wildmon 3, SENTRET
 	wildmon 2, RATTATA
-	wildmon 3, SUNKERN
-	wildmon 3, SUNKERN
+	wildmon 3, HOPPIP
+	wildmon 3, HOPPIP
 	; nite
 	wildmon 2, HOOTHOOT
 	wildmon 2, RATTATA
@@ -1373,23 +1373,23 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_30
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 3, LEDYBA
 	wildmon 3, CATERPIE
 	wildmon 4, CATERPIE
 	wildmon 4, PIDGEY
 	wildmon 3, WEEDLE
-	wildmon 4, SUNKERN
-	wildmon 4, SUNKERN
+	wildmon 4, HOPPIP
+	wildmon 4, HOPPIP
 	; day
 	wildmon 3, PIDGEY
 	wildmon 3, CATERPIE
 	wildmon 4, CATERPIE
 	wildmon 4, PIDGEY
 	wildmon 3, WEEDLE
-	wildmon 4, SUNKERN
-	wildmon 4, SUNKERN
+	wildmon 4, HOPPIP
+	wildmon 4, HOPPIP
 	; nite
 	wildmon 3, SPINARAK
 	wildmon 3, HOOTHOOT
@@ -1401,23 +1401,23 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_31
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 4, LEDYBA
 	wildmon 4, CATERPIE
 	wildmon 5, BELLSPROUT
 	wildmon 5, PIDGEY
 	wildmon 4, WEEDLE
-	wildmon 5, SUNKERN
-	wildmon 5, SUNKERN
+	wildmon 5, HOPPIP
+	wildmon 5, HOPPIP
 	; day
 	wildmon 4, PIDGEY
 	wildmon 4, CATERPIE
 	wildmon 5, BELLSPROUT
 	wildmon 5, PIDGEY
 	wildmon 4, WEEDLE
-	wildmon 5, SUNKERN
-	wildmon 5, SUNKERN
+	wildmon 5, HOPPIP
+	wildmon 5, HOPPIP
 	; nite
 	wildmon 4, SPINARAK
 	wildmon 4, POLIWAG
@@ -1429,147 +1429,147 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_32
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 4, EKANS, ARBOK_JOHTO_FORM
-	wildmon 5, RATTATA
-	wildmon 7, BELLSPROUT
-	wildmon 6, MAREEP
+	wildmon 5, EKANS, ARBOK_JOHTO_FORM
+	wildmon 6, RATTATA
+	wildmon 8, BELLSPROUT
 	wildmon 7, MAREEP
-	wildmon 6, SUNKERN
-	wildmon 7, SUNKERN
+	wildmon 8, MAREEP
+	wildmon 7, HOPPIP
+	wildmon 8, HOPPIP
 	; day
-	wildmon 4, EKANS, ARBOK_JOHTO_FORM
-	wildmon 5, RATTATA
-	wildmon 7, BELLSPROUT
-	wildmon 6, MAREEP
+	wildmon 5, EKANS, ARBOK_JOHTO_FORM
+	wildmon 6, RATTATA
+	wildmon 8, BELLSPROUT
 	wildmon 7, MAREEP
-	wildmon 6, SUNKERN
-	wildmon 7, SUNKERN
+	wildmon 8, MAREEP
+	wildmon 7, HOPPIP
+	wildmon 8, HOPPIP
 	; nite
-	wildmon 4, WOOPER
-	wildmon 5, RATTATA
-	wildmon 7, BELLSPROUT
-	wildmon 7, HOOTHOOT
-	wildmon 6, MAREEP
+	wildmon 5, WOOPER
+	wildmon 6, RATTATA
+	wildmon 8, BELLSPROUT
+	wildmon 8, HOOTHOOT
+	wildmon 7, MAREEP
 	wildmon 7, GASTLY
 	wildmon 7, GASTLY
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_33
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 6, RATTATA
-	wildmon 6, PIDGEY
-	wildmon 6, GEODUDE
-	wildmon 6, SANDSHREW
-	wildmon 7, EKANS, ARBOK_JOHTO_FORM
-	wildmon 7, SUNKERN
-	wildmon 7, SUNKERN
+	wildmon 9, RATTATA
+	wildmon 9, SPEAROW
+	wildmon 9, GEODUDE
+	wildmon 10, HOPPIP
+	wildmon 10, EKANS, ARBOK_JOHTO_FORM
+	wildmon 9, SUNKERN
+	wildmon 10, SUNKERN
 	; day
-	wildmon 6, RATTATA
-	wildmon 6, PIDGEY
-	wildmon 6, GEODUDE
-	wildmon 6, SANDSHREW
-	wildmon 7, EKANS, ARBOK_JOHTO_FORM
-	wildmon 7, SUNKERN
-	wildmon 7, SUNKERN
+	wildmon 9, RATTATA
+	wildmon 9, SPEAROW
+	wildmon 9, GEODUDE
+	wildmon 10, HOPPIP
+	wildmon 10, EKANS, ARBOK_JOHTO_FORM
+	wildmon 9, SUNKERN
+	wildmon 10, SUNKERN
 	; nite
-	wildmon 6, RATTATA
-	wildmon 6, ZUBAT
-	wildmon 6, GEODUDE
-	wildmon 6, ZUBAT
-	wildmon 7, RATTATA
-	wildmon 7, ODDISH
-	wildmon 7, ODDISH
+	wildmon 9, RATTATA
+	wildmon 9, ZUBAT
+	wildmon 9, GEODUDE
+	wildmon 10, ZUBAT
+	wildmon 10, RATTATA
+	wildmon 9, ODDISH
+	wildmon 10, ODDISH
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_34
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 10, SNUBBULL
-	wildmon 11, RATTATA
-	wildmon 12, PIDGEY
+	wildmon 12, SNUBBULL
+	wildmon 12, RATTATA, ALOLAN_FORM
+	wildmon 13, PIDGEY
 	wildmon 10, ABRA
-	wildmon 12, JIGGLYPUFF
+	wildmon 13, JIGGLYPUFF
 	wildmon 10, DITTO
 	wildmon 10, DITTO
 	; day
-	wildmon 10, SNUBBULL
-	wildmon 11, RATTATA
-	wildmon 12, PIDGEY
+	wildmon 12, SNUBBULL
+	wildmon 12, RATTATA, ALOLAN_FORM
+	wildmon 13, PIDGEY
 	wildmon 10, ABRA
-	wildmon 12, JIGGLYPUFF
+	wildmon 13, JIGGLYPUFF
 	wildmon 10, DITTO
 	wildmon 10, DITTO
 	; nite
 	wildmon 12, DROWZEE
-	wildmon 11, RATTATA, ALOLAN_FORM
-	wildmon 12, HOOTHOOT
+	wildmon 12, RATTATA, ALOLAN_FORM
+	wildmon 13, HOOTHOOT
 	wildmon 10, ABRA
-	wildmon 12, JIGGLYPUFF
+	wildmon 13, JIGGLYPUFF
 	wildmon 10, DITTO
 	wildmon 10, DITTO
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_35
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 12, SNUBBULL
+	wildmon 13, SNUBBULL
 	wildmon 14, PIDGEY
-	wildmon 13, NIDORAN_F
-	wildmon 13, NIDORAN_M
+	wildmon 14, NIDORAN_F
+	wildmon 14, NIDORAN_M
 	wildmon 12, JIGGLYPUFF
 	wildmon 10, DITTO
-	wildmon 12, YANMA
+	wildmon 13, YANMA
 	; day
-	wildmon 12, SNUBBULL
+	wildmon 13, SNUBBULL
 	wildmon 14, PIDGEY
-	wildmon 13, NIDORAN_M
-	wildmon 13, NIDORAN_F
+	wildmon 14, NIDORAN_M
+	wildmon 14, NIDORAN_F
 	wildmon 12, JIGGLYPUFF
 	wildmon 10, DITTO
-	wildmon 12, YANMA
+	wildmon 13, YANMA
 	; nite
-	wildmon 12, DROWZEE
+	wildmon 13, DROWZEE
 	wildmon 14, HOOTHOOT
-	wildmon 13, PSYDUCK
-	wildmon 10, ABRA
+	wildmon 14, PSYDUCK
+	wildmon 14, HOOTHOOT
 	wildmon 12, JIGGLYPUFF
 	wildmon 10, DITTO
-	wildmon 12, YANMA
+	wildmon 13, YANMA
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_36
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 4, LEDYBA
-	wildmon 4, PIDGEY
-	wildmon 5, BELLSPROUT
-	wildmon 5, GROWLITHE
+	wildmon 5, LEDYBA
 	wildmon 5, PIDGEY
+	wildmon 6, BELLSPROUT
+	wildmon 7, GROWLITHE
 	wildmon 6, PIDGEY
-	wildmon 6, PIDGEY
+	wildmon 7, PIDGEY
+	wildmon 7, PIDGEY
 	; day
-	wildmon 4, PIDGEY
-	wildmon 4, PIDGEY
-	wildmon 5, BELLSPROUT
-	wildmon 5, GROWLITHE
 	wildmon 5, PIDGEY
+	wildmon 5, PIDGEY
+	wildmon 6, BELLSPROUT
+	wildmon 7, GROWLITHE
 	wildmon 6, PIDGEY
-	wildmon 6, PIDGEY
+	wildmon 7, PIDGEY
+	wildmon 7, PIDGEY
 	; nite
-	wildmon 4, SPINARAK
-	wildmon 4, HOOTHOOT
-	wildmon 5, BELLSPROUT
-	wildmon 5, VULPIX
+	wildmon 5, SPINARAK
 	wildmon 5, HOOTHOOT
-	wildmon 5, GASTLY
-	wildmon 5, GASTLY
+	wildmon 6, BELLSPROUT
+	wildmon 7, VULPIX
+	wildmon 6, HOOTHOOT
+	wildmon 7, GASTLY
+	wildmon 7, GASTLY
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_37
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 13, LEDYBA
 	wildmon 14, PIDGEY
@@ -1588,16 +1588,16 @@
 	wildmon 16, PIDGEOTTO
 	; nite
 	wildmon 13, SPINARAK
-	wildmon 14, ARIADOS
+	wildmon 15, STANTLER
 	wildmon 14, HOOTHOOT
-	wildmon 15, NOCTOWL
+	wildmon 16, STANTLER
+	wildmon 16, ARIADOS
 	wildmon 15, HOUNDOUR
 	wildmon 16, HOUNDOUR
-	wildmon 16, ARIADOS
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_38
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
@@ -1625,11 +1625,11 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_39
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
-	wildmon 15, ELEKID
+	wildmon 16, MAGNEMITE
 	wildmon 16, PIDGEOTTO
 	wildmon 15, MILTANK
 	wildmon 15, TAUROS
@@ -1637,15 +1637,15 @@
 	; day
 	wildmon 16, RATTATA
 	wildmon 16, RATICATE
-	wildmon 15, ELEKID
+	wildmon 16, MAGNEMITE
 	wildmon 16, PIDGEOTTO
 	wildmon 15, MILTANK
 	wildmon 15, TAUROS
 	wildmon 15, TAUROS
 	; nite
 	wildmon 16, MEOWTH
-	wildmon 16, RATICATE, ALOLAN_FORM
-	wildmon 15, ELEKID
+	wildmon 16, RATICATE
+	wildmon 16, MAGNEMITE
 	wildmon 16, NOCTOWL
 	wildmon 18, MEOWTH
 	wildmon 18, MURKROW
@@ -1653,13 +1653,13 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_42
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 20, EKANS, ARBOK_JOHTO_FORM
 	wildmon 22, MANKEY
 	wildmon 22, RATTATA
 	wildmon 23, RATICATE
-	wildmon 21, PIDGEY
+	wildmon 21, SPEAROW
 	wildmon 24, ARBOK, ARBOK_JOHTO_FORM
 	wildmon 24, PRIMEAPE
 	; day
@@ -1667,7 +1667,7 @@
 	wildmon 22, MANKEY
 	wildmon 22, RATTATA
 	wildmon 23, RATICATE
-	wildmon 21, PIDGEY
+	wildmon 21, SPEAROW
 	wildmon 24, ARBOK, ARBOK_JOHTO_FORM
 	wildmon 24, PRIMEAPE
 	; nite
@@ -1681,7 +1681,7 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_43
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 25, PIDGEOTTO
 	wildmon 23, GIRAFARIG
@@ -1709,23 +1709,23 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_44
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 31, TANGELA
-	wildmon 29, TANGELA
+	wildmon 29, LICKITUNG
 	wildmon 30, BELLSPROUT
 	wildmon 32, WEEPINBELL
-	wildmon 32, FURRET
-	wildmon 34, FURRET
-	wildmon 34, FURRET
+	wildmon 32, LICKITUNG
+	wildmon 34, LICKITUNG
+	wildmon 34, LICKITUNG
 	; day
 	wildmon 31, TANGELA
-	wildmon 29, TANGELA
+	wildmon 29, LICKITUNG
 	wildmon 30, BELLSPROUT
 	wildmon 32, WEEPINBELL
-	wildmon 32, FURRET
-	wildmon 34, FURRET
-	wildmon 34, FURRET
+	wildmon 32, LICKITUNG
+	wildmon 34, LICKITUNG
+	wildmon 34, LICKITUNG
 	; nite
 	wildmon 31, TANGELA
 	wildmon 29, POLIWAG
@@ -1737,38 +1737,38 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_45
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 32, GEODUDE
-	wildmon 34, GRAVELER
-	wildmon 33, DONPHAN
-	wildmon 33, URSARING
-	wildmon 33, DONPHAN
-	wildmon 35, SKARMORY
-	wildmon 36, SKARMORY
-	; day
-	wildmon 32, GEODUDE
-	wildmon 34, GRAVELER
-	wildmon 33, URSARING
-	wildmon 33, DONPHAN
-	wildmon 33, URSARING
-	wildmon 35, SKARMORY
-	wildmon 36, SKARMORY
-	; nite
-	wildmon 32, GEODUDE
-	wildmon 34, GRAVELER
-	wildmon 33, GLIGAR
-	wildmon 34, GLIGAR
-	wildmon 33, GRAVELER
+	wildmon 33, GEODUDE
 	wildmon 35, GRAVELER
+	wildmon 34, DONPHAN
+	wildmon 34, URSARING
+	wildmon 34, DONPHAN
+	wildmon 36, SKARMORY
+	wildmon 37, SKARMORY
+	; day
+	wildmon 33, GEODUDE
+	wildmon 35, GRAVELER
+	wildmon 34, URSARING
+	wildmon 34, DONPHAN
+	wildmon 34, URSARING
+	wildmon 36, SKARMORY
+	wildmon 37, SKARMORY
+	; nite
+	wildmon 33, GEODUDE
+	wildmon 35, GRAVELER
+	wildmon 34, GLIGAR
+	wildmon 34, GLIGAR
+	wildmon 34, GRAVELER
 	wildmon 36, GRAVELER
+	wildmon 37, GRAVELER
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_46
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 2, GEODUDE
-	wildmon 2, PIDGEY
+	wildmon 2, SPEAROW
 	wildmon 3, GEODUDE
 	wildmon 2, PHANPY
 	wildmon 2, RATTATA
@@ -1776,7 +1776,7 @@
 	wildmon 3, RATTATA
 	; day
 	wildmon 2, GEODUDE
-	wildmon 2, PIDGEY
+	wildmon 2, SPEAROW
 	wildmon 3, GEODUDE
 	wildmon 2, JIGGLYPUFF
 	wildmon 2, RATTATA
@@ -1793,91 +1793,91 @@
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_47
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 25, DITTO
-	wildmon 25, FARFETCH_D
-	wildmon 24, MILTANK
-	wildmon 21, GLOOM
-	wildmon 21, RATICATE
-	wildmon 20, FARFETCH_D
-	wildmon 23, FARFETCH_D
+	wildmon LEVEL_FROM_BADGES + 1, DITTO
+	wildmon LEVEL_FROM_BADGES + 1, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES + 0, MILTANK
+	wildmon LEVEL_FROM_BADGES - 3, GLOOM
+	wildmon LEVEL_FROM_BADGES - 3, RATICATE
+	wildmon LEVEL_FROM_BADGES - 4, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, FARFETCH_D, GALARIAN_FORM
 	; day
-	wildmon 25, DITTO
-	wildmon 25, FARFETCH_D
-	wildmon 24, MILTANK
-	wildmon 21, GLOOM
-	wildmon 21, RATICATE
-	wildmon 20, FARFETCH_D
-	wildmon 23, FARFETCH_D
+	wildmon LEVEL_FROM_BADGES + 1, DITTO
+	wildmon LEVEL_FROM_BADGES + 1, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES + 0, MILTANK
+	wildmon LEVEL_FROM_BADGES - 3, GLOOM
+	wildmon LEVEL_FROM_BADGES - 3, RATICATE
+	wildmon LEVEL_FROM_BADGES - 4, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, FARFETCH_D, GALARIAN_FORM
 	; nite
-	wildmon 25, DITTO
-	wildmon 24, NOCTOWL
-	wildmon 24, MILTANK
-	wildmon 21, GLOOM
-	wildmon 21, RATICATE
-	wildmon 25, FARFETCH_D
-	wildmon 23, FARFETCH_D
+	wildmon LEVEL_FROM_BADGES + 1, DITTO
+	wildmon LEVEL_FROM_BADGES + 1, NOCTOWL
+	wildmon LEVEL_FROM_BADGES + 0, MILTANK
+	wildmon LEVEL_FROM_BADGES - 3, GLOOM
+	wildmon LEVEL_FROM_BADGES - 3, RATICATE
+	wildmon LEVEL_FROM_BADGES - 4, NOCTOWL
+	wildmon LEVEL_FROM_BADGES - 1, NOCTOWL
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_48
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 25, FARFETCH_D
-	wildmon 24, TAUROS
-	wildmon 22, SUNFLORA
-	wildmon 22, GROWLITHE
-	wildmon 21, FARFETCH_D
-	wildmon 20, GIRAFARIG
-	wildmon 20, GIRAFARIG
+	wildmon LEVEL_FROM_BADGES + 1, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES + 0, TAUROS
+	wildmon LEVEL_FROM_BADGES - 2, SUNFLORA
+	wildmon LEVEL_FROM_BADGES - 2, GROWLITHE
+	wildmon LEVEL_FROM_BADGES - 3, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 4, GIRAFARIG
+	wildmon LEVEL_FROM_BADGES - 4, GIRAFARIG
 	; day
-	wildmon 25, FARFETCH_D
-	wildmon 24, TAUROS
-	wildmon 22, GLOOM
-	wildmon 22, HOUNDOUR
-	wildmon 21, FARFETCH_D
-	wildmon 20, GIRAFARIG
-	wildmon 20, GIRAFARIG
+	wildmon LEVEL_FROM_BADGES + 1, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES + 0, TAUROS
+	wildmon LEVEL_FROM_BADGES - 2, GLOOM
+	wildmon LEVEL_FROM_BADGES - 2, HOUNDOUR
+	wildmon LEVEL_FROM_BADGES - 3, FARFETCH_D, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 4, GIRAFARIG
+	wildmon LEVEL_FROM_BADGES - 4, GIRAFARIG
 	; nite
-	wildmon 25, HOUNDOUR
-	wildmon 24, TAUROS
-	wildmon 22, GLOOM
-	wildmon 22, VULPIX
-	wildmon 21, NOCTOWL
-	wildmon 20, GIRAFARIG
-	wildmon 20, GIRAFARIG
+	wildmon LEVEL_FROM_BADGES + 1, HOUNDOUR
+	wildmon LEVEL_FROM_BADGES + 0, TAUROS
+	wildmon LEVEL_FROM_BADGES - 2, GLOOM
+	wildmon LEVEL_FROM_BADGES - 2, VULPIX
+	wildmon LEVEL_FROM_BADGES - 3, NOCTOWL
+	wildmon LEVEL_FROM_BADGES - 4, GIRAFARIG
+	wildmon LEVEL_FROM_BADGES - 4, GIRAFARIG
 	end_grass_wildmons
 
 	def_grass_wildmons CLIFF_CAVE
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
-	wildmon 22, GOLBAT
-	wildmon 19, GEODUDE
-	wildmon 22, MACHOKE
-	wildmon 20, KRABBY
-	wildmon 18, WOOPER
-	wildmon 20, GRAVELER
-	wildmon 23, STEELIX
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 5, GEODUDE
+	wildmon LEVEL_FROM_BADGES - 2, MACHOKE
+	wildmon LEVEL_FROM_BADGES - 4, KRABBY
+	wildmon LEVEL_FROM_BADGES - 6, WOOPER
+	wildmon LEVEL_FROM_BADGES - 4, GRAVELER
+	wildmon LEVEL_FROM_BADGES - 1, STEELIX
 	; day
-	wildmon 22, GOLBAT
-	wildmon 19, GEODUDE
-	wildmon 19, MACHOP
-	wildmon 22, KINGLER
-	wildmon 20, QUAGSIRE
-	wildmon 20, ONIX
-	wildmon 23, STEELIX
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 5, GEODUDE
+	wildmon LEVEL_FROM_BADGES - 5, MACHOP
+	wildmon LEVEL_FROM_BADGES - 2, KINGLER
+	wildmon LEVEL_FROM_BADGES - 4, QUAGSIRE
+	wildmon LEVEL_FROM_BADGES - 4, ONIX
+	wildmon LEVEL_FROM_BADGES - 1, STEELIX
 	; nite
-	wildmon 18, ZUBAT
-	wildmon 22, GOLBAT
-	wildmon 22, KINGLER
-	wildmon 22, MACHOKE
-	wildmon 20, ONIX
-	wildmon 20, MISDREAVUS
-	wildmon 23, STEELIX
+	wildmon LEVEL_FROM_BADGES - 6, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, KINGLER
+	wildmon LEVEL_FROM_BADGES - 2, MACHOKE
+	wildmon LEVEL_FROM_BADGES - 4, ONIX
+	wildmon LEVEL_FROM_BADGES - 4, MISDREAVUS
+	wildmon LEVEL_FROM_BADGES - 1, STEELIX
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_OUTSIDE
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	db 10 percent ; encounter rate
 	; morn
 	wildmon 69, TANGELA
 	wildmon 70, PONYTA
@@ -1904,172 +1904,368 @@
 	wildmon 75, SNEASEL
 	end_grass_wildmons
 
-	def_grass_wildmons YELLOW_FOREST
-	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	def_grass_wildmons VIOLET_OUTSKIRTS
+	db 10 percent ; encounter rate
 	; morn
-	wildmon 22, SENTRET
-	wildmon 24, SNUBBULL
-	wildmon 20, PIKACHU
-	wildmon 22, LEDYBA
-	wildmon 20, MARILL
-	wildmon 21, MARILL
-	wildmon 10, PICHU
+	wildmon LEVEL_FROM_BADGES - 2, RATTATA
+	wildmon LEVEL_FROM_BADGES - 2, PIDGEY
+	wildmon LEVEL_FROM_BADGES - 0, BELLSPROUT
+	wildmon LEVEL_FROM_BADGES - 3, GROWLITHE
+	wildmon LEVEL_FROM_BADGES - 1, PIDGEOTTO
+	wildmon LEVEL_FROM_BADGES - 3, RATICATE
+	wildmon LEVEL_FROM_BADGES - 1, RATICATE
 	; day
-	wildmon 22, SENTRET
-	wildmon 24, SNUBBULL
-	wildmon 20, PIKACHU
-	wildmon 22, PARAS
-	wildmon 20, MARILL
-	wildmon 21, MARILL
-	wildmon 10, PICHU
+	wildmon LEVEL_FROM_BADGES - 2, RATTATA
+	wildmon LEVEL_FROM_BADGES - 2, PIDGEY
+	wildmon LEVEL_FROM_BADGES - 0, BELLSPROUT
+	wildmon LEVEL_FROM_BADGES - 3, GROWLITHE
+	wildmon LEVEL_FROM_BADGES - 1, PIDGEOTTO
+	wildmon LEVEL_FROM_BADGES - 3, RATICATE
+	wildmon LEVEL_FROM_BADGES - 1, RATICATE
 	; nite
-	wildmon 23, HOOTHOOT
-	wildmon 20, MEOWTH
-	wildmon 22, PARAS
-	wildmon 23, SPINARAK
-	wildmon 24, PSYDUCK
-	wildmon 25, NOCTOWL
-	wildmon 25, NOCTOWL
+	wildmon LEVEL_FROM_BADGES - 2, RATTATA
+	wildmon LEVEL_FROM_BADGES - 2, HOOTHOOT
+	wildmon LEVEL_FROM_BADGES - 0, GASTLY
+	wildmon LEVEL_FROM_BADGES - 3, VULPIX
+	wildmon LEVEL_FROM_BADGES - 1, NOCTOWL
+	wildmon LEVEL_FROM_BADGES - 3, RATICATE
+	wildmon LEVEL_FROM_BADGES - 1, RATICATE
+	end_grass_wildmons
+
+	def_grass_wildmons CHERRYGROVE_BAY
+	db 10 percent ; encounter rate
+	; morn
+	wildmon LEVEL_FROM_BADGES - 2, EKANS, ARBOK_JOHTO_FORM
+	wildmon LEVEL_FROM_BADGES - 1, SENTRET
+	wildmon LEVEL_FROM_BADGES + 1, PIDGEY
+	wildmon LEVEL_FROM_BADGES + 0, MAREEP
+	wildmon LEVEL_FROM_BADGES + 1, MAREEP
+	wildmon LEVEL_FROM_BADGES + 0, SUNKERN
+	wildmon LEVEL_FROM_BADGES + 1, SUNKERN
+	; day
+	wildmon LEVEL_FROM_BADGES - 2, EKANS, ARBOK_JOHTO_FORM
+	wildmon LEVEL_FROM_BADGES - 1, SENTRET
+	wildmon LEVEL_FROM_BADGES + 1, PIDGEY
+	wildmon LEVEL_FROM_BADGES + 0, MAREEP
+	wildmon LEVEL_FROM_BADGES + 1, MAREEP
+	wildmon LEVEL_FROM_BADGES + 0, SUNKERN
+	wildmon LEVEL_FROM_BADGES + 1, SUNKERN
+	; nite
+	wildmon LEVEL_FROM_BADGES - 2, WOOPER
+	wildmon LEVEL_FROM_BADGES - 1, RATTATA
+	wildmon LEVEL_FROM_BADGES + 1, HOOTHOOT
+	wildmon LEVEL_FROM_BADGES + 0, MAREEP
+	wildmon LEVEL_FROM_BADGES + 1, MAREEP
+	wildmon LEVEL_FROM_BADGES + 0, GASTLY
+	wildmon LEVEL_FROM_BADGES + 1, GASTLY
+	end_grass_wildmons
+
+	def_grass_wildmons ROUTE_32_COAST
+	db 10 percent ; encounter rate
+	; morn
+	wildmon LEVEL_FROM_BADGES - 2, EKANS, ARBOK_JOHTO_FORM
+	wildmon LEVEL_FROM_BADGES + 1, RATICATE
+	wildmon LEVEL_FROM_BADGES - 1, BELLSPROUT
+	wildmon LEVEL_FROM_BADGES - 1, MAREEP
+	wildmon LEVEL_FROM_BADGES + 0, FLAAFFY
+	wildmon LEVEL_FROM_BADGES + 1, SKIPLOOM
+	wildmon LEVEL_FROM_BADGES + 3, SKIPLOOM
+	; day
+	wildmon LEVEL_FROM_BADGES - 2, EKANS, ARBOK_JOHTO_FORM
+	wildmon LEVEL_FROM_BADGES + 1, RATICATE
+	wildmon LEVEL_FROM_BADGES - 1, BELLSPROUT
+	wildmon LEVEL_FROM_BADGES - 1, MAREEP
+	wildmon LEVEL_FROM_BADGES + 0, FLAAFFY
+	wildmon LEVEL_FROM_BADGES + 1, SKIPLOOM
+	wildmon LEVEL_FROM_BADGES + 3, SKIPLOOM
+	; nite
+	wildmon LEVEL_FROM_BADGES + 1, WOOPER
+	wildmon LEVEL_FROM_BADGES - 4, RATICATE
+	wildmon LEVEL_FROM_BADGES + 1, BELLSPROUT
+	wildmon LEVEL_FROM_BADGES - 2, HOOTHOOT
+	wildmon LEVEL_FROM_BADGES + 1, GASTLY
+	wildmon LEVEL_FROM_BADGES + 1, HAUNTER
+	wildmon LEVEL_FROM_BADGES + 5, HAUNTER
+	end_grass_wildmons
+
+	def_grass_wildmons YELLOW_FOREST
+	db 10 percent ; encounter rate
+	; morn
+	wildmon LEVEL_FROM_BADGES - 2, SENTRET
+	wildmon LEVEL_FROM_BADGES + 0, SNUBBULL
+	wildmon LEVEL_FROM_BADGES - 4, PIKACHU
+	wildmon LEVEL_FROM_BADGES - 2, LEDYBA
+	wildmon LEVEL_FROM_BADGES - 4, MARILL
+	wildmon LEVEL_FROM_BADGES - 3, MARILL
+	wildmon LEVEL_FROM_BADGES - 14, PICHU
+	; day
+	wildmon LEVEL_FROM_BADGES - 2, SENTRET
+	wildmon LEVEL_FROM_BADGES + 0, SNUBBULL
+	wildmon LEVEL_FROM_BADGES - 4, PIKACHU
+	wildmon LEVEL_FROM_BADGES - 2, PARAS
+	wildmon LEVEL_FROM_BADGES - 2, MARILL
+	wildmon LEVEL_FROM_BADGES - 3, MARILL
+	wildmon LEVEL_FROM_BADGES - 14, PICHU
+	; nite
+	wildmon LEVEL_FROM_BADGES - 1, HOOTHOOT
+	wildmon LEVEL_FROM_BADGES - 4, MEOWTH
+	wildmon LEVEL_FROM_BADGES - 2, PARAS
+	wildmon LEVEL_FROM_BADGES - 1, SPINARAK
+	wildmon LEVEL_FROM_BADGES + 0, PSYDUCK
+	wildmon LEVEL_FROM_BADGES + 1, NOCTOWL
+	wildmon LEVEL_FROM_BADGES + 1, NOCTOWL
 	end_grass_wildmons
 
 	def_grass_wildmons QUIET_CAVE_1F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
-	wildmon 27, CUBONE
-	wildmon 28, ZUBAT
-	wildmon 28, MACHOP
-	wildmon 29, MUNCHLAX
-	wildmon 30, GOLBAT
-	wildmon 28, NATU
-	wildmon 28, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 3, CUBONE
+	wildmon LEVEL_FROM_BADGES - 2, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 2, MACHOP
+	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
+	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, NATU
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
 	; day
-	wildmon 27, CUBONE
-	wildmon 28, ZUBAT
-	wildmon 28, MACHOP
-	wildmon 29, MUNCHLAX
-	wildmon 30, GOLBAT
-	wildmon 28, NATU
-	wildmon 28, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 3, CUBONE
+	wildmon LEVEL_FROM_BADGES - 2, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 2, MACHOP
+	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
+	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, NATU
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
 	; nite
-	wildmon 27, CUBONE
-	wildmon 28, ZUBAT
-	wildmon 28, GASTLY
-	wildmon 29, ZUBAT
-	wildmon 30, GOLBAT
-	wildmon 28, NATU
-	wildmon 28, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 3, CUBONE
+	wildmon LEVEL_FROM_BADGES - 2, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 2, GASTLY
+	wildmon LEVEL_FROM_BADGES - 1, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, NATU
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
 	end_grass_wildmons
 
 	def_grass_wildmons QUIET_CAVE_B1F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
-	wildmon 28, CUBONE
-	wildmon 29, ZUBAT
-	wildmon 29, GOLBAT
-	wildmon 29, MUNCHLAX
-	wildmon 30, MACHOP
-	wildmon 31, MAROWAK
-	wildmon 28, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, CUBONE
+	wildmon LEVEL_FROM_BADGES - 1, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 1, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
+	wildmon LEVEL_FROM_BADGES + 0, MACHOP
+	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
 	; day
-	wildmon 28, CUBONE
-	wildmon 29, ZUBAT
-	wildmon 29, GOLBAT
-	wildmon 29, MUNCHLAX
-	wildmon 30, MACHOP
-	wildmon 31, MAROWAK
-	wildmon 28, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, CUBONE
+	wildmon LEVEL_FROM_BADGES - 1, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 1, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 1, MUNCHLAX
+	wildmon LEVEL_FROM_BADGES + 0, MACHOP
+	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
 	; nite
-	wildmon 28, CUBONE
-	wildmon 29, ZUBAT
-	wildmon 29, GASTLY
-	wildmon 29, GOLBAT
-	wildmon 30, HAUNTER
-	wildmon 31, MAROWAK
-	wildmon 28, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 2, CUBONE
+	wildmon LEVEL_FROM_BADGES - 1, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 1, GASTLY
+	wildmon LEVEL_FROM_BADGES - 1, GOLBAT
+	wildmon LEVEL_FROM_BADGES + 0, HAUNTER
+	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
+	wildmon LEVEL_FROM_BADGES - 2, GOLBAT
 	end_grass_wildmons
 
 	def_grass_wildmons QUIET_CAVE_B2F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
-	wildmon 29, CUBONE
-	wildmon 30, ZUBAT
-	wildmon 30, GOLBAT
-	wildmon 31, MAROWAK
-	wildmon 32, ONIX
-	wildmon 15, LARVITAR
-	wildmon 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES - 1, CUBONE
+	wildmon LEVEL_FROM_BADGES + 0, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
+	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
+	wildmon LEVEL_FROM_BADGES + 2, ONIX
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
 	; day
-	wildmon 29, CUBONE
-	wildmon 30, ZUBAT
-	wildmon 30, GOLBAT
-	wildmon 31, MAROWAK
-	wildmon 32, ONIX
-	wildmon 15, LARVITAR
-	wildmon 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES - 1, CUBONE
+	wildmon LEVEL_FROM_BADGES + 0, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
+	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
+	wildmon LEVEL_FROM_BADGES + 2, ONIX
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
 	; nite
-	wildmon 29, CUBONE
-	wildmon 30, ZUBAT
-	wildmon 30, GOLBAT
-	wildmon 29, GASTLY
-	wildmon 30, HAUNTER
-	wildmon 31, MAROWAK
-	wildmon 32, ONIX
+	wildmon LEVEL_FROM_BADGES - 1, CUBONE
+	wildmon LEVEL_FROM_BADGES + 0, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 0, GOLBAT
+	wildmon LEVEL_FROM_BADGES - 1, GASTLY
+	wildmon LEVEL_FROM_BADGES + 0, HAUNTER
+	wildmon LEVEL_FROM_BADGES + 1, MAROWAK
+	wildmon LEVEL_FROM_BADGES + 2, ONIX
 	end_grass_wildmons
 
 	def_grass_wildmons QUIET_CAVE_B3F
-	db 4 percent, 4 percent, 4 percent ; encounter rates: morn/day/nite
+	db 4 percent ; encounter rate
 	; morn
-	wildmon 30, CUBONE
-	wildmon 31, ZUBAT
-	wildmon 31, GOLBAT
-	wildmon 32, MAROWAK
-	wildmon 33, STEELIX
-	wildmon 15, LARVITAR
-	wildmon 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES + 0, CUBONE
+	wildmon LEVEL_FROM_BADGES + 1, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 1, GOLBAT
+	wildmon LEVEL_FROM_BADGES + 2, MAROWAK
+	wildmon LEVEL_FROM_BADGES + 3, STEELIX
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
 	; day
-	wildmon 30, CUBONE
-	wildmon 31, ZUBAT
-	wildmon 31, GOLBAT
-	wildmon 32, MAROWAK
-	wildmon 33, STEELIX
-	wildmon 15, LARVITAR
-	wildmon 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES + 0, CUBONE
+	wildmon LEVEL_FROM_BADGES + 1, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 1, GOLBAT
+	wildmon LEVEL_FROM_BADGES + 2, MAROWAK
+	wildmon LEVEL_FROM_BADGES + 3, STEELIX
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
+	wildmon LEVEL_FROM_BADGES - 15, LARVITAR
 	; nite
-	wildmon 30, CUBONE
-	wildmon 31, ZUBAT
-	wildmon 31, GOLBAT
-	wildmon 30, GASTLY
-	wildmon 31, HAUNTER
-	wildmon 32, MAROWAK
-	wildmon 33, STEELIX
+	wildmon LEVEL_FROM_BADGES + 0, CUBONE
+	wildmon LEVEL_FROM_BADGES + 1, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 1, GOLBAT
+	wildmon LEVEL_FROM_BADGES + 0, GASTLY
+	wildmon LEVEL_FROM_BADGES + 1, HAUNTER
+	wildmon LEVEL_FROM_BADGES + 2, MAROWAK
+	wildmon LEVEL_FROM_BADGES + 3, STEELIX
+	end_grass_wildmons
+
+	def_grass_wildmons STORMY_BEACH
+	db 10 percent ; encounter rate
+	; morn
+	wildmon LEVEL_FROM_BADGES - 1, WOOPER
+	wildmon LEVEL_FROM_BADGES - 2, EKANS, ARBOK_JOHTO_FORM
+	wildmon LEVEL_FROM_BADGES + 0, GLOOM
+	wildmon LEVEL_FROM_BADGES + 1, RATICATE
+	wildmon LEVEL_FROM_BADGES + 1, QUAGSIRE
+	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 3, YANMA
+	; day
+	wildmon LEVEL_FROM_BADGES - 1, WOOPER
+	wildmon LEVEL_FROM_BADGES - 2, EKANS, ARBOK_JOHTO_FORM
+	wildmon LEVEL_FROM_BADGES + 0, GLOOM
+	wildmon LEVEL_FROM_BADGES + 1, RATICATE
+	wildmon LEVEL_FROM_BADGES + 1, QUAGSIRE
+	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 3, YANMA
+	; nite
+	wildmon LEVEL_FROM_BADGES - 1, WOOPER
+	wildmon LEVEL_FROM_BADGES - 2, HOOTHOOT
+	wildmon LEVEL_FROM_BADGES + 0, GLOOM
+	wildmon LEVEL_FROM_BADGES - 4, RATICATE
+	wildmon LEVEL_FROM_BADGES + 1, GASTLY
+	wildmon LEVEL_FROM_BADGES + 1, HAUNTER
+	wildmon LEVEL_FROM_BADGES + 5, HAUNTER
 	end_grass_wildmons
 
 	def_grass_wildmons MURKY_SWAMP
-	db 2 percent, 2 percent, 2 percent ; encounter rates: morn/day/nite
+	db 2 percent ; encounter rate
 	; morn
-	wildmon 22, WOOPER
-	wildmon 25, QUAGSIRE
-	wildmon 23, YANMA
-	wildmon 23, YANMA
-	wildmon 24, GRIMER, ALOLAN_FORM
-	wildmon 25, GRIMER, ALOLAN_FORM
-	wildmon 27, YANMEGA
+	wildmon LEVEL_FROM_BADGES - 2, WOOPER, PALDEAN_FORM
+	wildmon LEVEL_FROM_BADGES + 1, CLODSIRE
+	wildmon LEVEL_FROM_BADGES - 1, YANMA
+	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 0, GRIMER, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 1, MUK, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 3, YANMEGA
 	; day
-	wildmon 22, WOOPER
-	wildmon 25, QUAGSIRE
-	wildmon 23, YANMA
-	wildmon 23, YANMA
-	wildmon 24, GRIMER, ALOLAN_FORM
-	wildmon 25, GRIMER, ALOLAN_FORM
-	wildmon 27, YANMEGA
+	wildmon LEVEL_FROM_BADGES - 2, WOOPER, PALDEAN_FORM
+	wildmon LEVEL_FROM_BADGES + 1, CLODSIRE
+	wildmon LEVEL_FROM_BADGES - 1, YANMA
+	wildmon LEVEL_FROM_BADGES - 1, GRIMER, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 0, GRIMER, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 1, MUK, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES + 3, YANMEGA
 	; nite
-	wildmon 25, QUAGSIRE
-	wildmon 20, ZUBAT
-	wildmon 25, VENONAT
-	wildmon 22, GASTLY
-	wildmon 25, HAUNTER
-	wildmon 25, MISDREAVUS
-	wildmon 31, VENOMOTH
+	wildmon LEVEL_FROM_BADGES + 1, CLODSIRE
+	wildmon LEVEL_FROM_BADGES - 4, ZUBAT
+	wildmon LEVEL_FROM_BADGES + 1, VENONAT
+	wildmon LEVEL_FROM_BADGES - 2, GASTLY
+	wildmon LEVEL_FROM_BADGES + 1, HAUNTER
+	wildmon LEVEL_FROM_BADGES + 1, MISDREAVUS
+	wildmon LEVEL_FROM_BADGES + 5, VENOMOTH
+	end_grass_wildmons
+
+	def_grass_wildmons MAGNET_TUNNEL_INSIDE
+	db 4 percent ; encounter rate
+	; morn
+	wildmon LEVEL_FROM_BADGES - 2, VOLTORB
+	wildmon LEVEL_FROM_BADGES - 2, GEODUDE, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES - 0, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, ELEKID
+	; day
+	wildmon LEVEL_FROM_BADGES - 2, VOLTORB
+	wildmon LEVEL_FROM_BADGES - 2, GEODUDE, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES - 0, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, ELEKID
+	; nite
+	wildmon LEVEL_FROM_BADGES - 0, ZUBAT
+	wildmon LEVEL_FROM_BADGES - 2, GEODUDE, ALOLAN_FORM
+	wildmon LEVEL_FROM_BADGES - 2, VOLTORB
+	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 3, MAGNEMITE
+	wildmon LEVEL_FROM_BADGES - 1, ELEKID
+	end_grass_wildmons
+
+	def_grass_wildmons RUGGED_ROAD_SOUTH
+	db 10 percent ; encounter rate
+	; morn
+	wildmon LEVEL_FROM_BADGES - 2, GEODUDE
+	wildmon LEVEL_FROM_BADGES - 2, GROWLITHE, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, GRAVELER
+	wildmon LEVEL_FROM_BADGES - 1, SKARMORY
+	wildmon LEVEL_FROM_BADGES + 0, SKARMORY
+	wildmon LEVEL_FROM_BADGES + 1, GROWLITHE, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, GROWLITHE, HISUIAN_FORM
+	; day
+	wildmon LEVEL_FROM_BADGES - 2, GEODUDE
+	wildmon LEVEL_FROM_BADGES - 2, GROWLITHE, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, GRAVELER
+	wildmon LEVEL_FROM_BADGES - 1, SKARMORY
+	wildmon LEVEL_FROM_BADGES + 0, SKARMORY
+	wildmon LEVEL_FROM_BADGES + 1, GROWLITHE, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, GROWLITHE, HISUIAN_FORM
+	; nite
+	wildmon LEVEL_FROM_BADGES - 2, GEODUDE
+	wildmon LEVEL_FROM_BADGES - 2, GRAVELER
+	wildmon LEVEL_FROM_BADGES - 1, GRAVELER
+	wildmon LEVEL_FROM_BADGES - 1, GLIGAR
+	wildmon LEVEL_FROM_BADGES + 0, GLIGAR
+	wildmon LEVEL_FROM_BADGES + 1, HOUNDOUR
+	wildmon LEVEL_FROM_BADGES - 1, HOUNDOUR
+	end_grass_wildmons
+
+	def_grass_wildmons SNOWTOP_MOUNTAIN_INSIDE
+	db 8 percent ; encounter rate
+	; morn
+	wildmon LEVEL_FROM_BADGES - 2, SWINUB
+	wildmon LEVEL_FROM_BADGES + 1, SWINUB
+	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
+	wildmon LEVEL_FROM_BADGES + 0, STANTLER
+	wildmon LEVEL_FROM_BADGES + 1, SNEASEL, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
+	; day
+	wildmon LEVEL_FROM_BADGES - 2, SWINUB
+	wildmon LEVEL_FROM_BADGES + 1, SWINUB
+	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
+	wildmon LEVEL_FROM_BADGES + 0, STANTLER
+	wildmon LEVEL_FROM_BADGES + 1, SNEASEL, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
+	; nite
+	wildmon LEVEL_FROM_BADGES - 2, SWINUB
+	wildmon LEVEL_FROM_BADGES + 1, SWINUB
+	wildmon LEVEL_FROM_BADGES - 1, MR__MIME, GALARIAN_FORM
+	wildmon LEVEL_FROM_BADGES - 1, DELIBIRD
+	wildmon LEVEL_FROM_BADGES + 0, STANTLER
+	wildmon LEVEL_FROM_BADGES + 1, SNEASEL, HISUIAN_FORM
+	wildmon LEVEL_FROM_BADGES + 3, SNEASEL, HISUIAN_FORM
 	end_grass_wildmons
 
 	db -1 ; end

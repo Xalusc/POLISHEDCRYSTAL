@@ -2,12 +2,15 @@ ReanchorBGMap_NoOAMUpdate::
 	ldh a, [hOAMUpdate]
 	push af
 
-	ld a, $1
+	ld a, 1
 	ldh [hOAMUpdate], a
 	ldh a, [hBGMapMode]
 	push af
 
+	ld hl, rIE
+	res B_IE_STAT, [hl]
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ldh [hLCDCPointer], a
 	ld a, $90
@@ -22,6 +25,7 @@ ReanchorBGMap_NoOAMUpdate::
 	farcall LoadBlindingFlashPalette
 	farcall ApplyPals
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ldh [hWY], a
 	ldh [hBGMapAddress], a
@@ -39,8 +43,8 @@ ReanchorBGMap_NoOAMUpdate::
 	ldh [hBGMapMode], a
 	pop af
 	ldh [hOAMUpdate], a
-	ld hl, wVramState
-	set 6, [hl]
+	ld hl, wStateFlags
+	set TEXT_STATE_F, [hl]
 	ret
 
 LoadFonts_NoOAMUpdate::
@@ -49,7 +53,7 @@ LoadFonts_NoOAMUpdate::
 	ld a, $1
 	ldh [hOAMUpdate], a
 
-	call LoadFontsExtra
+	call LoadFrame
 	ld a, $90
 	ldh [hWY], a
 	call SafeUpdateSprites
@@ -63,12 +67,15 @@ ReanchorBGMap_NoOAMUpdate_NoDelay::
 	ldh a, [hOAMUpdate]
 	push af
 
-	ld a, $1
+	ld a, 1
 	ldh [hOAMUpdate], a
 	ldh a, [hBGMapMode]
 	push af
 
+	ld hl, rIE
+	res B_IE_STAT, [hl]
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ldh [hLCDCPointer], a
 	ld a, $90
@@ -95,7 +102,7 @@ ReanchorBGMap_NoOAMUpdate_NoDelay::
 	ldh [hBGMapMode], a
 	pop af
 	ldh [hOAMUpdate], a
-	ld hl, wVramState
-	set 6, [hl]
-	ld b, 0
+	ld hl, wStateFlags
+	set TEXT_STATE_F, [hl]
+	ld b, MAPS_COPY_SKIP_PALS
 	jmp SafeCopyTilemapAtOnce

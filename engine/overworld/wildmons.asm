@@ -1,199 +1,136 @@
 LoadWildMonData:
 	call _GrassWildmonLookup
-	jr c, .copy
-	ld hl, wMornEncounterRate
-	xor a
-	ld [hli], a ; morn rate
-	ld [hli], a ; day rate
-	ld [hli], a ; nite rate
-	ld [hl], a  ; eve rate
-	jr .done_copy
-
-.copy
-	inc hl
-	inc hl
-	ld de, wMornEncounterRate
-	ld bc, 3
-	rst CopyBytes
-	ld [de], a ; eve rate = nite rate
-.done_copy
+	call .get_rate
+	ld [wGrassEncounterRate], a
 	call _WaterWildmonLookup
-	ld a, 0
-	jr nc, .no_copy
-	inc hl
-	inc hl
-	ld a, [hl]
-.no_copy
+	call .get_rate
 	ld [wWaterEncounterRate], a
 	ret
 
-FindNest:
-; Parameters:
-; e: 0 = Johto, 1 = Kanto, 2 = Orange
-; wNamedObjectIndex: species
-	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	xor a
-	rst ByteFill
-	ld a, e
-	cp KANTO_REGION
-	jr z, .kanto
-	cp ORANGE_REGION
-	jr z, .orange
-	decoord 0, 0
-	ld hl, JohtoGrassWildMons
-	call .FindGrass
-	ld hl, JohtoWaterWildMons
-	call .FindWater
-	ld hl, wRoamMon1Species
-	call .RoamMon
-	ld hl, wRoamMon2Species
-	call .RoamMon
-	ld hl, wRoamMon3Species
-	jmp .RoamMon
-
-.kanto
-	decoord 0, 0
-	ld hl, KantoGrassWildMons
-	call .FindGrass
-	ld hl, KantoWaterWildMons
-	jr .FindWater
-
-.orange
-	decoord 0, 0
-	ld hl, OrangeGrassWildMons
-	call .FindGrass
-	ld hl, OrangeWaterWildMons
-	jr .FindWater
-
-.FindGrass:
+.get_rate:
+	ld a, 0 ; no-optimize a = 0
+	ret nc
+	inc hl
+	inc hl
 	ld a, [hl]
-	cp -1
-	ret z
-	push hl
-
-	; assume that navel rock is the first off-screen map, and end the search early
-	ld a, [hli]
-	cp GROUP_NAVEL_ROCK_INSIDE
-	jr nz, .not_navel_rock_group
-	ld b, a
-	ld a, [hli]
-	cp MAP_NAVEL_ROCK_INSIDE
-	jr nz, .not_navel_rock_map
-	pop hl
 	ret
 
-	ld a, [hli]
-.not_navel_rock_group
-	ld b, a
-	ld a, [hli]
-.not_navel_rock_map
-	ld c, a
-	inc hl
-	inc hl
-	inc hl
-	ld a, NUM_GRASSMON * 3
-	call .SearchMapForMon
-	jr nc, .next_grass
-	ld [de], a
-	inc de
-
-.next_grass
-	pop hl
-	ld bc, GRASS_WILDDATA_LENGTH
-	add hl, bc
-	jr .FindGrass
-
-.FindWater:
-	ld a, [hl]
-	cp -1
-	ret z
-	push hl
-	ld a, [hli]
-	ld b, a
-	ld a, [hli]
-	ld c, a
-	inc hl
-	ld a, 3
-	call .SearchMapForMon
-	jr nc, .next_water
-	ld [de], a
-	inc de
-
-.next_water
-	pop hl
-	ld bc, WATER_WILDDATA_LENGTH
-	add hl, bc
-	jr .FindWater
-
-.SearchMapForMon:
-	inc hl
-.ScanMapLoop:
+GetWildLocations:
+; Writes to wDexAreaMons. Assumes we're in the correct WRAM bank for this.
+; Parameters: e = type, d = region, c = species, b = form.
+	; If we're in Johto and dealing with grass, also check roam mons.
+	ld a, e
+	cp DEXAREA_SURFING
+	ld hl, .SurfTables
 	push af
-	ld a, [wNamedObjectIndex]
-	cp [hl]
-	inc hl
-	jr nz, .not_found
+	jr z, .got_wild_table_type
 
-	; We want to check if the extspecies bit matches between hl and form
-	ld a, [wCurForm]
-	xor [hl]
-	and EXTSPECIES_MASK
-	jr z, .found
+	; In Johto, include roamers.
+	ld a, d
+	and a ; cp JOHTO_REGION
+	ld hl, .GrassTables
+	jr nz, .got_wild_table_type
 
-.not_found
-	inc hl
-	inc hl
-	pop af
-	dec a
-	jr nz, .ScanMapLoop
-	and a
-	ret
-
-.found
-	pop af
-	; fallthrough
-
-.AppendNest:
-	push de
-	call GetWorldMapLocation
-	ld c, a
-	hlcoord 0, 0
-	ld de, SCREEN_WIDTH * SCREEN_HEIGHT
-.AppendNestLoop:
+	; TODO: Check roamers.
+.got_wild_table_type
+	; Get the exact table.
+	ld a, d
+	add a
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
 	ld a, [hli]
-	cp c
-	jr z, .found_nest
-	dec de
-	ld a, e
-	or d
-	jr nz, .AppendNestLoop
-	ld a, c
-	pop de
+	ld h, [hl]
+	ld l, a
+	pop af
+
+	; Set a to total mons per map (and per time for grass), e to start of
+	; surf/grass mon list itself, d to mons struct size.
+	jr nz, .grass_vars
+	ld a, NUM_WATERMON
+	lb de, WATER_WILDDATA_LENGTH, 4 ; 4 = first surf species (3=level)
+	jr .got_vars
+
+.grass_vars
+	ld a, 4 - NUM_GRASSMON * 3 ; 4 = first morning species (3=level)
+	inc e
+.loop
+	add NUM_GRASSMON * 3
+	dec e
+	jr nz, .loop
+	ld e, a
+	ld d, GRASS_WILDDATA_LENGTH
+	ld a, NUM_GRASSMON
+.got_vars
+	and a ; set nonzero flag
+.findmon_outer_loop
+	push af
+	ld a, [hl]
+	inc a
+	jr nz, .more_wildmons
+	pop af
+	ret z
 	scf
 	ret
 
-.found_nest
-	pop de
-	and a
-	ret
+.more_wildmons
+	pop af
+	push de
+	push af
+	push hl
+	ld d, 0
+	add hl, de
+	ld d, a
+.findmon_inner_loop
+	; Compare species
+	ld a, [hli]
+	cp c
+	ld a, [hli]
+	inc hl
+	jr nz, .findmon_next
 
-.RoamMon:
+	call DexCompareWildForm
+	jr nz, .findmon_next
+
+.found_species
+	pop hl
 	ld a, [hli]
-	inc hl ; skip wRoamMon#Level
-	ld b, a
-	ld a, [wNamedObjectIndex]
-	cp b
-	ret nz
-	ld a, [hli]
-	ld b, a
-	ld a, [hl]
-	ld c, a
-	call .AppendNest
-	ret nc
-	ld [de], a
-	inc de
-	ret
+	ld d, a
+	ld a, [hld]
+	ld e, a
+	ld a, -1
+	farcall Pokedex_SetWildLandmark
+	pop af
+	ld d, a
+	xor a ; set zero flag to mark at least one capture
+	ld a, d
+	jr .findmon_next_outer
+
+.findmon_next
+	dec d
+	jr nz, .findmon_inner_loop
+	pop hl
+	pop af
+.findmon_next_outer
+	pop de
+	push de
+	ld e, d
+	ld d, 0
+	add hl, de
+	pop de
+	jr .findmon_outer_loop
+
+.GrassTables:
+	dw JohtoGrassWildMons
+	dw KantoGrassWildMons
+	dw OrangeGrassWildMons
+
+.SurfTables:
+	dw JohtoWaterWildMons
+	dw KantoWaterWildMons
+	dw OrangeWaterWildMons
 
 TryWildEncounter::
 ; Try to trigger a wild encounter.
@@ -226,16 +163,12 @@ TryWildEncounter::
 	ret
 
 GetMapEncounterRate:
-	ld hl, wMornEncounterRate
 	call CheckOnWater
-	ld a, wWaterEncounterRate - wMornEncounterRate
+	ld a, [wWaterEncounterRate]
 	jr z, .ok
-	ld a, [wTimeOfDay]
+	ld a, [wGrassEncounterRate]
 .ok
-	ld c, a
-	ld b, 0
-	add hl, bc
-	ld b, [hl]
+	ld b, a
 	ret
 
 ApplyMusicEffectOnEncounterRate::
@@ -301,6 +234,7 @@ ChooseWildEncounter:
 	ld c, $ff
 _ChooseWildEncounter:
 	push bc
+	call SetBadgeBaseLevel
 	call LoadWildMonDataPointer
 	pop bc
 	jmp nc, .nowildbattle
@@ -311,17 +245,15 @@ _ChooseWildEncounter:
 	xor a ; BATTLETYPE_NORMAL
 	ld [wBattleType], a
 
-	inc hl
-	inc hl
-	inc hl
+	inc hl ; skip map group
+	inc hl ; skip map number
+	inc hl ; skip encounter chance
 	push bc
 	call CheckOnWater
 	pop bc
 	ld de, WaterMonProbTable
 	ld b, NUM_WATERMON
 	jr z, .got_table
-	inc hl
-	inc hl
 	call GetTimeOfDayNotEve
 	push bc
 	ld bc, NUM_GRASSMON * 3
@@ -366,8 +298,19 @@ _ChooseWildEncounter:
 .get_random_mon
 	dec c
 	push hl ; wild mon data pointer
-	ld a, 100
+
+; Roll [0, 100) normally, or [LONG_GRASS_BIAS, 100) in long grass for more rare encounters.
+	ld a, [wPlayerTileCollision]
+	cp COLL_LONG_GRASS
+	ld a, 100 - LONG_GRASS_BIAS
+	ld b, LONG_GRASS_BIAS
+	jr z, .got_prob_params
+	add b ; a = 100
+	ld b, 0
+.got_prob_params
 	call RandomRange
+	add b
+
 	ld b, -1
 	ld h, d
 	ld l, e
@@ -416,6 +359,7 @@ _ChooseWildEncounter:
 ; Store the level
 .ok
 	ld a, b
+	call AdjustLevelForBadges
 	ld [wCurPartyLevel], a
 	ld a, [hli]
 	ld b, [hl]
@@ -457,7 +401,7 @@ _ChooseWildEncounter:
 	cp c
 	jr z, .loadwildmon
 	inc c
-	jr nz, .get_random_mon
+	jmp nz, .get_random_mon
 
 .loadwildmon
 	ld a, [wCurForm]
@@ -473,6 +417,8 @@ _ChooseWildEncounter:
 	ld a, [wMapNumber]
 	cp MAP_SOUL_HOUSE_B1F ; first Ghost map in its group
 	jr c, .not_ghost
+	cp MAP_ROUTE_16_WEST ; non-ghost map in soul house group
+	jr z, .not_ghost
 	ld a, SILPHSCOPE2
 	ld [wCurKeyItem], a
 	call CheckKeyItem
@@ -508,6 +454,7 @@ CheckRepelEffect::
 ApplyAbilityEffectsOnEncounterMon:
 ; Consider making the abilities more useful in non-faithful
 	call GetLeadAbility
+	and a
 	ret z
 	ld hl, .AbilityEffects
 	jmp BattleJumptable
@@ -560,12 +507,22 @@ ApplyAbilityEffectsOnEncounterMon:
 ; Vanilla 3gen+: 50% to force upper bound in a level range
 ; Since we don't have level ranges, 50% to increase level by 1/8 (min 1)
 	call Random
-	rrca
+	add a
 	ret c
 	ld a, c
-	cp 100
-	ret nc
-	inc c
+	rrca
+	rrca
+	inc a ; round x.5+ up
+	rrca
+	and %11111
+	jr nz, .increased
+	inc a
+.increased
+	cp MAX_LEVEL
+	jr c, .got_increment
+	ld a, MAX_LEVEL
+.got_increment
+	ld c, a
 	ret
 
 .Intimidate:
@@ -741,6 +698,12 @@ InitRoamMons:
 	ld [wRoamMon1Level], a
 	ld [wRoamMon2Level], a
 
+; form
+	assert HIGH(RAIKOU) == 0 && HIGH(ENTEI) == 0
+	ld a, PLAIN_FORM
+	ld [wRoamMon1Form], a
+	ld [wRoamMon2Form], a
+
 ; raikou starting map
 	ld a, GROUP_ROUTE_42
 	ld [wRoamMon1MapGroup], a
@@ -762,6 +725,10 @@ InitRoamMons:
 
 CheckEncounterRoamMon:
 	push hl
+; Don't trigger an encounter if we're using Sweet Honey.
+	ld hl, wStatusFlags2
+	bit STATUSFLAGS2_USING_SWEET_HONEY_F, [hl]
+	jr nz, .DontEncounterRoamMon
 ; Don't trigger an encounter if we're on water.
 	call CheckOnWater
 	jr z, .DontEncounterRoamMon
@@ -795,6 +762,11 @@ CheckEncounterRoamMon:
 	ld [wTempWildMonSpecies], a
 	ld a, [hl]
 	ld [wCurPartyLevel], a
+	; Load form from roaming mon data
+	ld bc, wRoamMon1Form - wRoamMon1Level
+	add hl, bc
+	ld a, [hl]
+	ld [wWildMonForm], a
 	ld a, BATTLETYPE_ROAMING
 	ld [wBattleType], a
 
@@ -836,7 +808,7 @@ UpdateRoamMons:
 .SkipEntei:
 	ld a, [wRoamMon3MapGroup]
 	cp GROUP_N_A
-	jr z, .SkipSuicune
+	ret z
 	ld b, a
 	ld a, [wRoamMon3MapNumber]
 	ld c, a
@@ -845,9 +817,6 @@ UpdateRoamMons:
 	ld [wRoamMon3MapGroup], a
 	ld a, c
 	ld [wRoamMon3MapNumber], a
-
-.SkipSuicune: ; no-optimize stub jump
-	jr _BackUpMapIndices
 
 .Update:
 	ld hl, RoamMaps
@@ -891,14 +860,6 @@ UpdateRoamMons:
 	ld b, $0
 	add hl, bc
 	add hl, bc
-	ld a, [wRoamMons_LastMapGroup]
-	cp [hl]
-	jr nz, .done
-	inc hl
-	ld a, [wRoamMons_LastMapNumber]
-	cp [hl]
-	jr z, .update_loop
-	dec hl
 
 .done
 	ld a, [hli]
@@ -929,25 +890,12 @@ JumpRoamMons:
 
 	ld a, [wRoamMon3MapGroup]
 	cp GROUP_N_A
-	jr z, .SkipSuicune
+	ret z
 	call JumpRoamMon
 	ld a, b
 	ld [wRoamMon3MapGroup], a
 	ld a, c
 	ld [wRoamMon3MapNumber], a
-.SkipSuicune:
-	; fallthrough
-
-_BackUpMapIndices:
-	ld a, [wRoamMons_CurMapNumber]
-	ld [wRoamMons_LastMapNumber], a
-	ld a, [wRoamMons_CurMapGroup]
-	ld [wRoamMons_LastMapGroup], a
-	ld a, [wMapNumber]
-	ld [wRoamMons_CurMapNumber], a
-	ld a, [wMapGroup]
-	ld [wRoamMons_CurMapGroup], a
-	ret
 
 JumpRoamMon:
 .loop
@@ -998,7 +946,7 @@ RandomPhoneRareWildMon:
 
 .GetGrassmon:
 	push hl
-	ld bc, 5 + 4 * 3 ; Location of the level of the 5th wild Pokemon in that map
+	ld bc, 2 + 1 + 4 * 3 ; Location of the level of the 5th wild Pokemon in that map
 	add hl, bc
 	call GetTimeOfDayNotEve
 	ld bc, NUM_GRASSMON * 3
@@ -1018,7 +966,7 @@ RandomPhoneRareWildMon:
 	ld b, a
 	ld [wCurForm], a
 	pop hl
-	ld de, 5 + 0 * 3
+	ld de, 2 + 1 + 0 * 3
 	add hl, de
 	inc hl ; Species index of the most common Pokemon on that route
 	ld d, 4
@@ -1044,8 +992,11 @@ RandomPhoneRareWildMon:
 ; Since we haven't seen it, have the caller tell us about it.
 	ld de, wStringBuffer1
 	call CopyName1
+	ld hl, wNamedObjectIndex
 	ld a, c
-	ld [wNamedObjectIndex], a
+	ld [hli], a
+	ld a, b
+	ld [hl], a
 	call GetPokemonName
 	ld hl, .SawRareMonText
 	call PrintText
@@ -1060,9 +1011,7 @@ RandomPhoneRareWildMon:
 
 .SawRareMonText:
 	; I just saw some rare @  in @ . I'll call you if I see another rare #MON, OK?
-	text_far _JustSawSomeRareMonText
-	text_end
-
+	text_farend _JustSawSomeRareMonText
 RandomPhoneWildMon:
 	farcall GetCallerLocation
 	ld d, b
@@ -1075,7 +1024,7 @@ RandomPhoneWildMon:
 	call LookUpWildmonsForMapDE
 
 .ok
-	ld bc, 5 + 0 * 3
+	ld bc, 2 + 1 + 0 * 3
 	add hl, bc
 	call GetTimeOfDayNotEve
 	ld bc, NUM_GRASSMON * 3
@@ -1096,6 +1045,7 @@ RandomPhoneWildMon:
 	ld [wNamedObjectIndex], a
 	ld a, [hl]
 	ld [wCurForm], a
+	ld [wNamedObjectIndex + 1], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
 	ld de, wStringBuffer4
@@ -1120,62 +1070,41 @@ RandomPhoneMon:
 	ld [wTrainerGroupBank], a
 	ld a, BANK(TrainerGroups)
 	call GetFarWord
-
-.skip_trainer
-	dec e
-	jr z, .skipped
-.skip
-	ld a, [wTrainerGroupBank]
-	call GetFarByte
-	inc hl
-	cp -1
-	jr nz, .skip
-	jr .skip_trainer
-.skipped
-
-.skip_name
-	ld a, [wTrainerGroupBank]
-	call GetFarByte
-	inc hl
-	cp "@"
-	jr nz, .skip_name
+	ld b, e
+	farcall SkipTrainerPartiesAndName
 
 	ld a, [wTrainerGroupBank]
 	call GetFarByte
 	inc hl
 
-	; get trainer type
-	ld b, a
 	; nicknames have uneven length, so always use the first mon
-	bit TRNTYPE_NICKNAME, b
+	bit TRNTYPE_NICKNAME, a
 	jr nz, .got_mon
-	; TRAINERTYPE_NORMAL uses 2 bytes per mon
-	ld c, 2
+
+	; All trainers use at least 3 bytes per mon (Level, Species, Form)
+	ld c, 3
 	; TRAINERTYPE_ITEM uses 1 more byte
-	bit TRNTYPE_ITEM, b
+	bit TRNTYPE_ITEM, a
 	jr z, .no_item
 	inc c
 .no_item
+	; TRAINERTYPE_DVS uses 1 more byte
+	bit TRNTYPE_DVS, a
+	jr z, .no_dvs
+	inc c
+.no_dvs
+	; TRAINERTYPE_PERSONALITY uses 1 more byte
+	bit TRNTYPE_PERSONALITY, a
+	jr z, .no_personality
+	inc c
+.no_personality
 	; TRAINERTYPE_EVs uses 1 more byte
-	bit TRNTYPE_EVS, b
+	bit TRNTYPE_EVS, a
 	jr z, .no_evs
 	inc c
 .no_evs
-	; TRAINERTYPE_DVS uses 3 more bytes
-	bit TRNTYPE_DVS, b
-	jr z, .no_dvs
-	inc c
-	inc c
-	inc c
-.no_dvs
-	; TRAINERTYPE_PERSONALITY uses 2 more bytes
-	bit TRNTYPE_PERSONALITY, b
-	jr z, .no_personality
-	inc c
-	inc c
-.no_personality
 	; TRAINERTYPE_MOVES uses 4 more bytes
-	bit TRNTYPE_MOVES, b
+	bit TRNTYPE_MOVES, a
 	jr z, .no_moves
 	inc c
 	inc c
@@ -1183,17 +1112,17 @@ RandomPhoneMon:
 	inc c
 .no_moves
 	; bc == size of mon sub-struct
-	xor a
-	ld b, a
+	ld b, 0
 
+	; c currently holds party size in bytes
+	ld a, c
+	add l
 	ld e, 0
 	push hl
 .count_mon
 	inc e
 	add hl, bc
-	ld a, [wTrainerGroupBank]
-	call GetFarByte
-	cp -1
+	cp l
 	jr nz, .count_mon
 	pop hl
 
@@ -1213,8 +1142,11 @@ RandomPhoneMon:
 
 	inc hl ; species
 	ld a, [wTrainerGroupBank]
-	call GetFarByte
+	call GetFarWord
+	ld a, l
 	ld [wNamedObjectIndex], a
+	ld a, h
+	ld [wNamedObjectIndex+1], a
 	call GetPokemonName
 	ld hl, wStringBuffer1
 	ld de, wStringBuffer4
@@ -1238,6 +1170,40 @@ GetTimeOfDayNotEve:
 	ld a, DAY
 	ret c
 	inc a ; NITE
+	ret
+
+SetBadgeBaseLevel:
+	ld hl, wBadges
+	ld b, wBadgesEnd - wBadges
+	call CountSetBits
+	ld hl, BadgeBaseLevels
+	ld b, 0
+	add hl, bc
+	ld a, [hl]
+	ld [wBadgeBaseLevel], a
+	ret
+
+INCLUDE "data/wild/badge_base_levels.asm"
+
+AdjustLevelForBadges:
+	cp MAX_LEVEL + 1
+	ret c
+	sub LEVEL_FROM_BADGES
+	ld b, a
+	ld a, [wBadgeBaseLevel]
+	add b
+; cap underflow at level 2
+	cp 2
+	jr c, .underflow
+	cp MAX_LEVEL
+	ret c
+; cap overflow at level 99
+	cp LEVEL_FROM_BADGES
+	ld a, MAX_LEVEL - 1
+	ret c
+; cap overflow at level 2
+.underflow
+	ld a, 2
 	ret
 
 JohtoGrassWildMons:

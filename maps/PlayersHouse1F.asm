@@ -1,5 +1,7 @@
 PlayersHouse1F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_PLAYERSHOUSE1F_MEET_MOM
+	scene_const SCENE_PLAYERSHOUSE1F_NOOP
 
 	def_callbacks
 
@@ -9,10 +11,10 @@ PlayersHouse1F_MapScriptHeader:
 	warp_event 11,  0, PLAYERS_HOUSE_2F, 1
 
 	def_coord_events
-	coord_event 10,  4, 0, MomTrigger1
-	coord_event 11,  4, 0, MomTrigger2
-	coord_event  9,  1, 0, MomTrigger3
-	coord_event  9,  2, 0, MomTrigger4
+	coord_event 10,  4, SCENE_PLAYERSHOUSE1F_MEET_MOM, MomTrigger1
+	coord_event 11,  4, SCENE_PLAYERSHOUSE1F_MEET_MOM, MomTrigger2
+	coord_event  9,  1, SCENE_PLAYERSHOUSE1F_MEET_MOM, MomTrigger3
+	coord_event  9,  2, SCENE_PLAYERSHOUSE1F_MEET_MOM, MomTrigger4
 
 	def_bg_events
 	bg_event  1,  1, BGEVENT_JUMPTEXT, PlayersHouse1FFridgeText
@@ -21,12 +23,12 @@ PlayersHouse1F_MapScriptHeader:
 	bg_event  6,  1, BGEVENT_UP, PlayersHouse1FTVScript
 
 	def_object_events
-	object_event  9,  4, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_1
-	object_event  3,  2, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, (1 << MORN), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
-	object_event  9,  4, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, (1 << DAY), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
-	object_event  6,  3, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, (1 << EVE), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
-	object_event  1,  2, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, (1 << NITE), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
-	object_event  6,  4, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, NeighborScript, EVENT_PLAYERS_HOUSE_1F_NEIGHBOR
+	object_event  9,  4, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_1
+	object_event  3,  2, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, (1 << MORN), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
+	object_event  9,  4, SPRITE_MOM, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, (1 << DAY), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
+	object_event  6,  3, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, (1 << EVE), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
+	object_event  1,  2, SPRITE_MOM, SPRITEMOVEDATA_STANDING_UP, 0, 0, (1 << NITE), 0, OBJECTTYPE_SCRIPT, 0, MomScript, EVENT_PLAYERS_HOUSE_MOM_2
+	object_event  6,  4, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, NeighborScript, EVENT_PLAYERS_HOUSE_1F_NEIGHBOR
 
 	object_const_def
 	const PLAYERSHOUSE1F_MOM1
@@ -36,21 +38,21 @@ MomTrigger1:
 	showemote EMOTE_SHOCK, PLAYERSHOUSE1F_MOM1, 15
 	turnobject PLAYERSHOUSE1F_MOM1, RIGHT
 	turnobject PLAYER, LEFT
-	sjump MomEventScript
+	sjumpfwd MomEventScript
 
 MomTrigger2:
 	playmusic MUSIC_MOM
 	showemote EMOTE_SHOCK, PLAYERSHOUSE1F_MOM1, 15
 	turnobject PLAYERSHOUSE1F_MOM1, RIGHT
 	applyonemovement PLAYER, slow_step_left
-	sjump MomEventScript
+	sjumpfwd MomEventScript
 
 MomTrigger3:
 	playmusic MUSIC_MOM
 	showemote EMOTE_SHOCK, PLAYERSHOUSE1F_MOM1, 15
 	turnobject PLAYERSHOUSE1F_MOM1, UP
 	applymovement PLAYER, .two_steps_down
-	sjump MomEventScript
+	sjumpfwd MomEventScript
 
 .two_steps_down
 	step_down
@@ -66,12 +68,11 @@ MomEventScript:
 	opentext
 	writetext MomIntroText
 	promptbutton
-	getstring GearName, $1
-	callstd receiveitem
+	givespecialitem POKEGEAR
 	setflag ENGINE_POKEGEAR
 	setflag ENGINE_PHONE_CARD
 	addcellnum PHONE_MOM
-	setscene $1
+	setscene SCENE_PLAYERSHOUSE1F_NOOP
 	setevent EVENT_PLAYERS_HOUSE_MOM_1
 	clearevent EVENT_PLAYERS_HOUSE_MOM_2
 	writetext MomPokegearText
@@ -80,11 +81,11 @@ MomEventScript:
 .InitialSetDSTFlag:
 	writetext MomDSTText
 	yesorno
-	iffalse .NotDST
+	iffalsefwd .NotDST
 	special Special_InitialSetDSTFlag
 	yesorno
 	iffalse .InitialSetDSTFlag
-	sjump .InitializedDSTFlag
+	sjumpfwd .InitializedDSTFlag
 .NotDST:
 	special Special_InitialClearDSTFlag
 	yesorno
@@ -92,7 +93,7 @@ MomEventScript:
 .InitializedDSTFlag:
 	writetext MomRunningShoesText
 	yesorno
-	iftrue .NoInstructions
+	iftruefwd .NoInstructions
 	writetext MomInstructionsText
 	promptbutton
 .NoInstructions:
@@ -103,15 +104,12 @@ MomEventScript:
 	special RestartMapMusic
 	end
 
-GearName:
-	db "#GEAR@"
-
 PlayersHouse1FFridgeText:
 	text "Let's see what's"
 	line "in the fridge…"
 
-	para "FRESH WATER and"
-	line "tasty LEMONADE!"
+	para "Fresh Water and"
+	line "tasty Lemonade!"
 	done
 
 PlayersHouse1FSinkText:
@@ -123,8 +121,8 @@ PlayersHouse1FSinkText:
 PlayersHouse1FStoveText:
 	text "Mom's specialty!"
 
-	para "CINNABAR VOLCANO"
-	line "BURGER!"
+	para "Cinnabar Volcano"
+	line "Burger!"
 	done
 
 PlayersHouse1FTVScript:
@@ -143,19 +141,19 @@ PlayersHouse1FTVScript:
 MomScript:
 	faceplayer
 	checkscene
-	iffalse .MomEvent
+	iffalsefwd .MomEvent
 	opentext
 	checkevent EVENT_FIRST_TIME_BANKING_WITH_MOM
 	iftrue_jumpopenedtext MomDoItText
 	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
-	iftrue .BankOfMom
+	iftruefwd .BankOfMom
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue .FirstTimeBanking
+	iftruefwd .FirstTimeBanking
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumpopenedtext MomErrandText
 	jumpthisopenedtext
 
-	text "PROF.ELM is wait-"
+	text "Prof.Elm is wait-"
 	line "ing for you."
 
 	para "Hurry up, baby!"
@@ -181,19 +179,19 @@ else
 	text "Oh, <PLAYER>!"
 	line "You're awake."
 
-	para "Your friend LYRA"
+	para "Your friend Lyra"
 	line "was just here."
 
 	para "She said that our"
-	line "neighbor, PROF."
+	line "neighbor, Prof."
 
-	para "ELM, was looking"
+	para "Elm, was looking"
 	line "for you."
 
 	para "Oh! I almost for-"
-	line "got! Your #MON"
+	line "got! Your #mon"
 
-	para "GEAR is back from"
+	para "Gear is back from"
 	line "the repair shop."
 
 	para "Here you go!"
@@ -201,8 +199,8 @@ else
 endc
 
 MomPokegearText:
-	text "#MON GEAR, or"
-	line "just #GEAR."
+	text "#mon Gear, or"
+	line "just #gear."
 
 	para "It's essential if"
 	line "you want to be a"
@@ -231,7 +229,7 @@ MomRunningShoesText:
 	line "you know how to"
 
 	para "use your new"
-	line "RUNNING SHOES?"
+	line "Running Shoes?"
 	done
 
 MomInstructionsText:
@@ -242,7 +240,7 @@ MomInstructionsText:
 	line "B Button to run,"
 	cont "indoors or out."
 
-	para "Or use the OPTION"
+	para "Or use the Option"
 	line "to always run, and"
 	cont "hold B to walk."
 	done
@@ -253,8 +251,8 @@ MomOutroText:
 	done
 
 MomErrandText:
-	text "So, what was PROF."
-	line "ELM's errand?"
+	text "So, what was Prof."
+	line "Elm's errand?"
 
 	para "…"
 
@@ -277,26 +275,26 @@ NeighborScript:
 	faceplayer
 	opentext
 	checktime 1 << MORN
-	iftrue .MornScript
+	iftruefwd .MornScript
 	checktime 1 << DAY
-	iftrue .DayScript
+	iftruefwd .DayScript
 	checktime (1 << EVE) | (1 << NITE)
-	iftrue .NiteScript
+	iftruefwd .NiteScript
 
 .MornScript:
 	writetext .MornIntroText
 	promptbutton
-	sjump .Main
+	sjumpfwd .Main
 
 .DayScript:
 	writetext .DayIntroText
 	promptbutton
-	sjump .Main
+	sjumpfwd .Main
 
 .NiteScript:
 	writetext .NiteIntroText
 	promptbutton
-	sjump .Main
+	; fallthrough
 
 .Main:
 	writetext .NeighborText
@@ -331,9 +329,9 @@ NeighborScript:
 	para "My daughter is"
 	line "adamant about"
 
-	para "becoming PROF."
-	line "ELM's assistant."
+	para "becoming Prof."
+	line "Elm's assistant."
 
 	para "She really loves"
-	line "#MON!"
+	line "#mon!"
 	done

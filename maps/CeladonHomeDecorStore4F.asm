@@ -17,18 +17,22 @@ CeladonHomeDecorStore4F_MapScriptHeader:
 	bg_event  3,  6, BGEVENT_READ, BigOnixDollScript
 
 	def_object_events
-	object_event  9,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, BigDollClerkText, -1
-	object_event  1,  3, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
-	object_event  2,  3, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_DOWN_FLIP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
-	object_event  1,  4, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
-	object_event  2,  4, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_UP_FLIP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
-	object_event  4,  4, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
-	object_event  5,  4, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_DOWN_FLIP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
-	object_event  4,  5, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
-	object_event  5,  5, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_UP_FLIP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
+	object_event  9,  5, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, BigDollClerkText, -1
+	object_event  1,  3, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
+	object_event  2,  3, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_DOWN_FLIP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
+	object_event  1,  4, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
+	object_event  2,  4, SPRITE_BIG_SNORLAX, SPRITEMOVEDATA_STANDING_UP_FLIP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigSnorlaxDollScript, -1
+	object_event  4,  4, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
+	object_event  5,  4, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_DOWN_FLIP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
+	object_event  4,  5, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
+	object_event  5,  5, SPRITE_BIG_LAPRAS, SPRITEMOVEDATA_STANDING_UP_FLIP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigLaprasDollScript, -1
 
 BigDollClerkNoMoneyScript:
-	jumpopenedtext BigDollClerkNoMoneyText
+	jumpthisopenedtext
+
+	text "Clerk: You can't"
+	line "afford it!"
+	done
 
 BigLaprasDollScript:
 	checkevent EVENT_DECO_BIG_LAPRAS_DOLL
@@ -38,14 +42,19 @@ BigLaprasDollScript:
 	special PlaceMoneyTopRight
 	yesorno
 	iffalse_jumpopenedtext BigDollClerkNoSaleText
-	checkmoney $0, 300000
-	ifequal $2, BigDollClerkNoMoneyScript
-	takemoney $0, 300000
+	checkmoney YOUR_MONEY, 300000
+	ifequal HAVE_LESS, BigDollClerkNoMoneyScript
+	takemoney YOUR_MONEY, 300000
 	setevent EVENT_DECO_BIG_LAPRAS_DOLL
 	writetext BoughtBigLaprasDollText
 	playsound SFX_TRANSACTION
+	special PlaceMoneyTopRight
 	waitbutton
-	jumpopenedtext BigLaprasDollSentText
+	jumpthisopenedtext
+
+	text "Big Lapras Doll"
+	line "was sent home."
+	done
 
 BigSnorlaxDollScript:
 	checkevent EVENT_DECO_BIG_SNORLAX_DOLL
@@ -55,14 +64,19 @@ BigSnorlaxDollScript:
 	special PlaceMoneyTopRight
 	yesorno
 	iffalse_jumpopenedtext BigDollClerkNoSaleText
-	checkmoney $0, 200000
-	ifequal $2, BigDollClerkNoMoneyScript
-	takemoney $0, 200000
+	checkmoney YOUR_MONEY, 200000
+	ifequal HAVE_LESS, BigDollClerkNoMoneyScript
+	takemoney YOUR_MONEY, 200000
 	setevent EVENT_DECO_BIG_SNORLAX_DOLL
 	writetext BoughtBigSnorlaxDollText
 	playsound SFX_TRANSACTION
+	special PlaceMoneyTopRight
 	waitbutton
-	jumpopenedtext BigSnorlaxDollSentText
+	jumpthisopenedtext
+
+	text "Big Snorlax Doll"
+	line "was sent home."
+	done
 
 BigOnixDollScript:
 	checkevent EVENT_DECO_BIG_ONIX_DOLL
@@ -72,14 +86,19 @@ BigOnixDollScript:
 	special PlaceMoneyTopRight
 	yesorno
 	iffalse_jumpopenedtext BigDollClerkNoSaleText
-	checkmoney $0, 250000
-	ifequal $2, BigDollClerkNoMoneyScript
-	takemoney $0, 250000
+	checkmoney YOUR_MONEY, 250000
+	ifequal HAVE_LESS, BigDollClerkNoMoneyScript
+	takemoney YOUR_MONEY, 250000
 	setevent EVENT_DECO_BIG_ONIX_DOLL
 	writetext BoughtBigOnixDollText
 	playsound SFX_TRANSACTION
+	special PlaceMoneyTopRight
 	waitbutton
-	jumpopenedtext BigOnixDollSentText
+	jumpthisopenedtext
+
+	text "Big Onix Doll"
+	line "was sent home."
+	done
 
 BigDollClerkText:
 	text "Aren't our jumbo"
@@ -91,34 +110,30 @@ BigDollClerkText:
 	done
 
 BigDollClerkNoSaleText:
-	text "CLERK: Well, if"
+	text "Clerk: Well, if"
 	line "you say so."
 	done
 
-BigDollClerkNoMoneyText:
-	text "CLERK: You can't"
-	line "afford it!"
-	done
 
 BigDollClerkSellLaprasText:
-	text "CLERK: You like"
-	line "the LAPRAS doll?"
+	text "Clerk: You like"
+	line "the Lapras doll?"
 
 	para "It'll cost you"
 	line "¥300,000."
 	done
 
 BigDollClerkSellSnorlaxText:
-	text "CLERK: You like"
-	line "the SNORLAX doll?"
+	text "Clerk: You like"
+	line "the Snorlax doll?"
 
 	para "It'll cost you"
 	line "¥200,000."
 	done
 
 BigDollClerkSellOnixText:
-	text "CLERK: You like"
-	line "the ONIX doll?"
+	text "Clerk: You like"
+	line "the Onix doll?"
 
 	para "It'll cost you"
 	line "¥250,000."
@@ -126,52 +141,40 @@ BigDollClerkSellOnixText:
 
 BoughtBigLaprasDollText:
 	text "<PLAYER> bought"
-	line "BIG LAPRAS DOLL."
+	line "Big Lapras Doll."
 	done
 
-BigLaprasDollSentText:
-	text "BIG LAPRAS DOLL"
-	line "was sent home."
-	done
 
 BoughtBigSnorlaxDollText:
 	text "<PLAYER> bought"
-	line "BIG SNORLAX DOLL."
+	line "Big Snorlax Doll."
 	done
 
-BigSnorlaxDollSentText:
-	text "BIG SNORLAX DOLL"
-	line "was sent home."
-	done
 
 BoughtBigOnixDollText:
 	text "<PLAYER> bought"
-	line "BIG ONIX DOLL."
+	line "Big Onix Doll."
 	done
 
-BigOnixDollSentText:
-	text "BIG ONIX DOLL"
-	line "was sent home."
-	done
 
 BigLaprasDollText:
 	text "It's a jumbo-size"
-	line "LAPRAS DOLL!"
+	line "Lapras Doll!"
 	done
 
 BigSnorlaxDollText:
 	text "It's a jumbo-size"
-	line "SNORLAX DOLL!"
+	line "Snorlax Doll!"
 	done
 
 BigOnixDollText:
 	text "It's a jumbo-size"
-	line "ONIX DOLL!"
+	line "Onix Doll!"
 	done
 
 CeladonHomeDecorStore4FDirectoryText:
 	text "A Stuffed"
 	line "Companion!"
 
-	para "4F: JUMBO DOLLS"
+	para "4F: Jumbo Dolls"
 	done

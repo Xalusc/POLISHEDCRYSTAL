@@ -1,6 +1,6 @@
 Route22Past_MapScriptHeader:
 	def_scene_scripts
-	scene_script Route22PastTrigger0
+	scene_script Route22PastSilverGiovanniScene, SCENE_ROUTE22PAST_SILVER_GIOVANNI
 
 	def_callbacks
 
@@ -11,22 +11,22 @@ Route22Past_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  6,  8, SPRITE_CELEBI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-	object_event  5,  7, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-	object_event  5,  2, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-	object_event  2,  2, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  6,  8, SPRITE_CELEBI, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  5,  7, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  5,  2, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  2,  2, SPRITE_GIOVANNI, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 
 	object_const_def
 	const ROUTE22PAST_CELEBI
 	const ROUTE22PAST_LYRA
-	const ROUTE22PAST_SILVER
+	const ROUTE22PAST_RIVAL
 	const ROUTE22PAST_GIOVANNI
 
-Route22PastTrigger0:
-	sdefer Route22PastCelebiEventScript
+Route22PastSilverGiovanniScene:
+	sdefer .Script
 	end
 
-Route22PastCelebiEventScript:
+.Script:
 	pause 30
 	applymovement PLAYER, Route22Past_PlayerLooksAroundMovementData
 	showemote EMOTE_SHOCK, ROUTE22PAST_LYRA, 15
@@ -35,38 +35,42 @@ Route22PastCelebiEventScript:
 	showtext Route22PastLyraIlexForestDisappearedText
 	applymovement ROUTE22PAST_LYRA, Route22Past_LyraStepDownMovementData
 	turnobject PLAYER, LEFT
+	showtext Route22PastLyraPokeGearText
+	applymovement ROUTE22PAST_LYRA, Route22Past_LyraStepDownTurnHeadRigthMovementData
+	turnobject PLAYER, DOWN
 	showtext Route22PastLyraExplainsTimeTravelText
 	showemote EMOTE_SHOCK, ROUTE22PAST_LYRA, 15
-	turnobject ROUTE22PAST_LYRA, UP
+	applymovement ROUTE22PAST_LYRA, Route22Past_LyraMoveUpToHearMovementData
 	showtext Route22PastLyraHearsSomeoneText
+	applymovement PLAYER, Route22Past_PlayerStepUpToLyraMovementData
 	follow ROUTE22PAST_LYRA, PLAYER
-	applymovement ROUTE22PAST_LYRA, Route22Past_LyraApproachesSilverMovementData
+	applymovement ROUTE22PAST_LYRA, Route22Past_LyraApproachesRivalMovementData
 	turnobject ROUTE22PAST_LYRA, UP
 	turnobject PLAYER, UP
 	stopfollow
 	applyonemovement ROUTE22PAST_CELEBI, step_up
 	special Special_FadeOutMusic
-	applyonemovement ROUTE22PAST_SILVER, slow_step_left
-	showtext Route22PastSilverQuestionsGiovanniText
+	applyonemovement ROUTE22PAST_RIVAL, slow_step_left
+	showtext Route22PastRivalQuestionsGiovanniText
 	turnobject ROUTE22PAST_GIOVANNI, RIGHT
-	showtext Route22PastGiovanniSilverArgumentText
-	applyonemovement ROUTE22PAST_SILVER, slow_step_left
-	showtext Route22PastSilverProtestsText
+	showtext Route22PastGiovanniRivalArgumentText
+	applyonemovement ROUTE22PAST_RIVAL, slow_step_left
+	showtext Route22PastRivalProtestsText
 	turnobject ROUTE22PAST_GIOVANNI, LEFT
 	showtext Route22PastGiovanniGoodbyeText
 	applymovement ROUTE22PAST_GIOVANNI, Route22Past_GiovanniLeavesMovementData
 	pause 15
-	applyonemovement ROUTE22PAST_SILVER, slow_step_left
-	showtext Route22PastSilverRantText
+	applyonemovement ROUTE22PAST_RIVAL, slow_step_left
+	showtext Route22PastRivalRantText
 	special Special_FadeOutMusic
 	playmusic MUSIC_RIVAL_ENCOUNTER
-	applymovement ROUTE22PAST_SILVER, Route22Past_SilverRunsIntoPlayerMovementData
-	showemote EMOTE_SHOCK, ROUTE22PAST_SILVER, 15
-	showtext Route22PastSilverInsultText
+	applymovement ROUTE22PAST_RIVAL, ROUTE22PAST_RIVALRunsIntoPlayerMovementData
+	showemote EMOTE_SHOCK, ROUTE22PAST_RIVAL, 15
+	showtext Route22PastRivalInsultText
 	playsound SFX_TACKLE
-	applymovement PLAYER, Route22Past_SilverShovesPlayerDownMovementData
+	applymovement PLAYER, ROUTE22PAST_RIVALShovesPlayerDownMovementData
 	turnobject ROUTE22PAST_LYRA, DOWN
-	applymovement ROUTE22PAST_SILVER, Route22Past_SilverLeavesMovementData
+	applymovement ROUTE22PAST_RIVAL, ROUTE22PAST_RIVALLeavesMovementData
 	special RestartMapMusic
 	applymovement ROUTE22PAST_LYRA, Route22Past_LyraMeetsPlayerMovementData
 	showtext Route22PastLyraConclusionText
@@ -77,7 +81,7 @@ Route22PastCelebiEventScript:
 	special FadeOutPalettes
 	special LoadMapPalettes
 	pause 30
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	waitsfx
 	showemote EMOTE_SHOCK, PLAYER, 15
 	applymovement ROUTE22PAST_LYRA, Route22Past_LyraLooksAroundAgainMovementData
@@ -93,8 +97,8 @@ Route22PastCelebiEventScript:
 	clearevent EVENT_GIOVANNIS_CAVE_CELEBI
 	clearevent EVENT_GIOVANNIS_CAVE_LYRA
 	clearevent EVENT_GIOVANNIS_CAVE_GIOVANNI
-	setmapscene GIOVANNIS_CAVE, $1
-	warp GIOVANNIS_CAVE, 15, 5
+	setmapscene GIOVANNIS_CAVE, SCENE_GIOVANNISCAVE_PAST_GIOVANNI
+	warp GIOVANNIS_CAVE, 5, 5
 	end
 
 Route22Past_PlayerLooksAroundMovementData:
@@ -130,11 +134,23 @@ Route22Past_LyraLooksAroundAgainMovementData:
 
 Route22Past_LyraStepDownMovementData:
 	slow_step_down
+	step_end
+
+Route22Past_LyraStepDownTurnHeadRigthMovementData:
+	slow_step_down
 	turn_head_right
 	step_end
 
-Route22Past_LyraApproachesSilverMovementData:
+Route22Past_LyraMoveUpToHearMovementData:
 	slow_step_up
+	slow_step_up
+	step_end
+
+Route22Past_PlayerStepUpToLyraMovementData:
+	slow_step_up
+	step_end
+
+Route22Past_LyraApproachesRivalMovementData:
 	slow_step_up
 	slow_step_up
 	slow_step_left
@@ -145,14 +161,14 @@ Route22Past_GiovanniLeavesMovementData:
 	slow_step_left
 	step_end
 
-Route22Past_SilverRunsIntoPlayerMovementData:
+ROUTE22PAST_RIVALRunsIntoPlayerMovementData:
 	step_right
 	step_right
 	step_right
 	step_down
 	step_end
 
-Route22Past_SilverShovesPlayerDownMovementData:
+ROUTE22PAST_RIVALShovesPlayerDownMovementData:
 	turn_head_up
 	fix_facing
 	jump_step_down
@@ -162,7 +178,7 @@ Route22Past_SilverShovesPlayerDownMovementData:
 	remove_fixed_facing
 	step_end
 
-Route22Past_SilverLeavesMovementData:
+ROUTE22PAST_RIVALLeavesMovementData:
 	step_down
 	step_down
 	step_down
@@ -196,12 +212,12 @@ Route22Past_CelebiFloatsMovementData:
 	step_end
 
 Route22PastLyraWhereAreWeText:
-	text "LYRA: Where are"
+	text "Lyra: Where are"
 	line "we…?"
 	done
 
 Route22PastLyraIlexForestDisappearedText:
-	text "LYRA: ILEX FOREST"
+	text "Lyra: Ilex Forest"
 	line "has disappeared!"
 
 	para "…That's not it."
@@ -210,16 +226,23 @@ Route22PastLyraIlexForestDisappearedText:
 	cont "else…?"
 	done
 
-Route22PastLyraExplainsTimeTravelText:
-	text "LYRA: <PLAYER>, my"
-	line "#GEAR radio"
+Route22PastLyraPokeGearText:
+	text "Lyra: <PLAYER>, my"
+	line "#gear radio"
 
 	para "said the date is"
 	line "from three years"
 	cont "ago!"
+	done
 
-	para "CELEBI must have"
-	line "used its power to"
+Route22PastLyraExplainsTimeTravelText:
+	text "Is that… am I"
+	line "looking at…"
+	cont "Celebi?"
+
+	para "That explains it!"
+	line "Celebi must have"
+	cont "used its power to"
 
 	para "take us back in"
 	line "time!"
@@ -233,7 +256,7 @@ Route22PastLyraHearsSomeoneText:
 	line "who it is!"
 	done
 
-Route22PastSilverQuestionsGiovanniText:
+Route22PastRivalQuestionsGiovanniText:
 	text "<RIVAL>: You told"
 	line "me… you were the"
 
@@ -247,7 +270,7 @@ Route22PastSilverQuestionsGiovanniText:
 	line "going to do now?"
 	done
 
-Route22PastGiovanniSilverArgumentText:
+Route22PastGiovanniRivalArgumentText:
 	text "…… …… ……"
 
 	para "One must acknow-"
@@ -297,10 +320,10 @@ Route22PastGiovanniSilverArgumentText:
 	line "ness one day the"
 
 	para "revival of me and"
-	line "my TEAM ROCKET!"
+	line "my Team Rocket!"
 	done
 
-Route22PastSilverProtestsText:
+Route22PastRivalProtestsText:
 	text "<RIVAL>: I don't"
 	line "understand you!"
 
@@ -315,7 +338,7 @@ Route22PastGiovanniGoodbyeText:
 	line "understand."
 	done
 
-Route22PastSilverRantText:
+Route22PastRivalRantText:
 	text "<RIVAL>: I don't"
 	line "want to understand"
 	cont "you!"
@@ -343,13 +366,13 @@ Route22PastSilverRantText:
 	para "All by myself!"
 	done
 
-Route22PastSilverInsultText:
+Route22PastRivalInsultText:
 	text "<RIVAL>: …What are"
 	line "you staring at?"
 	done
 
 Route22PastLyraConclusionText:
-	text "LYRA: Who does he"
+	text "Lyra: Who does he"
 	line "think he is?"
 
 	para "That was"
@@ -358,11 +381,11 @@ Route22PastLyraConclusionText:
 	para "But they were"
 	line "talking about the"
 
-	para "revival of TEAM"
-	line "ROCKET…"
+	para "revival of Team"
+	line "Rocket…"
 
-	para "TEAM ROCKET was"
-	line "removed from KANTO"
+	para "Team Rocket was"
+	line "removed from Kanto"
 
 	para "by a child three"
 	line "years ago."
@@ -372,10 +395,10 @@ Route22PastLyraConclusionText:
 	done
 
 Route22PastLyraOhNoText:
-	text "LYRA: Oh no!"
+	text "Lyra: Oh no!"
 	line "It's happening"
 	cont "again…!"
 
-	para "It's CELEBI's"
-	line "TIME TRAVEL!"
+	para "It's Celebi's"
+	line "Time Travel!"
 	done

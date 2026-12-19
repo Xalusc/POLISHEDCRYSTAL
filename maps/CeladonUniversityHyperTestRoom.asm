@@ -17,10 +17,10 @@ CeladonUniversityHyperTestRoom_MapScriptHeader:
 	bg_event  7,  6, BGEVENT_RIGHT, CeladonUniversityHyperTestRoomComputer
 
 	def_object_events
-	object_event  4,  2, SPRITE_WESTWOOD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonUniversityHyperTestRoomWestwoodScript, -1
-	object_event  6,  7, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityHyperTestRoomScientistText, -1
-	object_event  1,  6, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityHyperTestRoomTwin1Text, -1
-	object_event  1,  8, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityHyperTestRoomTwin2Text, -1
+	object_event  4,  2, SPRITE_WESTWOOD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonUniversityHyperTestRoomWestwoodScript, -1
+	object_event  6,  7, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityHyperTestRoomScientistText, -1
+	object_event  1,  6, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityHyperTestRoomTwin1Text, -1
+	object_event  1,  8, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityHyperTestRoomTwin2Text, -1
 
 CeladonUniversityHyperTestRoomWestwoodScript:
 	faceplayer
@@ -28,11 +28,11 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	checkevent EVENT_GOT_DRAGON_RAGE_MAGIKARP
 	iftrue_jumpopenedtext .TestOverText
 	checkevent EVENT_PASSED_CELADON_HYPER_TEST
-	iftrue .GiveMagikarp
+	iftruefwd .GiveMagikarp
 	writetext .GreetingText
 	waitbutton
 	checkevent EVENT_LISTENED_TO_WESTWOOD_INTRO
-	iftrue .HeardIntro
+	iftruefwd .HeardIntro
 	writetext .IntroText
 	waitbutton
 	setevent EVENT_LISTENED_TO_WESTWOOD_INTRO
@@ -49,7 +49,7 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	writetext .Question1IntroText
 	waitbutton
 	closetext
-	refreshscreen
+	reanchormap
 	trainerpic SILHOUETTE
 	waitbutton
 	closepokepic
@@ -133,7 +133,7 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	writetext .CongratulationsText
 	waitbutton
 
-	givepoke MAGIKARP, MAGIKARP_MASK_FORM, 10, EVIOLITE, ULTRA_BALL, DRAGON_RAGE
+	givepoke MAGIKARP, MAGIKARP_MASK1_FORM, 10, EVIOLITE, ULTRA_BALL, DRAGON_RAGE
 	iffalse_jumpopenedtext .PartyAndBoxFullText
 	setevent EVENT_GOT_DRAGON_RAGE_MAGIKARP
 	jumpopenedtext .TestOverText
@@ -141,10 +141,18 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 .WrongAnswer:
 	waitsfx
 	playsound SFX_WRONG
-	jumpopenedtext .WrongAnswerText
+	jumpthisopenedtext
+
+	text "I'm sorry, that's"
+	line "incorrect!"
+
+	para "You may try and"
+	line "retake the Hyper"
+	cont "Test tomorrow."
+	done
 
 .GreetingText:
-	text "PROF.WESTWOOD?"
+	text "Prof.Westwood?"
 	line "That would be me."
 	done
 
@@ -165,14 +173,14 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	line "that?"
 
 	para "You came to take"
-	line "the CELADON UNIV-"
-	cont "ERSITY HYPER TEST?"
+	line "the Celadon Univ-"
+	cont "ersity Hyper Test?"
 	done
 
 .BeginText:
 	text "Excellent!"
 
-	para "The HYPER TEST is"
+	para "The Hyper Test is"
 	line "a series of six"
 	cont "questions, testing"
 
@@ -196,7 +204,7 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	done
 
 .Question1QuestionText:
-	text "What #MON's sil-"
+	text "What #mon's sil-"
 	line "houette is this?"
 	done
 
@@ -206,7 +214,7 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	done
 
 .Question2QuestionText:
-	text "What #MON's cry"
+	text "What #mon's cry"
 	line "is this?"
 	done
 
@@ -224,8 +232,8 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	done
 
 .Question4QuestionText:
-	text "Which #MON"
-	line "has DRY SKIN?"
+	text "Which #mon"
+	line "has Dry Skin?"
 	done
 
 .Question5IntroText:
@@ -233,7 +241,7 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	done
 
 .Question5QuestionText:
-	text "Which BERRY"
+	text "Which Berry"
 	line "smells blue?"
 	done
 
@@ -252,28 +260,28 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	text "Congratulations!"
 
 	para "You passed the"
-	line "HYPER TEST with"
+	line "Hyper Test with"
 	cont "flying colors!"
 
 	para "Here's your prize--"
 	line "a uniquely bred"
 
-	para "MAGIKARP that"
-	line "knows DRAGON RAGE!"
+	para "Magikarp that"
+	line "knows Dragon Rage!"
 	done
 
 .TestOverText:
 	text "Our students have"
 	line "the tenacity of a"
 
-	para "MAGIKARP strugg-"
+	para "Magikarp strugg-"
 	line "ling to evolve."
 	cont "And so do you!"
 	done
 
 .PartyAndBoxFullText:
 	text "Oh no! Your party"
-	line "and BOX are full…"
+	line "and Box are full…"
 	done
 
 .RefusedText:
@@ -290,111 +298,97 @@ CeladonUniversityHyperTestRoomWestwoodScript:
 	line "it tomorrow."
 	done
 
-.WrongAnswerText:
-	text "I'm sorry, that's"
-	line "incorrect!"
-
-	para "You may try and"
-	line "retake the HYPER"
-	cont "TEST tomorrow."
-	done
 
 .Question1MenuData:
-	db $40 ; flags
-	db 01, 00 ; start coords
-	db 11, 11 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 1, 11, 11
 	dw .Question1MenuData2
 	db 1 ; default option
 
 .Question1MenuData2:
 	db $81 ; flags
 	db 4 ; items
-	db "UMBREON@"
-	db "GLACEON@"
-	db "PERSIAN@"
-	db "GIRAFARIG@"
+	db "Umbreon@"
+	db "Glaceon@"
+	db "Persian@"
+	db "Girafarig@"
 
 .Question2MenuData:
-	db $40 ; flags
-	db 01, 00 ; start coords
-	db 11, 10 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 1, 10, 11
 	dw .Question2MenuData2
 	db 1 ; default option
 
 .Question2MenuData2:
 	db $81 ; flags
 	db 4 ; items
-	db "BLISSEY@"
-	db "QWILFISH@"
-	db "SLOWKING@"
-	db "VENOMOTH@"
+	db "Blissey@"
+	db "Qwilfish@"
+	db "Slowking@"
+	db "Venomoth@"
 
 .Question3MenuData:
-	db $40 ; flags
-	db 01, 00 ; start coords
-	db 11, 13 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 1, 13, 11
 	dw .Question3MenuData2
 	db 1 ; default option
 
 .Question3MenuData2:
 	db $81 ; flags
 	db 4 ; items
-	db "ELIXIR@"
-	db "CALCIUM@"
-	db "ANTIDOTE@"
-	db "HEAL POWDER@"
+	db "Elixir@"
+	db "Calcium@"
+	db "Antidote@"
+	db "Heal Powder@"
 
 .Question4MenuData:
-	db $40 ; flags
-	db 01, 00 ; start coords
-	db 11, 12 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 1, 12, 11
 	dw .Question4MenuData2
 	db 1 ; default option
 
 .Question4MenuData2:
 	db $81 ; flags
 	db 4 ; items
-	db "PARASECT@"
-	db "MAGMAR@"
-	db "SANDSLASH@"
-	db "VICTREEBEL@"
+	db "Parasect@"
+	db "Magmar@"
+	db "Sandslash@"
+	db "Victreebel@"
 
 .Question5MenuData:
-	db $40 ; flags
-	db 01, 00 ; start coords
-	db 11, 13 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 1, 13, 11
 	dw .Question5MenuData2
 	db 1 ; default option
 
 .Question5MenuData2:
 	db $81 ; flags
 	db 4 ; items
-	db "CHERI BERRY@"
-	db "LUM BERRY@"
-	db "ORAN BERRY@"
-	db "PECHA BERRY@"
+	db "Cheri Berry@"
+	db "Lum Berry@"
+	db "Oran Berry@"
+	db "Pecha Berry@"
 
 .Question6MenuData:
-	db $40 ; flags
-	db 01, 00 ; start coords
-	db 11, 15 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 1, 15, 11
 	dw .Question6MenuData2
 	db 1 ; default option
 
 .Question6MenuData2:
 	db $81 ; flags
 	db 4 ; items
-	db "PROF.OAK@"
-	db "PROF.ELM@"
-	db "PROF.WILLOW@"
-	db "PROF.WESTWOOD@"
+	db "Prof.Oak@"
+	db "Prof.Elm@"
+	db "Prof.Willow@"
+	db "Prof.Westwood@"
 
 CeladonUniversityHyperTestRoomScientistText:
-	text "The HYPER TEST is"
+	text "The Hyper Test is"
 	line "a rite of passage"
 
-	para "for all CELADON"
-	line "UNIVERSITY grad-"
+	para "for all Celadon"
+	line "University grad-"
 	cont "uates."
 
 	para "It tests all of"
@@ -403,25 +397,25 @@ CeladonUniversityHyperTestRoomScientistText:
 	done
 
 CeladonUniversityHyperTestRoomTwin1Text:
-	text "I'll pass the HYPER"
-	line "TEST before you!"
+	text "I'll pass the Hyper"
+	line "Test before you!"
 	done
 
 CeladonUniversityHyperTestRoomTwin2Text:
 	text "No, I'll pass the"
-	line "HYPER TEST before"
+	line "Hyper Test before"
 	cont "you!"
 	done
 
 CeladonUniversityHyperTestRoomMagikarpSign:
-	refreshscreen
-	pokepic MAGIKARP, MAGIKARP_MASK_FORM
+	reanchormap
+	pokepic MAGIKARP, MAGIKARP_MASK1_FORM
 	cry MAGIKARP
 	waitbutton
 	closepokepic
 	jumpthistext
 
-	text "A MAGIKARP is"
+	text "A Magikarp is"
 	line "swimming around."
 	done
 
@@ -435,9 +429,9 @@ CeladonUniversityHyperTestRoomBookshelf1Text:
 
 CeladonUniversityHyperTestRoomBookshelf2Text:
 	text "It's a copy of"
-	line "NINTENDO POWER!"
+	line "Nintendo Power!"
 
-	para "A PIKACHU picture"
+	para "A Pikachu picture"
 	line "fills the front"
 	cont "cover."
 	done

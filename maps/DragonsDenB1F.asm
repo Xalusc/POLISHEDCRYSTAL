@@ -1,15 +1,19 @@
 DragonsDenB1F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_DRAGONSDENB1F_NOOP
+	scene_const SCENE_DRAGONSDENB1F_CLAIR_GIVES_TM
 
 	def_callbacks
-	callback MAPCALLBACK_NEWMAP, DragonsDenB1FSilverCallback
+	callback MAPCALLBACK_NEWMAP, DragonsDenB1FRivalCallback
 
 	def_warp_events
 	warp_event 20,  3, DRAGONS_DEN_1F, 3
 	warp_event 19, 29, DRAGON_SHRINE, 1
+	warp_event 19, 26, DRAGON_SHRINE, 3
+	warp_event 20, 26, DRAGON_SHRINE, 4
 
 	def_coord_events
-	coord_event 19, 30, 1, DragonsDenB1FClairTrigger
+	coord_event 19, 30, SCENE_DRAGONSDENB1F_CLAIR_GIVES_TM, DragonsDenB1FClairTrigger
 
 	def_bg_events
 	bg_event 18, 24, BGEVENT_JUMPTEXT, DragonsDenShrineSignText
@@ -18,40 +22,42 @@ DragonsDenB1F_MapScriptHeader:
 	bg_event 31, 15, BGEVENT_ITEM + MAX_ELIXIR, EVENT_DRAGONS_DEN_B1F_HIDDEN_MAX_ELIXIR
 
 	def_object_events
-	object_event 14, 30, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGONS_DEN_CLAIR
-	object_event 20, 23, SPRITE_SILVER, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DragonsDenB1FSilverScript, EVENT_RIVAL_DRAGONS_DEN
-	object_event 20,  8, SPRITE_DRAGON_TAMER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerDragonTamerDarin, -1
-	object_event  8,  8, SPRITE_DRAGON_TAMER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerDragonTamerAdam, -1
-	object_event  4, 17, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoDanandcara1, -1
-	object_event  4, 18, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoDanandcara2, -1
-	object_event 30, 29, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsLeaandpia1, -1
-	object_event 31, 29, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsLeaandpia2, -1
+	object_event 14, 30, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGONS_DEN_CLAIR
+	object_event 20, 23, SPRITE_RIVAL, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, DragonsDenB1FRivalScript, EVENT_RIVAL_DRAGONS_DEN
+	object_event 20,  8, SPRITE_DRAGON_TAMER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerDragonTamerDarin, -1
+	object_event  8,  8, SPRITE_DRAGON_TAMER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerDragonTamerAdam, -1
+	object_event  4, 17, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoDanandcara1, -1
+	object_event  4, 18, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoDanandcara2, -1
+	object_event 30, 29, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsLeaandpia1, -1
+	object_event 31, 29, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsLeaandpia2, -1
 	itemball_event 35, 16, DRAGON_FANG, 1, EVENT_DRAGONS_DEN_B1F_DRAGON_FANG
 	itemball_event 30,  4, CALCIUM, 1, EVENT_DRAGONS_DEN_B1F_CALCIUM
 	itemball_event  5, 20, MAX_ELIXIR, 1, EVENT_DRAGONS_DEN_B1F_MAX_ELIXIR
+	object_event 19, 26, SPRITE_PAGODA, SPRITEMOVEDATA_PAGODA_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, end, NULL, -1
+	object_event 20, 26, SPRITE_PAGODA, SPRITEMOVEDATA_PAGODA_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, end, NULL, -1
 
 	object_const_def
 	const DRAGONSDENB1F_CLAIR
-	const DRAGONSDENB1F_SILVER
+	const DRAGONSDENB1F_RIVAL
 
-DragonsDenB1FSilverCallback:
+DragonsDenB1FRivalCallback:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
-	iftrue .CheckDay
-	disappear DRAGONSDENB1F_SILVER
+	iftruefwd .CheckDay
+	disappear DRAGONSDENB1F_RIVAL
 	endcallback
 
 .CheckDay:
 	checkevent EVENT_GOT_RIVALS_EGG
-	iffalse .AppearSilver
+	iffalsefwd .AppearRival
 	readvar VAR_WEEKDAY
-	ifequal TUESDAY, .AppearSilver
-	ifequal THURSDAY, .AppearSilver
-	ifequal SATURDAY, .AppearSilver
-	disappear DRAGONSDENB1F_SILVER
+	ifequalfwd TUESDAY, .AppearRival
+	ifequalfwd THURSDAY, .AppearRival
+	ifequalfwd SATURDAY, .AppearRival
+	disappear DRAGONSDENB1F_RIVAL
 	endcallback
 
-.AppearSilver:
-	appear DRAGONSDENB1F_SILVER
+.AppearRival:
+	appear DRAGONSDENB1F_RIVAL
 	endcallback
 
 DragonsDenB1FClairTrigger:
@@ -79,8 +85,8 @@ DragonsDenB1FClairTrigger:
 	pause 30
 	special RestartMapMusic
 	disappear DRAGONSDENB1F_CLAIR
-	setscene $0
-	setmapscene NEW_BARK_TOWN, $1
+	setscene SCENE_DRAGONSDENB1F_NOOP
+	setmapscene NEW_BARK_TOWN, SCENE_NEWBARKTOWN_LYRA_FINAL
 	clearevent EVENT_LYRA_IN_HER_ROOM
 	end
 
@@ -129,39 +135,39 @@ DragonsDenShrineSignText:
 	line "in DRAGON'S DEN."
 	done
 
-DragonsDenB1FSilverScript:
+DragonsDenB1FRivalScript:
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	faceplayer
 	opentext
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	iftrue .SilverTalkAgain
+	iftruefwd .RivalTalkAgain
 	checkevent EVENT_GOT_RIVALS_EGG
-	iftrue .SilverTalk
+	iftruefwd .RivalTalk
 	writetext .Training1Text
 	waitbutton
 	writetext .GiveEggText
 	promptbutton
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .GiveChikoritaEgg
+	iftruefwd .GiveChikoritaEgg
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .GiveCyndaquilEgg
+	iftruefwd .GiveCyndaquilEgg
 	giveegg TOTODILE
-	sjump .GotRivalsEgg
+	sjumpfwd .GotRivalsEgg
 
 .GiveChikoritaEgg:
 	giveegg CHIKORITA
-	sjump .GotRivalsEgg
+	sjumpfwd .GotRivalsEgg
 
 .GiveCyndaquilEgg:
 	giveegg CYNDAQUIL
 .GotRivalsEgg
-	iffalse .PartyAndBoxFull 
+	iffalsefwd .PartyAndBoxFull
 	writetext .DescribeEggText
 	waitbutton
 	closetext
 	setevent EVENT_GOT_RIVALS_EGG
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	setmapscene ELMS_LAB, $7
+	setmapscene ELMS_LAB, SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS
 	special RestartMapMusic
 	end
 
@@ -172,7 +178,7 @@ DragonsDenB1FSilverScript:
 	special RestartMapMusic
 	end
 
-.SilverTalk:
+.RivalTalk:
 	writetext .Training1Text
 	waitbutton
 	closetext
@@ -180,7 +186,7 @@ DragonsDenB1FSilverScript:
 	special RestartMapMusic
 	end
 
-.SilverTalkAgain:
+.RivalTalkAgain:
 	writetext .Training2Text
 	waitbutton
 	closetext
@@ -210,7 +216,7 @@ DragonsDenB1FSilverScript:
 .PartyAndBoxFullText:
 	text "Humph. You don't"
 	line "have any room…"
-	cont "Even in your box…"
+	cont "Even in your Box…"
 	done
 
 .Training1Text:

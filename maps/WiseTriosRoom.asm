@@ -1,5 +1,7 @@
 WiseTriosRoom_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_WISETRIOSROOM_SAGE_BLOCKS
+	scene_const SCENE_WISETRIOSROOM_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, WiseTriosRoomCallback
@@ -10,17 +12,17 @@ WiseTriosRoom_MapScriptHeader:
 	warp_event  1,  4, ECRUTEAK_HOUSE, 5
 
 	def_coord_events
-	coord_event  7,  4, 0, WiseTriosRoom_CannotEnterTinTowerScript
+	coord_event  7,  4, SCENE_WISETRIOSROOM_SAGE_BLOCKS, WiseTriosRoom_CannotEnterTinTowerScript
 
 	def_bg_events
 
 	def_object_events
-	object_event  6,  2, SPRITE_ELDER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, WiseTriosRoomSage1Text, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_1
-	object_event  6,  7, SPRITE_ELDER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, WiseTriosRoomSage2Text, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_1
-	object_event  7,  5, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, WiseTriosRoomSage3Text, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_1
-	object_event  4,  2, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerElderGaku, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_2
-	object_event  4,  6, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerElderMasa, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_2
-	object_event  6,  4, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerElderKoji, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_2
+	object_event  6,  2, SPRITE_ELDER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, WiseTriosRoomSage1Text, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_1
+	object_event  6,  7, SPRITE_ELDER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, WiseTriosRoomSage2Text, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_1
+	object_event  7,  5, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, WiseTriosRoomSage3Text, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_1
+	object_event  4,  2, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 2, TrainerElderGaku, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_2
+	object_event  4,  6, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_TRAINER, 2, TrainerElderMasa, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_2
+	object_event  6,  4, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_TRAINER, 2, TrainerElderKoji, EVENT_WISE_TRIOS_ROOM_WISE_TRIO_2
 
 	object_const_def
 	const WISETRIOSROOM_ELDER1
@@ -32,11 +34,11 @@ WiseTriosRoom_MapScriptHeader:
 
 WiseTriosRoomCallback:
 	checkevent EVENT_FOUGHT_SUICUNE
-	iftrue .NoWiseTrio
+	iftruefwd .NoWiseTrio
 	checkevent EVENT_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER
-	iftrue .WiseTrio2
+	iftruefwd .WiseTrio2
 	checkkeyitem CLEAR_BELL
-	iftrue .WiseTrio2
+	iftruefwd .WiseTrio2
 	clearevent EVENT_WISE_TRIOS_ROOM_WISE_TRIO_1
 	setevent EVENT_WISE_TRIOS_ROOM_WISE_TRIO_2
 	endcallback
@@ -65,21 +67,94 @@ WiseTriosRoom_CannotEnterTinTowerScript:
 	end
 
 TrainerElderGaku:
-	trainer ELDER, GAKU, EVENT_BEAT_ELDER_GAKU, ElderGakuSeenText, ElderGakuBeatenText, 0, ElderGakuScript
+	trainer ELDER, GAKU, EVENT_BEAT_ELDER_GAKU, ElderGakuSeenText, ElderGakuBeatenText, 0, .Script, TRAINERPAL_GAKU
 
-ElderGakuScript:
-	jumptext SageGakuAfterBattleText
+.Script:
+	endifjustbattled
+	jumpthistextfaceplayer
+
+	text "Ah, so it is you"
+	line "who claim to have"
+
+	para "seen Suicune,"
+	line "Entei and Raikou"
+	cont "while they slept?"
+
+	para "Unbelievable!"
+
+	para "Legend has it that"
+	line "they can't be seen"
+	cont "while they sleep…"
+	done
 
 TrainerElderMasa:
-	trainer ELDER, MASA, EVENT_BEAT_ELDER_MASA, ElderMasaSeenText, ElderMasaBeatenText, 0, ElderMasaScript
+	trainer ELDER, MASA, EVENT_BEAT_ELDER_MASA, ElderMasaSeenText, ElderMasaBeatenText, 0, .Script, TRAINERPAL_MASA
 
-ElderMasaScript:
-	jumptext SageMasaAfterBattleText
+.Script:
+	endifjustbattled
+	jumpthistextfaceplayer
+
+	text "In the past, there"
+	line "were two nine-tier"
+	cont "towers here."
+
+if DEF(FAITHFUL)
+	para "The Brass Tower,"
+else
+	para "The Gong Tower,"
+endc
+	line "which was said to"
+
+	para "waken #mon, and"
+	line "the Bell Tower,"
+
+	para "where #mon were"
+	line "said to rest."
+
+	para "The view from the"
+	line "tops of the towers"
+
+	para "must have been"
+	line "magnificent."
+
+	para "At the time, an"
+	line "immense, silver-"
+
+	para "colored #mon"
+	line "was said to make"
+
+	para "its roost atop the"
+if DEF(FAITHFUL)
+	line "Brass Tower."
+else
+	line "Gong Tower."
+endc
+
+	para "However…"
+
+	para "About 150 years"
+	line "ago, a lightning"
+
+	para "bolt struck one of"
+	line "the towers."
+
+	para "It was engulfed in"
+	line "flames that raged"
+	cont "for three days."
+
+	para "A sudden downpour"
+	line "finally put out"
+	cont "the blaze."
+
+	para "And that is how"
+	line "the Burned Tower"
+	cont "came to be."
+	done
 
 TrainerElderKoji:
-	trainer ELDER, KOJI, EVENT_BEAT_ELDER_KOJI, ElderKojiSeenText, ElderKojiBeatenText, 0, ElderKojiScript
+	trainer ELDER, KOJI, EVENT_BEAT_ELDER_KOJI, ElderKojiSeenText, ElderKojiBeatenText, 0, .Script, TRAINERPAL_KOJI
 
-ElderKojiScript:
+.Script:
 	checkevent EVENT_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER
 	iftrue_jumptext SageKojiAfterBattleFinalText
 	pause 10
@@ -93,7 +168,7 @@ ElderKojiScript:
 	applymovement WISETRIOSROOM_ELDER6, WiseTriosRoomSageAllowsPassageMovement
 	turnobject WISETRIOSROOM_ELDER6, UP
 	setevent EVENT_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER
-	setscene $1
+	setscene SCENE_WISETRIOSROOM_NOOP
 	end
 
 WiseTriosRoomSageBlocksPlayerMovement:
@@ -114,8 +189,8 @@ WiseTriosRoomSageAllowsPassageMovement:
 WiseTriosRoomSage1Text:
 	text "Astounding…"
 
-	para "SUICUNE, ENTEI and"
-	line "RAIKOU have arisen"
+	para "Suicune, Entei and"
+	line "Raikou have arisen"
 	cont "from their sleep…"
 
 	para "Is the legend"
@@ -124,7 +199,7 @@ WiseTriosRoomSage1Text:
 
 WiseTriosRoomSage2Text:
 	text "We train at the"
-	line "BURNED TOWER, but"
+	line "Burned Tower, but"
 
 	para "we've never heard"
 	line "of a hole opening"
@@ -137,16 +212,16 @@ WiseTriosRoomSage2Text:
 	done
 
 WiseTriosRoomSage3BlocksExitText:
-	text "BELL TOWER may be"
+	text "Bell Tower may be"
 	line "entered by those"
 
-	para "bearing ECRUTEAK's"
-	line "GYM BADGE."
+	para "bearing Ecruteak's"
+	line "Gym Badge."
 
 	para "However, now that"
-	line "SUICUNE, RAIKOU"
+	line "Suicune, Raikou"
 
-	para "and ENTEI have"
+	para "and Entei have"
 	line "arisen, I ask you"
 
 	para "to refrain from"
@@ -154,11 +229,11 @@ WiseTriosRoomSage3BlocksExitText:
 	done
 
 WiseTriosRoomSage3Text:
-	text "We, the WISE TRIO,"
+	text "We, the Wise Trio,"
 	line "are the protectors"
 
 	para "of the legendary"
-	line "#MON."
+	line "#mon."
 	done
 
 ElderGakuSeenText:
@@ -169,22 +244,22 @@ ElderGakuSeenText:
 	line "has the ability to"
 
 	para "touch the souls of"
-	line "#MON, a #MON"
+	line "#mon, a #mon"
 
 	para "will come forth to"
 	line "put that trainer"
 
 	para "to test at the"
-	line "BELL TOWER."
+	line "Bell Tower."
 
 	para "The legend has"
 	line "come true!"
 
 	para "The legendary"
-	line "#MON SUICUNE"
+	line "#mon Suicune"
 	cont "has arrived!"
 
-	para "We, the WISE TRIO,"
+	para "We, the Wise Trio,"
 	line "shall test your"
 
 	para "worthiness to go"
@@ -194,21 +269,6 @@ ElderGakuSeenText:
 ElderGakuBeatenText:
 	text "Stronger than we"
 	line "thought? Perhaps…"
-	done
-
-SageGakuAfterBattleText:
-	text "Ah, so it is you"
-	line "who claim to have"
-
-	para "seen SUICUNE,"
-	line "ENTEI and RAIKOU"
-	cont "while they slept?"
-
-	para "Unbelievable!"
-
-	para "Legend has it that"
-	line "they can't be seen"
-	cont "while they sleep…"
 	done
 
 ElderMasaSeenText:
@@ -222,64 +282,6 @@ ElderMasaSeenText:
 ElderMasaBeatenText:
 	text "…I will tell you"
 	line "the truth…"
-	done
-
-SageMasaAfterBattleText:
-	text "In the past, there"
-	line "were two nine-tier"
-	cont "towers here."
-
-if DEF(FAITHFUL)
-	para "The BRASS TOWER,"
-else
-	para "The GONG TOWER,"
-endc
-	line "which was said to"
-
-	para "waken #MON, and"
-	line "the BELL TOWER,"
-
-	para "where #MON were"
-	line "said to rest."
-
-	para "The view from the"
-	line "tops of the towers"
-
-	para "must have been"
-	line "magnificent."
-
-	para "At the time, an"
-	line "immense, silver-"
-
-	para "colored #MON"
-	line "was said to make"
-
-	para "its roost atop the"
-if DEF(FAITHFUL)
-	line "BRASS TOWER."
-else
-	line "GONG TOWER."
-endc
-
-	para "However…"
-
-	para "About 150 years"
-	line "ago, a lightning"
-
-	para "bolt struck one of"
-	line "the towers."
-
-	para "It was engulfed in"
-	line "flames that raged"
-	cont "for three days."
-
-	para "A sudden downpour"
-	line "finally put out"
-	cont "the blaze."
-
-	para "And that is how"
-	line "the BURNED TOWER"
-	cont "came to be."
 	done
 
 ElderKojiSeenText:
@@ -297,19 +299,19 @@ SageKojiAfterBattleQuestionText:
 	line "trainer who is"
 
 	para "awaited by the"
-	line "legendary #MON?"
+	line "legendary #mon?"
 	done
 
 SageKojiAfterBattleSpeechText:
 	text "I see…"
 
-	para "We, the WISE TRIO,"
+	para "We, the Wise Trio,"
 	line "have been given"
 
 	para "the responsibility"
 	line "of protecting the"
 
-	para "legendary #MON."
+	para "legendary #mon."
 	line "We are to allow"
 
 	para "passage only to"
@@ -320,15 +322,15 @@ SageKojiAfterBattleSpeechText:
 
 	para "Please, do go on"
 	line "and enter the"
-	cont "BELL TOWER ahead."
+	cont "Bell Tower ahead."
 
-	para "SUICUNE will put"
+	para "Suicune will put"
 	line "you to the test."
 	done
 
 SageKojiAfterBattleFinalText:
 	text "Please, do go on."
 
-	para "SUICUNE will put"
+	para "Suicune will put"
 	line "you to the test."
 	done

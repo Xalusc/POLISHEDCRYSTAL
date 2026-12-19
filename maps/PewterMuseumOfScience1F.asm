@@ -5,7 +5,7 @@ PewterMuseumOfScience1F_MapScriptHeader:
 
 	def_warp_events
 	warp_event 10,  7, PEWTER_CITY, 6
-	warp_event 11,  7, PEWTER_CITY, 6
+	warp_event 11,  7, PEWTER_CITY, 8
 	warp_event 16,  7, PEWTER_CITY, 7
 	warp_event 17,  7, PEWTER_CITY, 7
 	warp_event  7,  7, PEWTER_MUSEUM_OF_SCIENCE_2F, 1
@@ -24,11 +24,11 @@ PewterMuseumOfScience1F_MapScriptHeader:
 	bg_event 18,  1, BGEVENT_JUMPTEXT, Museum1FBookshelfSignpostText
 
 	def_object_events
-	object_event 18,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Museum1FFossilScientistScript, -1
-	object_event 12,  4, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Museum1FReceptionistScript, -1
-	object_event 16,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FScientistText, -1
-	object_event  1,  7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FGrampsText, -1
-	object_event  4,  3, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FYoungsterText, -1
+	object_event 18,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_GRAY, OBJECTTYPE_SCRIPT, 0, Museum1FFossilScientistScript, -1
+	object_event 12,  4, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Museum1FReceptionistScript, -1
+	object_event 16,  2, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GRAY, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FScientistText, -1
+	object_event  1,  7, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FGrampsText, -1
+	object_event  4,  3, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Museum1FYoungsterText, -1
 
 	object_const_def
 	const PEWTERMUSEUMOFSCIENCE1F_SCIENTIST2
@@ -38,183 +38,26 @@ Museum1FFossilScientistScript:
 	opentext
 	writetext Museum1FFossilScientistText
 	waitbutton
-	checkitem HELIX_FOSSIL
-	iftrue .own_helix
-	checkitem DOME_FOSSIL
-	iftrue .own_dome
-	checkitem OLD_AMBER
-	iftrue .ask_old_amber
-	jumpopenedtext NoFossilsText
+	loadmem wResurrectFossilScriptBank, BANK(.FaceRight)
+	loadmem wResurrectFossilScript+0, LOW(.FaceRight)
+	loadmem wResurrectFossilScript+1, HIGH(.FaceRight)
+	farsjump AskResurrectFossilScript
 
-.own_helix
-	checkitem DOME_FOSSIL
-	iftrue .own_helix_and_dome
-	checkitem OLD_AMBER
-	iftrue .ask_helix_amber
-	writetext AskHelixFossilText
-	yesorno
-	iftrue ResurrectHelixFossil
-	sjump .maybe_later
-
-.own_dome
-	checkitem OLD_AMBER
-	iftrue .ask_dome_amber
-	writetext AskDomeFossilText
-	yesorno
-	iftrue ResurrectDomeFossil
-	sjump .maybe_later
-
-.own_helix_and_dome
-	checkitem OLD_AMBER
-	iftrue .ask_helix_dome_amber
-	loadmenu HelixDomeMenuDataHeader
-	verticalmenu
-	closewindow
-	ifequal $1, ResurrectHelixFossil
-	ifequal $2, ResurrectDomeFossil
-	sjump .maybe_later
-
-.ask_old_amber
-	writetext AskOldAmberText
-	yesorno
-	iftrue ResurrectOldAmber
-	sjump .maybe_later
-
-.ask_helix_amber
-	loadmenu HelixAmberMenuDataHeader
-	verticalmenu
-	closewindow
-	ifequal $1, ResurrectHelixFossil
-	ifequal $2, ResurrectOldAmber
-	sjump .maybe_later
-
-.ask_dome_amber
-	loadmenu DomeAmberMenuDataHeader
-	verticalmenu
-	closewindow
-	ifequal $1, ResurrectDomeFossil
-	ifequal $2, ResurrectOldAmber
-	sjump .maybe_later
-
-.ask_helix_dome_amber
-	loadmenu HelixDomeAmberMenuDataHeader
-	verticalmenu
-	closewindow
-	ifequal $1, ResurrectHelixFossil
-	ifequal $2, ResurrectDomeFossil
-	ifequal $3, ResurrectOldAmber
-.maybe_later:
-	jumpopenedtext MaybeLaterText
-
-HelixDomeMenuDataHeader:
-	db $40 ; flags
-	db 04, 00 ; start coords
-	db 11, 15 ; end coords
-	dw .MenuData2
-	db 1 ; default option
-
-.MenuData2:
-	db $80 ; flags
-	db 3 ; items
-	db "HELIX FOSSIL@"
-	db "DOME FOSSIL@"
-	db "CANCEL@"
-
-HelixAmberMenuDataHeader:
-	db $40 ; flags
-	db 04, 00 ; start coords
-	db 11, 15 ; end coords
-	dw .MenuData2
-	db 1 ; default option
-
-.MenuData2:
-	db $80 ; flags
-	db 3 ; items
-	db "HELIX FOSSIL@"
-	db "OLD AMBER@"
-	db "CANCEL@"
-
-DomeAmberMenuDataHeader:
-	db $40 ; flags
-	db 04, 00 ; start coords
-	db 11, 14 ; end coords
-	dw .MenuData2
-	db 1 ; default option
-
-.MenuData2:
-	db $80 ; flags
-	db 3 ; items
-	db "DOME FOSSIL@"
-	db "OLD AMBER@"
-	db "CANCEL@"
-
-HelixDomeAmberMenuDataHeader:
-	db $40 ; flags
-	db 02, 00 ; start coords
-	db 11, 15 ; end coords
-	dw .MenuData2
-	db 1 ; default option
-
-.MenuData2:
-	db $80 ; flags
-	db 4 ; items
-	db "HELIX FOSSIL@"
-	db "DOME FOSSIL@"
-	db "OLD AMBER@"
-	db "CANCEL@"
-
-ResurrectHelixFossil:
-	takeitem HELIX_FOSSIL
-	scall ResurrectAFossilScript
-	givepoke OMANYTE, 20
-	sjump FinishResurrect
-
-ResurrectDomeFossil:
-	takeitem DOME_FOSSIL
-	scall ResurrectAFossilScript
-	givepoke KABUTO, 20
-	sjump FinishResurrect
-
-ResurrectOldAmber:
-	takeitem OLD_AMBER
-	scall ResurrectAFossilScript
-	givepoke AERODACTYL, 20
-FinishResurrect:
-	iffalse_jumpopenedtext NoRoomForFossilPokemonText
-	jumpopenedtext TakeGoodCareOfItText
-
-ResurrectAFossilScript:
-	writetext ResurrectingPokemonText
-	waitbutton
-	closetext
+.FaceRight:
 	turnobject PEWTERMUSEUMOFSCIENCE1F_SCIENTIST2, RIGHT
-	pause 15
-	playsound SFX_BOOT_PC
-	waitsfx
-	pause 30
-	playsound SFX_4_NOTE_DITTY
-	waitsfx
-	pause 5
-	waitsfx
-	pause 30
-	playsound SFX_SHUT_DOWN_PC
-	waitsfx
-	pause 15
-	faceplayer
-	opentext
 	end
 
 Museum1FReceptionistScript:
 	readvar VAR_FACING
-	ifequal DOWN, .Sneak
-	ifequal LEFT, .Sneak
+	ifequalfwd DOWN, .Sneak
+	ifequalfwd LEFT, .Sneak
 	jumpthistextfaceplayer
 
 	text "Welcome!"
 
 	para "Thanks to a gene-"
 	line "rous donation"
-	cont "by SILPH CO.,"
+	cont "by Silph Co.,"
 
 	para "admission is free"
 	line "of charge!"
@@ -230,44 +73,44 @@ Museum1FReceptionistScript:
 	done
 
 KabutopsFossilSignpostScript:
-	refreshscreen
+	reanchormap
 	trainerpic KABUTOPS_FOSSIL
 	waitbutton
 	closepokepic
 	jumpthistext
 
-	text "KABUTOPS FOSSIL"
-	line "(DOME)"
+	text "Kabutops Fossil"
+	line "(Dome)"
 
 	para "A primitive and"
-	line "rare #MON."
+	line "rare #mon."
 	done
 
 OmastarFossilSignpostScript:
-	refreshscreen
+	reanchormap
 	trainerpic OMASTAR_FOSSIL
 	waitbutton
 	closepokepic
 	jumpthistext
 
-	text "OMASTAR FOSSIL"
-	line "(HELIX)"
+	text "Omastar Fossil"
+	line "(Helix)"
 
 	para "A primitive and"
-	line "rare #MON."
+	line "rare #mon."
 	done
 
 AerodactylFossilSignpostScript:
-	refreshscreen
+	reanchormap
 	trainerpic AERODACTYL_FOSSIL
 	waitbutton
 	closepokepic
 	jumpthistext
 
-	text "AERODACTYL FOSSIL"
+	text "Aerodactyl Fossil"
 
 	para "A primitive and"
-	line "rare #MON."
+	line "rare #mon."
 	done
 
 Museum1FScientistText:
@@ -275,7 +118,7 @@ Museum1FScientistText:
 	line "three fossils of"
 
 	para "rare, prehistoric"
-	line "#MON."
+	line "#mon."
 
 	para "I helped assemble"
 	line "them!"
@@ -285,7 +128,7 @@ Museum1FFossilScientistText:
 	text "Did you know that"
 	line "you can extract"
 
-	para "#MON from"
+	para "#mon from"
 	line "fossils?"
 
 	para "If you ever need"
@@ -304,11 +147,11 @@ Museum1FYoungsterText:
 	line "places that I"
 	cont "love!"
 
-	para "One is the RUINS"
-	line "OF ALPH in JOHTO."
+	para "One is the Ruins"
+	line "of Alph in Johto."
 
 	para "The other is the"
-	line "PEWTER MUSEUM!"
+	line "Pewter Museum!"
 
 	para "I get a sense of"
 	line "history from both"
@@ -320,56 +163,10 @@ Museum1FBookshelfSignpostText:
 	line "read books!"
 
 	para "Archaeology Man-"
-	line "ual, Lost #MON,"
-	cont "#MON Ancestors,"
+	line "ual, Lost #mon,"
+	cont "#mon Ancestors,"
 
 	para "Caring at the"
 	line "Loamy Layer of"
-	cont "KANTO…"
-	done
-
-AskHelixFossilText:
-	text "Do you want to"
-	line "resurrect the"
-	cont "HELIX FOSSIL?"
-	done
-
-AskDomeFossilText:
-	text "Do you want to"
-	line "resurrect the"
-	cont "DOME FOSSIL?"
-	done
-
-AskOldAmberText:
-	text "Do you want to"
-	line "resurrect the"
-	cont "OLD AMBER?"
-	done
-
-NoFossilsText:
-	text "Hey! You don't"
-	line "have any fossils."
-	done
-
-MaybeLaterText:
-	text "Just talk to me"
-	line "if you change"
-	cont "your mind."
-	done
-
-ResurrectingPokemonText:
-	text "OK! I'll resurrect"
-	line "the #MON!"
-	done
-
-NoRoomForFossilPokemonText:
-	text "Hey! You can't"
-	line "carry another"
-	cont "#MON, and your"
-	cont "BOX is full, too!"
-	done
-
-TakeGoodCareOfItText:
-	text "Take good care"
-	line "of it!"
+	cont "Kanto…"
 	done

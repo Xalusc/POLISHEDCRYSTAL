@@ -1,5 +1,7 @@
 GoldenrodGym_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_GOLDENRODGYM_NOOP
+	scene_const SCENE_GOLDENRODGYM_WHITNEY_STOPS_CRYING
 
 	def_callbacks
 
@@ -8,20 +10,20 @@ GoldenrodGym_MapScriptHeader:
 	warp_event  3, 17, GOLDENROD_CITY, 1
 
 	def_coord_events
-	coord_event  8,  5, 1, WhitneyCriesScript
+	coord_event  8,  5, SCENE_GOLDENRODGYM_WHITNEY_STOPS_CRYING, WhitneyCriesScript
 
 	def_bg_events
 	bg_event  1, 15, BGEVENT_READ, GoldenrodGymStatue
 	bg_event  4, 15, BGEVENT_READ, GoldenrodGymStatue
 
 	def_object_events
-	object_event  9,  6, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSrandjrJoandcath1, -1
-	object_event  8,  3, SPRITE_WHITNEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGymWhitneyScript, -1
-	object_event  9, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerLassCathy, -1
-	object_event  9,  7, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSrandjrJoandcath2, -1
-	object_event  0,  2, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBeautyVictoria, -1
-	object_event 19,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerBeautySamantha, -1
-	object_event  5, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGymGuyScript, -1
+	object_event  9,  6, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSrandjrJoandcath1, -1
+	object_event  8,  3, SPRITE_WHITNEY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodGymWhitneyScript, -1
+	object_event  9, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_DARK_BLUE, OBJECTTYPE_TRAINER, 4, TrainerLassCathy, -1
+	object_event  9,  7, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSrandjrJoandcath2, -1
+	object_event  0,  2, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBeautyVictoria, -1
+	object_event 19,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerBeautySamantha, -1
+	object_event  5, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodGymGuyScript, -1
 
 	object_const_def
 	const GOLDENRODGYM_LASS2
@@ -29,7 +31,7 @@ GoldenrodGym_MapScriptHeader:
 GoldenrodGymWhitneyScript:
 	faceplayer
 	checkevent EVENT_BEAT_WHITNEY
-	iftrue .FightDone
+	iftruefwd .FightDone
 	showtext WhitneyBeforeText
 	winlosstext WhitneyShouldntBeSoSeriousText, 0
 	loadtrainer WHITNEY, 1
@@ -37,7 +39,7 @@ GoldenrodGymWhitneyScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_WHITNEY
 	setevent EVENT_MADE_WHITNEY_CRY
-	setscene $1
+	setscene SCENE_GOLDENRODGYM_WHITNEY_STOPS_CRYING
 	setevent EVENT_BEAT_BEAUTY_VICTORIA
 	setevent EVENT_BEAT_BEAUTY_SAMANTHA
 	setevent EVENT_BEAT_LASS_CATHY
@@ -45,21 +47,26 @@ GoldenrodGymWhitneyScript:
 .FightDone:
 	opentext
 	checkevent EVENT_MADE_WHITNEY_CRY
-	iffalse .StoppedCrying
-	jumpopenedtext WhitneyYouMeanieText
+	iffalsefwd .StoppedCrying
+	jumpthisopenedtext
+
+	text "Waaaaah!"
+
+	para "Waaaaah!"
+
+	para "…Snivel, hic…"
+	line "…You meanie!"
+	done
 
 .StoppedCrying:
 	checkevent EVENT_GOT_TM45_ATTRACT
 	iftrue_jumpopenedtext WhitneyGoodCryText
 	checkflag ENGINE_PLAINBADGE
-	iftrue .GotPlainBadge
+	iftruefwd .GotPlainBadge
 	writetext WhitneyWhatDoYouWantText
 	promptbutton
 	waitsfx
-	writetext PlayerReceivedPlainBadgeText
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_PLAINBADGE
+	givebadge PLAINBADGE, JOHTO_REGION
 .GotPlainBadge:
 	writetext WhitneyPlainBadgeText
 	promptbutton
@@ -67,10 +74,10 @@ GoldenrodGymWhitneyScript:
 	setevent EVENT_GOT_TM45_ATTRACT
 	jumpthisopenedtext
 
-	text "It's ATTRACT!"
+	text "It's Attract!"
 	line "It makes full use"
 
-	para "of a #MON's"
+	para "of a #mon's"
 	line "charm."
 
 	para "Isn't it just per-"
@@ -78,10 +85,14 @@ GoldenrodGymWhitneyScript:
 	cont "like me? ♥"
 	done
 
-GenericTrainerLassCathy:
-	generictrainer LASS, CATHY, EVENT_BEAT_LASS_CATHY, LassCathySeenText, LassCathyBeatenText
+TrainerLassCathy:
+	trainer LASS, CATHY, EVENT_BEAT_LASS_CATHY, LassCathySeenText, LassCathyBeatenText, 0, .Script, TRAINERPAL_DARK_LASS
 
-	text "Do my #MON"
+.Script:
+	endifjustbattled
+	jumpthistextfaceplayer
+
+	text "Do my #mon"
 	line "think I'm cute?"
 	done
 
@@ -91,18 +102,18 @@ WhitneyCriesScript:
 	turnobject PLAYER, DOWN
 	showtext JoWhitneyCriesText
 	applymovement GOLDENRODGYM_LASS2, JoWalksAwayMovement
-	setscene $0
+	setscene SCENE_GOLDENRODGYM_NOOP
 	clearevent EVENT_MADE_WHITNEY_CRY
 	end
 
 GenericTrainerSrandjrJoandcath1:
 	generictrainer SR_AND_JR, JOANDCATH1, EVENT_BEAT_SR_AND_JR_JO_AND_CATH, SrandjrJoandcath1SeenText, SrandjrJoandcath1BeatenText
 
-	text "JO: I'm helping my"
-	line "junior CATH to"
+	text "Jo: I'm helping my"
+	line "junior Cath to"
 
-	para "earn a BADGE"
-	line "from WHITNEY."
+	para "earn a Badge"
+	line "from Whitney."
 
 	para "She's improving"
 	line "gradually."
@@ -111,8 +122,8 @@ GenericTrainerSrandjrJoandcath1:
 GenericTrainerSrandjrJoandcath2:
 	generictrainer SR_AND_JR, JOANDCATH2, EVENT_BEAT_SR_AND_JR_JO_AND_CATH, SrandjrJoandcath2SeenText, SrandjrJoandcath2BeatenText
 
-	text "CATH: I keep on"
-	line "losing to WHITNEY."
+	text "Cath: I keep on"
+	line "losing to Whitney."
 	cont "It's depressing."
 
 	para "I'm OK! If I lose,"
@@ -131,7 +142,7 @@ GenericTrainerBeautyVictoria:
 GenericTrainerBeautySamantha:
 	generictrainer BEAUTY, SAMANTHA, EVENT_BEAT_BEAUTY_SAMANTHA, BeautySamanthaSeenText, BeautySamanthaBeatenText
 
-	text "I taught MEOWTH"
+	text "I taught Meowth"
 	line "moves for taking"
 	cont "on any type…"
 	done
@@ -141,21 +152,21 @@ GoldenrodGymGuyScript:
 	iftrue_jumptextfaceplayer GoldenrodGymGuyWinText
 	jumpthistextfaceplayer
 
-	text "Yo! CHAMP in"
+	text "Yo! Champ in"
 	line "making!"
 
-	para "This GYM is home"
-	line "to normal-type"
-	cont "#MON trainers."
+	para "This Gym is home"
+	line "to Normal-type"
+	cont "#mon trainers."
 
 	para "I recommend you"
-	line "use fighting-type"
-	cont "#MON."
+	line "use Fighting-type"
+	cont "#mon."
 
 	para "But be careful--"
-	line "fairy #MON"
+	line "Fairy #mon"
 
-	para "resist fighting-"
+	para "resist Fighting-"
 	line "type moves,"
 
 	para "and they're used"
@@ -163,9 +174,9 @@ GoldenrodGymGuyScript:
 	done
 
 GoldenrodGymStatue:
-	gettrainername WHITNEY, 1, $1
+	gettrainername WHITNEY, 1, STRING_BUFFER_4
 	checkflag ENGINE_PLAINBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	readvar VAR_BADGES
@@ -185,13 +196,13 @@ JoWalksAwayMovement:
 	step_end
 
 WhitneyBeforeText:
-	text "Hi! I'm WHITNEY!"
+	text "Hi! I'm Whitney!"
 
 	para "Everyone was into"
-	line "#MON, so I got"
+	line "#mon, so I got"
 	cont "into it too!"
 
-	para "#MON are"
+	para "#mon are"
 	line "super cute!"
 
 	para "You want to bat-"
@@ -210,36 +221,23 @@ WhitneyShouldntBeSoSeriousText:
 	cont "you child, you!"
 	done
 
-WhitneyYouMeanieText:
-	text "Waaaaah!"
-
-	para "Waaaaah!"
-
-	para "…Snivel, hic…"
-	line "…You meanie!"
-	done
 
 WhitneyWhatDoYouWantText:
 	text "…Sniff…"
 
 	para "What? What do you"
-	line "want? A BADGE?"
+	line "want? A Badge?"
 
 	para "Oh, right."
 	line "I forgot. Here's"
-	cont "the PLAIN BADGE."
-	done
-
-PlayerReceivedPlainBadgeText:
-	text "<PLAYER> received"
-	line "the PLAIN BADGE."
+	cont "the Plain Badge."
 	done
 
 WhitneyPlainBadgeText:
-	text "The PLAIN BADGE"
-	line "lets your #MON"
+	text "The Plain Badge"
+	line "lets your #mon"
 
-	para "use STRENGTH out-"
+	para "use Strength out-"
 	line "side of battle."
 
 	para "Oh, you can have"
@@ -256,7 +254,7 @@ WhitneyGoodCryText:
 
 LassCathySeenText:
 	text "Don't let my"
-	line "#MON's cute"
+	line "#mon's cute"
 
 	para "looks fool you."
 	line "They can whip you!"
@@ -268,24 +266,24 @@ LassCathyBeatenText:
 	done
 
 SrandjrJoandcath1SeenText:
-	text "JO: If you want to"
-	line "face WHITNEY,"
+	text "Jo: If you want to"
+	line "face Whitney,"
 
 	para "you'll have to go"
 	line "through me!"
 
-	para "CATH, did that"
+	para "Cath, did that"
 	line "sound cool?"
 	done
 
 SrandjrJoandcath1BeatenText:
-	text "JO: Losing isn't"
+	text "Jo: Losing isn't"
 	line "cool at all!"
 	done
 
 SrandjrJoandcath2SeenText:
-	text "CATH: I'm trying"
-	line "to beat WHITNEY,"
+	text "Cath: I'm trying"
+	line "to beat Whitney,"
 	cont "but my senior and"
 
 	para "I can beat you"
@@ -293,13 +291,13 @@ SrandjrJoandcath2SeenText:
 	done
 
 SrandjrJoandcath2BeatenText:
-	text "CATH: Oh, no,"
+	text "Cath: Oh, no,"
 	line "no, no!"
 	done
 
 JoWhitneyCriesText:
 	text "Oh, no. You made"
-	line "WHITNEY cry."
+	line "Whitney cry."
 
 	para "It's OK. She'll"
 	line "stop soon. She"
@@ -328,7 +326,7 @@ BeautySamanthaSeenText:
 	done
 
 BeautySamanthaBeatenText:
-	text "No! Oh, MEOWTH,"
+	text "No! Oh, Meowth,"
 	line "I'm so sorry!"
 	done
 

@@ -11,9 +11,12 @@
 *.link text
 Makefile text
 
+# Declare files that will always have CRLF line endings on checkout.
+*.patch.template text eol=crlf linguist-language=INI
+
 # hexdump binary files
 *.png  binary diff=hex
-*.lz   binary diff=hex
+*.lzp  binary diff=hex
 *.2bpp binary diff=hex
 *.1bpp binary diff=hex
 *.bin  binary diff=hex

@@ -1,5 +1,7 @@
 YellowForest_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_YELLOWFOREST_BRIDGE_UNDERFOOT
+	scene_const SCENE_YELLOWFOREST_BRIDGE_OVERHEAD
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, YellowForestFlyPoint
@@ -8,34 +10,40 @@ YellowForest_MapScriptHeader:
 	def_warp_events
 	warp_event 28, 47, YELLOW_FOREST_GATE, 1
 	warp_event 29, 47, YELLOW_FOREST_GATE, 2
+	warp_event 19, 12, HIDDEN_TREE_GROTTO, 1
 
 	def_coord_events
-	coord_event 32, 16, 1, YellowForestBridgeOverheadTrigger
-	coord_event 32, 17, 1, YellowForestBridgeOverheadTrigger
-	coord_event 39, 16, 1, YellowForestBridgeOverheadTrigger
-	coord_event 39, 17, 1, YellowForestBridgeOverheadTrigger
-	coord_event 33, 16, 0, YellowForestBridgeUnderfootTrigger
-	coord_event 33, 17, 0, YellowForestBridgeUnderfootTrigger
-	coord_event 38, 16, 0, YellowForestBridgeUnderfootTrigger
-	coord_event 38, 17, 0, YellowForestBridgeUnderfootTrigger
+	coord_event 32, 16, SCENE_YELLOWFOREST_BRIDGE_OVERHEAD, YellowForestBridgeOverheadTrigger
+	coord_event 32, 17, SCENE_YELLOWFOREST_BRIDGE_OVERHEAD, YellowForestBridgeOverheadTrigger
+	coord_event 39, 16, SCENE_YELLOWFOREST_BRIDGE_OVERHEAD, YellowForestBridgeOverheadTrigger
+	coord_event 39, 17, SCENE_YELLOWFOREST_BRIDGE_OVERHEAD, YellowForestBridgeOverheadTrigger
+	coord_event 33, 16, SCENE_YELLOWFOREST_BRIDGE_UNDERFOOT, YellowForestBridgeUnderfootTrigger
+	coord_event 33, 17, SCENE_YELLOWFOREST_BRIDGE_UNDERFOOT, YellowForestBridgeUnderfootTrigger
+	coord_event 38, 16, SCENE_YELLOWFOREST_BRIDGE_UNDERFOOT, YellowForestBridgeUnderfootTrigger
+	coord_event 38, 17, SCENE_YELLOWFOREST_BRIDGE_UNDERFOOT, YellowForestBridgeUnderfootTrigger
 
 	def_bg_events
 	bg_event 39, 14, BGEVENT_ITEM + BIG_MUSHROOM, EVENT_YELLOW_FOREST_HIDDEN_BIG_MUSHROOM
 	bg_event 43, 36, BGEVENT_ITEM + BALMMUSHROOM, EVENT_YELLOW_FOREST_HIDDEN_BALM_MUSHROOM
 	bg_event 32, 11, BGEVENT_ITEM + GOLD_LEAF, EVENT_YELLOW_FOREST_HIDDEN_GOLD_LEAF_1
 	bg_event  9, 40, BGEVENT_ITEM + GOLD_LEAF, EVENT_YELLOW_FOREST_HIDDEN_GOLD_LEAF_2
+	bg_event 19, 11, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_YELLOW_FOREST
+	bg_event 20, 11, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_YELLOW_FOREST
 
 	def_object_events
-	object_event  7, 24, SPRITE_WALKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 1, YellowForestWalkerScript, EVENT_YELLOW_FOREST_WALKER
-	object_event  8, 24, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, SKARMORY, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_YELLOW_FOREST_SKARMORY
-	object_event 47,  6, SPRITE_YELLOW, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, YellowForestYellowScript, -1
-	object_event 49, 26, SPRITE_BALL_CUT_FRUIT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, YellowForestSurfPikachuDoll, EVENT_DECO_SURFING_PIKACHU_DOLL
-	object_event 31,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, YellowForestSuperNerdText, -1
-	object_event 19, 41, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSchoolgirlSarah, -1
-	object_event 13, 34, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSchoolgirlIsabel, -1
-	object_event  4, 38, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerTeacherKathryn, -1
-	object_event 43, 42, SPRITE_BREEDER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBreederSophie, -1
-	object_event 15, 18, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, YellowForestCooltrainerMScript, -1
+	object_event  7, 24, SPRITE_WALKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 1, YellowForestWalkerScript, EVENT_YELLOW_FOREST_WALKER
+	pokemon_event  8, 24, SKARMORY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_GRAY, ClearText, EVENT_YELLOW_FOREST_SKARMORY
+	object_event 47,  6, SPRITE_YELLOW, SPRITEMOVEDATA_WANDER, 1, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, YellowForestYellowScript, -1
+	object_event 49, 26, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_BLUE, OBJECTTYPE_SCRIPT, 0, YellowForestSurfPikachuDoll, EVENT_DECO_SURFING_PIKACHU_DOLL
+	object_event 31,  8, SPRITE_SUPER_NERD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, YellowForestSuperNerdText, -1
+	object_event 19, 41, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSchoolgirlSarah, -1
+	object_event 13, 34, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSchoolgirlIsabel, -1
+	object_event  4, 38, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerTeacherKathryn, -1
+	object_event 43, 42, SPRITE_BREEDER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBreederSophie, -1
+	object_event 15, 18, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, YellowForestCooltrainerMScript, -1
+	object_event 42, 32, SPRITE_LILYPAD, SPRITEMOVEDATA_LILYPAD, 0, 0, -1, 0, OBJECTTYPE_COMMAND, end, NULL, -1
+	object_event 30, 34, SPRITE_LILYPAD, SPRITEMOVEDATA_LILYPAD, 0, 0, -1, 0, OBJECTTYPE_COMMAND, end, NULL, -1
+	object_event 32, 36, SPRITE_LILYPAD, SPRITEMOVEDATA_LILYPAD, 0, 0, -1, 0, OBJECTTYPE_COMMAND, end, NULL, -1
 	tmhmball_event 25, 18, TM_LEECH_LIFE, EVENT_YELLOW_FOREST_TM_LEECH_LIFE
 	itemball_event 32, 26, MIRACLE_SEED, 1, EVENT_YELLOW_FOREST_MIRACLE_SEED
 	itemball_event 11, 23, BIG_ROOT, 1, EVENT_YELLOW_FOREST_BIG_ROOT
@@ -53,7 +61,7 @@ YellowForestFlyPoint:
 
 YellowForestTileScript:
 	checkscene
-	iftrue .underfoot
+	iftruefwd .underfoot
 	callasm YellowForest_OverheadBridgeAsm
 	endcallback
 
@@ -102,14 +110,14 @@ GenericTrainerSchoolgirlIsabel:
 	generictrainer SCHOOLGIRL, ISABEL, EVENT_BEAT_SCHOOLGIRL_ISABEL, SchoolgirlIsabelSeenText, SchoolgirlIsabelBeatenText
 
 	text "We're learning"
-	line "about how #MON"
+	line "about how #mon"
 
 	para "thrive together"
 	line "in the wild."
 	done
 
 GenericTrainerTeacherKathryn:
-	generictrainer TEACHER, KATHRYN, EVENT_BEAT_TEACHER_KATHRYN, TeacherKathrynSeenText, TeacherKathrynBeatenText
+	generictrainer TEACHER_F, KATHRYN, EVENT_BEAT_TEACHER_KATHRYN, TeacherKathrynSeenText, TeacherKathrynBeatenText
 
 	text "Keeping an eye on"
 	line "everyone during a"
@@ -121,7 +129,7 @@ GenericTrainerTeacherKathryn:
 GenericTrainerBreederSophie:
 	generictrainer BREEDER, SOPHIE, EVENT_BEAT_BREEDER_SOPHIE, BreederSophieSeenText, BreederSophieBeatenText
 
-	text "Sometimes PIKACHU"
+	text "Sometimes Pikachu"
 	line "use their electric"
 
 	para "shocks to revive"
@@ -170,9 +178,9 @@ YellowForestYellowScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_YELLOW
-	iffalse YellowForestYellowBattleScript
+	iffalsefwd YellowForestYellowBattleScript
 	checkevent EVENT_GOT_LIGHT_BALL_FROM_YELLOW
-	iffalse YellowBattleAfterBallScript
+	iffalsefwd YellowBattleAfterBallScript
 	jumpopenedtext YellowForestYellowGoodbyeText
 
 YellowForestYellowBattleScript:
@@ -186,7 +194,7 @@ YellowForestYellowBattleScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_YELLOW
 	checkevent EVENT_GOT_A_POKEMON_FROM_IVY
-	iffalse .skip
+	iffalsefwd .skip
 	clearevent EVENT_INDIGO_PLATEAU_POKECENTER_YELLOW
 .skip
 	opentext
@@ -200,8 +208,7 @@ YellowBattleAfterBallScript:
 	writetext YellowForestYellowAfterText
 YellowTryGiveLightBallScript:
 	promptbutton
-	verbosegiveitem LIGHT_BALL
-	iffalse NoRoomForLightBallScript
+	verbosegiveitem LIGHT_BALL, iffalsefwd NoRoomForLightBallScript
 	setevent EVENT_GOT_LIGHT_BALL_FROM_YELLOW
 	writetext YellowForestYellowGoodbyeText
 	waitbutton
@@ -212,7 +219,7 @@ YellowForestCooltrainerMScript:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_SEED_BOMB_INTRO
-	iftrue YellowForestTutorSeedBombScript
+	iftruefwd YellowForestTutorSeedBombScript
 	writetext YellowForestCooltrainerMText
 	waitbutton
 	setevent EVENT_LISTENED_TO_SEED_BOMB_INTRO
@@ -220,23 +227,36 @@ YellowForestTutorSeedBombScript:
 	writetext Text_YellowForestTutorSeedBomb
 	waitbutton
 	checkitem SILVER_LEAF
-	iffalse .NoSilverLeaf
+	iffalsefwd .NoSilverLeaf
 	writetext Text_YellowForestTutorQuestion
 	yesorno
-	iffalse .TutorRefused
+	iffalsefwd .TutorRefused
 	setval SEED_BOMB
 	writetext ClearText
 	special Special_MoveTutor
-	ifequal $0, .TeachMove
+	ifequalfwd $0, .TeachMove
 .TutorRefused
-	jumpopenedtext Text_YellowForestTutorRefused
+	jumpthisopenedtext
+
+	text "Talk to me if you"
+	line "change your mind!"
+	done
 
 .NoSilverLeaf
-	jumpopenedtext Text_YellowForestTutorNoSilverLeaf
+	jumpthisopenedtext
+
+	text "Aw, you don't have"
+	line "a Silver Leaf."
+	done
 
 .TeachMove
 	takeitem SILVER_LEAF
-	jumpopenedtext Text_YellowForestTutorTaught
+	jumpthisopenedtext
+
+	text "Now your #mon"
+	line "knows how to use"
+	cont "Seed Bomb!"
+	done
 
 YellowForestSurfPikachuDoll:
 	disappear YELLOWFOREST_POKE_BALL5
@@ -246,7 +266,11 @@ YellowForestSurfPikachuDoll:
 	playsound SFX_ITEM
 	pause 60
 	waitbutton
-	jumpopenedtext YellowForestSurfPikachuDollSentText
+	jumpthisopenedtext
+
+	text "Surf Pikachu Doll"
+	line "was sent home."
+	done
 
 SchoolgirlSarahSeenText:
 	text "Ooh, a trainer!"
@@ -260,13 +284,13 @@ SchoolgirlSarahBeatenText:
 
 SchoolgirlIsabelSeenText:
 	text "Do you have cute"
-	line "#MON like the"
+	line "#mon like the"
 	cont "ones here?"
 	done
 
 SchoolgirlIsabelBeatenText:
 	text "You have really"
-	line "strong #MON!"
+	line "strong #mon!"
 	done
 
 TeacherKathrynSeenText:
@@ -285,8 +309,8 @@ TeacherKathrynBeatenText:
 
 BreederSophieSeenText:
 	text "Did you know that"
-	line "PIKACHU is an"
-	cont "evolved #MON?"
+	line "Pikachu is an"
+	cont "evolved #mon?"
 	done
 
 BreederSophieBeatenText:
@@ -295,23 +319,23 @@ BreederSophieBeatenText:
 
 YellowForestWalkerSeenText:
 	text "Hello there!"
-	line "The name's WALKER."
+	line "The name's Walker."
 
-	para "I was once the GYM"
-	line "LEADER of VIOLET"
+	para "I was once the Gym"
+	line "Leader of Violet"
 
-	para "CITY, but I left"
+	para "City, but I left"
 	line "that to my son."
 
 	para "Now I wander"
-	line "through JOHTO and"
+	line "through Johto and"
 
 	para "take in the"
 	line "sights."
 
-	para "WALKER: You're"
-	line "collecting GYM"
-	cont "BADGES, huh?"
+	para "Walker: You're"
+	line "collecting Gym"
+	cont "Badges, huh?"
 
 	para "Then my son lost"
 	line "to you!"
@@ -321,26 +345,26 @@ YellowForestWalkerSeenText:
 	cont "for myself."
 
 	para "I don't have a"
-	line "BADGE, but you'll"
+	line "Badge, but you'll"
 
 	para "get something"
 	line "nice if you win!"
 	done
 
 YellowForestWalkerBeatenText:
-	text "My bird #MON…"
+	text "My bird #mon…"
 	line "Taken down!"
 	done
 
 YellowForestWalkerAfterText:
-	text "WALKER: Well, I"
+	text "Walker: Well, I"
 	line "can see why you"
 
 	para "won against"
-	line "FALKNER."
+	line "Falkner."
 
 	para "You know your"
-	line "#MON inside"
+	line "#mon inside"
 	cont "and out!"
 
 	para "You've earned"
@@ -348,8 +372,8 @@ YellowForestWalkerAfterText:
 	done
 
 YellowForestWalkerFinalText:
-	text "WALKER: Bird"
-	line "#MON soar"
+	text "Walker: Bird"
+	line "#mon soar"
 
 	para "through the sky"
 	line "because that's"
@@ -371,29 +395,29 @@ YellowForestWalkerFinalText:
 	done
 
 YellowForestWalkerFlyText:
-	text "SKARMORY,"
-	line "let's FLY!"
+	text "Skarmory,"
+	line "let's Fly!"
 	done
 
 YellowForestYellowGreetingText:
-	text "YELLOW: Hi!"
-	line "I'm YELLOW!"
+	text "Yellow: Hi!"
+	line "I'm Yellow!"
 
 	para "This forest full"
-	line "of PIKACHU…"
+	line "of Pikachu…"
 
 	para "It reminds me of"
-	line "home in KANTO."
+	line "home in Kanto."
 
 	para "Where I caught my"
-	line "first #MON."
+	line "first #mon."
 
 	para "The trainer who"
 	line "helped me catch it"
 	cont "told me something."
 
 	para "That if you care"
-	line "for #MON with"
+	line "for #mon with"
 
 	para "all your heart,"
 	line "they'll always be"
@@ -402,7 +426,7 @@ YellowForestYellowGreetingText:
 	para "I can sense that"
 	line "you care about"
 
-	para "your #MON."
+	para "your #mon."
 	line "So let me see"
 
 	para "what your friends"
@@ -415,7 +439,7 @@ YellowForestYellowWinLossText:
 	done
 
 YellowForestYellowAfterText:
-	text "YELLOW: Wow!"
+	text "Yellow: Wow!"
 	line "You really are a"
 
 	para "good trainer."
@@ -426,10 +450,10 @@ YellowForestYellowAfterText:
 	done
 
 YellowForestYellowGoodbyeText:
-	text "YELLOW: Give that"
-	line "LIGHT BALL to a"
+	text "Yellow: Give that"
+	line "Light Ball to a"
 
-	para "PIKACHU to raise"
+	para "Pikachu to raise"
 	line "its power."
 	done
 
@@ -450,33 +474,20 @@ YellowForestCooltrainerMText:
 
 Text_YellowForestTutorSeedBomb:
 	text "I can teach your"
-	line "#MON how to"
+	line "#mon how to"
 
-	para "use SEED BOMB"
-	line "for a SILVER LEAF."
+	para "use Seed Bomb"
+	line "for a Silver Leaf."
 	done
 
-Text_YellowForestTutorNoSilverLeaf:
-	text "Aw, you don't have"
-	line "a SILVER LEAF."
-	done
 
 Text_YellowForestTutorQuestion:
 	text "Should I teach"
-	line "your #MON"
-	cont "SEED BOMB?"
+	line "your #mon"
+	cont "Seed Bomb?"
 	done
 
-Text_YellowForestTutorRefused:
-	text "Talk to me if you"
-	line "change your mind!"
-	done
 
-Text_YellowForestTutorTaught:
-	text "Now your #MON"
-	line "knows how to use"
-	cont "SEED BOMB!"
-	done
 
 YellowForestSuperNerdText:
 	text "There's a protein"
@@ -486,16 +497,11 @@ YellowForestSuperNerdText:
 	para "What inspired that"
 	line "name?"
 
-	para "PIKACHU, of"
+	para "Pikachu, of"
 	line "course!"
 	done
 
 YellowForestSurfPikachuDollText:
 	text "<PLAYER> found"
-	line "SURF PIKACHU DOLL."
-	done
-
-YellowForestSurfPikachuDollSentText:
-	text "SURF PIKACHU DOLL"
-	line "was sent home."
+	line "Surf Pikachu Doll."
 	done

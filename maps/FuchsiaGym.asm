@@ -14,12 +14,12 @@ FuchsiaGym_MapScriptHeader:
 	bg_event  6, 15, BGEVENT_READ, FuchsiaGymStatue
 
 	def_object_events
-	object_event  5,  7, SPRITE_JANINE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymJanineScript, -1
-	object_event  1, 10, SPRITE_FUCHSIA_GYM_1, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LassAliceScript, -1
-	object_event  5, 11, SPRITE_FUCHSIA_GYM_2, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LassLindaScript, -1
-	object_event  9,  4, SPRITE_FUCHSIA_GYM_3, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, PicnickerCindyScript, -1
-	object_event  4,  2, SPRITE_FUCHSIA_GYM_4, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, CamperBarryScript, -1
-	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaGymGuyScript, -1
+	object_event  5,  7, SPRITE_JANINE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, FuchsiaGymJanineScript, -1
+	object_event  1, 10, SPRITE_FUCHSIA_GYM_1, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LassAmandaScript, -1
+	object_event  5, 11, SPRITE_FUCHSIA_GYM_2, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, LassLindaScript, -1
+	object_event  9,  4, SPRITE_FUCHSIA_GYM_3, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, PicnickerCindyScript, -1
+	object_event  4,  2, SPRITE_FUCHSIA_GYM_4, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, CamperBarryScript, -1
+	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FuchsiaGymGuyScript, -1
 
 	object_const_def
 	const FUCHSIAGYM_JANINE
@@ -30,7 +30,7 @@ FuchsiaGym_MapScriptHeader:
 
 FuchsiaGymJanineScript:
 	checkflag ENGINE_MARSHBADGE
-	iftrue .FightDone
+	iftruefwd .FightDone
 	applymovement FUCHSIAGYM_JANINE, Movement_NinjaSpin
 	showtextfaceplayer JanineText_DisappointYou
 	winlosstext JanineText_ToughOne, 0
@@ -46,32 +46,15 @@ FuchsiaGymJanineScript:
 	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_CUTE_GIRL
 	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_CUTE_GIRL
 	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_SCHOOLBOY
-	special MapCallbackSprites_LoadUsedSpritesGFX
+	special RefreshSprites
 	opentext
-	writetext Text_ReceivedSoulBadge
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_MARSHBADGE
-	readvar VAR_BADGES
-	ifequal 9, .FirstBadge
-	ifequal 10, .SecondBadge
-	ifequal 12, .LyrasEgg
-	sjump UnknownScript_0x195e02
-.FirstBadge:
-	specialphonecall SPECIALCALL_FIRSTBADGE
-	sjump UnknownScript_0x195e02
-.SecondBadge:
-	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
-	iftrue UnknownScript_0x195e02
-	specialphonecall SPECIALCALL_SECONDBADGE
-	sjump UnknownScript_0x195e02
-.LyrasEgg:
-	specialphonecall SPECIALCALL_LYRASEGG
-	sjump UnknownScript_0x195e02
+	givebadge MARSHBADGE, KANTO_REGION
+	callstd kantopostgymevents
+	sjumpfwd .AfterBattle
 .FightDone:
 	faceplayer
 	opentext
-UnknownScript_0x195e02:
+.AfterBattle:
 	checkevent EVENT_GOT_TM66_POISON_JAB
 	iftrue_jumpopenedtext JanineText_ApplyMyself
 	writetext JanineText_ToxicSpeech
@@ -80,47 +63,47 @@ UnknownScript_0x195e02:
 	setevent EVENT_GOT_TM66_POISON_JAB
 	jumpthisopenedtext
 
-	text "It's POISON JAB,"
-	line "a powerful poison-"
+	text "It's Poison Jab,"
+	line "a powerful Poison-"
 
 	para "type move that"
 	line "may poison its"
 	cont "victim."
 	done
 
-LassAliceScript:
+LassAmandaScript:
 	checkevent EVENT_BEAT_LASS_AMANDA
-	iftrue UnknownScript_0x195e2c
+	iftruefwd .AmandaUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_1, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_LASS
-	special MapCallbackSprites_LoadUsedSpritesGFX
-UnknownScript_0x195e2c:
+	special RefreshSprites
+.AmandaUnmasked:
 	checkevent EVENT_BEAT_LASS_AMANDA
-	iftrue_jumptextfaceplayer LassAliceAfterText
+	iftrue_jumptextfaceplayer LassAmandaAfterText
 	faceplayer
-	showtext LassAliceBeforeText
-	winlosstext LassAliceBeatenText, 0
+	showtext LassAmandaBeforeText
+	winlosstext LassAmandaBeatenText, 0
 	loadtrainer LASS, AMANDA
 	startbattle
-	iftrue UnknownScript_0x195e4a
+	iftruefwd .AmandaBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_LASS_AMANDA
 	end
 
-UnknownScript_0x195e4a:
+.AmandaBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_1, SPRITE_JANINE
 	reloadmapafterbattle
 	end
 
 LassLindaScript:
 	checkevent EVENT_BEAT_LASS_LINDA
-	iftrue UnknownScript_0x195e66
+	iftruefwd .LindaUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_2, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_LASS
-	special MapCallbackSprites_LoadUsedSpritesGFX
-UnknownScript_0x195e66:
+	special RefreshSprites
+.LindaUnmasked:
 	checkevent EVENT_BEAT_LASS_LINDA
 	iftrue_jumptextfaceplayer LassLindaAfterText
 	faceplayer
@@ -128,24 +111,24 @@ UnknownScript_0x195e66:
 	winlosstext LassLindaBeatenText, 0
 	loadtrainer LASS, LINDA
 	startbattle
-	iftrue UnknownScript_0x195e84
+	iftruefwd .LindaBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_LASS_LINDA
 	end
 
-UnknownScript_0x195e84:
+.LindaBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_2, SPRITE_JANINE
 	reloadmapafterbattle
 	end
 
 PicnickerCindyScript:
 	checkevent EVENT_BEAT_PICNICKER_CINDY
-	iftrue UnknownScript_0x195ea0
+	iftruefwd .CindyUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_3, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_PICNICKER
-	special MapCallbackSprites_LoadUsedSpritesGFX
-UnknownScript_0x195ea0:
+	special RefreshSprites
+.CindyUnmasked:
 	checkevent EVENT_BEAT_PICNICKER_CINDY
 	iftrue_jumptextfaceplayer PicnickerCindyAfterText
 	faceplayer
@@ -153,24 +136,24 @@ UnknownScript_0x195ea0:
 	winlosstext PicnickerCindyBeatenText, 0
 	loadtrainer PICNICKER, CINDY
 	startbattle
-	iftrue UnknownScript_0x195ebe
+	iftruefwd .CindyBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_PICNICKER_CINDY
 	end
 
-UnknownScript_0x195ebe:
+.CindyBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_3, SPRITE_JANINE
 	reloadmapafterbattle
 	end
 
 CamperBarryScript:
 	checkevent EVENT_BEAT_CAMPER_BARRY
-	iftrue UnknownScript_0x195eda
+	iftruefwd .BarryUnmasked
 	applymovement FUCHSIAGYM_FUCHSIA_GYM_4, Movement_NinjaSpin
 	faceplayer
 	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_SCHOOLBOY
-	special MapCallbackSprites_LoadUsedSpritesGFX
-UnknownScript_0x195eda:
+	special RefreshSprites
+.BarryUnmasked:
 	checkevent EVENT_BEAT_CAMPER_BARRY
 	iftrue_jumptextfaceplayer CamperBarryAfterText
 	faceplayer
@@ -178,12 +161,12 @@ UnknownScript_0x195eda:
 	winlosstext CamperBarryBeatenText, 0
 	loadtrainer CAMPER, BARRY
 	startbattle
-	iftrue UnknownScript_0x195ef8
+	iftruefwd .BarryBecomesJanine
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CAMPER_BARRY
 	end
 
-UnknownScript_0x195ef8:
+.BarryBecomesJanine:
 	variablesprite SPRITE_FUCHSIA_GYM_4, SPRITE_JANINE
 	reloadmapafterbattle
 	end
@@ -191,12 +174,26 @@ UnknownScript_0x195ef8:
 FuchsiaGymGuyScript:
 	checkevent EVENT_BEAT_JANINE
 	iftrue_jumptextfaceplayer FuchsiaGymGuyWinText
-	jumptextfaceplayer FuchsiaGymGuyText
+	jumpthistextfaceplayer
+
+	text "Yo, Champ in"
+	line "making!"
+
+	para "Whoops! Take a"
+	line "good look around"
+
+	para "you. The trainers"
+	line "all look like the"
+	cont "Leader, Janine."
+
+	para "Which of them is"
+	line "the real Janine?"
+	done
 
 FuchsiaGymStatue:
-	gettrainername JANINE, 1, $1
+	gettrainername JANINE, 1, STRING_BUFFER_4
 	checkflag ENGINE_MARSHBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	jumpstd gymstatue2
@@ -227,40 +224,31 @@ JanineText_DisappointYou:
 
 	para "I'm the real deal!"
 
-	para "JANINE of FUCHSIA"
-	line "GYM, that's me!"
+	para "Janine of Fuchsia"
+	line "Gym, that's me!"
 	done
 
 JanineText_ToughOne:
-	text "JANINE: You're a"
+	text "Janine: You're a"
 	line "tough one. You"
 	cont "definitely won…"
 
 if DEF(FAITHFUL)
-	para "Here's the SOUL"
+	para "Here's the Soul"
 else
-	para "Here's the MARSH"
+	para "Here's the Marsh"
 endc
-	line "BADGE. Take it."
-	done
-
-Text_ReceivedSoulBadge:
-	text "<PLAYER> received"
-if DEF(FAITHFUL)
-	line "the SOUL BADGE."
-else
-	line "the MARSH BADGE."
-endc
+	line "Badge. Take it."
 	done
 
 JanineText_ToxicSpeech:
-	text "JANINE: You're so"
+	text "Janine: You're so"
 	line "tough! I have a"
 	cont "special gift!"
 	done
 
 JanineText_ApplyMyself:
-	text "JANINE: I'm going"
+	text "Janine: I'm going"
 	line "to really apply"
 
 	para "myself and improve"
@@ -271,24 +259,24 @@ JanineText_ApplyMyself:
 	cont "Father and you!"
 	done
 
-LassAliceBeforeText:
+LassAmandaBeforeText:
 	text "Fufufu!"
 
-	para "I'm JANINE, the"
-	line "GYM LEADER!"
+	para "I'm Janine, the"
+	line "Gym Leader!"
 
 	para "No, I'm not!"
 	line "Gotcha, sucker!"
 	done
 
-LassAliceBeatenText:
+LassAmandaBeatenText:
 	text "I had you fooled…"
 	done
 
-LassAliceAfterText:
+LassAmandaAfterText:
 	text "How will you dis-"
 	line "tinguish our real"
-	cont "LEADER?"
+	cont "Leader?"
 	done
 
 LassLindaBeforeText:
@@ -307,7 +295,7 @@ LassLindaAfterText:
 	done
 
 PicnickerCindyBeforeText:
-	text "I'm JANINE!"
+	text "I'm Janine!"
 
 	para "How did you know I"
 	line "was real?"
@@ -329,7 +317,7 @@ CamperBarryBeforeText:
 	text "Wahahaha!"
 
 	para "You betcha!"
-	line "I'm JANINE!"
+	line "I'm Janine!"
 	done
 
 CamperBarryBeatenText:
@@ -343,23 +331,9 @@ CamperBarryAfterText:
 	cont "what, huh?"
 	done
 
-FuchsiaGymGuyText:
-	text "Yo, CHAMP in"
-	line "making!"
-
-	para "Whoops! Take a"
-	line "good look around"
-
-	para "you. The trainers"
-	line "all look like the"
-	cont "LEADER, JANINE."
-
-	para "Which of them is"
-	line "the real JANINE?"
-	done
 
 FuchsiaGymGuyWinText:
 	text "That was a great"
 	line "battle, trainer"
-	cont "from JOHTO!"
+	cont "from Johto!"
 	done

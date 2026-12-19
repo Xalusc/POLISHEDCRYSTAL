@@ -1,5 +1,13 @@
-SGBBorderMap:
-INCBIN "gfx/sgb/sgb_border.bin"
+; The tilemap (32 * 28 * 2 = $700 bytes) is decompressed to wTilemap,
+; and the palettes (32 colors = $40 bytes) are copied to wTilemap + $80 tiles.
+; The tilemap spans the sections "Tilemap and Attrmap", "Misc 404", and part of
+; "Misc 1300", and the palettes span more of "Misc 1300".
+; This is harmless because WRAM0 was cleared before and after the SGB border is
+; initialized, and any emulator which calls this will reset the game in CGB mode
+; anyway. We only have to avoid writing to important WRAM -- sections "Stack",
+; "ROM Checksum", and anything else that `_Init` uses before this.
+; We could also leave the tilemap uncompressed in ROM, but it would spend
+; 1480 more bytes.
 
 InitSGBBorder::
 	ldh a, [hCGB]
@@ -9,6 +17,16 @@ InitSGBBorder::
 	ld hl, SGBBorderGFX
 	ld a, BANK(SGBBorderGFX)
 	call FarDecompress
+
+	ld hl, SGBBorderMap
+	ld a, BANK(SGBBorderMap)
+	ld de, wTilemap
+	call FarDecompressToDE
+
+	ld hl, SGBBorderPals
+	ld de, wTilemap + $80 tiles
+	ld bc, 32 colors
+	rst CopyBytes
 
 	di
 	ld hl, MaskEnFreezePacket
@@ -20,16 +38,22 @@ InitSGBBorder::
 	call CopyGfxToSuperNintendoVRAM
 
 	ld de, PctTrnPacket
-	ld hl, SGBBorderMap
+	ld hl, wTilemap
 	call CopyGfxToSuperNintendoVRAM
 
 	ld hl, vTiles0
-	ld bc, VRAM_End - vTiles0
+	ld bc, STARTOF(VRAM) + SIZEOF(VRAM) - vTiles0
 	xor a
 	rst ByteFill
 
 	ld hl, MaskEnCancelPacket
-	; fallthrough
+	call SendSGBPacket
+
+	xor a
+	ld hl, wTilemap
+	ld bc, 32 * 28 * 2
+	rst ByteFill
+	ret
 
 SendSGBPacket:
 	ld a, [hl]
@@ -40,32 +64,32 @@ SendSGBPacket:
 	push bc
 	ld a, 1
 	ld [wInputFlags], a
-	xor a
+	xor a ; JOYP_SGB_START
 	ldh [rJOYP], a
-	ld a, $30
+	ld a, JOYP_SGB_FINISH
 	ldh [rJOYP], a
-	ld b, $10
+	ld b, JOYP_SGB_ONE
 .nextByte
-	ld e, $8
+	ld e, 8
 	ld a, [hli]
 	ld d, a
 .nextBit0
 	bit 0, d
-	ld a, $10
+	ld a, JOYP_SGB_ONE
 	jr nz, .next0
-	ld a, $20
+	ld a, JOYP_SGB_ZERO
 .next0
 	ldh [rJOYP], a
-	ld a, $30
+	ld a, JOYP_SGB_FINISH
 	ldh [rJOYP], a
 	rr d
 	dec e
 	jr nz, .nextBit0
 	dec b
 	jr nz, .nextByte
-	ld a, $20
+	ld a, JOYP_SGB_ZERO
 	ldh [rJOYP], a
-	ld a, $30
+	ld a, JOYP_SGB_FINISH
 	ldh [rJOYP], a
 	xor a
 	ld [wInputFlags], a
@@ -91,7 +115,7 @@ CopyGfxToSuperNintendoVRAM:
 	di
 	push de
 	call DisableLCD
-	ld a, $e4
+	ld a, BGP_SGB_TRANSFER
 	ldh [rBGP], a
 	ld de, vTiles1
 	ld bc, $1000
@@ -104,11 +128,11 @@ CopyGfxToSuperNintendoVRAM:
 	or b
 	jr nz, .copyData
 	ld hl, vBGMap0
-	ld de, $c
+	ld de, TILEMAP_WIDTH - SCREEN_WIDTH
 	ld a, $80
-	ld c, $d
+	ld c, 13
 .loop
-	ld b, $14
+	ld b, SCREEN_WIDTH
 .innerLoop
 	ld [hli], a
 	inc a
@@ -117,7 +141,7 @@ CopyGfxToSuperNintendoVRAM:
 	add hl, de
 	dec c
 	jr nz, .loop
-	ld a, $e3
+	ld a, LCDC_DEFAULT
 	ldh [rLCDC], a ; enables LCD
 	pop hl
 	call SendSGBPacket
@@ -135,9 +159,5 @@ ChrTrnPacket:
 PctTrnPacket:
 	db $a1, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
 
-	ds 9
-
 SGBBorderPals:
 INCLUDE "gfx/sgb/sgb_border.pal"
-
-	assert SGBBorderMap + $80 tiles == SGBBorderPals

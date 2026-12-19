@@ -12,17 +12,26 @@ FuchsiaBillSpeechHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  3, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsBrotherText, -1
-	object_event  6,  4, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsBrothersHouseYoungsterText, -1
+	object_event  2,  3, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsBrotherText, -1
+	object_event  6,  4, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, BillsBrothersHouseYoungsterText, -1
 
 BillsBrotherText:
 	text "My grandpa is at"
-	line "my brother BILL's"
-	cont "in GOLDENROD CITY."
+	line "my brother Bill's"
+	cont "in Goldenrod City."
 	done
 
 BillsBrothersHouseYoungsterText:
 	text "I saw these weird,"
-	line "slow #MON on"
-	cont "CYCLING ROAD."
+	line "slow #mon on"
+	cont "Cycling Road."
+
+	para "They look like"
+	line "living lava."
+
+	para "They must have"
+	line "come from the"
+
+	para "volcano eruption"
+	line "on Cinnabar."
 	done

@@ -10,8 +10,8 @@ SafariZoneWest_MapScriptHeader:
 	warp_event 29,  2, SAFARI_ZONE_NORTH, 4
 	warp_event 31, 24, SAFARI_ZONE_HUB, 5
 	warp_event 31, 25, SAFARI_ZONE_HUB, 6
-	warp_event 13, 13, SAFARI_ZONE_WEST_REST_HOUSE_1, 1
-	warp_event  5,  5, SAFARI_ZONE_WEST_REST_HOUSE_2, 1
+	warp_event 13, 13, SAFARI_ZONE_WEST_REST_HOUSE, 1
+	warp_event  5,  5, SAFARI_ZONE_WEST_SECRET_HOUSE, 1
 
 	def_coord_events
 
@@ -23,9 +23,9 @@ SafariZoneWest_MapScriptHeader:
 	bg_event 13,  6, BGEVENT_ITEM + NUGGET, EVENT_SAFARI_ZONE_WEST_HIDDEN_NUGGET
 
 	def_object_events
-	object_event 22, 23, SPRITE_LASS, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerLassDuplica, -1
-	object_event 23, 12, SPRITE_CAMPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperAmos, -1
-	object_event 12, 19, SPRITE_TAMER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerTamerBrett, -1
+	object_event 22, 23, SPRITE_LASS, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerLassDuplica, -1
+	object_event 23, 12, SPRITE_CAMPER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperAmos, -1
+	object_event 12, 19, SPRITE_TAMER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerTamerBrett, -1
 	itemball_event 14,  9, MAX_REVIVE, 1, EVENT_SAFARI_ZONE_WEST_MAX_REVIVE
 
 GenericTrainerLassDuplica:
@@ -35,10 +35,10 @@ GenericTrainerLassDuplica:
 	line "impressions!"
 
 	para "Someday I'll become"
-	line "a FUCHSIA GYM"
+	line "a Fuchsia Gym"
 
-	para "TRAINER and mimic"
-	line "JANINE."
+	para "Trainer and mimic"
+	line "Janine."
 	done
 
 GenericTrainerCamperAmos:
@@ -46,24 +46,24 @@ GenericTrainerCamperAmos:
 
 	text "I'll search far"
 	line "and wide for new"
-	cont "#MON."
+	cont "#mon."
 	done
 
 GenericTrainerTamerBrett:
 	generictrainer TAMER, BRETT, EVENT_BEAT_TAMER_BRETT, TamerBrettSeenText, TamerBrettBeatenText
 
 	text "You have to com-"
-	line "mand #MON with"
+	line "mand #mon with"
 	cont "confidence."
 
-	para "Earning BADGES can"
+	para "Earning Badges can"
 	line "help with that."
 	done
 
 LassDuplicaSeenText:
 	text "To truly use"
-	line "DITTO, you must"
-	cont "know all #MON!"
+	line "Ditto, you must"
+	cont "know all #mon!"
 	done
 
 LassDuplicaBeatenText:
@@ -72,9 +72,9 @@ LassDuplicaBeatenText:
 	done
 
 CamperAmosSeenText:
-	text "Plenty of #MON"
-	line "live in the SAFARI"
-	cont "ZONE."
+	text "Plenty of #mon"
+	line "live in the Safari"
+	cont "Zone."
 
 	para "I'm here to catch"
 	line "'em all!"
@@ -89,7 +89,7 @@ CamperAmosBeatenText:
 TamerBrettSeenText:
 	text "Do you know how to"
 	line "handle aggressive"
-	cont "#MON?"
+	cont "#mon?"
 	done
 
 TamerBrettBeatenText:
@@ -97,33 +97,33 @@ TamerBrettBeatenText:
 	done
 
 SafariZoneWestAreaSignText:
-	text "SAFARI ZONE"
-	line "WEST AREA"
+	text "Safari Zone"
+	line "West Area"
 	done
 
 SafariZoneWestRestHouseSignText:
-	text "REST HOUSE"
+	text "Rest House"
 	done
 
 SafariZoneWestTrainerTips1SignText:
 	text "Trainer Tips"
 
-	para "Fire-type #MON"
+	para "Fire-type #mon"
 	line "cannot be burnt,"
 
-	para "electric types"
+	para "Electric types"
 	line "can't be paralyzed,"
 
-	para "and ice types can't"
+	para "and Ice types can't"
 	line "be frozen solid."
 	done
 
 SafariZoneWestTrainerTips2SignText:
-	text "TRAINER TIPS"
+	text "Trainer Tips"
 
 	para "In a sandstorm,"
-	line "rock-type #MON"
+	line "Rock-type #mon"
 
 	para "get a boost to"
-	line "their SPCL.DEF."
+	line "their Sp.Def."
 	done

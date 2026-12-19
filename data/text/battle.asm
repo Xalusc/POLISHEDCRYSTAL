@@ -17,9 +17,21 @@ BattleText_PlayerPickedUpPayDayMoney:
 
 WildPokemonAppearedText:
 	text "A wild "
+	stop_compressing_text ; fallthrough
 LegendaryAppearedText:
 	text_ram wEnemyMonNickname
 	line "appeared!"
+	prompt
+
+GhostAppearedText:
+	text "A Ghost"
+	line "appeared!"
+	prompt
+
+SilphScopeRevealText:
+	text "SilphScope2"
+	line "unveiled the"
+	cont "Ghost's identity!"
 	prompt
 
 HookedPokemonAttackedText:
@@ -47,6 +59,7 @@ WantToBattleText::
 
 BattleText_WildFled:
 	text "Wild "
+	stop_compressing_text ; fallthrough
 BattleText_LegendaryFled:
 	text_ram wEnemyMonNickname
 	line "fled!"
@@ -75,27 +88,27 @@ endc
 HurtByPoisonText:
 	text "<USER> is"
 	line "hurt by poison!"
-	prompt
+	done
 
 HurtByBurnText:
 	text "<USER> is"
 	line "hurt by its burn!"
-	prompt
+	done
 
 LeechSeedSapsText:
-	text "LEECH SEED saps"
+	text "Leech Seed saps"
 	line "<USER>!"
 	prompt
 
 HurtByCurseText:
 	text "<USER> is"
-	line "hurt by the CURSE!"
+	line "hurt by the curse!"
 	prompt
 
 SandstormHitsText:
 	text "<USER> is"
 	line "buffeted by"
-	cont "the SANDSTORM!"
+	cont "the sandstorm!"
 	prompt
 
 HailHitsText:
@@ -106,7 +119,7 @@ HailHitsText:
 
 PerishCountText:
 	text "<USER>'s"
-	line "PERISH count is "
+	line "Perish count is "
 	text_decimal wTextDecimalByte, 1, 1
 	text "!"
 	prompt
@@ -170,13 +183,13 @@ BattleText_UserRecoveredPPUsing:
 BrokeLightScreenText:
 	text "<USER>"
 	line "broke the target's"
-	cont "LIGHT SCREEN!"
+	cont "Light Screen!"
 	prompt
 
 BrokeReflectText:
 	text "<USER>"
 	line "broke the target's"
-	cont "REFLECT!"
+	cont "Reflect!"
 	prompt
 
 BattleText_ItemLowered:
@@ -246,6 +259,11 @@ BattleText_ItemRaisedCrit:
 	cont "to get pumped!"
 	prompt
 
+BattleText_MegaSolCharged:
+	text "<USER>"
+	line "was charged up!"
+	prompt
+
 BattleText_UserChargedWithItem:
 	text "<USER>"
 	line "became charged"
@@ -257,7 +275,7 @@ BattleText_UserChargedWithItem:
 BattleText_UsersFutureSightMissed:
 ; used when Future Sight can't hit anything because there was
 ; no target (so <TARGET> is undefined)
-	text "The FUTURE SIGHT"
+	text "The Future Sight"
 	line "arrived!"
 
 	para "But it failed!"
@@ -266,31 +284,31 @@ BattleText_UsersFutureSightMissed:
 BattleText_TargetWasHitByFutureSight:
 	text "<TARGET>"
 	line "took the"
-	cont "FUTURE SIGHT!"
+	cont "Future Sight!"
 	prompt
 
 BattleText_MistFaded:
 	text_ram wStringBuffer1
-	text " #MON's"
-	line "MIST faded!"
+	text " #mon's"
+	line "mist faded!"
 	prompt
 
 BattleText_SafeguardFaded:
 	text_ram wStringBuffer1
-	text " #MON's"
-	line "SAFEGUARD faded!"
+	text " #mon's"
+	line "Safeguard faded!"
 	prompt
 
 BattleText_LightScreenFell:
 	text_ram wStringBuffer1
-	text " #MON's"
-	line "LIGHT SCREEN fell!"
+	text " #mon's"
+	line "Light Screen fell!"
 	prompt
 
 BattleText_ReflectFaded:
 	text_ram wStringBuffer1
-	text " #MON's"
-	line "REFLECT faded!"
+	text " #mon's"
+	line "Reflect faded!"
 	prompt
 
 BattleText_TheRainStopped:
@@ -342,15 +360,15 @@ SentSomeToMomText:
 	text "<PLAYER> got ¥"
 	text_decimal wBattleReward, 3, 6
 	line "for winning!"
-	cont "Sent some to MOM!"
+	cont "Sent some to Mom!"
 	prompt
 
 SentHalfToMomText:
-	text "Sent half to MOM!"
+	text "Sent half to Mom!"
 	prompt
 
 SentAllToMomText:
-	text "Sent all to MOM!"
+	text "Sent all to Mom!"
 	prompt
 
 BattleText_PkmnFainted:
@@ -359,7 +377,7 @@ BattleText_PkmnFainted:
 	prompt
 
 BattleText_UseNextMon:
-	text "Use next #MON?"
+	text "Use next #mon?"
 	done
 
 LostAgainstText:
@@ -375,7 +393,7 @@ BattleText_EnemyIsAboutToUseWillPlayerSwitchPkmn:
 	text "."
 
 	para "Will you switch"
-	line "your #MON?"
+	line "your #mon?"
 	done
 
 BattleText_EnemyAreAboutToUseWillPlayerSwitchPkmn:
@@ -386,25 +404,25 @@ BattleText_EnemyAreAboutToUseWillPlayerSwitchPkmn:
 	text "."
 
 	para "Will you switch"
-	line "your #MON?"
+	line "your #mon?"
 	done
 
 BattleText_EnemyIsAboutToSwitchWillPlayerSwitchPkmn:
 	text "<ENEMY>"
 	line "is about to switch"
-	cont "#MON."
+	cont "#mon."
 
 	para "Will you switch"
-	line "your #MON?"
+	line "your #mon?"
 	done
 
 BattleText_EnemyAreAboutToSwitchWillPlayerSwitchPkmn:
 	text "<ENEMY>"
 	line "are about to"
-	cont "switch #MON."
+	cont "switch #mon."
 
 	para "Will you switch"
-	line "your #MON?"
+	line "your #mon?"
 	done
 
 BattleText_EnemySentOut:
@@ -421,7 +439,7 @@ BattleText_TheresNoWillToBattle:
 	prompt
 
 BattleText_AnEGGCantBattle:
-	text "An EGG can't"
+	text "An Egg can't"
 	line "battle!"
 	prompt
 
@@ -448,7 +466,7 @@ BattleText_UserFledUsingAStringBuffer1:
 
 BattleText_UserHurtBySpikes:
 	text "<USER> is"
-	line "hurt by SPIKES!"
+	line "hurt by spikes!"
 	prompt
 
 RecoveredUsingText:
@@ -461,7 +479,7 @@ RecoveredUsingText:
 
 AirBalloonPoppedText:
 	text "<TARGET>'s"
-	line "AIR BALLOON"
+	line "Air Balloon"
 	cont "popped!"
 	prompt
 
@@ -573,17 +591,22 @@ BattleText_ThrewBait:
 FastAsleepText:
 	text "<USER>"
 	line "is fast asleep!"
-	prompt
+	done
 
 WokeUpText:
 	text "<USER>"
 	line "woke up!"
 	prompt
 
+WasFrozenText:
+	text "<TARGET>"
+	line "was frozen solid!"
+	prompt
+
 FrozenSolidText:
 	text "<USER>"
 	line "is frozen solid!"
-	prompt
+	done
 
 FlinchedText:
 	text "<USER>"
@@ -624,14 +647,6 @@ BecameConfusedDueToFatigueText:
 	text "<TARGET>"
 	line "became confused"
 	cont "due to fatigue!"
-	prompt
-
-BattleText_ItemHealedConfusion: ; ItemHealedConfusion
-	text "A "
-	text_ram wStringBuffer1
-	text " rid"
-	line "<USER>"
-	cont "of its confusion."
 	prompt
 
 AlreadyConfusedText:
@@ -813,6 +828,11 @@ IsHurtText:
 	line "is hurt!"
 	prompt
 
+IsTormentedText:
+	text "<TARGET>"
+	line "is tormented!"
+	prompt
+
 AttackMissedText:
 	text "<USER>'s"
 	line "attack missed!"
@@ -838,6 +858,11 @@ CriticalHitText:
 	text "A critical hit!"
 	prompt
 
+ExtremelyEffectiveText:
+	text "It's extremely"
+	line "effective!"
+	prompt
+
 SuperEffectiveText:
 	text "It's super"
 	line "effective!"
@@ -848,10 +873,17 @@ NotVeryEffectiveText:
 	line "effective…"
 	prompt
 
+MostlyIneffectiveText:
+	text "It's mostly"
+	line "ineffective…"
+	prompt
+
 TookDownWithItText:
-	text "<TARGET>"
-	line "took <USER>"
-	cont "down with it!"
+	text "<TARGET>'s"
+	line "bond took"
+
+	para "<USER>"
+	line "down with it!"
 	prompt
 
 RageBuildingText:
@@ -948,19 +980,9 @@ WasBurnedText:
 	line "was burned!"
 	prompt
 
-DefrostedOpponentText:
-	text "<TARGET>"
-	line "was defrosted!"
-	prompt
-
 AlreadyBurnedText:
 	text "<TARGET> is"
 	line "already burned!"
-	prompt
-
-WasFrozenText:
-	text "<TARGET>"
-	line "was frozen solid!"
 	prompt
 
 WontRiseAnymoreText:
@@ -1035,26 +1057,30 @@ FledInFearText:
 	line "fled in fear!"
 	prompt
 
-Hit1TimeText:
-	text "Hit "
-	text_decimal wStringBuffer1, 1, 1
-	text " time!"
-	prompt
-
 HitNTimesText:
 	text "Hit "
-	text_decimal wStringBuffer1, 1, 1
-	text " times!"
+	text_decimal wItemQuantityChangeBuffer, 1, 2
+	text " time"
+	text_plural
+	text "!"
 	prompt
 
 MistText:
 	text "<USER>'s"
-	line "shrouded in MIST!"
+	line "shrouded in mist!"
+	prompt
+
+ProtectedByItemText:
+	text "<TARGET> is"
+	line "protected by"
+	cont ""
+	text_ram wStringBuffer1
+	text "."
 	prompt
 
 ProtectedByMistText:
 	text "<TARGET> is"
-	line "protected by MIST."
+	line "protected by mist."
 	prompt
 
 GettingPumpedText:
@@ -1070,28 +1096,28 @@ RecoilText:
 
 MadeSubstituteText:
 	text "<USER>"
-	line "made a SUBSTITUTE!"
+	line "made a substitute!"
 	prompt
 
 HasSubstituteText:
 	text "<USER>"
-	line "has a SUBSTITUTE!"
+	line "has a substitute!"
 	prompt
 
 TooWeakSubText:
 	text "Too weak to make"
-	line "a SUBSTITUTE!"
+	line "a substitute!"
 	prompt
 
 SubTookDamageText:
-	text "The SUBSTITUTE"
+	text "The substitute"
 	line "took damage for"
 	cont "<TARGET>!"
 	prompt
 
 SubFadedText:
 	text "<TARGET>'s"
-	line "SUBSTITUTE faded!"
+	line "substitute faded!"
 	prompt
 
 WasSeededText:
@@ -1154,12 +1180,12 @@ TrickRoomEndedText:
 
 LightScreenEffectText:
 	text "<USER>'s"
-	line "SPCL.DEF rose!"
+	line "Sp.Def rose!"
 	prompt
 
 ReflectEffectText:
 	text "<USER>'s"
-	line "DEFENSE rose!"
+	line "Defense rose!"
 	prompt
 
 NothingHappenedText:
@@ -1169,10 +1195,6 @@ NothingHappenedText:
 
 ButItFailedText:
 	text "But it failed!"
-	prompt
-
-ItFailedText:
-	text "It failed!"
 	prompt
 
 DidntAffectText:
@@ -1199,7 +1221,7 @@ ParalyzedText:
 FullyParalyzedText:
 	text "<USER> is"
 	line "fully paralyzed!"
-	prompt
+	done
 
 AlreadyParalyzedText:
 	text "<TARGET> is"
@@ -1232,7 +1254,7 @@ CuredInfatuationWithItem:
 
 CuredEncoreWithItem:
 	text "<USER>"
-	line "cured ENCORE"
+	line "cured Encore"
 	cont "with "
 	text_ram wStringBuffer1
 	text "!"
@@ -1240,7 +1262,7 @@ CuredEncoreWithItem:
 
 CuredDisableWithItem:
 	text "<USER>"
-	line "cured DISABLE"
+	line "cured Disable"
 	cont "with "
 	text_ram wStringBuffer1
 	text "!"
@@ -1275,7 +1297,7 @@ PutACurseText:
 	text "<USER>"
 	line "cut its own HP and"
 
-	para "put a CURSE on"
+	para "put a curse on"
 	line "<TARGET>!"
 	prompt
 
@@ -1290,13 +1312,13 @@ ProtectingItselfText:
 	done
 
 SpikesText:
-	text "SPIKES scattered"
+	text "Spikes scattered"
 	line "all around"
 	cont "<TARGET>!"
 	prompt
 
 ToxicSpikesText:
-	text "TOXIC SPIKES"
+	text "Toxic spikes"
 	line "scattered around"
 	cont "<TARGET>!"
 	prompt
@@ -1307,20 +1329,25 @@ IdentifiedText:
 	cont "<TARGET>!"
 	prompt
 
-StartPerishText:
-	text "#MON that heard"
+StartPerishSongText:
+	text "#mon that heard"
 	line "the song will"
 	cont "faint in 3 turns!"
 	prompt
 
+StartPerishBodyText:
+	text "Both #mon will"
+	line "faint in 3 turns!"
+	prompt
+
 SandstormBrewedText:
-	text "A SANDSTORM"
+	text "A sandstorm"
 	line "brewed!"
 	prompt
 
 HailStartedText:
 	text "It started to"
-	line "HAIL!"
+	line "hail!"
 	prompt
 
 BracedItselfText:
@@ -1341,7 +1368,7 @@ CoveredByVeilText:
 SafeguardProtectText:
 	text "<TARGET>"
 	line "is protected by"
-	cont "SAFEGUARD!"
+	cont "Safeguard!"
 	prompt
 
 MagnitudeText:
@@ -1358,18 +1385,18 @@ ReleasedByText:
 
 ShedLeechSeedText:
 	text "<USER>"
-	line "shed LEECH SEED!"
+	line "shed Leech Seed!"
 	prompt
 
 BlewSpikesText:
 	text "<USER>"
-	line "blew away SPIKES!"
+	line "blew away Spikes!"
 	prompt
 
 BlewToxicSpikesText:
 	text "<USER>"
-	line "blew away TOXIC"
-	cont "SPIKES!"
+	line "blew away Toxic"
+	cont "Spikes!"
 	prompt
 
 DownpourText:
@@ -1385,13 +1412,13 @@ SunGotBrightText:
 BellyDrumText:
 	text "<USER>"
 	line "cut its HP and"
-	cont "maximized ATTACK!"
+	cont "maximized Attack!"
 	prompt
 
 BellyDrumContraryText:
 	text "<USER>"
 	line "cut its HP and"
-	cont "minimized ATTACK!"
+	cont "minimized Attack!"
 	prompt
 
 ForesawAttackText:
@@ -1407,6 +1434,64 @@ IgnoredOrders2Text:
 BecameHealthyText:
 	text "<USER>"
 	line "became healthy!"
+	prompt
+
+PlayerAffectionEndureText:
+	text "<USER>"
+	line "toughed it out so"
+
+	para "<PLAYER>"
+	line "wouldn't feel sad!"
+	prompt
+
+EnemyAffectionEndureText:
+	text "<USER>"
+	line "toughed it out so"
+
+	para "<ENEMY>"
+	line "wouldn't feel sad!"
+	prompt
+
+PlayerAffectionEvasionText:
+	text "<USER>"
+	line "avoided the move"
+
+	para "in time with"
+	line "<PLAYER>'s"
+	cont "shout!"
+	prompt
+
+EnemyAffectionEvasionText:
+	text "<USER>"
+	line "avoided the move"
+
+	para "in time with"
+	line "<ENEMY>'s"
+	cont "shout!"
+	prompt
+
+PlayerAffectionSelfCureText:
+	text "<USER>"
+	line "became healthy so"
+
+	para "<PLAYER>"
+	line "wouldn't worry!"
+	prompt
+
+EnemyAffectionSelfCureText:
+	text "<USER>"
+	line "became healthy so"
+
+	para "<ENEMY>"
+	line "wouldn't worry!"
+	prompt
+
+AffectionCriticalText: ; same for both player and enemy
+	text "<USER>"
+	line "landed a critical"
+
+	para "hit, wishing to be"
+	line "praised!"
 	prompt
 
 NotifyAirBalloonText:
@@ -1425,19 +1510,13 @@ TraceActivationText:
 	text "!"
 	prompt
 
-TraceFailureText:
-	text "<USER>"
-	line "failed to trace"
-	cont "<TARGET>!"
-	prompt
-
 BattleText_IntimidateResisted:
 	text "<TARGET>'s"
 	line ""
 	text_ram wStringBuffer1
 
 	para "protects it from"
-	line "INTIMIDATE!"
+	line "Intimidate!"
 	prompt
 
 NotifyCloudNine:
@@ -1448,7 +1527,7 @@ NotifyCloudNine:
 NotifyPressure:
 	text "<USER> is"
 	line "exerting its"
-	cont "PRESSURE!"
+	cont "pressure!"
 	prompt
 
 NotifyMoldBreaker:
@@ -1459,11 +1538,11 @@ NotifyMoldBreaker:
 NotifyUnnerve:
 	text "<TARGET> is"
 	line "too afraid to eat"
-	cont "BERRIES!"
+	cont "Berries!"
 	prompt
 
 NotifyNeutralizingGas:
-	text "NEUTRALIZING GAS"
+	text "Neutralizing gas"
 	line "filled the area!"
 	prompt
 
@@ -1495,13 +1574,13 @@ HarvestedItemText:
 
 FirePoweredUpText:
 	text "<USER>'s"
-	line "fire-type moves"
+	line "Fire-type moves"
 	cont "were powered up!"
 	prompt
 
 AngerPointMaximizedAttackText:
 	text "<USER>"
-	line "maxed its ATTACK!"
+	line "maxed its Attack!"
 	prompt
 
 CannotUseText:
@@ -1543,7 +1622,7 @@ ItemCantBeStolenText:
 SuckedUpOozeText:
 	text "<USER>"
 	line "sucked up the"
-	cont "LIQUID OOZE!"
+	cont "liquid ooze!"
 	prompt
 
 BattleText_EnemyWithdrew::
@@ -1575,10 +1654,12 @@ GetOutText:
 	line "Get out…"
 	prompt
 
-CarrieFinalPkmnText:
 CalFinalPkmnText:
+CarrieFinalPkmnText:
+JackyFinalPkmnText:
+EunaFinalPkmnText:
 	text "I still have one"
-	line "#MON!"
+	line "#mon!"
 	prompt
 
 FalknerFinalPkmnText:
@@ -1588,9 +1669,9 @@ FalknerFinalPkmnText:
 
 BugsyFinalPkmnText:
 	text "Even though it's"
-	line "my last #MON,"
+	line "my last #mon,"
 
-	para "Bug #MON are"
+	para "Bug #mon are"
 	line "tough!"
 	prompt
 
@@ -1620,17 +1701,17 @@ JasmineFinalPkmnText:
 
 PryceFinalPkmnText:
 	text "Humph… You are"
-	line "quite the trainer."
+	line "quite the Trainer."
 	prompt
 
 ClairFinalPkmnText:
-	text "One last #MON?"
+	text "One last #mon?"
 	line "This is where the"
 	cont "real fight begins!"
 	prompt
 
 WillFinalPkmnText:
-	text "We PSYCHICS don't"
+	text "We Psychics don't"
 	line "give up until we"
 	cont "reach zero!"
 	prompt
@@ -1697,7 +1778,7 @@ SabrinaFinalPkmnText:
 BlaineFinalPkmnText:
 	text "I'll show you the"
 	line "spirit of my cave"
-	cont "GYM!"
+	cont "Gym!"
 	prompt
 
 BlueFinalPkmnText:
@@ -1708,7 +1789,7 @@ BlueFinalPkmnText:
 	line "knock you down!"
 	prompt
 
-RedFinalPkmnText:
+RedFinalPkmnText: ; text > text
 LeafFinalPkmnText:
 	text "………………"
 	prompt
@@ -1748,7 +1829,7 @@ Rival1_5FinalPkmnText:
 
 Rival2_1FinalPkmnText:
 	text "I see. You weren't"
-	line "coming to KANTO"
+	line "coming to Kanto"
 	cont "just to show off…"
 	prompt
 
@@ -1759,7 +1840,7 @@ Rival2_2FinalPkmnText:
 
 Lyra1_1FinalPkmnText:
 	text "You've never had a"
-	line "#MON battle"
+	line "#mon battle"
 	cont "before, have you?"
 
 	para "I could explain,"
@@ -1779,7 +1860,7 @@ Lyra1_2FinalPkmnText:
 
 Lyra1_3FinalPkmnText:
 	text "OK! Time for my"
-	line "last #MON!"
+	line "last #mon!"
 	prompt
 
 Lyra1_4FinalPkmnText:
@@ -1791,7 +1872,7 @@ Lyra1_4FinalPkmnText:
 Lyra2_1FinalPkmnText:
 	text "You've brought me"
 	line "down to my last"
-	cont "#MON…"
+	cont "#mon…"
 	prompt
 
 Proton1FinalPkmnText:
@@ -1818,7 +1899,7 @@ Archer1FinalPkmnText:
 	text "We can't have you"
 	line "getting in the way"
 
-	para "before GIOVANNI"
+	para "before Giovanni"
 	line "rejoins us!"
 	prompt
 
@@ -1840,7 +1921,7 @@ Ariana2FinalPkmnText:
 	prompt
 
 Giovanni1FinalPkmnText:
-	text "My #MON is"
+	text "My #mon is"
 	line "invincible!"
 	prompt
 
@@ -1879,6 +1960,10 @@ KarateKingFinalPkmnText:
 
 PalmerFinalPkmnText:
 	text "Bravo!"
+	prompt
+
+ThortonFinalPkmnText:
+	text "Wow!"
 	prompt
 
 JessieJamesFinalPkmnText:
@@ -1980,12 +2065,12 @@ MayleneFinalPkmnText:
 	line "end, my friend!"
 	prompt
 
-SkylaFinalPkmnText:
-	text "This is my last"
-	line "#MON…"
+MarlonFinalPkmnText:
+	text "Awww, dude…"
 
-	para "But I'll never"
-	line "give up hope!"
+	para "I know I'm about"
+	line "done, but I'm still"
+	cont "just so pumped up!"
 	prompt
 
 ValerieFinalPkmnText:
@@ -1997,13 +2082,30 @@ KukuiFinalPkmnText:
 	line "yeah!"
 	prompt
 
+PiersFinalPkmnText:
+	text "I don't do encores,"
+	line "get it?"
+
+	para "Not songs…"
+	line "Not moves…"
+	cont "Not #mon!"
+	prompt
+
+LarryFinalPkmnText:
+	text "I always output"
+	line "my best results"
+
+	para "when it's crunch"
+	line "time."
+	prompt
+
 BillFinalPkmnText:
 	text "Yeehah!"
 	line "What a battle!"
 	prompt
 
 YellowFinalPkmnText:
-	text "My last #MON…"
+	text "My last #mon…"
 	line "Lend me your"
 	cont "power!"
 	prompt

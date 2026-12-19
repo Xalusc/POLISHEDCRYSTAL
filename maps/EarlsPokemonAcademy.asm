@@ -10,18 +10,18 @@ EarlsPokemonAcademy_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  0,  1, BGEVENT_READ, PokemonJournalWillScript
-	bg_event  1,  1, BGEVENT_READ, PokemonJournalWillScript
+	bg_event  0,  1, BGEVENT_READ, PokemonJournalWalkerScript
+	bg_event  1,  1, BGEVENT_READ, PokemonJournalWalkerScript
 	bg_event  3,  0, BGEVENT_READ, AcademyBlackboard
 	bg_event  4,  0, BGEVENT_READ, AcademyBlackboard
 
 	def_object_events
-	object_event  4,  2, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AcademyEarl, EVENT_EARLS_ACADEMY_EARL
-	object_event  2,  4, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AcademyNotebook, -1
-	object_event  2,  5, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, EarlsPokemonAcademyYoungster1Text, -1
-	object_event  4,  7, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, EarlsPokemonAcademyYoungster2Text, -1
-	object_event  3, 11, SPRITE_GAMER_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, EarlsPokemonAcademyGameboyKid1Script, -1
-	object_event  4, 11, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EarlsPokemonAcademyGameboyKid2Script, -1
+	object_event  4,  2, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, AcademyEarl, EVENT_EARLS_ACADEMY_EARL
+	object_event  2,  4, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, AcademyNotebook, -1
+	object_event  2,  5, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, EarlsPokemonAcademyYoungster1Text, -1
+	object_event  4,  7, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, EarlsPokemonAcademyYoungster2Text, -1
+	object_event  3, 11, SPRITE_GAMER_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, EarlsPokemonAcademyGameboyKid1Script, -1
+	object_event  4, 11, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EarlsPokemonAcademyGameboyKid2Script, -1
 
 	object_const_def
 	const EARLSPOKEMONACADEMY_EARL
@@ -33,7 +33,7 @@ AcademyEarl:
 	opentext
 	writetext AcademyEarlIntroText
 	yesorno
-	iffalse .Part1
+	iffalsefwd .Part1
 	writetext AcademyEarlTeachHowToWinText
 	yesorno
 	iffalse_jumpopenedtext AcademyEarlNoMoreToTeachText
@@ -41,7 +41,27 @@ AcademyEarl:
 	writetext AcademyEarlTeachMoreText
 	yesorno
 	iffalse_jumpopenedtext AcademyEarlNoMoreToTeachText
-	jumpopenedtext AcademyEarlTeachHowToRaiseWellText
+	jumpthisopenedtext
+
+	text "Fine! Teach you,"
+	line "I will!"
+
+	para "If #mon come"
+	line "out in battle even"
+
+	para "briefly, some Exp."
+	line "Points it gets."
+
+	para "At top of list put"
+	line "weak #mon."
+
+	para "Switch in battle"
+	line "quick!"
+
+	para "This way, weak"
+	line "#mon strong"
+	cont "become!"
+	done
 
 EarlsPokemonAcademyGameboyKid1Script:
 	showtextfaceplayer EarlsPokemonAcademyGameboyKid1Text
@@ -60,11 +80,11 @@ AcademyBlackboard:
 	loadmenu .MenuHeader
 	_2dmenu
 	closewindow
-	ifequal $1, .Poison
-	ifequal $2, .Paralysis
-	ifequal $3, .Sleep
-	ifequal $4, .Burn
-	ifequal $5, .Freeze
+	ifequalfwd $1, .Poison
+	ifequalfwd $2, .Paralysis
+	ifequalfwd $3, .Sleep
+	ifequalfwd $4, .Burn
+	ifequalfwd $5, .Freeze
 	endtext
 
 .Poison:
@@ -93,9 +113,8 @@ AcademyBlackboard:
 	sjump .Loop
 
 .MenuHeader:
-	db $40 ; flags
-	db 00, 00 ; start coords
-	db 08, 11 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 11, 8
 	dw .Data
 	db 1 ; default option
 
@@ -107,50 +126,44 @@ AcademyBlackboard:
 	dbw BANK(AcademyBlackboard), 0
 
 .Text:
-	db "PSN@"
-	db "PAR@"
-	db "SLP@"
-	db "BRN@"
-	db "FRZ@"
-	db "QUIT@"
+	db "Psn@"
+	db "Par@"
+	db "Slp@"
+	db "Brn@"
+	db "Frz@"
+	db "Quit@"
 
 AcademyNotebook:
 	opentext
 	writetext AcademyNotebookText
 	yesorno
-	iffalse .Done
+	iffalsefwd .Done
 	writetext AcademyNotebookText1
 	yesorno
-	iffalse .Done
+	iffalsefwd .Done
 	writetext AcademyNotebookText2
 	yesorno
-	iffalse .Done
+	iffalsefwd .Done
 	writetext AcademyNotebookText3
 	waitbutton
 .Done:
 	endtext
 
-PokemonJournalWillScript:
-	setflag ENGINE_READ_WILL_JOURNAL
+PokemonJournalWalkerScript:
+	setflag ENGINE_READ_WALKER_JOURNAL
 	jumpthistext
 
-	text "#MON JOURNAL"
+	text "#mon Journal"
 
-	para "SPECIAL FEATURE:"
-	line "ELITE FOUR WILL!"
+	para "Special Feature:"
+	line "Ex-Leader Walker!"
 
-	para "WILL does not talk"
-	line "about his past"
+	para "Falkner's father"
+	line "Walker is rumored"
 
-	para "before joining the"
-	line "ELITE FOUR."
-
-	para "Some say he worked"
-	line "for TEAM ROCKET."
-
-	para "#MON JOURNAL"
-	line "refuses to specu-"
-	cont "late."
+	para "to be wandering"
+	line "around Johto as"
+	cont "a vagabond."
 	done
 
 AcademyEarlSpinMovement:
@@ -170,10 +183,10 @@ AcademyEarlSpinMovement:
 	step_end
 
 AcademyEarlIntroText:
-	text "EARL, I am!"
+	text "Earl, I am!"
 
 	para "Wonderful are"
-	line "#MON, yes!"
+	line "#mon, yes!"
 
 	para "Teach you I will"
 	line "to be a better"
@@ -188,7 +201,7 @@ AcademyEarlTeachHowToWinText:
 	text "Good! Teach you,"
 	line "I will!"
 
-	para "In battle, #MON"
+	para "In battle, #mon"
 	line "top on list jump"
 	cont "out first!"
 
@@ -203,36 +216,16 @@ AcademyEarlTeachHowToWinText:
 AcademyEarlTeachMoreText:
 	text "So, want to know"
 	line "how to raise"
-	cont "#MON well?"
+	cont "#mon well?"
 	done
 
-AcademyEarlTeachHowToRaiseWellText:
-	text "Fine! Teach you,"
-	line "I will!"
-
-	para "If #MON come"
-	line "out in battle even"
-
-	para "briefly, some EXP."
-	line "Points it gets."
-
-	para "At top of list put"
-	line "weak #MON."
-
-	para "Switch in battle"
-	line "quick!"
-
-	para "This way, weak"
-	line "#MON strong"
-	cont "become!"
-	done
 
 AcademyEarlNoMoreToTeachText:
 	text "Oh! Smart student"
 	line "you are! Nothing"
 	cont "more do I teach!"
 
-	para "Good to #MON"
+	para "Good to #mon"
 	line "you must be!"
 	done
 
@@ -248,24 +241,24 @@ EarlsPokemonAcademyYoungster1Text:
 
 EarlsPokemonAcademyGameboyKid1Text:
 	text "I traded my best"
-	line "#MON to the"
+	line "#mon to the"
 	cont "guy beside me."
 	done
 
 EarlsPokemonAcademyGameboyKid2Text:
-	text "Huh? The #MON I"
+	text "Huh? The #mon I"
 	line "just got is hold-"
 	cont "ing something!"
 	done
 
 EarlsPokemonAcademyYoungster2Text:
-	text "A #MON holding"
-	line "a BERRY will heal"
+	text "A #mon holding"
+	line "a Berry will heal"
 	cont "itself in battle."
 
 	para "Many other items"
 	line "can be held by"
-	cont "#MON…"
+	cont "#mon…"
 
 	para "It sure is tough"
 	line "taking notes…"
@@ -273,7 +266,7 @@ EarlsPokemonAcademyYoungster2Text:
 
 AcademyBlackboardText:
 	text "The blackboard"
-	line "describes #MON"
+	line "describes #mon"
 
 	para "status changes in"
 	line "battle."
@@ -281,7 +274,7 @@ AcademyBlackboardText:
 
 AcademyPoisonText:
 	text "If poisoned, a"
-	line "#MON steadily"
+	line "#mon steadily"
 	cont "loses HP."
 
 	para "Poison lingers"
@@ -291,7 +284,7 @@ AcademyPoisonText:
 	line "you walk."
 
 	para "To cure it, use an"
-	line "ANTIDOTE."
+	line "Antidote."
 	done
 
 AcademyParalysisText:
@@ -301,20 +294,20 @@ AcademyParalysisText:
 
 	para "It remains after"
 	line "battle, so use"
-	cont "a PARALYZEHEAL."
+	cont "a ParalyzeHeal."
 	done
 
 AcademySleepText:
 	text "If asleep, your"
-	line "#MON can't make"
+	line "#mon can't make"
 	cont "a move."
 
-	para "A sleeping #MON"
+	para "A sleeping #mon"
 	line "doesn't wake up"
 	cont "after battle."
 
 	para "Wake it up with"
-	line "an AWAKENING."
+	line "an Awakening."
 	done
 
 AcademyBurnText:
@@ -327,12 +320,12 @@ AcademyBurnText:
 	para "A burn lingers"
 	line "after battle."
 
-	para "Use a BURN HEAL as"
+	para "Use a Burn Heal as"
 	line "the cure."
 	done
 
 AcademyFreezeText:
-	text "If your #MON is"
+	text "If your #mon is"
 	line "frozen, it can't"
 	cont "do a thing."
 
@@ -340,15 +333,15 @@ AcademyFreezeText:
 	line "after battle."
 
 	para "Thaw it out with"
-	line "an ICE HEAL."
+	line "an Ice Heal."
 	done
 
 AcademyNotebookText:
 	text "It's this kid's"
 	line "notebook…"
 
-	para "Catch #MON"
-	line "using # BALLS."
+	para "Catch #mon"
+	line "using # Balls."
 
 	para "Up to six can be"
 	line "in your party."
@@ -358,11 +351,11 @@ AcademyNotebookText:
 
 AcademyNotebookText1:
 	text "Before throwing a"
-	line "# BALL, weaken"
+	line "# Ball, weaken"
 	cont "the target first."
 
 	para "A poisoned or"
-	line "burned #MON is"
+	line "burned #mon is"
 	cont "easier to catch."
 
 	para "Keep reading?"
@@ -373,7 +366,7 @@ AcademyNotebookText2:
 	line "cause confusion."
 
 	para "Confusion may make"
-	line "a #MON attack"
+	line "a #mon attack"
 	cont "itself."
 
 	para "Leaving battle"
@@ -385,21 +378,21 @@ AcademyNotebookText2:
 
 AcademyNotebookText3:
 	text "People who catch"
-	line "and use #MON"
+	line "and use #mon"
 
 	para "in battle are"
-	line "#MON trainers."
+	line "#mon trainers."
 
 	para "They are expected"
-	line "to visit #MON"
+	line "to visit #mon"
 
-	para "GYMS and defeat"
+	para "Gyms and defeat"
 	line "other trainers."
 
 	para "The next page"
 	line "is… Blank!"
 
-	para "BOY: E-he-he…"
+	para "Boy: E-he-he…"
 
 	para "I haven't written"
 	line "any more…"

@@ -3,18 +3,12 @@ CheckFaint:
 
 HandleBetweenTurnEffects:
 ; Things handled at endturn. Things commented out are currently not in Polished.
-	ld hl, wTotalBattleTurns
-	inc [hl]
-	jr nz, .done_turn_increment
-	dec [hl]
-
-.done_turn_increment
 	call CheckFaint
 	ret c
 	call HandleWeather
 	call CheckFaint
 	ret c
-	; Self-curing status from high Affection
+	call HandleAffectionSelfCure
 	call HandleFutureSight
 	call CheckFaint
 	ret c
@@ -69,6 +63,8 @@ HandleBetweenTurnEffects:
 	; gravity
 	; terrain (dissipating, grass terrain recovery is elsewhere)
 	call HandleEndturnBlockB
+	call CheckFaint ; handle Moody -> Eject Pack -> switch -> hazard faint
+	ret c
 	; Things below do not exist in 7gen -- it's here to avoid some quirks
 	call HandleLeppaBerry
 	call HandleHealingItems
@@ -189,14 +185,14 @@ HandleBetweenTurnEffects:
 	jr nz, .not_both2
 
 	farcall SpikesDamageBoth
-	farcall RunBothActivationAbilities
+	farcall RunBothEntryAbilities
 	jmp .endturn_loop
 .not_both2
 	call SetEnemyTurn
 	dec e
 	call z, SetPlayerTurn
 	farcall SpikesDamage
-	farcall RunActivationAbilities
+	farcall RunEntryAbilities
 	jmp .endturn_loop
 
 HandleEndturnBlockA:
@@ -239,7 +235,7 @@ HandleWeather:
 	dec [hl]
 	jr nz, .ongoing
 
-	ld hl, .WeatherEndedMessages
+	ld hl, WeatherEndedMessages
 	ld a, [wBattleWeather]
 	dec a
 	add a
@@ -254,12 +250,6 @@ HandleWeather:
 	ld [wBattleWeather], a
 	ret
 
-.WeatherEndedMessages: ; these are all used with StdBattleTextbox
-	dw BattleText_TheRainStopped ; far-ok
-	dw BattleText_TheSunlightFaded ; far-ok
-	dw BattleText_TheSandstormSubsided ; far-ok
-	dw BattleText_TheHailStopped ; far-ok
-
 .ongoing
 	; the above needs actual [wBattleWeather] to be
 	; able to time it out, but otherwise check
@@ -268,7 +258,7 @@ HandleWeather:
 	and a ; cp WEATHER_NONE
 	ret z
 
-; sandstorm/hail damage, abilities like rain dish, etc.
+	; sandstorm/hail damage, abilities like rain dish, etc.
 	xor a
 	ld [wAlreadySawWeather], a
 	call SetFastestTurn
@@ -278,13 +268,18 @@ HandleWeather:
 .do_it
 	call HasUserFainted
 	ret z
-	predef GetUserItemAfterUnnerve
+	farcall GetUserItemAfterUnnerve
 	ld a, b
 	cp HELD_SAFETY_GOGGLES
 	jr z, .run_weather_abilities
 	call GetWeatherAfterUserUmbrella
 	cp WEATHER_HAIL
 	call z, .HandleHail
+
+	; Avoid chained weather damage. This can happen if the user faints from Hail
+	; and has Neutralizing Gas, triggering foe's Sand Stream after faint.
+	call HasUserFainted
+	ret z
 	call GetWeatherAfterUserUmbrella
 	cp WEATHER_SANDSTORM
 	call z, .HandleSandstorm
@@ -296,7 +291,7 @@ HandleWeather:
 	call GetBattleVar
 	bit SUBSTATUS_UNDERGROUND, a
 	ret nz
-	call GetTrueUserAbility
+	call GetTrueUserIgnorableAbility
 	cp MAGIC_GUARD
 	ret z
 	cp OVERCOAT
@@ -322,22 +317,22 @@ HandleWeather:
 	xor a
 	ld [wNumHits], a
 	inc a
-	ld [wKickCounter], a
+	ld [wBattleAnimParam], a
 	ld [wAlreadySawWeather], a
-	farcall Call_PlayBattleAnim
+	farcall PlayBattleAnimDE
 .saw_sandstorm
 
 	ld hl, SandstormHitsText
 	call StdBattleTextbox
 	call GetSixteenthMaxHP
-	predef_jump SubtractHPFromUser
+	farjp SubtractHPFromUser
 
 .HandleHail
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
 	bit SUBSTATUS_UNDERGROUND, a
 	ret nz
-	call GetTrueUserAbility
+	call GetTrueUserIgnorableAbility
 	cp MAGIC_GUARD
 	ret z
 	cp OVERCOAT
@@ -361,15 +356,52 @@ endc
 	xor a
 	ld [wNumHits], a
 	inc a
-	ld [wKickCounter], a
+	ld [wBattleAnimParam], a
 	ld [wAlreadySawWeather], a
-	farcall Call_PlayBattleAnim
+	farcall PlayBattleAnimDE
 .saw_hail
 
 	ld hl, HailHitsText
 	call StdBattleTextbox
 	call GetSixteenthMaxHP
-	predef_jump SubtractHPFromUser
+	farjp SubtractHPFromUser
+
+WeatherEndedMessages:
+	farbank BattleText
+	fardw BattleText_TheRainStopped
+	fardw BattleText_TheSunlightFaded
+	fardw BattleText_TheSandstormSubsided
+	fardw BattleText_TheHailStopped
+
+HandleAffectionSelfCure:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	farcall CheckAffection
+	cp AFFECTION_LEVEL_2
+	ret c
+
+	; 20% to heal a status problem.
+	ld a, 5
+	call BattleRandomRange
+	and a
+	ret nz
+
+	; Do we actually have a status problem to heal?
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVarAddr
+	ld a, [hl]
+	and a
+	ret z
+
+	ld [hl], 0
+	ld hl, PlayerAffectionSelfCureText
+	ld de, EnemyAffectionSelfCureText
+	farcall AffectionText
+	call UpdateBattleMonInParty
+	jmp UpdateEnemyMonInParty
 
 HandleFutureSight:
 	call SetFastestTurn
@@ -416,9 +448,12 @@ HandleFutureSight:
 	xor a
 	ld [wAttackMissed], a
 	ld [wAlreadyDisobeyed], a
-	ld a, $10
+	ld a, EFFECTIVE
 	ld [wTypeModifier], a
 	farcall DoMove
+
+	; Future moves shouldn't trigger ability ignorance, but just in case.
+	farcall ResetAbilityIgnorance
 	xor a
 	ld [wCurDamage], a
 	ld [wCurDamage + 1], a
@@ -448,7 +483,7 @@ HandleLeftovers:
 
 	; damage instead
 	call GetEighthMaxHP
-	predef SubtractHPFromUser
+	farcall SubtractHPFromUser
 	ld hl, BattleText_UserHurtByItem
 	jr .print
 .leftovers
@@ -462,7 +497,7 @@ HandleLeftovers:
 
 PreventEndturnDamage:
 ; returns z if residual damage at endturn is prevented
-	call GetTrueUserAbility
+	call GetTrueUserIgnorableAbility
 	cp MAGIC_GUARD
 	call nz, HasUserFainted
 	ret
@@ -488,32 +523,31 @@ HandleLeechSeed:
 	call GetBattleVar
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 	jr nz, .no_anim
-	farcall Call_PlayBattleAnim_OnlyIfVisible
+	farcall PlayBattleAnimDE_OnlyIfVisible
 .no_anim
 	call SwitchTurn
 
 	call GetEighthMaxHP
 	push bc
-	predef SubtractHPFromUser
+	farcall SubtractHPFromUser
 	ld hl, LeechSeedSapsText
 	call StdBattleTextbox
 	pop bc
 	call SwitchTurn
 	farcall GetHPAbsorption
-	ld a, $1
+	ld a, TRANSFER_TILEMAP
 	ldh [hBGMapMode], a
-	call GetOpponentAbility
+	call GetOpponentIgnorableAbility
 	cp LIQUID_OOZE
 	jr z, .hurt
 	farcall RestoreHP
 	jr .done
 .hurt
-	farcall DisableAnimations
-	farcall ShowEnemyAbilityActivation
-	predef SubtractHPFromUser
+	farcall BeginAndShowOpponentAbility
+	farcall SubtractHPFromUser
 	ld hl, SuckedUpOozeText
 	call StdBattleTextbox
-	farcall EnableAnimations
+	farcall EndAbility
 .done
 	jmp SwitchTurn
 
@@ -529,18 +563,21 @@ HandlePoison:
 	ld hl, HurtByPoisonText
 	ld de, ANIM_PSN
 	ret z
-	call GetTrueUserAbility
+	call GetTrueUserIgnorableAbility
 	cp POISON_HEAL
 	jr nz, DoPoisonBurnDamage
+
+	; Toxic counter should still increase.
+	call IncrementToxic
+
 	; check if we are at full HP
 	farcall CheckFullHP
 	ret z
-	farcall DisableAnimations
-	farcall ShowAbilityActivation
+	farcall BeginAndShowUserAbility
 	ld hl, RegainedHealthText
 	call DoPoisonBurnDamageAnim
 	farcall RestoreHP
-	farjp EnableAnimations
+	farjp EndAbility
 
 HandleBurn:
 	call SetFastestTurn
@@ -569,17 +606,8 @@ DoPoisonBurnDamage:
 	; Burn and Toxic does (or starts at) 1/16 damage as of Gen VII
 	call nz, GetSixteenthMaxHP
 
-	ldh a, [hBattleTurn]
-	and a
-	ld hl, wPlayerToxicCount
-	jr z, .got_toxic_count
-	ld hl, wEnemyToxicCount
-.got_toxic_count
-	ld a, BATTLE_VARS_STATUS
-	call GetBattleVar
-	bit TOX, a
+	call IncrementToxic
 	jr z, .did_toxic
-	inc [hl]
 	ld a, [hl]
 	ld hl, 0
 .add
@@ -589,7 +617,28 @@ DoPoisonBurnDamage:
 	ld b, h
 	ld c, l
 .did_toxic
-	predef_jump SubtractHPFromUser
+	farjp SubtractHPFromUser
+
+IncrementToxic:
+; Returns nz if we are badly poisoned, and sets hl to the current toxic counter.
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerToxicCount
+	jr z, .got_toxic_count
+	ld hl, wEnemyToxicCount
+.got_toxic_count
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	bit TOX, a
+	ret z
+
+	; Cap toxic counter at 15. Do not return z.
+	inc [hl]
+	ld a, [hl]
+	cp 16
+	ret c
+	dec [hl]
+	ret
 
 DoPoisonBurnDamageAnim:
 	push de
@@ -597,7 +646,7 @@ DoPoisonBurnDamageAnim:
 	pop de
 	xor a
 	ld [wNumHits], a
-	farcall Call_PlayBattleAnim_OnlyIfVisible
+	farcall PlayBattleAnimDE_OnlyIfVisible
 	jmp GetEighthMaxHP
 
 HandleCurse:
@@ -615,9 +664,9 @@ HandleCurse:
 	xor a
 	ld [wNumHits], a
 	ld de, ANIM_UNDER_CURSE
-	farcall Call_PlayBattleAnim_OnlyIfVisible
+	farcall PlayBattleAnimDE_OnlyIfVisible
 	call GetQuarterMaxHP
-	predef SubtractHPFromUser
+	farcall SubtractHPFromUser
 	ld hl, HurtByCurseText
 	jmp StdBattleTextbox
 
@@ -643,40 +692,46 @@ HandleWrap:
 	and a
 	ret z
 
-	ld a, BATTLE_VARS_SUBSTATUS4
-	call GetBattleVar
-	bit SUBSTATUS_SUBSTITUTE, a
-	ret nz
-
 	push de
 	ld a, [de]
 	ld [wFXAnimIDLo], a
 	dec [hl]
+	ld a, [hl]
+	and %111
+	jr nz, .still_wrapped
+
+	ld [hl], a
 	ld hl, BattleText_UserWasReleasedFromStringBuffer1
 	jr z, .print_text
 
+.still_wrapped
+	push hl
 	ld a, BATTLE_VARS_SUBSTATUS3
 	call GetBattleVar
 	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
 	jr nz, .skip_anim
+	ld a, BATTLE_VARS_SUBSTATUS4
+	call GetBattleVar
+	bit SUBSTATUS_SUBSTITUTE, a
+	jr nz, .skip_anim
+
 	call SwitchTurn
 	xor a
 	ld [wNumHits], a
 	ld [wFXAnimIDHi], a
-	predef PlayBattleAnim
+	farcall PlayBattleAnim
 	call SwitchTurn
 
 .skip_anim
-	farcall GetOpponentItemAfterUnnerve
-	ld a, b
-	cp HELD_BINDING_BAND
-	jr nz, .no_binding_band
+	pop hl
+	bit 3, [hl]
+	jr z, .no_binding_band
 	call GetSixthMaxHP
 	jr .subtract_hp
 .no_binding_band
 	call GetEighthMaxHP
 .subtract_hp
-	predef SubtractHPFromUser
+	farcall SubtractHPFromUser
 	ld hl, BattleText_UsersHurtByStringBuffer1
 
 .print_text
@@ -753,6 +808,32 @@ EndturnEncoreDisable_End:
 	ld l, e
 	jmp StdBattleTextbox
 
+TickDisableAndEncoreAfterMove:
+; If we have 5 turns left of Disable or 4 turns left of Encore, tick it down.
+; This makes it so that Disable covers 4 move uses and Encore 3.
+	call HasUserFainted
+	ret z
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerDisableCount
+	ld de, wPlayerEncoreCount
+	jr z, .got_count
+	ld hl, wEnemyDisableCount
+	ld de, wEnemyEncoreCount
+.got_count
+	ld a, 5
+	call .MaybeDecrement
+	ld a, 4
+	ld h, d
+	ld l, e
+
+.MaybeDecrement:
+	sub [hl]
+	and $f
+	ret nz
+	dec [hl]
+	ret
+
 HandleDisable:
 	call SetFastestTurn
 	call .do_it
@@ -799,7 +880,7 @@ HandlePerishSong:
 	ret nz
 
 	call GetMaxHP
-	predef_jump SubtractHPFromUser
+	farjp SubtractHPFromUser
 
 HandleTrickRoom:
 	ld hl, wTrickRoom
@@ -819,7 +900,7 @@ HandleLeppaBerry:
 .do_it
 	call HasUserFainted
 	ret z
-	predef GetUserItemAfterUnnerve
+	farcall GetUserItemAfterUnnerve
 	ld a, b
 	cp HELD_RESTORE_PP
 	ret nz
@@ -937,6 +1018,7 @@ HandleHealingItems:
 	farcall HandleHPHealingItem
 	farcall UseHeldStatusHealingItem
 	farcall HandleStatBoostBerry
+	farcall CheckMirrorHerb ; for stat boost berry
 	farjp UseConfusionHealingItem
 
 HandleStatusOrbs:
@@ -946,7 +1028,7 @@ HandleStatusOrbs:
 	ret z
 
 	; bypass ineffectiveness checks to avoid residual results from last attack
-	ld a, $10
+	ld a, EFFECTIVE
 	ld [wTypeModifier], a
 
 	farcall GetOpponentItemAfterUnnerve
@@ -960,31 +1042,16 @@ HandleStatusOrbs:
 	push bc
 	ld b, 2
 	farcall CanPoisonTarget
-	pop bc
-	ret nz
-	ld de, ANIM_PSN
-	ld hl, BadlyPoisonedText
 	jr .do_status
 .burn
 	push bc
 	ld b, 2
 	farcall CanBurnTarget
+.do_status
 	pop bc
 	ret nz
-	ld de, ANIM_BRN
-	ld hl, WasBurnedText
 	; fallthrough
-.do_status
-	push hl
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVarAddr
-	ld [hl], b
-	xor a
-	ld [wNumHits], a
-	farcall PlayOpponentBattleAnim
-	call RefreshBattleHuds
-	pop hl
-	jmp StdBattleTextbox
+	farjp StatusTarget
 
 HandleRoost:
 	call SetFastestTurn

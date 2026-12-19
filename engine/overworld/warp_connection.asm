@@ -5,9 +5,17 @@ HandleNewMap:
 	call RunMapCallback
 HandleContinueMap:
 	xor a
-	ld [wStoneTableAddress], a
-	ld [wStoneTableAddress+1], a
-	ld a, MAPCALLBACK_STONETABLE
+	ld hl, wStoneTableAddress
+	ld [hli], a
+	ld [hl], a
+	ld hl, wPaletteSwapAddress
+	ld [hli], a
+	ld [hli], a
+	assert wPaletteSwapAddress + 2 == wPaletteSwapStates
+	ld [hli], a
+	assert wPaletteSwapStates + 1 == wPaletteSwapInits
+	ld [hl], a
+	ld a, MAPCALLBACK_CMDQUEUE
 	call RunMapCallback
 	call GetMapTimeOfDay
 	ld [wMapTimeOfDay], a
@@ -16,11 +24,8 @@ HandleContinueMap:
 ResetOWMapState:
 ; reset flash if out of cave
 	ld a, [wEnvironment]
-	cp ROUTE
-	jr z, .reset_flash
-	cp TOWN
-	jr nz, .keep_flash
-.reset_flash
+	cp LAST_OUTDOOR_ENV + 1
+	jr nc, .keep_flash
 	ld hl, wStatusFlags
 	res 2, [hl]
 .keep_flash
@@ -35,24 +40,97 @@ ResetOWMapState:
 
 EnterMapConnection:
 ; Return carry if a connection has been entered.
-	ld a, [wPlayerStepDirection]
+
+	ld hl, wPalFlags
+	set MAP_CONNECTION_PAL_F, [hl]
+
+	ld hl, DualMapConnections
+.dual_loop
+; check end
+	ld a, [hli]
+	and a
+	jr z, .not_dual
+; check map group
+	ld b, a
+	ld a, [wMapGroup]
+	cp b
+	jr nz, .skip31
+; check map number
+	ld a, [hli]
+	ld b, a
+	ld a, [wMapNumber]
+	cp b
+	jr nz, .skip30
+; check step direction
+	ld a, [hli]
+	ld b, a
+	ldh a, [hPlayerStepDirection]
+	cp b
+	jr nz, .skip29
+; check coordinate
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld b, a
+	ld a, [de]
+	cp b
+; de = map connection struct
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+; hl = connection data
+	jr c, .lesser
+	ld bc, 12 ; size of connection
+	add hl, bc
+.lesser
+	call GetMapConnection
+	; fallthrough
+
+.not_dual
+	xor a
+	ld hl, wFollowedWarpData
+	ld bc, wFollowedWarpDataEnd - wFollowedWarpData
+	rst ByteFill
+
+	ldh a, [hPlayerStepDirection]
 	and a
 	jmp z, EnterSouthConnection
 	dec a
-	jr z, EnterNorthConnection
+	jmp z, EnterNorthConnection
 	dec a
 	jr z, EnterWestConnection
 	dec a
 	jr z, EnterEastConnection
 	ret
 
+.skip31
+	inc hl
+.skip30
+	inc hl
+.skip29
+	ld bc, 8 + 12 * 2 - 3 ; size of dual_connection, minus 3 bytes passed already
+	add hl, bc
+	jr .dual_loop
+
 EnterWestConnection:
 	ld a, [wWestConnectedMapGroup]
-	ld [wMapGroup], a
+	ld b, a
 	ld a, [wWestConnectedMapNumber]
+	ld c, a
+	call CheckMapConnectionPaletteFadeOverride
+	ld a, b
+	ld [wMapGroup], a
+	ld a, c
 	ld [wMapNumber], a
+	ld a, [wXCoord]
+	ld [wLastMapXCoord], a
 	ld a, [wWestConnectionStripXOffset]
 	ld [wXCoord], a
+	ld a, [wYCoord]
+	ld [wLastMapYCoord], a
 	ld a, [wWestConnectionStripYOffset]
 	ld hl, wYCoord
 	add [hl]
@@ -77,19 +155,28 @@ _FinishEastWestConnection:
 
 .skip_to_load
 	ld a, l
-	ld [wOverworldMapAnchor], a
+	ldh [hOverworldMapAnchor], a
 	ld a, h
-	ld [wOverworldMapAnchor + 1], a
+	ldh [hOverworldMapAnchor + 1], a
 	scf
 	ret
 
 EnterEastConnection:
 	ld a, [wEastConnectedMapGroup]
-	ld [wMapGroup], a
+	ld b, a
 	ld a, [wEastConnectedMapNumber]
+	ld c, a
+	call CheckMapConnectionPaletteFadeOverride
+	ld a, b
+	ld [wMapGroup], a
+	ld a, c
 	ld [wMapNumber], a
+	ld a, [wXCoord]
+	ld [wLastMapXCoord], a
 	ld a, [wEastConnectionStripXOffset]
 	ld [wXCoord], a
+	ld a, [wYCoord]
+	ld [wLastMapYCoord], a
 	ld a, [wEastConnectionStripYOffset]
 	ld hl, wYCoord
 	add [hl]
@@ -105,11 +192,20 @@ EnterEastConnection:
 
 EnterNorthConnection:
 	ld a, [wNorthConnectedMapGroup]
-	ld [wMapGroup], a
+	ld b, a
 	ld a, [wNorthConnectedMapNumber]
+	ld c, a
+	call CheckMapConnectionPaletteFadeOverride
+	ld a, b
+	ld [wMapGroup], a
+	ld a, c
 	ld [wMapNumber], a
+	ld a, [wYCoord]
+	ld [wLastMapYCoord], a
 	ld a, [wNorthConnectionStripYOffset]
 	ld [wYCoord], a
+	ld a, [wXCoord]
+	ld [wLastMapXCoord], a
 	ld a, [wNorthConnectionStripXOffset]
 	ld hl, wXCoord
 	add [hl]
@@ -119,11 +215,20 @@ EnterNorthConnection:
 
 EnterSouthConnection:
 	ld a, [wSouthConnectedMapGroup]
-	ld [wMapGroup], a
+	ld b, a
 	ld a, [wSouthConnectedMapNumber]
+	ld c, a
+	call CheckMapConnectionPaletteFadeOverride
+	ld a, b
+	ld [wMapGroup], a
+	ld a, c
 	ld [wMapNumber], a
+	ld a, [wYCoord]
+	ld [wLastMapYCoord], a
 	ld a, [wSouthConnectionStripYOffset]
 	ld [wYCoord], a
+	ld a, [wXCoord]
+	ld [wLastMapXCoord], a
 	ld a, [wSouthConnectionStripXOffset]
 	ld hl, wXCoord
 	add [hl]
@@ -138,11 +243,48 @@ _FinishNorthSouthConnection:
 	srl c
 	add hl, bc
 	ld a, l
-	ld [wOverworldMapAnchor], a
+	ldh [hOverworldMapAnchor], a
 	ld a, h
-	ld [wOverworldMapAnchor + 1], a
+	ldh [hOverworldMapAnchor + 1], a
 	scf
 	ret
+
+CheckMapConnectionPaletteFadeOverride:
+; Set SKIP_MAP_CONNECTION_PAL_FADE_F if the connection from the current map
+; to destination bc is listed in MapConnectionsWithoutPaletteFade.
+	ld hl, wPalFlags
+	res SKIP_MAP_CONNECTION_PAL_FADE_F, [hl]
+	ld a, [wMapGroup]
+	ld d, a
+	ld a, [wMapNumber]
+	ld e, a
+	ld hl, MapConnectionsWithoutPaletteFade
+.loop
+	ld a, [hli]
+	cp -1
+	ret z
+	cp d
+	jr nz, .skip_source_number_and_destination
+	ld a, [hli]
+	cp e
+	jr nz, .skip_destination
+	ld a, [hli]
+	cp b
+	jr nz, .skip_destination_number
+	ld a, [hli]
+	cp c
+	jr nz, .loop
+	ld hl, wPalFlags
+	set SKIP_MAP_CONNECTION_PAL_FADE_F, [hl]
+	ret
+
+.skip_source_number_and_destination
+	inc hl
+.skip_destination
+	inc hl
+.skip_destination_number
+	inc hl
+	jr .loop
 
 EnterMapWarp:
 	call .SaveDigWarp
@@ -157,15 +299,15 @@ EnterMapWarp:
 
 .SaveDigWarp:
 	call GetMapEnvironment
-	call CheckOutdoorOrIsolatedMap
-	ret nz
+	cp FIRST_INDOOR_ENV
+	ret nc
 	ld a, [wNextMapGroup]
 	ld b, a
 	ld a, [wNextMapNumber]
 	ld c, a
 	call GetAnyMapEnvironment
-	call CheckIndoorMap
-	ret nz
+	cp FIRST_INDOOR_ENV
+	ret c
 	ld a, [wPrevWarp]
 	ld [wDigWarpNumber], a
 	ld a, [wPrevMapGroup]
@@ -176,15 +318,15 @@ EnterMapWarp:
 
 .SetSpawn:
 	call GetMapEnvironment
-	call CheckOutdoorMap
-	ret nz
+	cp LAST_OUTDOOR_ENV + 1
+	ret nc
 	ld a, [wNextMapGroup]
 	ld b, a
 	ld a, [wNextMapNumber]
 	ld c, a
 	call GetAnyMapEnvironment
-	call CheckIndoorMap
-	ret nz
+	cp FIRST_INDOOR_ENV
+	ret c
 	ld a, [wNextMapGroup]
 	ld b, a
 	ld a, [wNextMapNumber]
@@ -203,9 +345,9 @@ EnterMapWarp:
 	ret
 
 LoadMapTimeOfDay:
-	ld hl, wVramState
-	res 6, [hl]
-	ld a, $1
+	ld hl, wStateFlags
+	res TEXT_STATE_F, [hl]
+	ld a, TRUE
 	ld [wSpriteUpdatesEnabled], a
 	farcall ReplaceTimeOfDayPals
 	farcall UpdateTimeOfDayPal
@@ -213,7 +355,7 @@ LoadMapTimeOfDay:
 	call .ClearBGMap
 	decoord 0, 0
 	call .copy
-	decoord 0, 0, wAttrMap
+	decoord 0, 0, wAttrmap
 	ld a, $1
 	ldh [rVBK], a
 .copy
@@ -227,7 +369,7 @@ LoadMapTimeOfDay:
 	ld [hli], a
 	dec c
 	jr nz, .column
-	ld bc, BG_MAP_WIDTH - SCREEN_WIDTH
+	ld bc, TILEMAP_WIDTH - SCREEN_WIDTH
 	add hl, bc
 	pop bc
 	dec b
@@ -254,7 +396,7 @@ LoadMapTimeOfDay:
 	rst ByteFill
 	pop af
 	ldh [rVBK], a
-	ld a, "<BLACK>"
+	ld a, '<BLACK>'
 	ld bc, vBGMap1 - vBGMap0
 	hlbgcoord 0, 0
 	rst ByteFill
@@ -264,7 +406,7 @@ DeferredLoadMapGraphics:
 	call TilesetUnchanged
 	jr z, .done
 	call LoadMapTileset
-	ld a, 3
+	ld a, 4
 	ld [wPendingOverworldGraphics], a
 .done
 	xor a
@@ -272,12 +414,16 @@ DeferredLoadMapGraphics:
 	ldh [hTileAnimFrame], a
 	ret
 
-LoadMapGraphics:
+LoadMapTilesetGFX:
 	call LoadMapTileset
 	call LoadTilesetGFX
 	xor a
 	ldh [hMapAnims], a
 	ldh [hTileAnimFrame], a
+	ret
+
+LoadMapGraphics:
+	call LoadMapTilesetGFX
 	farjp RefreshSprites
 
 LoadMapPalettes:
@@ -287,6 +433,7 @@ LoadMapPalettes:
 RefreshMapSprites:
 	call ClearSprites
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 
 	farcall InitMapNameSign
@@ -296,8 +443,8 @@ RefreshMapSprites:
 	ld hl, wPlayerSpriteSetupFlags
 	bit 6, [hl]
 	jr nz, .skip
-	ld hl, wVramState
-	set 0, [hl]
+	ld hl, wStateFlags
+	set SPRITE_UPDATES_DISABLED_F, [hl]
 	call SafeUpdateSprites
 .skip
 	ld a, [wPlayerSpriteSetupFlags]
@@ -306,7 +453,7 @@ RefreshMapSprites:
 	ret
 
 CheckMovingOffEdgeOfMap::
-	ld a, [wPlayerStepDirection]
+	ldh a, [hPlayerStepDirection]
 	cp STANDING
 	ret z
 	and a ; DOWN
@@ -321,7 +468,7 @@ CheckMovingOffEdgeOfMap::
 	ret
 
 .down
-	ld a, [wPlayerStandingMapY]
+	ld a, [wPlayerMapY]
 	sub 4
 	ld b, a
 	ld a, [wMapHeight]
@@ -332,7 +479,7 @@ CheckMovingOffEdgeOfMap::
 	ret
 
 .up
-	ld a, [wPlayerStandingMapY]
+	ld a, [wPlayerMapY]
 	sub 4
 	cp -1
 	jr z, .ok
@@ -340,7 +487,7 @@ CheckMovingOffEdgeOfMap::
 	ret
 
 .left
-	ld a, [wPlayerStandingMapX]
+	ld a, [wPlayerMapX]
 	sub $4
 	cp -1
 	jr z, .ok
@@ -348,7 +495,7 @@ CheckMovingOffEdgeOfMap::
 	ret
 
 .right
-	ld a, [wPlayerStandingMapX]
+	ld a, [wPlayerMapX]
 	sub 4
 	ld b, a
 	ld a, [wMapWidth]
@@ -397,13 +544,16 @@ GetMapScreenCoords::
 .resume2
 	rst AddNTimes
 	ld a, l
-	ld [wOverworldMapAnchor], a
+	ldh [hOverworldMapAnchor], a
 	ld a, h
-	ld [wOverworldMapAnchor + 1], a
+	ldh [hOverworldMapAnchor + 1], a
 	ld a, [wYCoord]
 	and $1
-	ld [wMetatileStandingY], a
+	ldh [hMetatileStandingY], a
 	ld a, [wXCoord]
 	and $1
-	ld [wMetatileStandingX], a
+	ldh [hMetatileStandingX], a
 	ret
+
+INCLUDE "data/maps/dual_connections.asm"
+INCLUDE "data/maps/no_connection_palette_fades.asm"

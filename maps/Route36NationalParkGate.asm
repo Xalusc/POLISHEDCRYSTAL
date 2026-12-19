@@ -1,8 +1,8 @@
 Route36NationalParkGate_MapScriptHeader:
 	def_scene_scripts
-	scene_script Route36NationalParkGateTrigger0
-	scene_script Route36NationalParkGateTrigger1
-	scene_script Route36NationalParkGateTrigger2
+	scene_script DoNothingScript, SCENE_ROUTE36NATIONALPARKGATE_NOOP
+	scene_script DoNothingScript, SCENE_ROUTE36NATIONALPARKGATE_UNUSED
+	scene_script Route36NationalParkGateLeaveContestEarlyScene, SCENE_ROUTE36NATIONALPARKGATE_LEAVE_CONTEST_EARLY
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, Route36NationalParkGateCheckIfContestRunning
@@ -20,18 +20,18 @@ Route36NationalParkGate_MapScriptHeader:
 	bg_event  6,  0, BGEVENT_JUMPTEXT, BugCatchingContestExplanationText
 
 	def_object_events
-	object_event  0,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route36OfficerScriptContest, EVENT_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
-	object_event  2,  5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant1BScript, EVENT_BUG_CATCHING_CONTESTANT_1B
-	object_event  4,  5, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant2BScript, EVENT_BUG_CATCHING_CONTESTANT_2B
-	object_event  2,  6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant3BScript, EVENT_BUG_CATCHING_CONTESTANT_3B
-	object_event  6,  5, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant4BScript, EVENT_BUG_CATCHING_CONTESTANT_4B
-	object_event  2,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant5BScript, EVENT_BUG_CATCHING_CONTESTANT_5B
-	object_event  5,  6, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant6BScript, EVENT_BUG_CATCHING_CONTESTANT_6B
-	object_event  3,  6, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant7BScript, EVENT_BUG_CATCHING_CONTESTANT_7B
-	object_event  4,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant8BScript, EVENT_BUG_CATCHING_CONTESTANT_8B
-	object_event  6,  7, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant9BScript, EVENT_BUG_CATCHING_CONTESTANT_9B
-	object_event  6,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant10BScript, EVENT_BUG_CATCHING_CONTESTANT_10B
-	object_event  3,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route36NationalParkGateOfficerScript, EVENT_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
+	object_event  0,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route36OfficerScriptContest, EVENT_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_CONTEST_DAY
+	object_event  2,  5, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant1BScript, EVENT_BUG_CATCHING_CONTESTANT_1B
+	object_event  4,  5, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant2BScript, EVENT_BUG_CATCHING_CONTESTANT_2B
+	object_event  2,  6, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant3BScript, EVENT_BUG_CATCHING_CONTESTANT_3B
+	object_event  6,  5, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant4BScript, EVENT_BUG_CATCHING_CONTESTANT_4B
+	object_event  2,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant5BScript, EVENT_BUG_CATCHING_CONTESTANT_5B
+	object_event  5,  6, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant6BScript, EVENT_BUG_CATCHING_CONTESTANT_6B
+	object_event  3,  6, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant7BScript, EVENT_BUG_CATCHING_CONTESTANT_7B
+	object_event  4,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant8BScript, EVENT_BUG_CATCHING_CONTESTANT_8B
+	object_event  6,  7, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant9BScript, EVENT_BUG_CATCHING_CONTESTANT_9B
+	object_event  6,  6, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BugCatchingContestant10BScript, EVENT_BUG_CATCHING_CONTESTANT_10B
+	object_event  3,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route36NationalParkGateOfficerScript, EVENT_ROUTE_36_NATIONAL_PARK_GATE_OFFICER_NOT_CONTEST_DAY
 
 	object_const_def
 	const ROUTE36NATIONALPARKGATE_OFFICER1
@@ -47,31 +47,25 @@ Route36NationalParkGate_MapScriptHeader:
 	const ROUTE36NATIONALPARKGATE_YOUNGSTER3
 	const ROUTE36NATIONALPARKGATE_OFFICER2
 
-Route36NationalParkGateTrigger2:
-	sdefer Route36NationalParkGateLeftTheContestEarly
-Route36NationalParkGateTrigger0:
-Route36NationalParkGateTrigger1:
-	end
-
 Route36NationalParkGateCheckIfContestRunning:
 	checkflag ENGINE_BUG_CONTEST_TIMER
-	iftrue .BugContestIsRunning
-	setscene $0
+	iftruefwd .BugContestIsRunning
+	setscene SCENE_ROUTE36NATIONALPARKGATE_NOOP
 	endcallback
 
 .BugContestIsRunning:
-	setscene $2
+	setscene SCENE_ROUTE36NATIONALPARKGATE_LEAVE_CONTEST_EARLY
 	endcallback
 
 Route36NationalParkGateCheckIfContestAvailable:
 	checkevent EVENT_WARPED_FROM_ROUTE_35_NATIONAL_PARK_GATE
-	iftrue .Return
+	iftruefwd .Return
 	readvar VAR_WEEKDAY
-	ifequal TUESDAY, .SetContestOfficer
-	ifequal THURSDAY, .SetContestOfficer
-	ifequal SATURDAY, .SetContestOfficer
+	ifequalfwd TUESDAY, .SetContestOfficer
+	ifequalfwd THURSDAY, .SetContestOfficer
+	ifequalfwd SATURDAY, .SetContestOfficer
 	checkflag ENGINE_BUG_CONTEST_TIMER
-	iftrue .SetContestOfficer
+	iftruefwd .SetContestOfficer
 	disappear ROUTE36NATIONALPARKGATE_OFFICER1
 	appear ROUTE36NATIONALPARKGATE_OFFICER2
 	endcallback
@@ -82,26 +76,36 @@ Route36NationalParkGateCheckIfContestAvailable:
 .Return:
 	endcallback
 
-Route36NationalParkGateLeftTheContestEarly:
+Route36NationalParkGateLeaveContestEarlyScene:
+	sdefer .Script
+	end
+
+.Script:
 	turnobject PLAYER, UP
 	opentext
 	readvar VAR_CONTESTMINUTES
 	addval $1
-	getnum $0
+	setquantity
 	writetext Route35NationalParkGateOfficer1WantToFinishText
 	yesorno
-	iffalse .GoBackToContest
+	iffalsefwd .GoBackToContest
 	writetext Route36NationalParkGateOfficer1WaitHereForAnnouncementText
 	waitbutton
 	closetext
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
+	callasm DisableDynPalUpdates
 	scall .CopyContestants
 	disappear ROUTE36NATIONALPARKGATE_OFFICER1
 	appear ROUTE36NATIONALPARKGATE_OFFICER2
 	applymovement PLAYER, Route36NationalParkGatePlayerWaitWithContestantsMovement
 	pause 15
-	special Special_FadeInQuickly
+	callasm SetBlackObjectPals
+	callasm ClearSavedObjPals
+	callasm EnableDynPalUpdatesNoApply
+	callasm _UpdateSprites
+	callasm DelayFrame
+	callasm FadeInPalettes
 	jumpstd bugcontestresults
 
 .GoBackToContest:
@@ -117,43 +121,43 @@ Route36NationalParkGateLeftTheContestEarly:
 
 .CopyContestants:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_1A
-	iftrue .Not1
+	iftruefwd .Not1
 	appear ROUTE36NATIONALPARKGATE_BUG_CATCHER1
 .Not1:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_2A
-	iftrue .Not2
+	iftruefwd .Not2
 	appear ROUTE36NATIONALPARKGATE_BUG_MANIAC
 .Not2:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_3A
-	iftrue .Not3
+	iftruefwd .Not3
 	appear ROUTE36NATIONALPARKGATE_COOLTRAINER_M
 .Not3:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_4A
-	iftrue .Not4
+	iftruefwd .Not4
 	appear ROUTE36NATIONALPARKGATE_POKEFAN_M
 .Not4:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_5A
-	iftrue .Not5
+	iftruefwd .Not5
 	appear ROUTE36NATIONALPARKGATE_BUG_CATCHER2
 .Not5:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_6A
-	iftrue .Not6
+	iftruefwd .Not6
 	appear ROUTE36NATIONALPARKGATE_YOUNGSTER1
 .Not6:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_7A
-	iftrue .Not7
+	iftruefwd .Not7
 	appear ROUTE36NATIONALPARKGATE_LASS
 .Not7:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_8A
-	iftrue .Not8
+	iftruefwd .Not8
 	appear ROUTE36NATIONALPARKGATE_BUG_CATCHER3
 .Not8:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_9A
-	iftrue .Not9
+	iftruefwd .Not9
 	appear ROUTE36NATIONALPARKGATE_YOUNGSTER2
 .Not9:
 	checkevent EVENT_BUG_CATCHING_CONTESTANT_10A
-	iftrue .Not10
+	iftruefwd .Not10
 	appear ROUTE36NATIONALPARKGATE_YOUNGSTER3
 .Not10:
 	special UpdateSprites
@@ -161,12 +165,12 @@ Route36NationalParkGateLeftTheContestEarly:
 
 Route36OfficerScriptContest:
 	readvar VAR_WEEKDAY
-	ifequal SUNDAY, .ContestNotOn
-	ifequal MONDAY, .ContestNotOn
-	ifequal WEDNESDAY, .ContestNotOn
-	ifequal FRIDAY, .ContestNotOn
+	ifequalfwd SUNDAY, .ContestNotOn
+	ifequalfwd MONDAY, .ContestNotOn
+	ifequalfwd WEDNESDAY, .ContestNotOn
+	ifequalfwd FRIDAY, .ContestNotOn
 	checkflag ENGINE_DAILY_BUG_CONTEST
-	iftrue Route36Officer_ContestHasConcluded
+	iftruefwd Route36Officer_ContestHasConcluded
 	faceplayer
 	opentext
 	callstd daytotext
@@ -232,8 +236,7 @@ Route36Officer_ContestHasConcluded:
 	writetext Route36NationalParkGateOfficer1HeresThePrizeText
 	promptbutton
 	readmem wBugContestOfficerPrize
-	verbosegiveitem ITEM_FROM_MEM
-	iffalse_jumpopenedtext Route36NationalParkGateOfficer1WellHoldPrizeText
+	verbosegiveitem ITEM_FROM_MEM, iffalse_jumpopenedtext Route36NationalParkGateOfficer1WellHoldPrizeText
 	clearevent EVENT_CONTEST_OFFICER_HAS_PRIZE
 	endtext
 
@@ -245,52 +248,106 @@ Route36NationalParkGateOfficerScript:
 BugCatchingContestant1BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant1BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant1BText
+	jumpthistextfaceplayer
+
+	text "Don: Wow, you beat"
+	line "me. You're pretty"
+	cont "good."
+	done
 
 BugCatchingContestant2BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant2BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant2BText
+	jumpthistextfaceplayer
+
+	text "Lou: I envy you."
+	line "I just couldn't"
+	cont "do it this time."
+	done
 
 BugCatchingContestant3BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant3BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant3BText
+	jumpthistextfaceplayer
+
+	text "Nick: Well done!"
+	line "I'm going to raise"
+	cont "my #mon better."
+	done
 
 BugCatchingContestant4BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant4BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant4BText
+	jumpthistextfaceplayer
+
+	text "William: You're"
+	line "the winner? What"
+	cont "did you catch?"
+	done
 
 BugCatchingContestant5BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant5BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant5BText
+	jumpthistextfaceplayer
+
+	text "Benny: Congrats!"
+	line "You have earned my"
+	cont "respect!"
+	done
 
 BugCatchingContestant6BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant6BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant6BText
+	jumpthistextfaceplayer
+
+	text "Barry: That #-"
+	line "mon you caught…"
+	cont "it's awesome!"
+	done
 
 BugCatchingContestant7BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant7BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant7BText
+	jumpthistextfaceplayer
+
+	text "Cindy: You won?"
+	line "That's great!"
+
+	para "Do you feel like"
+	line "looking for bug"
+	cont "#mon with me?"
+	done
 
 BugCatchingContestant8BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant8BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant8BText
+	jumpthistextfaceplayer
+
+	text "Josh: I… I can't"
+	line "believe I lost at"
+	cont "bug-catching…"
+	done
 
 BugCatchingContestant9BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant9BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant9BText
+	jumpthistextfaceplayer
+
+	text "Johnny: Next time,"
+	line "I'm going to win."
+	done
 
 BugCatchingContestant10BScript:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	iffalse_jumptextfaceplayer BugCatchingContestant10BStillCompetingText
-	jumptextfaceplayer BugCatchingContestant10BText
+	jumpthistextfaceplayer
+
+	text "Kipp: Could you"
+	line "give me some tips?"
+
+	para "I want to study"
+	line "your style."
+	done
 
 Route36NationalParkGatePlayerWaitWithContestantsMovement:
 	run_step_down
@@ -307,142 +364,88 @@ Route36NationalParkGateOfficer1WaitHereForAnnouncementText:
 	done
 
 Route36NationalParkGateOfficer1SomeMonOnlySeenInParkText:
-	text "Some #MON can"
+	text "Some #mon can"
 	line "only be seen in"
-	cont "the PARK."
+	cont "the Park."
 	done
 
-BugCatchingContestant1BText:
-	text "DON: Wow, you beat"
-	line "me. You're pretty"
-	cont "good."
-	done
 
 BugCatchingContestant1BStillCompetingText:
-	text "DON: Luck plays a"
+	text "Don: Luck plays a"
 	line "big part in this."
 
 	para "You never know"
-	line "what #MON will"
+	line "what #mon will"
 	cont "appear."
 	done
 
-BugCatchingContestant2BText:
-	text "LOU: I envy you."
-	line "I just couldn't"
-	cont "do it this time."
-	done
 
 BugCatchingContestant2BStillCompetingText:
-	text "LOU: Maybe you win"
-	line "with big #MON?"
+	text "Lou: Maybe you win"
+	line "with big #mon?"
 	done
 
-BugCatchingContestant3BText:
-	text "NICK: Well done!"
-	line "I'm going to raise"
-	cont "my #MON better."
-	done
 
 BugCatchingContestant3BStillCompetingText:
-	text "NICK: Maybe you"
+	text "Nick: Maybe you"
 	line "get a higher score"
 
-	para "for a #MON of"
+	para "for a #mon of"
 	line "an unusual color."
 	done
 
-BugCatchingContestant4BText:
-	text "WILLIAM: You're"
-	line "the winner? What"
-	cont "did you catch?"
-	done
 
 BugCatchingContestant4BStillCompetingText:
-	text "WILLIAM: Well, I'm"
+	text "William: Well, I'm"
 	line "satisfied because"
 
-	para "I caught a #MON"
+	para "I caught a #mon"
 	line "that I wanted."
 	done
 
-BugCatchingContestant5BText:
-	text "BENNY: Congrats!"
-	line "You have earned my"
-	cont "respect!"
-	done
 
 BugCatchingContestant5BStillCompetingText:
-	text "BENNY: I caught a"
-	line "SCYTHER before,"
+	text "Benny: I caught a"
+	line "Scyther before,"
 	cont "but I didn't win."
 	done
 
-BugCatchingContestant6BText:
-	text "BARRY: That #-"
-	line "MON you caught…"
-	cont "it's awesome!"
-	done
 
 BugCatchingContestant6BStillCompetingText:
-	text "BARRY: It's easier"
+	text "Barry: It's easier"
 	line "to win if you get"
 
 	para "a high-level bug"
-	line "#MON."
+	line "#mon."
 
 	para "But I think they"
 	line "also consider some"
 	cont "other points."
 	done
 
-BugCatchingContestant7BText:
-	text "CINDY: You won?"
-	line "That's great!"
-
-	para "Do you feel like"
-	line "looking for bug"
-	cont "#MON with me?"
-	done
 
 BugCatchingContestant7BStillCompetingText:
-	text "CINDY: I really"
-	line "love bug #MON!"
+	text "Cindy: I really"
+	line "love bug #mon!"
 	done
 
-BugCatchingContestant8BText:
-	text "JOSH: I… I can't"
-	line "believe I lost at"
-	cont "bug-catching…"
-	done
 
 BugCatchingContestant8BStillCompetingText:
-	text "JOSH: I heard that"
+	text "Josh: I heard that"
 	line "somebody won with"
-	cont "a CATERPIE!"
+	cont "a Caterpie!"
 	done
 
-BugCatchingContestant9BText:
-	text "JOHNNY: Next time,"
-	line "I'm going to win."
-	done
 
 BugCatchingContestant9BStillCompetingText:
-	text "JOHNNY: Darn."
+	text "Johnny: Darn."
 	line "I thought I would"
 	cont "score higher…"
 	done
 
-BugCatchingContestant10BText:
-	text "KIPP: Could you"
-	line "give me some tips?"
-
-	para "I want to study"
-	line "your style."
-	done
 
 BugCatchingContestant10BStillCompetingText:
-	text "KIPP: I study a"
+	text "Kipp: I study a"
 	line "lot, but that's"
 
 	para "not good enough to"
@@ -450,7 +453,7 @@ BugCatchingContestant10BStillCompetingText:
 	done
 
 Route36NationalParkGateOfficer1WellHoldPrizeText:
-	text "Uh-oh… Your PACK"
+	text "Uh-oh… Your Bag"
 	line "is full."
 
 	para "We'll hold on to"

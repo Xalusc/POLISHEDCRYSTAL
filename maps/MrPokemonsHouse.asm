@@ -1,6 +1,7 @@
 MrPokemonsHouse_MapScriptHeader:
 	def_scene_scripts
-	scene_script MrPokemonsHouseTrigger0
+	scene_script MrPokemonsHouseMeetMrPokemonScene, SCENE_MRPOKEMONSHOUSE_MEET_MR_POKEMON
+	scene_const SCENE_MRPOKEMONSHOUSE_NOOP
 
 	def_callbacks
 
@@ -19,16 +20,16 @@ MrPokemonsHouse_MapScriptHeader:
 	bg_event  3,  1, BGEVENT_READ, MrPokemonsHouse_CabinetScript
 
 	def_object_events
-	object_event  3,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MrPokemonsHouse_MrPokemonScript, -1
-	object_event  6,  5, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MR_POKEMONS_HOUSE_OAK
-	object_event  4,  4, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_GOT_POKEDEX_FROM_OAK
+	object_event  3,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MrPokemonsHouse_MrPokemonScript, -1
+	object_event  6,  5, SPRITE_OAK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MR_POKEMONS_HOUSE_OAK
+	object_event  4,  4, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_GOT_POKEDEX_FROM_OAK
 
 	object_const_def
 	const MRPOKEMONSHOUSE_GENTLEMAN
 	const MRPOKEMONSHOUSE_OAK
 	const MRPOKEMONSHOUSE_POKEDEX
 
-MrPokemonsHouseTrigger0:
+MrPokemonsHouseMeetMrPokemonScene:
 	sdefer .MrPokemonEvent
 	end
 
@@ -56,13 +57,15 @@ if !DEF(DEBUG)
 	waitbutton
 endc
 	closetext
-	sjump MrPokemonsHouse_OakScript
+	sjumpfwd MrPokemonsHouse_OakScript
 
 MrPokemonsHouse_MrPokemonScript:
 	faceplayer
 	opentext
 	checkkeyitem RED_SCALE
-	iftrue .RedScale
+	iftruefwd .RedScale
+	checkitem ODD_SOUVENIR
+	iftrue_jumpopenedtext MrPokemonText_OddSouvenir
 	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
 	iftrue_jumpopenedtext MrPokemonText_AlwaysNewDiscoveries
 	jumpopenedtext MrPokemonText_ImDependingOnYou
@@ -76,9 +79,9 @@ MrPokemonsHouse_MrPokemonScript:
 	writetext MrPokemonText_GotShinyDitto
 	playsound SFX_KEY_ITEM
 	waitsfx
-	ifequal 1, .in_party
+	ifequalfwd 1, .in_party
 	special Special_CurBoxFullCheck
-	iffalse .BoxNotFull
+	iffalsefwd .BoxNotFull
 	farwritetext _CurBoxFullText
 .BoxNotFull
 	special GetCurBoxName
@@ -102,9 +105,7 @@ MrPokemonsHouse_OakScript:
 	turnobject MRPOKEMONSHOUSE_OAK, LEFT
 	pause 10
 	opentext
-	writetext MrPokemonsHouse_GetDexText
-	playsound SFX_ITEM
-	waitsfx
+	givespecialitem POKEDEX
 	setflag ENGINE_POKEDEX
 	writetext MrPokemonsHouse_OakText2
 	waitbutton
@@ -129,15 +130,15 @@ MrPokemonsHouse_OakScript:
 	setevent EVENT_RIVAL_NEW_BARK_TOWN
 	setevent EVENT_PLAYERS_HOUSE_1F_NEIGHBOR
 	clearevent EVENT_PLAYERS_NEIGHBORS_HOUSE_NEIGHBOR
-	setscene $1
-	setmapscene CHERRYGROVE_CITY, $1
-	setmapscene ELMS_LAB, $3
+	setscene SCENE_MRPOKEMONSHOUSE_NOOP
+	setmapscene CHERRYGROVE_CITY, SCENE_CHERRYGROVECITY_MEET_RIVAL
+	setmapscene ELMS_LAB, SCENE_ELMSLAB_MEET_OFFICER
 	specialphonecall SPECIALCALL_ROBBED
 	clearevent EVENT_COP_IN_ELMS_LAB
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .RivalTakesChikorita
+	iftruefwd .RivalTakesChikorita
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .RivalTakesCyndaquil
+	iftruefwd .RivalTakesCyndaquil
 	setevent EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
 	end
 
@@ -153,7 +154,7 @@ MrPokemonsHouse_CabinetScript:
 	opentext
 	writetext MrPokemonsHouse_CabinetText
 	checkevent EVENT_TRADED_RED_SCALE
-	iffalse .NoRedScale
+	iffalsefwd .NoRedScale
 	promptbutton
 	writetext MrPokemonsHouse_RedScaleCabinetText
 .NoRedScale
@@ -189,51 +190,72 @@ MrPokemonIntroText1:
 	text "Hello, hello! You"
 	line "must be <PLAYER>."
 
-	para "PROF.ELM said that"
+	para "Prof.Elm said that"
 	line "you would visit."
 	done
 
 MrPokemonIntroText2:
 	text "This is what I"
-	line "want PROF.ELM to"
+	line "want Prof.Elm to"
 	cont "examine."
 	done
 
 MrPokemonIntroText3:
 	text "I know a couple"
-	line "who run a #MON"
-	cont "DAY-CARE service."
+	line "who run a #mon"
+	cont "Day-Care service."
 
 	para "They gave me that"
-	line "EGG."
+	line "Egg."
 
 	para "I was intrigued,"
 	line "so I sent mail to"
-	cont "PROF.ELM."
+	cont "Prof.Elm."
 
-	para "For #MON evolu-"
-	line "tion, PROF.ELM is"
+	para "For #mon evolu-"
+	line "tion, Prof.Elm is"
 	cont "the authority."
 	done
 
 MrPokemonIntroText4:
-	text "Even PROF.OAK here"
+	text "Even Prof.Oak here"
 	line "recognizes that."
 	done
 
 MrPokemonIntroText5:
 	text "If my assumption"
-	line "is correct, PROF."
-	cont "ELM will know it."
+	line "is correct, Prof."
+	cont "Elm will know it."
 	done
 
 MrPokemonsHouse_MrPokemonHealText:
 	text "You are returning"
-	line "to PROF.ELM?"
+	line "to Prof.Elm?"
 
-	para "Here. Your #MON"
+	para "Here. Your #mon"
 	line "should have some"
 	cont "rest."
+	done
+
+MrPokemonText_OddSouvenir:
+	text "Oh! That souvenir!"
+
+	para "I got one of those"
+	line "on my trip to the"
+	cont "Orange Islands."
+
+	para "I saw some oddly-"
+	line "formed #mon"
+	cont "there too!"
+
+	para "Hmm… I wonder…"
+
+	para "Is there a conn-"
+	line "ection between"
+
+	para "that souvenir and"
+	line "those unusual"
+	cont "forms of #mon?"
 	done
 
 MrPokemonText_ImDependingOnYou:
@@ -250,46 +272,46 @@ MrPokemonText_AlwaysNewDiscoveries:
 	done
 
 MrPokemonsHouse_OakText1:
-	text "OAK: Aha! So"
+	text "Oak: Aha! So"
 	line "you're <PLAYER>!"
 
 if !DEF(DEBUG)
-	para "I'm OAK! A #MON"
+	para "I'm Oak! A #mon"
 	line "researcher."
 
 	para "I was just visit-"
 	line "ing my old friend"
-	cont "MR.#MON."
+	cont "Mr.#mon."
 
 	para "I heard you were"
 	line "running an errand"
 
-	para "for PROF.ELM, so I"
+	para "for Prof.Elm, so I"
 	line "waited here."
 
 	para "Oh! What's this?"
-	line "A rare #MON!"
+	line "A rare #mon!"
 
 	para "Let's see…"
 
 	para "Hm, I see!"
 
 	para "I understand why"
-	line "PROF.ELM gave you"
+	line "Prof.Elm gave you"
 
-	para "a #MON for this"
+	para "a #mon for this"
 	line "errand."
 
 	para "To researchers"
-	line "like PROF.ELM and"
+	line "like Prof.Elm and"
 
-	para "I, #MON are our"
+	para "I, #mon are our"
 	line "friends."
 
 	para "He saw that you"
 	line "would treat your"
 
-	para "#MON with love"
+	para "#mon with love"
 	line "and care."
 
 	para "…Ah!"
@@ -302,12 +324,12 @@ if !DEF(DEBUG)
 
 	para "See? This is the"
 	line "latest version of"
-	cont "#DEX."
+	cont "#dex."
 
 	para "It automatically"
 	line "records data on"
 
-	para "#MON you've"
+	para "#mon you've"
 	line "seen or caught."
 
 	para "It's a hi-tech"
@@ -315,24 +337,19 @@ if !DEF(DEBUG)
 endc
 	done
 
-MrPokemonsHouse_GetDexText:
-	text "<PLAYER> received"
-	line "#DEX!"
-	done
-
 MrPokemonsHouse_OakText2:
 	text "Go meet many kinds"
-	line "of #MON and"
+	line "of #mon and"
 
 	para "complete that"
-	line "#DEX!"
+	line "#dex!"
 
 if !DEF(DEBUG)
 	para "But I've stayed"
 	line "too long."
 
 	para "I have to get to"
-	line "GOLDENROD for my"
+	line "Goldenrod for my"
 	cont "usual radio show."
 
 	para "<PLAYER>, I'm"
@@ -341,13 +358,13 @@ endc
 	done
 
 MrPokemonText_GimmeTheScale:
-	text "Hm? That SCALE!"
+	text "Hm? That Scale!"
 	line "What's that?"
-	cont "A red GYARADOS?"
+	cont "A red Gyarados?"
 
 	para "It must have kept"
 	line "its coloration as"
-	cont "a MAGIKARP!"
+	cont "a Magikarp!"
 
 	para "That could be"
 	line "one of a kind!"
@@ -357,16 +374,16 @@ MrPokemonText_GimmeTheScale:
 	line "care to trade it?"
 
 	para "I can offer you"
-	line "a rare #MON."
+	line "a rare #mon."
 	done
 
 MrPokemonText_GotShinyDitto:
 	text "<PLAYER> received a"
-	line "#MON."
+	line "#mon."
 	done
 
 MrPokemonText_SentToPC:
-	text "The #MON was"
+	text "The #mon was"
 	line "sent to "
 	text_ram wStringBuffer1
 	text "."
@@ -375,7 +392,7 @@ MrPokemonText_SentToPC:
 MrPokemonText_PartyAndBoxFull:
 	text "You don't have any"
 	line "room for this,"
-	cont "even in your BOX!"
+	cont "even in your Box!"
 	done
 
 MrPokemonText_Disappointed:
@@ -414,5 +431,5 @@ MrPokemonsHouse_CabinetText:
 
 MrPokemonsHouse_RedScaleCabinetText:
 	text "One of them is the"
-	line "shiny RED SCALE!"
+	line "shiny Red Scale!"
 	done

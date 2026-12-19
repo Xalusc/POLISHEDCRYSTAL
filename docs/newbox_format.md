@@ -1,5 +1,12 @@
 # Newbox data format
 
+> **Morimoto:** *(laughs)* I was really taken aback that you could get to grips with such a complicated program in such a short space of time.
+>
+> **Ishihara:** I remember thinking that there just weren't that many people out there who would be able to read the entire Game Boy source code, which was by no means written in a highly-refined programming language, and grasp how everything connected with everything else.
+>
+> — Shigeki Morimoto and Tsunekazu Ishihara, "[Iwata Asks – Pokémon HeartGold Version & SoulSilver Version](https://iwataasks.nintendo.com/interviews/ds/pokemon/0/2/)"
+
+
 ## Save file address locations
 
 * 0x2d10-0x2f20: Gameplay newbox metadata (0x210 bytes)
@@ -129,9 +136,9 @@ include the terminator. These are for the most part GSC character data without
 the 7th bit being part of the name. When interpreting the name here,
 set the most significant bit, and do the following conversions:
 
-* Treat 0xF0 as a space (0x7F)
-* Treat 0xF1 as a terminator (0x53)
-* Treat 0xF2 as a zero (0x00)
+* Treat 0xFA as a space (0x7F)
+* Treat 0xFB as a terminator (0x53)
+* Treat 0xFC as a zero (0x00)
 
 The most significant bit in 0x20-0x29 (nickname) and 0x2A-0x30 (OT name) stores
 a checksum. If this checksum is invalid, the game will decode the Pokémon into

@@ -1,5 +1,8 @@
 NewBarkTown_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU
+	scene_const SCENE_NEWBARKTOWN_LYRA_FINAL
+	scene_const SCENE_NEWBARKTOWN_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, NewBarkTownFlyPoint
@@ -12,13 +15,13 @@ NewBarkTown_MapScriptHeader:
 	warp_event 10,  2, ELMS_HOUSE, 2
 
 	def_coord_events
-	coord_event  1,  8, 0, NewBarkTown_TeacherStopsYouTrigger1
-	coord_event  1,  9, 0, NewBarkTown_TeacherStopsYouTrigger2
-	coord_event  6,  4, 0, NewBarkTown_LyraIntroTrigger
-	coord_event 17,  6, 1, NewBarkTown_LyraFinalTrigger1
-	coord_event 17,  7, 1, NewBarkTown_LyraFinalTrigger2
-	coord_event 17,  8, 1, NewBarkTown_LyraFinalTrigger3
-	coord_event 17,  9, 1, NewBarkTown_LyraFinalTrigger4
+	coord_event  1,  8, SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU, NewBarkTown_TeacherStopsYouTrigger1
+	coord_event  1,  9, SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU, NewBarkTown_TeacherStopsYouTrigger2
+	coord_event  6,  4, SCENE_NEWBARKTOWN_TEACHER_STOPS_YOU, NewBarkTown_LyraIntroTrigger
+	coord_event 19,  6, SCENE_NEWBARKTOWN_LYRA_FINAL, NewBarkTown_LyraFinalTrigger1
+	coord_event 19,  7, SCENE_NEWBARKTOWN_LYRA_FINAL, NewBarkTown_LyraFinalTrigger2
+	coord_event 19,  8, SCENE_NEWBARKTOWN_LYRA_FINAL, NewBarkTown_LyraFinalTrigger3
+	coord_event 19,  9, SCENE_NEWBARKTOWN_LYRA_FINAL, NewBarkTown_LyraFinalTrigger4
 
 	def_bg_events
 	bg_event  8,  8, BGEVENT_JUMPTEXT, NewBarkTownSignText
@@ -28,14 +31,14 @@ NewBarkTown_MapScriptHeader:
 	bg_event  3,  2, BGEVENT_ITEM + POTION, EVENT_NEW_BARK_TOWN_HIDDEN_POTION
 
 	def_object_events
-	object_event  3,  2, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownSilverScript, EVENT_RIVAL_NEW_BARK_TOWN
-	object_event  1,  6, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LYRA_NEW_BARK_TOWN
-	object_event  6,  8, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, -1
-	object_event 13,  8, SPRITE_FAT_GUY, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, Text_ElmDiscoveredNewMon, -1
-	object_event  7, 15, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, (1 << MORN) | (1 << DAY), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Text_GearIsImpressive, -1
+	object_event  3,  2, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownRivalScript, EVENT_RIVAL_NEW_BARK_TOWN
+	object_event  1,  6, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LYRA_NEW_BARK_TOWN
+	object_event  6,  8, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, -1
+	object_event 13,  8, SPRITE_FAT_GUY, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, Text_ElmDiscoveredNewMon, -1
+	object_event  7, 15, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, (1 << MORN) | (1 << DAY), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Text_GearIsImpressive, -1
 
 	object_const_def
-	const NEWBARKTOWN_SILVER
+	const NEWBARKTOWN_RIVAL
 	const NEWBARKTOWN_LYRA
 	const NEWBARKTOWN_TEACHER
 
@@ -90,26 +93,26 @@ NewBarkTown_LyraIntroTrigger:
 	applyonemovement NEWBARKTOWN_LYRA, step_up
 	playsound SFX_EXIT_BUILDING
 	disappear NEWBARKTOWN_LYRA
-	setscene $2
+	setscene SCENE_NEWBARKTOWN_NOOP
 	special FadeOutPalettes
 	pause 15
 	warpfacing UP, ELMS_LAB, 4, 11
 	end
 
 NewBarkTown_LyraFinalTrigger1:
-	moveobject NEWBARKTOWN_LYRA, 14, 11
-	sjump NewBarkTown_LyraFinalTrigger
+	moveobject NEWBARKTOWN_LYRA, 16, 11
+	sjumpfwd NewBarkTown_LyraFinalTrigger
 
 NewBarkTown_LyraFinalTrigger2:
-	moveobject NEWBARKTOWN_LYRA, 14, 12
-	sjump NewBarkTown_LyraFinalTrigger
+	moveobject NEWBARKTOWN_LYRA, 16, 12
+	sjumpfwd NewBarkTown_LyraFinalTrigger
 
 NewBarkTown_LyraFinalTrigger3:
-	moveobject NEWBARKTOWN_LYRA, 14, 13
-	sjump NewBarkTown_LyraFinalTrigger
+	moveobject NEWBARKTOWN_LYRA, 16, 13
+	sjumpfwd NewBarkTown_LyraFinalTrigger
 
 NewBarkTown_LyraFinalTrigger4:
-	moveobject NEWBARKTOWN_LYRA, 14, 14
+	moveobject NEWBARKTOWN_LYRA, 16, 14
 NewBarkTown_LyraFinalTrigger:
 	appear NEWBARKTOWN_LYRA
 	applymovement NEWBARKTOWN_LYRA, Movement_LyraSaysGoodbye1_NBT
@@ -123,15 +126,15 @@ NewBarkTown_LyraFinalTrigger:
 	winlosstext Text_LyraGoodbyeWin, Text_LyraGoodbyeLoss
 	setlasttalked NEWBARKTOWN_LYRA
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftruefwd .Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftruefwd .Chikorita
 	loadtrainer LYRA1, LYRA1_10
-	sjump .AfterBattle
+	sjumpfwd .AfterBattle
 
 .Totodile:
 	loadtrainer LYRA1, LYRA1_11
-	sjump .AfterBattle
+	sjumpfwd .AfterBattle
 
 .Chikorita:
 	loadtrainer LYRA1, LYRA1_12
@@ -144,7 +147,7 @@ NewBarkTown_LyraFinalTrigger:
 	showtext Text_LyraGoodbye2
 	applymovement NEWBARKTOWN_LYRA, Movement_LyraSaysGoodbye3_NBT
 	disappear NEWBARKTOWN_LYRA
-	setscene $2
+	setscene SCENE_NEWBARKTOWN_NOOP
 	playmapmusic
 	end
 
@@ -155,24 +158,29 @@ NewBarkTownTeacherScript:
 	iftrue_jumptextfaceplayer Text_TellMomIfLeaving
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumptextfaceplayer Text_YourMonIsAdorable
-	jumptextfaceplayer Text_RefreshingBreeze
+	jumpthistextfaceplayer
 
-NewBarkTownSilverScript:
+	text "There's always"
+	line "such a refreshing"
+	cont "breeze here."
+	done
+
+NewBarkTownRivalScript:
 	showtext NewBarkTownRivalText1
-	turnobject NEWBARKTOWN_SILVER, LEFT
+	turnobject NEWBARKTOWN_RIVAL, LEFT
 	showtext NewBarkTownRivalText2
 	turnobject PLAYER, UP
 	applyonemovement PLAYER, fix_facing
-	follow PLAYER, NEWBARKTOWN_SILVER
+	follow PLAYER, NEWBARKTOWN_RIVAL
 	applyonemovement PLAYER, step_down
 	stopfollow
 	pause 5
-	turnobject NEWBARKTOWN_SILVER, DOWN
+	turnobject NEWBARKTOWN_RIVAL, DOWN
 	pause 5
 	playsound SFX_TACKLE
 	applyonemovement PLAYER, jump_step_down
 	applyonemovement PLAYER, remove_fixed_facing
-	applyonemovement NEWBARKTOWN_SILVER, step_right
+	applyonemovement NEWBARKTOWN_RIVAL, step_right
 	end
 
 Movement_TeacherRunsToYou1_NBT:
@@ -219,14 +227,16 @@ Movement_LyraSaysGoodbye1_NBT:
 	step_end
 
 Movement_LyraSaysGoodbye2_NBT:
+	step_up
+	step_up
+	step_up
 	step_right
-	step_up
-	step_up
-	step_up
 	step_right
 	step_end
 
 Movement_LyraSaysGoodbye3_NBT:
+	step_left
+	step_left
 	step_left
 	step_down
 	step_down
@@ -236,18 +246,13 @@ Movement_LyraSaysGoodbye3_NBT:
 	step_end
 
 Text_GearIsImpressive:
-	text "Wow, your #GEAR"
+	text "Wow, your #gear"
 	line "is impressive!"
 
 	para "Did your mom get"
 	line "it for you?"
 	done
 
-Text_RefreshingBreeze:
-	text "There's always"
-	line "such a refreshing"
-	cont "breeze here."
-	done
 
 Text_WaitPlayer:
 	text "Wait, <PLAYER>!"
@@ -261,9 +266,9 @@ Text_WhatDoYouThinkYoureDoing:
 Text_ItsDangerousToGoAlone:
 	text "It's dangerous to"
 	line "go out without a"
-	cont "#MON!"
+	cont "#mon!"
 
-	para "Wild #MON"
+	para "Wild #mon"
 	line "jump out of the"
 
 	para "grass on the way"
@@ -271,7 +276,7 @@ Text_ItsDangerousToGoAlone:
 	done
 
 Text_YourMonIsAdorable:
-	text "Oh! Your #MON"
+	text "Oh! Your #mon"
 	line "is adorable!"
 	cont "I wish I had one!"
 	done
@@ -287,7 +292,7 @@ Text_TellMomIfLeaving:
 
 Text_CallMomOnGear:
 	text "Call your mom on"
-	line "your #GEAR to"
+	line "your #gear to"
 
 	para "let her know how"
 	line "you're doing."
@@ -296,17 +301,17 @@ Text_CallMomOnGear:
 Text_ElmDiscoveredNewMon:
 	text "Yo, <PLAYER>!"
 
-	para "I hear PROF.ELM"
+	para "I hear Prof.Elm"
 	line "discovered some"
-	cont "new #MON."
+	cont "new #mon."
 	done
 
 NewBarkTownRivalText1:
 	text "……"
 
 	para "So this is the"
-	line "famous ELM #MON"
-	cont "LAB…"
+	line "famous Elm #mon"
+	cont "Lab…"
 	done
 
 NewBarkTownRivalText2:
@@ -315,7 +320,7 @@ NewBarkTownRivalText2:
 	done
 
 Text_LyraIntro:
-	text "LYRA: Oh, hello,"
+	text "Lyra: Oh, hello,"
 	line "<PLAYER>!"
 
 	para "I came by your"
@@ -325,11 +330,11 @@ Text_LyraIntro:
 	line "still sleeping."
 
 	para "You know how I"
-	line "assist PROF.ELM"
+	line "assist Prof.Elm"
 	cont "sometimes?"
 
 	para "He's starting new"
-	line "#MON research"
+	line "#mon research"
 
 	para "and would like us"
 	line "both to help."
@@ -339,11 +344,11 @@ Text_LyraIntro:
 	done
 
 Text_LyraGoodbye1:
-	text "LYRA: <PLAYER>!"
+	text "Lyra: <PLAYER>!"
 
 	para "I heard that you"
-	line "have all the GYM"
-	cont "BADGES in JOHTO."
+	line "have all the Gym"
+	cont "Badges in Johto."
 
 	para "…You're really"
 	line "something,"
@@ -356,11 +361,11 @@ Text_LyraGoodbye1:
 	line "town…"
 
 	para "I do what I can"
-	line "to help the prof-"
+	line "to help the Prof-"
 	cont "essor, but I could"
 
 	para "never take on the"
-	line "LEAGUE CHAMPION."
+	line "League Champion."
 
 	para "…Before you go…"
 
@@ -390,21 +395,21 @@ Text_LyraGoodbye2:
 
 	para "love you put into"
 	line "raising your"
-	cont "#MON."
+	cont "#mon."
 
 	para "…So, this is"
 	line "goodbye."
 
 	para "I know you can win"
-	line "at the #MON"
-	cont "LEAGUE!"
+	line "at the #mon"
+	cont "League!"
 
 	para "You're going to be"
-	line "a great CHAMPION!"
+	line "a great Champion!"
 	done
 
 NewBarkTownSignText:
-	text "NEW BARK TOWN"
+	text "New Bark Town"
 
 	para "The Town Where the"
 	line "Winds of a New"
@@ -412,13 +417,13 @@ NewBarkTownSignText:
 	done
 
 PlayersHouseSignText:
-	text "<PLAYER>'S HOUSE"
+	text "<PLAYER>'s House"
 	done
 
 ElmsLabSignText:
-	text "ELM #MON LAB"
+	text "Elm #mon Lab"
 	done
 
 LyrasHouseSignText:
-	text "LYRA'S HOUSE"
+	text "Lyra's House"
 	done

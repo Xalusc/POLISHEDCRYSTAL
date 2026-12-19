@@ -1,6 +1,5 @@
 EcruteakPokeCenter1F_MapScriptHeader:
 	def_scene_scripts
-	scene_script EcruteakPokeCenter1FBillWalksUpTrigger
 
 	def_callbacks
 
@@ -15,66 +14,31 @@ EcruteakPokeCenter1F_MapScriptHeader:
 	bg_event 10,  1, BGEVENT_READ, PokemonJournalMortyScript
 
 	def_object_events
-	object_event  6,  3, SPRITE_BILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokeCenter1FBillScript, EVENT_ECRUTEAK_POKE_CENTER_BILL
+	object_event  6,  3, SPRITE_BILL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, EcruteakPokeCenter1FBillScript, EVENT_ECRUTEAK_POKE_CENTER_BILL
 	pc_nurse_event  5, 1
-	object_event 11,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, EcruteakPokeCenter1FPokefanMScript, -1
-	object_event 11,  5, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EcruteakPokeCenter1FLassScript, -1
-	object_event  1,  4, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, EcruteakPokeCenter1FCooltrainerFText, -1
-	object_event  8,  1, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, EcruteakPokeCenter1FGymGuyText, -1
+	object_event 11,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, EcruteakPokeCenter1FPokefanMScript, -1
+	object_event 11,  5, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, EcruteakPokeCenter1FLassScript, -1
+	object_event  1,  4, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, EcruteakPokeCenter1FCooltrainerFText, -1
+	object_event  8,  1, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, EcruteakPokeCenter1FGymGuyText, -1
 
 	object_const_def
 	const ECRUTEAKPOKECENTER1F_BILL
-
-EcruteakPokeCenter1FBillWalksUpTrigger:
-	sdefer .Script
-	end
-
-.Script:
-	pause 30
-	moveobject ECRUTEAKPOKECENTER1F_BILL, 0, 7
-	playsound SFX_EXIT_BUILDING
-	appear ECRUTEAKPOKECENTER1F_BILL
-	turnobject ECRUTEAKPOKECENTER1F_BILL, RIGHT
-	waitsfx
-	applymovement ECRUTEAKPOKECENTER1F_BILL, .Movement1
-	pause 60
-	applymovement ECRUTEAKPOKECENTER1F_BILL, .Movement2
-	setscene $1
-	end
-
-.Movement1:
-	step_right
-	step_right
-	step_up
-	step_up
-	step_up
-	step_up
-	step_right
-	step_right
-	step_right
-	turn_head_up
-	step_end
-
-.Movement2:
-	step_right
-	turn_head_down
-	step_end
 
 PokemonJournalMortyScript:
 	setflag ENGINE_READ_MORTY_JOURNAL
 	jumpthistext
 
-	text "#MON JOURNAL"
+	text "#mon Journal"
 
-	para "SPECIAL FEATURE:"
-	line "LEADER MORTY!"
+	para "Special Feature:"
+	line "Leader Morty!"
 
-	para "MORTY claims to"
+	para "Morty claims to"
 	line "have once seen"
-	cont "ENTEI. He says:"
+	cont "Entei. He says:"
 
 	para "“It was amazing."
-	line "ENTEI looked me"
+	line "Entei looked me"
 	cont "in the eyes."
 
 	para "I'll never forget"
@@ -91,7 +55,7 @@ EcruteakPokeCenter1FBillScript:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_BILL_INTRO
-	iftrue .heardintro
+	iftruefwd .heardintro
 	writetext .IntroText
 	waitbutton
 	setevent EVENT_LISTENED_TO_BILL_INTRO
@@ -103,8 +67,8 @@ EcruteakPokeCenter1FBillScript:
 	promptbutton
 	waitsfx
 	readvar VAR_PARTYCOUNT
-	ifequal PARTY_LENGTH, .NoRoom
-	givepoke EEVEE, NO_FORM, 5, NO_ITEM, GREAT_BALL
+	ifequalfwd PARTY_LENGTH, .NoRoom
+	givepoke EEVEE, PLAIN_FORM, 5, NO_ITEM, GREAT_BALL
 	givepokemail .GiftEeveeMail
 	callasm .SetEeveeMailOT
 	setevent EVENT_GOT_EEVEE
@@ -128,18 +92,18 @@ EcruteakPokeCenter1FBillScript:
 
 	text "Whoa, wait. You"
 	line "can't carry any"
-	cont "more #MON."
+	cont "more #mon."
 	done
 
 .IntroText:
-	text "Hi, I'm BILL. And"
+	text "Hi, I'm Bill. And"
 	line "who are you?"
 
 	para "Hmm, <PLAYER>, huh?"
 	line "You've come at the"
 	cont "right time."
 
-	para "The TIME CAPSULES"
+	para "The Time Capsules"
 	line "are totally fried,"
 
 	para "and I could use"
@@ -147,11 +111,11 @@ EcruteakPokeCenter1FBillScript:
 	done
 
 .QuestionText:
-	text "BILL: This EEVEE"
+	text "Bill: This Eevee"
 	line "came over just"
 
-	para "before the TIME"
-	line "CAPSULE shut down."
+	para "before the Time"
+	line "Capsule shut down."
 
 	para "Someone has to"
 	line "take care of it,"
@@ -165,7 +129,7 @@ EcruteakPokeCenter1FBillScript:
 	done
 
 .YesText:
-	text "BILL: I knew you'd"
+	text "Bill: I knew you'd"
 	line "come through!"
 
 	para "Way to go! You're"
@@ -179,18 +143,18 @@ EcruteakPokeCenter1FBillScript:
 	done
 
 .GoodbyeText:
-	text "BILL: PROF.ELM"
-	line "claims EEVEE may"
+	text "Bill: Prof.Elm"
+	line "claims Eevee may"
 
 	para "evolve in new and"
 	line "unknown ways."
 
 	para "I have to hurry on"
-	line "back to GOLDENROD"
+	line "back to Goldenrod"
 	cont "and see my folks,"
 
 	para "and then it's back"
-	line "to KANTO for me."
+	line "to Kanto for me."
 
 	para "Buh-bye!"
 	done
@@ -209,8 +173,10 @@ EcruteakPokeCenter1FBillScript:
 
 .GiftEeveeMail:
 	db   EON_MAIL
+	setcharmap no_ngrams
 	db   "Please keep this"
-	next "#MON safe!@@@@@@"
+	next "Pokémon safe!@@"
+	setcharmap default
 
 .SetEeveeMailOT:
 	ld hl, sPartyMon1MailAuthor
@@ -228,7 +194,7 @@ EcruteakPokeCenter1FBillScript:
 	jmp CloseSRAM
 
 .EeveeMailOTID:
-	rawchar "PROF.OAK@@"
+	rawchar "Prof.Oak@@"
 	bigdw 00001
 .EeveeMailOTIDEnd
 
@@ -237,12 +203,12 @@ EcruteakPokeCenter1FPokefanMScript:
 	iftrue_jumptextfaceplayer .SurfText
 	jumpthistextfaceplayer
 
-	text "The way the KIMONO"
-	line "GIRLS dance is"
+	text "The way the Kimono"
+	line "Girls dance is"
 
 	para "marvelous. Just"
 	line "like the way they"
-	cont "use their #MON."
+	cont "use their #mon."
 	done
 
 .SurfText:
@@ -257,7 +223,7 @@ EcruteakPokeCenter1FPokefanMScript:
 	para "Where, you ask?"
 
 	para "It's a little past"
-	line "OLIVINE CITY."
+	line "Olivine City."
 	done
 
 EcruteakPokeCenter1FLassScript:
@@ -265,16 +231,16 @@ EcruteakPokeCenter1FLassScript:
 	opentext
 	writetext .QuestionText
 	yesorno
-	iffalse .No
+	iffalsefwd .No
 	checkevent EVENT_ECRUTEAK_POKE_CENTER_BILL
 	iffalse_jumpopenedtext .HereText
 	jumpthisopenedtext
 
 	text "I once heard that"
-	line "BILL's mother used"
+	line "Bill's mother used"
 
-	para "to be a KIMONO"
-	line "GIRL. Maybe that's"
+	para "to be a Kimono"
+	line "Girl. Maybe that's"
 
 	para "why he visits"
 	line "here so often."
@@ -291,7 +257,7 @@ EcruteakPokeCenter1FLassScript:
 
 .QuestionText:
 	text "Do you know who"
-	line "BILL is?"
+	line "Bill is?"
 	done
 
 .HereText:
@@ -301,19 +267,19 @@ EcruteakPokeCenter1FLassScript:
 	done
 
 EcruteakPokeCenter1FCooltrainerFText:
-	text "MORTY, the GYM"
-	line "LEADER, is soooo"
+	text "Morty, the Gym"
+	line "Leader, is soooo"
 	cont "cool."
 
-	para "His #MON are"
+	para "His #mon are"
 	line "really tough too."
 	done
 
 EcruteakPokeCenter1FGymGuyText:
-	text "LAKE OF RAGE…"
+	text "Lake of Rage…"
 
 	para "The appearance of"
-	line "a GYARADOS swarm…"
+	line "a Gyarados swarm…"
 
 	para "I smell a conspir-"
 	line "acy. I know it!"

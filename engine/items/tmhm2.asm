@@ -2,7 +2,7 @@ TMHMPocket:
 	ld a, TRUE
 	ldh [hInMenu], a
 	call TMHM_PocketLoop
-	ld a, FALSE
+	ld a, FALSE ; no-optimize a = 0
 	ldh [hInMenu], a
 	ret nc
 	call PlaceHollowCursor
@@ -12,6 +12,7 @@ TMHMPocket:
 
 TMHM_PocketLoop:
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	call TMHM_DisplayPocketItems
 	ld a, 2
@@ -34,7 +35,7 @@ TMHM_PocketLoop:
 	ld [w2DMenuFlags2], a
 	ld a, $20
 	ld [w2DMenuCursorOffsets], a
-	ld a, A_BUTTON | B_BUTTON | START | D_UP | D_DOWN | D_LEFT | D_RIGHT
+	ld a, PAD_A | PAD_B | PAD_START | PAD_CTRL_PAD
 	ld [wMenuJoypadFilter], a
 	ld a, [wTMHMPocketCursor]
 	and $7f
@@ -58,19 +59,20 @@ TMHM_JoypadLoop:
 	ld [hl], a
 	pop hl
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ld a, [w2DMenuFlags2]
 	bit 7, a
 	jmp nz, TMHM_ScrollPocket
 	ld a, b
 	ld [wMenuJoypad], a
-	bit START_F, a
+	bit B_PAD_START, a
 	jr nz, TMHM_SortMenu
-	bit A_BUTTON_F, a
+	bit B_PAD_A, a
 	jr nz, TMHM_ChooseTMorHM
-	bit B_BUTTON_F, a
+	bit B_PAD_B, a
 	jr nz, TMHM_ExitPack
-	and D_RIGHT | D_LEFT
+	and PAD_RIGHT | PAD_LEFT
 	ret nz
 TMHM_ShowTMMoveDescription:
 	call TMHM_GetCurrentTMHM
@@ -81,9 +83,9 @@ TMHM_ShowTMMoveDescription:
 	cp NUM_TMS + NUM_HMS + 1
 	jr nc, .Cancel
 	ld [wTempTMHM], a
-	predef GetTMHMMove
+	farcall GetTMHMMove
 	farcall LoadTMHMIconPalette
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	ld a, [wTempTMHM]
 	ld [wCurMove], a
 	hlcoord 1, 14
@@ -135,7 +137,6 @@ TMHM_ExitPack:
 _TMHM_ExitPack:
 	ld a, $2
 	ld [wMenuJoypad], a
-TMHM_ExitPocket:
 	and a
 	ret
 
@@ -206,7 +207,7 @@ TMHM_DisplayPocketItems:
 	push af
 	sub NUM_TMS
 	ld [wTempTMHM], a
-	ld a, "H"
+	ld a, '<BOLDH>'
 	ld [hli], a
 	ld de, wTextDecimalByte
 	lb bc, PRINTNUM_LEFTALIGN | 1, 2
@@ -214,7 +215,7 @@ TMHM_DisplayPocketItems:
 	pop af
 	ld [wTempTMHM], a
 .okay
-	predef GetTMHMMove
+	farcall GetTMHMMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
 	call GetMoveName
@@ -266,8 +267,11 @@ TMHM_GetCurrentPocketPosition:
 .loop
 	inc c
 	ld a, c
+	cp NUM_TMS + NUM_HMS + 1
+	jr z, .cancel
 	call InnerCheckTMHM
 	jr z, .loop
+.cancel
 	dec b
 	jr nz, .loop
 	dec c
@@ -336,18 +340,29 @@ InnerCheckTMHM:
 
 PrintMoveDesc:
 	push hl
-	ld hl, MoveDescriptions
 	ld a, [wCurSpecies]
+	call GetMoveDesc
+	ld d, h
+	ld e, l
+	pop hl
+	rst PlaceString
+	ret
+
+; input: a = move ID
+PrintMoveDescInBattle:
+	call GetMoveDesc
+	jmp BattleTextbox
+
+GetMoveDesc:
 	dec a
 	ld c, a
 	ld b, 0
+	ld hl, MoveDescriptions
 	add hl, bc
 	add hl, bc
 	ld a, [hli]
-	ld e, a
-	ld d, [hl]
-	pop hl
-	rst PlaceString
+	ld h, [hl]
+	ld l, a
 	ret
 
 AskTeachTMHM:
@@ -355,23 +370,18 @@ AskTeachTMHM:
 	ld a, [hl]
 	push af
 	res NO_TEXT_SCROLL, [hl]
-	ld hl, wForgettingMove
-	set LEARNING_TM_F, [hl]
 	ld a, [wCurTMHM]
 	ld [wTempTMHM], a
-	predef GetTMHMMove
+	farcall GetTMHMMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
 	call GetMoveName
 	call CopyName1
 	ld hl, Text_BootedTM ; Booted up a TM
 	ld a, [wCurTMHM]
-	cp HM01 + 1 ; off by one error?
+	cp HM01 + 1
 	jr c, .TM
 
-	; allow full PP restore for HMs
-	ld hl, wForgettingMove
-	res LEARNING_TM_F, [hl]
 	ld hl, Text_BootedHM ; Booted up an HM
 .TM:
 	call PrintText
@@ -384,8 +394,6 @@ AskTeachTMHM:
 	pop bc
 	ld a, b
 	ld [wOptions1], a
-	ld hl, wForgettingMove
-	res LEARNING_TM_F, [hl]
 	ret
 
 ChooseMonToLearnTMHM:
@@ -407,16 +415,16 @@ ChooseMonToLearnTMHM_NoRefresh:
 	ld [wPartyMenuActionText], a
 .loopback
 	farcall WritePartyMenuTilemap
-	farcall PrintPartyMenuText
+	farcall PlacePartyMenuText
 	call ApplyTilemapInVBlank
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call DelayFrame
 	farcall PartyMenuSelect
 	ret c
 	push af
 	ld a, MON_IS_EGG
-	call GetPartyParamLocation
-	bit MON_IS_EGG_F, [hl]
+	call GetPartyParamLocationAndValue
+	bit MON_IS_EGG_F, a
 	pop bc ; now contains the former contents of af
 	jr nz, .egg
 	push bc
@@ -443,11 +451,10 @@ ChooseMonToLearnTMHM_NoRefresh:
 
 TeachTMHM:
 	ld a, MON_FORM
-	call GetPartyParamLocation
-	ld a, [hl]
+	call GetPartyParamLocationAndValue
 	and SPECIESFORM_MASK
 	ld [wCurForm], a
-	predef CanLearnTMHMMove
+	farcall CanLearnTMHMMove
 
 	push bc
 	ld a, [wCurPartyMon]
@@ -470,7 +477,12 @@ TeachTMHM:
 	call KnowsMove
 	jr c, .nope
 
-	predef LearnMove
+; Keep the TM flag set while learning either a TM or HM.
+	ld hl, wForgettingMove
+	set LEARNING_TM_F, [hl]
+	farcall LearnMove
+	ld hl, wForgettingMove
+	res LEARNING_TM_F, [hl]
 	ld a, b
 	and a
 	jr z, .nope
@@ -480,7 +492,7 @@ TeachTMHM:
 	ret c
 
 	ld c, HAPPINESS_LEARNMOVE
-	predef ChangeHappiness
+	farcall ChangeHappiness
 	jr .learned_move
 
 .nope
@@ -506,13 +518,13 @@ _GetTMHMName::
 
 	ld hl, .HMText
 	ld bc, .HMTextEnd - .HMText
-	jr .asm_34a1
+	jr .copy
 
 .TM:
 	ld hl, .TMText
 	ld bc, .TMTextEnd - .TMText
 
-.asm_34a1
+.copy
 	ld de, wStringBuffer1
 	rst CopyBytes
 
@@ -523,19 +535,19 @@ _GetTMHMName::
 ; HM numbers start from 51, not 1
 	pop af
 	ld a, c
-	jr c, .asm_34b9
+	jr c, .not_hm
 	sub NUM_TMS
-.asm_34b9
+.not_hm
 	inc a
 
 ; Divide and mod by 10 to get the top and bottom digits respectively
-	ld b, "0"
+	ld b, '0'
 .mod10
 	sub 10
-	jr c, .asm_34c2
+	jr c, .done_mod
 	inc b
 	jr .mod10
-.asm_34c2
+.done_mod
 	add 10
 
 	push af
@@ -544,13 +556,13 @@ _GetTMHMName::
 	inc de
 	pop af
 
-	ld b, "0"
+	ld b, '0'
 	add b
 	ld [de], a
 
 ; End the string
 	inc de
-	ld a, "@"
+	ld a, '@'
 	ld [de], a
 
 	pop af
@@ -582,7 +594,7 @@ IsHM::
 
 KnowsMove:
 	ld a, MON_MOVES
-	call GetPartyParamLocation
+	call GetPartyParamLocationAndValue
 	ld a, [wPutativeTMHMMove]
 	ld b, a
 	ld c, NUM_MOVES
@@ -603,27 +615,17 @@ KnowsMove:
 
 .Text_knows:
 	; knows @ .
-	text_far _KnowsMoveText
-	text_end
-
+	text_farend _KnowsMoveText
 Text_BootedTM:
 	; Booted up a TM.
-	text_far _BootedTMText
-	text_end
-
+	text_farend _BootedTMText
 Text_BootedHM:
 	; Booted up an HM.
-	text_far _BootedHMText
-	text_end
-
+	text_farend _BootedHMText
 Text_ItContained:
 	; It contained @ . Teach @ to a #MON?
-	text_far _ContainedMoveText
-	text_end
-
+	text_farend _ContainedMoveText
 Text_TMHMNotCompatible:
 	; is not compatible with @ . It can't learn @ .
-	text_far _TMHMNotCompatibleText
-	text_end
-
+	text_farend _TMHMNotCompatibleText
 INCLUDE "data/moves/tmhm_order.asm"

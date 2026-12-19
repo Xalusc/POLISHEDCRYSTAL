@@ -3,186 +3,64 @@
 ; https://soundcloud.com/froggestspirit/battle-gym-leader
 
 Music_GymLeaderBattleDPPt:
-	musicheader 4, 1, Music_GymLeaderBattleDPPt_Ch1
-	musicheader 1, 2, Music_GymLeaderBattleDPPt_Ch2
-	musicheader 1, 3, Music_GymLeaderBattleDPPt_Ch3
-	musicheader 1, 4, Music_GymLeaderBattleDPPt_Ch4
+	channel_count 4
+	channel 1, Music_GymLeaderBattleDPPt_Ch1
+	channel 2, Music_GymLeaderBattleDPPt_Ch2
+	channel 3, Music_GymLeaderBattleDPPt_Ch3
+	channel 4, Music_GymLeaderBattleDPPt_Ch4
 
 Music_GymLeaderBattleDPPt_Ch1:
-	tempo $6A
-	volume $77
-	stereopanning $77
-	dutycycle 1
-	tone $0002
-	vibrato $08, $15
+	tempo 106
+	volume 7, 7
+	stereo_panning TRUE, TRUE
+	duty_cycle 1
+	pitch_offset 2
+	vibrato 8, 1, 5
 	octave 2
-	notetype $C, $B6
+	note_type 12, 11, 6
 	note A#, 8
 	note B_, 8
 	octave 3
 	note C_, 8
 	note C#, 8
-	intensity $B2
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	intensity $B4
+	volume_envelope 11, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty2
 	note F_, 4
 	note C#, 4
-	intensity $B2
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	intensity $B4
+	volume_envelope 11, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty2
 	octave 2
 	note A#, 4
 	octave 3
 	note C#, 4
-	intensity $B2
+	volume_envelope 11, 2
 	octave 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	intensity $B4
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty2
 	note F_, 4
 	note C#, 4
-	intensity $B2
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	intensity $B4
+	volume_envelope 11, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty2
 	octave 3
 	note A#, 4
 	octave 4
 	note C#, 4
 Music_GymLeaderBattleDPPt_Ch1_loop:
-	octave 2
-	note G_, 6
-	octave 3
-	note C_, 6
-	octave 2
-	note A#, 2
-	octave 3
-	note C_, 2
-	note C#, 6
-	note F_, 4
-	note D#, 2
-	note C#, 2
-	note F_, 2
-	note E_, 6
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty5
 	note C_, 10
-	note __, 16
-	octave 2
-	note G_, 6
-	octave 3
-	note C_, 6
-	octave 2
-	note A#, 2
-	octave 3
-	note C_, 2
-	note C#, 6
-	note F_, 4
-	note D#, 2
-	note C#, 2
-	note F_, 2
-	note E_, 6
+	rest 16
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty5
 	note G_, 10
-	dutycycle 2
+	duty_cycle 2
 	octave 2
 	note E_, 6
 	note G_, 10
-	note __, 12
-	dutycycle 1
-	note G_, 4
-	note G#, 3
-	note G_, 3
-	note F_, 3
-	note G#, 7
-	note __, 12
-	dutycycle 0
-	octave 4
-	note C#, 4
-	note C_, 3
-	note C#, 3
-	note C_, 2
-	note E_, 8
-	note __, 8
-	notetype $8, $B4
-	note C#, 4
-	note C_, 4
-	octave 3
-	note A#, 4
-	octave 4
-	note F_, 4
-	note D#, 4
-	note C#, 4
-	octave 3
-	note A#, 4
-	octave 4
-	note C_, 4
-	note C#, 4
-	notetype $C, $B4
-	note E_, 12
-	note C#, 4
-	note C_, 16
-	octave 1
-	note G_, 2
-	octave 2
-	note G_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note G#, 6
+	rest 12
+	duty_cycle 1
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty3
 	note G#, 2
 	note F_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note G_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note G#, 6
-	note G#, 2
-	note F_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note G_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note G#, 6
-	note G#, 2
-	note F_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note G_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note G#, 6
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty3
 	octave 3
 	note E_, 1
 	note G#, 1
@@ -190,96 +68,53 @@ Music_GymLeaderBattleDPPt_Ch1_loop:
 	octave 4
 	note D#, 1
 	note E_, 1
-	note __, 1
+	rest 1
 	octave 2
 	note A_, 2
 	octave 1
-	note A_, 2
-	octave 2
-	note A#, 6
-	note A#, 2
-	note G_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note A_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note A#, 6
-	note A#, 2
-	note G_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note A_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note A#, 6
-	note A#, 2
-	note G_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note A_, 2
-	octave 1
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty4
 	note A_, 4
-	dutycycle 2
-	slidepitchto 1, 7, G_
+	duty_cycle 2
+	pitch_slide 1, 1, G_
 	octave 2
 	note A#, 8
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 12
-	intensity $B2
+	rest 16
+	rest 16
+	rest 16
+	rest 12
+	volume_envelope 11, 2
 	note G_, 1
 	octave 3
 	note C_, 1
 	note E_, 1
 	note G_, 1
 	octave 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	intensity $B4
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty2
 	octave 3
 	note G#, 4
 	octave 4
 	note C#, 4
-	intensity $B2
+	volume_envelope 11, 2
 	note C_, 2
-	note __, 4
+	rest 4
 	note C_, 2
-	note __, 4
+	rest 4
 	note C_, 2
-	note __, 4
+	rest 4
 	note C_, 2
-	note __, 4
+	rest 4
 	note C#, 4
-	intensity $B4
+	volume_envelope 11, 4
 	octave 3
 	note A#, 4
-	intensity $B2
+	volume_envelope 11, 2
 	octave 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	note C_, 2
-	note __, 4
-	intensity $B4
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty2
 	octave 3
 	note G#, 8
-	dutycycle 1
+	duty_cycle 1
 	octave 2
 	note E_, 2
 	note D_, 2
@@ -301,7 +136,7 @@ Music_GymLeaderBattleDPPt_Ch1_loop:
 	note C_, 2
 	octave 2
 	note G_, 10
-	note __, 12
+	rest 12
 	octave 3
 	note D_, 1
 	octave 2
@@ -311,9 +146,9 @@ Music_GymLeaderBattleDPPt_Ch1_loop:
 	note E_, 1
 	note D_, 1
 	note E_, 1
-	note __, 1
+	rest 1
 	note E_, 1
-	note __, 1
+	rest 1
 	note G_, 6
 	note F_, 2
 	note G_, 2
@@ -333,9 +168,9 @@ Music_GymLeaderBattleDPPt_Ch1_loop:
 	note A#, 1
 	octave 3
 	note C_, 1
-	note __, 1
+	rest 1
 	note C_, 1
-	note __, 1
+	rest 1
 	note E_, 10
 	octave 4
 	note C_, 1
@@ -343,342 +178,117 @@ Music_GymLeaderBattleDPPt_Ch1_loop:
 	note A#, 1
 	octave 4
 	note C_, 1
-	note __, 1
+	rest 1
 	note C_, 1
-	note __, 1
+	rest 1
 	note E_, 6
 	octave 3
 	note G_, 4
-	note __, 12
+	rest 12
 	octave 2
-	note G_, 4
-	note G#, 3
-	note G_, 3
-	note F_, 3
-	note G#, 7
-	note __, 12
-	dutycycle 0
-	octave 4
-	note C#, 4
-	note C_, 3
-	note C#, 3
+	sound_call Music_GymLeaderBattleDPPt_Ch1_ditty1
+	rest 16
+	rest 16
+	rest 16
+	rest 16
 	note C_, 2
-	note E_, 8
-	note __, 8
-	notetype $8, $B4
-	note C#, 4
-	note C_, 4
-	octave 3
-	note A#, 4
-	octave 4
-	note F_, 4
-	note D#, 4
-	note C#, 4
-	octave 3
-	note A#, 4
-	octave 4
-	note C_, 4
-	note C#, 4
-	notetype $C, $B4
-	note E_, 12
-	note C#, 4
-	note C_, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
+	rest 4
 	note C_, 2
-	note __, 4
+	rest 16
+	rest 8
 	note C_, 2
-	note __, 16
-	note __, 8
+	rest 4
 	note C_, 2
-	note __, 4
+	rest 2
 	note C_, 2
-	note __, 2
-	note C_, 2
-	notetype $F, $B4
-	note __, 16
+	note_type 15, 11, 4
+	rest 16
 	octave 2
-	notetype $C, $B4
+	note_type 12, 11, 4
 	note F_, 4
 	note A#, 4
 	octave 3
 	note F_, 1
-	note __, 1
+	rest 1
 	note C#, 2
 	octave 2
 	note A#, 2
 	note F#, 2
-	dutycycle 1
-	loopchannel 0, Music_GymLeaderBattleDPPt_Ch1_loop
+	duty_cycle 1
+	sound_jump Music_GymLeaderBattleDPPt_Ch1_loop
 
 Music_GymLeaderBattleDPPt_Ch2:
-	dutycycle 1
-	tone $0001
-	vibrato $08, $36
+	duty_cycle 1
+	pitch_offset 1
+	vibrato 8, 3, 6
 	octave 4
-	notetype $C, $C1
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
+	note_type 12, 12, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty3
 	octave 4
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty3
 	octave 4
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty3
 	octave 4
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
-	octave 4
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
-	octave 4
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
-	octave 4
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
-	octave 4
-	note E_, 1
-	octave 5
-	note C#, 1
-	note C_, 1
-	note C#, 1
-	intensity $C2
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty3
+	volume_envelope 12, 2
 	octave 3
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	intensity $C4
-	note G#, 4
-	note F_, 4
-	intensity $C2
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	intensity $C4
-	note C#, 4
-	note F_, 4
-	intensity $C2
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty5
+	volume_envelope 12, 2
 	octave 4
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	intensity $C4
-	note G#, 4
-	note F_, 4
-	intensity $C2
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	note E_, 6
-	intensity $C4
-	note C#, 4
-	note F_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty5
 Music_GymLeaderBattleDPPt_Ch2_loop:
-	octave 3
-	note G_, 6
-	octave 4
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty6
 	note C_, 6
-	octave 3
-	note A#, 2
-	octave 4
-	note C_, 2
-	note C#, 6
-	note F_, 4
-	note D#, 2
-	note C#, 2
-	note F_, 2
-	note E_, 6
-	note C_, 6
-	dutycycle 2
+	duty_cycle 2
 	octave 3
 	note G_, 1
 	octave 4
 	note D_, 1
 	note F_, 1
-	note __, 1
+	rest 1
 	note E_, 6
 	note C_, 10
-	dutycycle 1
-	octave 3
-	note G_, 6
-	octave 4
-	note C_, 6
-	octave 3
-	note A#, 2
-	octave 4
-	note C_, 2
-	note C#, 6
-	note F_, 4
-	note D#, 2
-	note C#, 2
-	note F_, 2
-	note E_, 6
-	intensity $C7
+	duty_cycle 1
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty6
+	volume_envelope 12, 7
 	note G_, 16
-	note __, 6
-	intensity $C5
+	rest 6
+	volume_envelope 12, 5
 	note G_, 4
-	intensity $C4
+	volume_envelope 12, 4
 	note G#, 3
 	note G_, 3
 	note F_, 3
-	intensity $C7
+	volume_envelope 12, 7
 	note C#, 16
-	notetype $1, $C7
-	note __, 12
-	notetype $C, $C7
-	intensity $C4
+	note_type 1, 12, 7
+	rest 12
+	note_type 12, 12, 7
+	volume_envelope 12, 4
 	note F_, 6
 	note E_, 3
 	note F_, 3
 	note G_, 3
-	intensity $C7
+	volume_envelope 12, 7
 	note G_, 16
-	note __, 3
-	intensity $C4
+	rest 3
+	volume_envelope 12, 4
 	note G_, 4
-	notetype $8, $C4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	notetype $C, $C7
-	note C#, 16
-	intensity $C4
-	note F_, 8
-	notetype $8, $C4
-	note E_, 4
-	note F_, 4
-	note G_, 4
-	intensity $C7
-	note G_, 16
-	note __, 16
-	note __, 4
-	dutycycle 0
-	intensity $C2
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty4
+	duty_cycle 0
+	volume_envelope 12, 2
 	octave 2
-	note C_, 3
-	octave 3
-	note C_, 3
+Music_GymLeaderBattleDPPt_Ch2_loop_opt1:
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty1
+	sound_loop 4, Music_GymLeaderBattleDPPt_Ch2_loop_opt1
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty2
 	octave 2
-	note C_, 3
-	intensity $C5
-	octave 3
-	note C#, 9
-	intensity $C2
-	note C#, 3
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty2
 	octave 2
-	note A#, 3
-	note C_, 3
-	octave 3
-	note C_, 3
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty2
 	octave 2
-	note C_, 3
-	intensity $C5
-	octave 3
-	note C#, 9
-	intensity $C2
-	note C#, 3
-	octave 2
-	note A#, 3
-	note C_, 3
-	octave 3
-	note C_, 3
-	octave 2
-	note C_, 3
-	intensity $C5
-	octave 3
-	note C#, 9
-	intensity $C2
-	note C#, 3
-	octave 2
-	note A#, 3
-	note C_, 3
-	octave 3
-	note C_, 3
-	octave 2
-	note C_, 3
-	intensity $C5
-	octave 3
-	note C#, 9
-	intensity $C2
-	note C#, 3
-	octave 2
-	note A#, 3
-	note D_, 3
-	octave 3
-	note D_, 3
-	octave 2
-	note D_, 3
-	intensity $C5
-	octave 3
-	note D#, 9
-	intensity $C2
-	note D#, 3
-	note C_, 3
-	octave 2
-	note D_, 3
-	octave 3
-	note D_, 3
-	octave 2
-	note D_, 3
-	intensity $C5
-	octave 3
-	note D#, 9
-	intensity $C2
-	note D#, 3
-	note C_, 3
-	octave 2
-	note D_, 3
-	octave 3
-	note D_, 3
-	octave 2
-	note D_, 3
-	intensity $C5
-	octave 3
-	note D#, 9
-	intensity $C2
-	note D#, 3
-	note C_, 3
-	octave 2
-	note D_, 3
-	octave 3
-	note D_, 3
-	octave 2
-	note D_, 3
-	intensity $C5
-	octave 3
-	note D#, 9
-	intensity $C2
-	note D#, 3
-	note C_, 3
-	dutycycle 2
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty2
+	duty_cycle 2
 	octave 2
 	note G_, 3
 	note F_, 3
@@ -687,15 +297,15 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	note G_, 3
 	note F_, 3
 	note G#, 3
-	notetype $6, $C2
+	note_type 6, 12, 2
 	note G_, 1
-	note __, 1
+	rest 1
 	note G_, 2
 	note F_, 4
 	note G_, 4
 	note G#, 4
 	note G_, 1
-	note __, 1
+	rest 1
 	note G_, 2
 	note F_, 4
 	note C#, 4
@@ -714,45 +324,45 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	octave 3
 	note C_, 4
 	note C_, 4
-	dutycycle 1
+	duty_cycle 1
 	note E_, 2
 	note G_, 2
 	octave 4
 	note C_, 2
 	note D#, 2
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
-	intensity $C4
+	rest 8
+	volume_envelope 12, 4
 	note C#, 8
 	note F_, 8
-	intensity $C2
+	volume_envelope 12, 2
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
-	intensity $C4
+	rest 8
+	volume_envelope 12, 4
 	note G#, 8
 	note F_, 8
-	intensity $C2
+	volume_envelope 12, 2
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
+	rest 8
 	note E_, 4
-	note __, 8
-	dutycycle 2
+	rest 8
+	duty_cycle 2
 	note G#, 2
 	note F_, 2
 	note C#, 2
@@ -764,8 +374,8 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	note C#, 2
 	octave 3
 	note A#, 2
-	dutycycle 1
-	intensity $C4
+	duty_cycle 1
+	volume_envelope 12, 4
 	note G_, 4
 	note F_, 4
 	note G_, 4
@@ -784,10 +394,10 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	note C#, 4
 	note F_, 4
 	note E_, 4
-	note __, 4
+	rest 4
 	note E_, 4
 	note C_, 12
-	dutycycle 2
+	duty_cycle 2
 	octave 3
 	note G_, 2
 	octave 4
@@ -795,10 +405,10 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	note F_, 2
 	note D_, 2
 	note E_, 4
-	note __, 4
+	rest 4
 	note E_, 4
 	note C_, 12
-	dutycycle 1
+	duty_cycle 1
 	note E_, 2
 	note C#, 2
 	octave 3
@@ -807,9 +417,9 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	note G_, 2
 	note F_, 2
 	note G_, 2
-	note __, 2
+	rest 2
 	note G_, 2
-	note __, 2
+	rest 2
 	octave 4
 	note C_, 12
 	octave 3
@@ -827,72 +437,57 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	note E_, 2
 	note D_, 2
 	note E_, 2
-	note __, 2
+	rest 2
 	note E_, 2
-	note __, 2
-	intensity $C7
+	rest 2
+	volume_envelope 12, 7
 	note G_, 16
-	note __, 16
-	note __, 12
-	intensity $C4
+	rest 16
+	rest 12
+	volume_envelope 12, 4
 	note G_, 8
 	note G#, 6
 	note G_, 6
 	note F_, 6
-	intensity $C7
+	volume_envelope 12, 7
 	note C#, 16
-	note __, 16
-	note __, 2
-	intensity $C4
+	rest 16
+	rest 2
+	volume_envelope 12, 4
 	note F_, 12
 	note E_, 6
 	note F_, 6
 	note G_, 6
-	intensity $C7
+	volume_envelope 12, 7
 	note G_, 16
-	note __, 16
-	note __, 6
-	intensity $C4
+	rest 16
+	rest 6
+	volume_envelope 12, 4
 	note G_, 8
-	notetype $8, $C4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	notetype $C, $C7
-	note C#, 16
-	intensity $C4
-	note F_, 8
-	notetype $8, $C4
-	note E_, 4
-	note F_, 4
-	note G_, 4
-	intensity $C7
-	note G_, 16
-	note __, 16
-	note __, 4
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	intensity $C2
+	sound_call Music_GymLeaderBattleDPPt_Ch2_ditty4
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	volume_envelope 12, 2
 	note E_, 3
-	note __, 6
+	rest 6
 	note E_, 3
-	note __, 16
-	note __, 16
-	note __, 4
+	rest 16
+	rest 16
+	rest 4
 	note E_, 3
-	note __, 6
+	rest 6
 	note E_, 3
-	note __, 3
+	rest 3
 	note E_, 3
-	note __, 16
-	note __, 16
-	note __, 10
-	dutycycle 2
-	notetype $C, $C2
+	rest 16
+	rest 16
+	rest 10
+	duty_cycle 2
+	note_type 12, 12, 2
 	note G#, 1
 	note F_, 1
 	note C#, 1
@@ -904,12 +499,12 @@ Music_GymLeaderBattleDPPt_Ch2_loop:
 	note C#, 1
 	octave 3
 	note A#, 1
-	intensity $C4
-	dutycycle 1
-	loopchannel 0, Music_GymLeaderBattleDPPt_Ch2_loop
+	volume_envelope 12, 4
+	duty_cycle 1
+	sound_jump Music_GymLeaderBattleDPPt_Ch2_loop
 
 Music_GymLeaderBattleDPPt_Ch3:
-	notetype $C, $19
+	note_type 12, 1, 9
 	octave 1
 	note A#, 8
 	note B_, 8
@@ -922,62 +517,14 @@ Music_GymLeaderBattleDPPt_Ch3:
 	note F_, 1
 	note G_, 1
 	note G#, 1
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty3
 	note G#, 2
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty3
 	note G#, 2
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
-	note G#, 2
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
-	note G#, 2
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
-	note G#, 2
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty3
 	note G_, 1
 	note G#, 1
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
-	note G#, 2
-	note G_, 2
-	note F_, 2
-	note G_, 2
-	note G#, 4
-	note G_, 2
-	note F_, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty3
 	note G#, 2
 Music_GymLeaderBattleDPPt_Ch3_loop:
 	note C_, 2
@@ -988,14 +535,7 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note G_, 2
 	note C_, 2
 	note G_, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty1
 	note C_, 2
 	note G_, 2
 	note C_, 2
@@ -1004,46 +544,7 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note G_, 2
 	note C_, 2
 	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty1
 	note C#, 2
 	note G#, 2
 	octave 3
@@ -1092,110 +593,13 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note G#, 2
 	note C#, 2
 	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C#, 2
-	note G#, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	note G_, 2
-	note C_, 2
-	octave 3
-	note C_, 2
-	octave 2
-	note C_, 2
-	octave 3
-	note C#, 6
-	note C#, 2
-	octave 2
-	note A#, 2
-	note C_, 2
-	octave 3
-	note C_, 2
-	octave 2
-	note C_, 2
-	octave 3
-	note C#, 6
-	note C#, 2
-	octave 2
-	note A#, 2
-	note C_, 2
-	octave 3
-	note C_, 2
-	octave 2
-	note C_, 2
-	octave 3
-	note C#, 6
-	note C#, 2
-	octave 2
-	note A#, 2
-	note C_, 2
-	octave 3
-	note C_, 2
-	octave 2
-	note C_, 2
-	octave 3
-	note C#, 6
-	note C#, 2
-	octave 2
-	note A#, 2
-	note D_, 2
-	octave 3
-	note D_, 2
-	octave 2
-	note D_, 2
-	octave 3
-	note D#, 6
-	note D#, 2
-	note C_, 2
-	octave 2
-	note D_, 2
-	octave 3
-	note D_, 2
-	octave 2
-	note D_, 2
-	octave 3
-	note D#, 6
-	note D#, 2
-	note C_, 2
-	octave 2
-	note D_, 2
-	octave 3
-	note D_, 2
-	octave 2
-	note D_, 2
-	octave 3
-	note D#, 6
-	note D#, 2
-	note C_, 2
-	octave 2
-	note D_, 2
-	octave 3
-	note D_, 2
-	octave 2
-	note D_, 2
-	octave 3
-	note D#, 6
-	note D#, 2
-	note C_, 2
-	octave 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty1
+Music_GymLeaderBattleDPPt_Ch3_loop_opt1:
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty6
+	sound_loop 4, Music_GymLeaderBattleDPPt_Ch3_loop_opt1
+Music_GymLeaderBattleDPPt_Ch3_loop_opt2:
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty7
+	sound_loop 4, Music_GymLeaderBattleDPPt_Ch3_loop_opt2
 	note G_, 2
 	note F_, 2
 	note G_, 2
@@ -1203,108 +607,71 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note G_, 2
 	note F_, 2
 	note G#, 2
-	notetype $6, $19
-	note G_, 1
-	note __, 1
-	note G_, 2
-	note F_, 4
-	note G_, 4
-	note G#, 4
-	note G_, 1
-	note __, 1
-	note G_, 2
-	note F_, 4
-	note C#, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 4
-	octave 3
+	note_type 6, 1, 9
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty2
 	note C_, 4
 	note C_, 4
 	octave 2
 	note F_, 4
 	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty5
 	note G_, 2
 	note G#, 2
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty5
 	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty5
 	note D#, 2
 	note C#, 2
 	note C_, 4
-	note G_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty8
 	note C_, 4
 	note G_, 4
+	octave 3
 	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C_, 4
-	note G_, 4
+	octave 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
 	octave 3
 	note C_, 4
 	octave 2
 	note G_, 4
 	note C_, 4
 	note G_, 4
+	note E_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
 	note C_, 4
 	note G_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty8
+	note C_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
+	note C_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
+	note C#, 4
+	note G#, 4
+	octave 3
+	note C#, 4
+	octave 2
+	note G#, 4
+	note C#, 4
+	note G#, 4
+	note C#, 4
+	note G#, 4
+	note C#, 4
+	note G#, 4
+	octave 3
+	note C#, 4
+	octave 2
+	note G#, 4
+	note C#, 4
+	note G#, 4
+	note F_, 4
+	note G#, 4
 	note C_, 4
 	note G_, 4
+	octave 3
+	note C_, 4
+	octave 2
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
 	octave 3
 	note C_, 4
 	octave 2
@@ -1313,110 +680,12 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note G_, 4
 	note E_, 4
 	note G_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty8
 	note C_, 4
-	note G_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
 	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C#, 4
-	note G#, 4
-	octave 3
-	note C#, 4
-	octave 2
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	octave 3
-	note C#, 4
-	octave 2
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note F_, 4
-	note G#, 4
-	note C_, 4
-	note G_, 4
-	octave 3
-	note C_, 4
-	octave 2
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	octave 3
-	note C_, 4
-	octave 2
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note E_, 4
-	note G_, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C#, 4
-	note G#, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
-	note C_, 4
-	note G_, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty4
 	note G_, 4
 	note F_, 4
 	note G_, 4
@@ -1424,30 +693,7 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note G_, 4
 	note F_, 4
 	note G#, 4
-	note G_, 1
-	note __, 1
-	note G_, 2
-	note F_, 4
-	note G_, 4
-	note G#, 4
-	note G_, 1
-	note __, 1
-	note G_, 2
-	note F_, 4
-	note C#, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 4
-	octave 3
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty2
 	note C_, 8
 	octave 2
 	note F_, 4
@@ -1459,30 +705,7 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note G_, 4
 	note F_, 4
 	note G#, 4
-	note G_, 1
-	note __, 1
-	note G_, 2
-	note F_, 4
-	note G_, 4
-	note G#, 4
-	note G_, 1
-	note __, 1
-	note G_, 2
-	note F_, 4
-	note C#, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 8
-	note G_, 4
-	note F_, 4
-	note G#, 4
-	note G_, 4
-	note F_, 4
-	note G_, 4
-	note G#, 4
-	octave 3
+	sound_call Music_GymLeaderBattleDPPt_Ch3_ditty2
 	note C_, 8
 	octave 2
 	note F_, 4
@@ -1496,616 +719,615 @@ Music_GymLeaderBattleDPPt_Ch3_loop:
 	note A#, 4
 	note F#, 4
 	note D#, 4
-	notetype $C, $19
+	note_type 12, 1, 9
 	octave 2
-	loopchannel 0, Music_GymLeaderBattleDPPt_Ch3_loop
+	sound_jump Music_GymLeaderBattleDPPt_Ch3_loop
 
 Music_GymLeaderBattleDPPt_Ch4:
-	togglenoise 0
-	notetype $C
-	note __, 2
-	note D#, 4
-	note D#, 4
-	note D#, 4
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 4
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 3
-	note D#, 1
-	note D#, 5
-	note D#, 6
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 1
-	note D#, 5
-	note D#, 6
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 4
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
+	toggle_noise 0
+	drum_speed 12
+	rest 2
+	drum_note 4, 4
+	drum_note 4, 4
+	drum_note 4, 4
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 4
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty5
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 3
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty3
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty12
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty7
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty3
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty12
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
 Music_GymLeaderBattleDPPt_Ch4_loop:
-	note D#, 1
-	note D#, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty10
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty9
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty9
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty9
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty5
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty11
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty7
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty12
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty7
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty3
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty12
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty5
+	drum_note 4, 4
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty3
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty10
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty6
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty8
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty1
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty11
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty7
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty12
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty11
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty7
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 6
+	drum_note 4, 4
+	drum_note 4, 8
+	drum_note 4, 6
+	drum_note 4, 4
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty4
+	sound_call Music_GymLeaderBattleDPPt_Ch4_ditty5
+	sound_jump Music_GymLeaderBattleDPPt_Ch4_loop
+
+Music_GymLeaderBattleDPPt_Ch4_ditty1:
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty2:
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 2
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty3:
+	drum_note 4, 5
+	drum_note 4, 6
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 4
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty4:
+	drum_note 4, 2
+	drum_note 4, 2
+Music_GymLeaderBattleDPPt_Ch4_ditty5:
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty6:
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty7:
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 4
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty8:
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty9:
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	drum_note 4, 2
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty10:
+	drum_note 4, 2
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 2
+	drum_note 4, 3
+	drum_note 4, 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch1_ditty1:
+	note G_, 4
+	note G#, 3
+	note G_, 3
+	note F_, 3
+	note G#, 7
+	rest 12
+	duty_cycle 0
+	octave 4
+	note C#, 4
+	note C_, 3
+	note C#, 3
+	note C_, 2
+	note E_, 8
+	rest 8
+	note_type 8, 11, 4
+	note C#, 4
+	note C_, 4
+	octave 3
+	note A#, 4
+	octave 4
+	note F_, 4
+	note D#, 4
+	note C#, 4
+	octave 3
+	note A#, 4
+	octave 4
+	note C_, 4
+	note C#, 4
+	note_type 12, 11, 4
+	note E_, 12
+	note C#, 4
+	note C_, 16
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch1_ditty2:
+	note C_, 2
+	rest 4
+	note C_, 2
+	rest 4
+	note C_, 2
+	rest 4
+	note C_, 2
+	rest 4
+	volume_envelope 11, 4
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch1_ditty3:
+	octave 1
+	note G_, 2
+	octave 2
+	note G_, 2
+	octave 1
+	note G_, 2
+	octave 2
+	note G#, 6
+	note G#, 2
+	note F_, 2
+	octave 1
+	note G_, 2
+	octave 2
+	note G_, 2
+	octave 1
+	note G_, 2
+	octave 2
+	note G#, 6
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch1_ditty4:
+	note A_, 2
+	octave 2
+	note A#, 6
+	note A#, 2
+	note G_, 2
+	octave 1
+	note A_, 2
+	octave 2
+	note A_, 2
+	octave 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch1_ditty5:
+	octave 2
+	note G_, 6
+	octave 3
+	note C_, 6
+	octave 2
+	note A#, 2
+	octave 3
+	note C_, 2
+	note C#, 6
+	note F_, 4
 	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
+	note C#, 2
+	note F_, 2
+	note E_, 6
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch2_ditty1:
+	note C_, 3
+	octave 3
+	note C_, 3
+	octave 2
+	note C_, 3
+	volume_envelope 12, 5
+	octave 3
+	note C#, 9
+	volume_envelope 12, 2
+	note C#, 3
+	octave 2
+	note A#, 3
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch2_ditty2:
+	note D_, 3
+	octave 3
+	note D_, 3
+	octave 2
+	note D_, 3
+	volume_envelope 12, 5
+	octave 3
+	note D#, 9
+	volume_envelope 12, 2
 	note D#, 3
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 3
-	note D#, 1
-	note D#, 5
-	note D#, 4
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 1
-	note D#, 5
+	note C_, 3
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch2_ditty3:
+	note E_, 1
+	octave 5
+	note C#, 1
+	note C_, 1
+	note C#, 1
+	octave 4
+	note E_, 1
+	octave 5
+	note C#, 1
+	note C_, 1
+	note C#, 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch2_ditty4:
+	note_type 8, 12, 4
+	note G#, 4
+	note G_, 4
+	note F_, 4
+	note_type 12, 12, 7
+	note C#, 16
+	volume_envelope 12, 4
+	note F_, 8
+	note_type 8, 12, 4
+	note E_, 4
+	note F_, 4
+	note G_, 4
+	volume_envelope 12, 7
+	note G_, 16
+	rest 16
+	rest 4
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch2_ditty5:
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	volume_envelope 12, 4
+	note G#, 4
+	note F_, 4
+	volume_envelope 12, 2
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	note E_, 6
+	volume_envelope 12, 4
+	note C#, 4
+	note F_, 4
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch2_ditty6:
+	octave 3
+	note G_, 6
+	octave 4
+	note C_, 6
+	octave 3
+	note A#, 2
+	octave 4
+	note C_, 2
+	note C#, 6
+	note F_, 4
+	note D#, 2
+	note C#, 2
+	note F_, 2
+	note E_, 6
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty1:
+	note C#, 2
+	note G#, 2
+	note C#, 2
+	note G#, 2
+	note C#, 2
+	note G#, 2
+	note C#, 2
+	note G#, 2
+	note C_, 2
+	note G_, 2
+	note C_, 2
+	note G_, 2
+	note C_, 2
+	note G_, 2
+	note C_, 2
+	note G_, 2
+	note C_, 2
+	note G_, 2
+	note C_, 2
+	note G_, 2
+	note C_, 2
+	note G_, 2
+	note C_, 2
+	note G_, 2
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty2:
+	note G_, 1
+	rest 1
+	note G_, 2
+	note F_, 4
+	note G_, 4
+	note G#, 4
+	note G_, 1
+	rest 1
+	note G_, 2
+	note F_, 4
+	note C#, 4
+	note G#, 4
+	note G_, 4
+	note F_, 4
+	note G_, 4
+	note G#, 8
+	note G_, 4
+	note F_, 4
+	note G#, 4
+	note G_, 4
+	note F_, 4
+	note G_, 4
+	note G#, 4
+	octave 3
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty3:
+	note G_, 2
+	note F_, 2
+	note G_, 2
+	note G#, 4
+	note G_, 2
+	note F_, 2
+	note G#, 2
+	note G_, 2
+	note F_, 2
+	note G_, 2
+	note G#, 4
+	note G_, 2
+	note F_, 2
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty4:
+	note G_, 4
+	note C_, 4
+	note G_, 4
+	note C_, 4
+	note G_, 4
+	note C_, 4
+	note G_, 4
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty5:
+	note G_, 4
+	note F_, 4
+	note G_, 4
+	note G#, 8
+	note G_, 4
+	note F_, 4
+	note G#, 4
+	note G_, 4
+	note F_, 4
+	note G_, 4
+	note G#, 8
+	note G_, 4
+	note F_, 4
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty6:
+	note C_, 2
+	octave 3
+	note C_, 2
+	octave 2
+	note C_, 2
+	octave 3
+	note C#, 6
+	note C#, 2
+	octave 2
+	note A#, 2
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty7:
+	note D_, 2
+	octave 3
+	note D_, 2
+	octave 2
+	note D_, 2
+	octave 3
 	note D#, 6
 	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 4
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 1
-	note D#, 5
-	note D#, 6
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 3
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 3
-	note D#, 1
-	note D#, 5
-	note D#, 4
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 6
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 3
-	note D#, 1
-	note D#, 5
-	note D#, 4
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 6
-	note D#, 4
-	note D#, 8
-	note D#, 6
-	note D#, 4
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 2
-	note D#, 2
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	note D#, 1
-	loopchannel 0, Music_GymLeaderBattleDPPt_Ch4_loop
+	note C_, 2
+	octave 2
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch3_ditty8:
+	note C#, 4
+	note G#, 4
+	note C#, 4
+	note G#, 4
+	note C#, 4
+	note G#, 4
+	note C#, 4
+	note G#, 4
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty11:
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 1
+	drum_note 4, 3
+	drum_note 4, 1
+	drum_note 4, 5
+	drum_note 4, 4
+	drum_note 4, 1
+	drum_note 4, 1
+	sound_ret
+
+Music_GymLeaderBattleDPPt_Ch4_ditty12:
+	drum_note 4, 6
+	drum_note 4, 6
+	drum_note 4, 6
+	drum_note 4, 6
+	drum_note 4, 4
+	sound_ret

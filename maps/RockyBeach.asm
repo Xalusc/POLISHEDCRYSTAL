@@ -15,37 +15,36 @@ RockyBeach_MapScriptHeader:
 	bg_event 24, 10, BGEVENT_JUMPTEXT, RockyBeachSign2Text
 
 	def_object_events
-	object_event 21, 21, SPRITE_SIGHTSEER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSightseermBlaise, -1
-	object_event 11, 22, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBeautyIoana, -1
-	object_event  2, 21, SPRITE_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSightseerfKamila, -1
-	object_event 15, 18, SPRITE_AROMA_LADY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerAromaLadyHeather, -1
-	object_event 15, 13, SPRITE_BREEDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerBreederBrenda, -1
-	object_event 14,  7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSwimmermEzra, -1
-	object_event 23, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, RockyBeachYoungsterScript, EVENT_NOISY_FOREST_PIKABLU
+	object_event 21, 21, SPRITE_SIGHTSEER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSightseermBlaise, -1
+	object_event 11, 22, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBeautyIoana, -1
+	object_event  2, 21, SPRITE_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSightseerfKamila, -1
+	object_event 15, 18, SPRITE_AROMA_LADY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerAromaLadyHeather, -1
+	object_event 15, 13, SPRITE_BREEDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerBreederBrenda, -1
+	object_event 14,  7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSwimmermEzra, -1
+	object_event 23, 10, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_GENERICTRAINER, 1, RockyBeachWilhomenaScript, EVENT_NOISY_FOREST_PIKABLU
 	itemball_event 21,  5, FULL_HEAL, 1, EVENT_ROCKY_BEACH_FULL_HEAL
 	itemball_event 32,  3, PEARL_STRING, 1, EVENT_ROCKY_BEACH_PEARL_STRING
-	object_event 20, 32, SPRITE_FAT_GUY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, (1 << DAY), PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, ShamoutiIslandFisherText, -1
-	object_event 23, 32, SPRITE_FAT_GUY, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, (1 << DAY), PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, ShamoutiIslandFisherText, -1
+	object_event 20, 32, SPRITE_FAT_GUY, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, (1 << DAY), PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, ShamoutiIslandFisherText, -1
+	object_event 23, 32, SPRITE_FAT_GUY, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, (1 << DAY), PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, ShamoutiIslandFisherText, -1
 
 RockyBeachSign1Text:
-	text "ROCKY BEACH"
+	text "Rocky Beach"
 	done
 
 RockyBeachSign2Text:
-	text "NOISY FOREST"
-	line "AHEAD"
+	text "Noisy Forest"
+	line "Ahead"
 
-	para "THRU TO"
-	line "SHRINE RUINS"
+	para "Thru to"
+	line "Shrine Ruins"
 	done
 
 GenericTrainerSightseermBlaise:
 	generictrainer SIGHTSEERM, BLAISE, EVENT_BEAT_SIGHTSEERM_BLAISE, .SeenText, .BeatenText
 
-	;Thinking about changing this dialogue, even though there's a DW reference. Fuck French.
 	text "Je fais le tour"
 	line "du monde avec mon"
-	cont "#MON."
+	cont "#mon."
 	done
 
 .SeenText:
@@ -81,7 +80,7 @@ GenericTrainerBeautyIoana:
 GenericTrainerSightseerfKamila:
 	generictrainer SIGHTSEERF, KAMILA, EVENT_BEAT_SIGHTSEERF_KAMILA, .SeenText, .BeatenText
 
-	text "ALOLA is an archi-"
+	text "Alola is an archi-"
 	line "pelago located far"
 	cont "away from here."
 
@@ -90,7 +89,7 @@ GenericTrainerSightseerfKamila:
 	done
 
 .SeenText:
-	text "ALOLA!"
+	text "Alola!"
 
 	para "That's how we greet"
 	line "each other in my"
@@ -108,8 +107,8 @@ GenericTrainerAromaLadyHeather:
 	text "I studied flower"
 	line "arranging with"
 
-	para "ERIKA at CELADON"
-	line "UNIVERSITY."
+	para "Erika at Celadon"
+	line "University."
 
 	para "She praised this"
 	line "island for its"
@@ -133,17 +132,17 @@ GenericTrainerAromaLadyHeather:
 GenericTrainerBreederBrenda:
 	generictrainer BREEDER, BRENDA, EVENT_BEAT_BREEDER_BRENDA, .SeenText, .BeatenText
 
-	text "To hatch an EGG,"
+	text "To hatch an Egg,"
 	line "you have to walk"
 	cont "a lot."
 
 	para "Where better than"
-	line "sunny SHAMOUTI?"
+	line "sunny Shamouti?"
 	done
 
 .SeenText:
 	text "The key to good"
-	line "#MON breeding"
+	line "#mon breeding"
 
 	para "is a good enviro-"
 	line "nment."
@@ -153,7 +152,7 @@ GenericTrainerBreederBrenda:
 	done
 
 .BeatenText:
-	text "Your #MON are"
+	text "Your #mon are"
 	line "well-bred."
 	done
 
@@ -180,18 +179,18 @@ GenericTrainerSwimmermEzra:
 	text "Ran out of air!"
 	done
 
-RockyBeachYoungsterScript:
+RockyBeachWilhomenaScript:
 	generictrainer 0, 0, EVENT_TOLD_ABOUT_PIKABLU, .Text1, 0
 
 .Text1
 	text "Oh, no. Oh, no…"
 
-	para "My PIKABLU is"
-	line "missing."
+	para "My poor Pikablu"
+	line "is missing."
 
 	para "No… It couldn't"
 	line "have gone into"
-	cont "NOISY FOREST."
+	cont "Noisy Forest."
 
 	para "I'll never find"
 	line "it in the trees…"

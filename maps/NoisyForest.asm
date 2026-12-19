@@ -19,109 +19,25 @@ NoisyForest_MapScriptHeader:
 	bg_event  7, 29, BGEVENT_ITEM + FULL_RESTORE, EVENT_NOISY_FOREST_HIDDEN_FULL_RESTORE
 
 	def_object_events
-	object_event 20, 19, SPRITE_ANABEL, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NoisyForestAnabelScript, EVENT_NOISY_FOREST_ANABEL
-	object_event 19, 36, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TOLD_ABOUT_PIKABLU
-	object_event 24, 31, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, MARILL, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, NoisyForestPikabluScript, EVENT_NOISY_FOREST_PIKABLU
-	object_event 10, 15, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerBird_keeperTrent, -1
-	object_event 20,  4, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBug_maniacPierre, -1
-	object_event  4, 27, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBug_maniacDylan, -1
-	object_event 31, 17, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerGuitaristfJaclyn, -1
-	object_event 12, 30, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerGuitaristmEzekiel, -1
-	object_event 20, 34, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerHikerLester, -1
-	object_event 13,  6, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, -1, (1 << MORN) | (1 << DAY), PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, NoisyForestTeacherText, -1
-	object_event 40, 15, SPRITE_CHILD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, NoisyForestChildText, -1
+	object_event 19, 36, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TOLD_ABOUT_PIKABLU
+	object_event 24, 31, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, MARILL, -1, PAL_MON_BLUE, OBJECTTYPE_SCRIPT, NO_FORM, NoisyForestPikabluScript, EVENT_NOISY_FOREST_PIKABLU
+	object_event 10, 15, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerBird_keeperTrent, -1
+	object_event 20,  4, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBug_maniacPierre, -1
+	object_event  4, 27, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerBug_maniacDylan, -1
+	object_event 31, 17, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerGuitaristfJaclyn, -1
+	object_event 12, 30, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerGuitaristmEzekiel, -1
+	object_event 20, 34, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerHikerLester, -1
+	object_event 13,  6, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_UP_DOWN, 2, 0, (1 << MORN) | (1 << DAY), PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, NoisyForestTeacherText, -1
+	object_event 40, 15, SPRITE_CHILD, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, NoisyForestChildText, -1
 	itemball_event 41,  2, BALMMUSHROOM, 1, EVENT_NOISY_FOREST_BALMMUSHROOM
 	itemball_event 16, 28, MULCH, 1, EVENT_NOISY_FOREST_MULCH
-	tmhmball_event 17, 23, TM_DRAIN_PUNCH, EVENT_NOISY_FOREST_TM_DRAIN_PUNCH
+	tmhmball_event 20, 20, TM_DRAIN_PUNCH, EVENT_NOISY_FOREST_TM_DRAIN_PUNCH
 	cuttree_event 40, 12, EVENT_NOISY_FOREST_CUT_TREE_1
 	cuttree_event 12, 21, EVENT_NOISY_FOREST_CUT_TREE_2
 
 	object_const_def
-	const NOISYFOREST_ANABEL
-	const NOISYFOREST_YOUNGSTER
-	const NOISYFOREST_MARILL
-
-NoisyForestAnabelScript:
-	faceplayer
-	checkevent EVENT_BEAT_ANABEL
-	iftrue .Beaten
-	opentext
-	writetext .ChallengeText
-	yesorno
-	iffalse_jumpopenedtext .NoText
-	writetext .YesText
-	waitbutton
-	closetext
-	winlosstext .BeatenText, 0
-	setlasttalked NOISYFOREST_ANABEL
-	loadtrainer ANABEL, 1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_ANABEL
-.Beaten
-	opentext
-	writetext .ItemText
-	promptbutton
-	verbosegiveitem POWER_BAND
-	iffalse_endtext
-	writetext .GoodbyeText
-	waitbutton
-	closetext
-	special Special_FadeBlackQuickly
-	special Special_ReloadSpritesNoPalettes
-	disappear NOISYFOREST_ANABEL
-	pause 15
-	special Special_FadeInQuickly
-	clearevent EVENT_BATTLE_TOWER_ANABEL
-	end
-
-.ChallengeText:
-	text "Greetings… My name"
-	line "is ANABEL."
-
-	para "…You are <PLAYER>?"
-	line "I have heard sev-"
-	cont "eral rumors about"
-	cont "you…"
-
-	para "Let me see your"
-	line "talent in its"
-	cont "entirety…"
-	done
-
-.YesText:
-	text "Let's begin,"
-	line "shall we?"
-	done
-
-.NoText:
-	text "It's very dis-"
-	line "appointing…"
-	done
-
-.BeatenText:
-	text "OK, I understand…"
-	done
-
-.ItemText:
-	text "Fufufu, nicely"
-	line "done…"
-
-	para "Take this, please…"
-	done
-
-.GoodbyeText:
-	text "I urge you to keep"
-	line "battling and keep"
-	cont "on winning."
-
-	para "I will be waiting"
-	line "for you in BATTLE"
-	cont "TOWER."
-
-	para "Until the next"
-	line "time we meet…"
-	done
+	const NOISYFOREST_WILHOMENA
+	const NOISYFOREST_PIKABLU
 
 GenericTrainerBug_maniacPierre:
 	generictrainer BUG_MANIAC, PIERRE, EVENT_BEAT_BUG_MANIAC_PIERRE, .SeenText, .BeatenText
@@ -133,7 +49,7 @@ GenericTrainerBug_maniacPierre:
 	done
 
 .SeenText:
-	text "My #MON love"
+	text "My #mon love"
 	line "this forest."
 
 	para "They buzz nonstop"
@@ -204,7 +120,7 @@ GenericTrainerGuitaristmEzekiel:
 GenericTrainerHikerLester:
 	generictrainer HIKER, LESTER, EVENT_BEAT_HIKER_LESTER, .SeenText, .BeatenText
 
-	text "What, can't a HIKER"
+	text "What, can't a Hiker"
 	line "explore a forest"
 
 	para "instead of a moun-"
@@ -259,24 +175,23 @@ NoisyForestChildText:
 
 NoisyForestPikabluScript:
 	showcrytext .PikabluText, MARILL
-	appear NOISYFOREST_YOUNGSTER
-	applymovement NOISYFOREST_YOUNGSTER, .WalkToYou
+	appear NOISYFOREST_WILHOMENA
+	applymovement NOISYFOREST_WILHOMENA, .WalkToYou
 	turnobject PLAYER, DOWN
 	showtext .OwnerText1
-	disappear NOISYFOREST_MARILL
+	disappear NOISYFOREST_PIKABLU
 	opentext
 	writetext .OwnerText2
 	promptbutton
-	verbosegiveitem ODD_SOUVENIR
-	iffalse .NoItem
-	setevent EVENT_GOT_ODD_SOUVENIR_FROM_PIKABLU_GUY
+	verbosegiveitem ODD_SOUVENIR, iffalsefwd .NoItem
+	setevent EVENT_GOT_ODD_SOUVENIR_FROM_WILHOMENA
 	writetext .OwnerText3
 .Leave:
 	waitbutton
 	closetext
-	applymovement NOISYFOREST_YOUNGSTER, .WalkAway
-	disappear NOISYFOREST_YOUNGSTER
-	clearevent EVENT_SHAMOUTI_ISLAND_PIKABLU_GUY
+	applymovement NOISYFOREST_WILHOMENA, .WalkAway
+	disappear NOISYFOREST_WILHOMENA
+	clearevent EVENT_SHAMOUTI_ISLAND_WILHOMENA
 	end
 
 .NoItem:
@@ -284,12 +199,12 @@ NoisyForestPikabluScript:
 	sjump .Leave
 
 .PikabluText:
-	text "MARILL: Rill!"
+	text "Marill: Rill!"
 	done
 
 .OwnerText1:
 	text "You found my"
-	line "PIKABLU!"
+	line "Pikablu!"
 	cont "Thank you!"
 	done
 
@@ -300,8 +215,8 @@ NoisyForestPikabluScript:
 
 .OwnerText3:
 	text "A souvenir of your"
-	line "time on SHAMOUTI"
-	cont "ISLAND!"
+	line "time on Shamouti"
+	cont "Island!"
 
 	para "Doesn't it look"
 	line "strange?"
@@ -315,7 +230,7 @@ NoisyForestPikabluScript:
 	line "it right now."
 
 	para "Come find me by"
-	line "the #MON CENTER"
+	line "the #mon Center"
 	cont "if you want it."
 	done
 
@@ -342,5 +257,5 @@ NoisyForestPikabluScript:
 	step_end
 
 NoisyForestSignpostText:
-	text "NOISY FOREST"
+	text "Noisy Forest"
 	done

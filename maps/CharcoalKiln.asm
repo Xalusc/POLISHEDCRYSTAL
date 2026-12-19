@@ -10,11 +10,12 @@ CharcoalKiln_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  9,  1, BGEVENT_JUMPTEXT, CharcoalKilnBucketText
 
 	def_object_events
-	object_event  1,  4, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CharcoalKilnBoss, EVENT_CHARCOAL_KILN_BOSS
-	object_event  4,  3, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CharcoalKilnApprentice, EVENT_CHARCOAL_KILN_APPRENTICE
-	object_event  8,  6, SPRITE_FARFETCH_D, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CharcoalKilnFarfetchdScript, EVENT_CHARCOAL_KILN_FARFETCH_D
+	object_event  1,  4, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CharcoalKilnBoss, EVENT_CHARCOAL_KILN_BOSS
+	object_event  4,  3, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, CharcoalKilnApprentice, EVENT_CHARCOAL_KILN_APPRENTICE
+	object_event  8,  6, SPRITE_FARFETCH_D, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, CharcoalKilnFarfetchdScript, EVENT_CHARCOAL_KILN_FARFETCH_D
 
 CharcoalKilnBoss:
 	checkevent EVENT_GOT_HM01_CUT
@@ -69,8 +70,7 @@ CharcoalKilnApprentice:
 	opentext
 	writetext .Text2
 	promptbutton
-	verbosegiveitem CHARCOAL
-	iffalse_endtext
+	verbosegiveitem CHARCOAL, iffalse_endtext
 	setevent EVENT_GOT_CHARCOAL_IN_CHARCOAL_KILN
 	endtext
 
@@ -110,4 +110,8 @@ CharcoalKilnFarfetchdScript:
 
 .Text:
 	text "FARFETCH'D: Kwaa!"
+	done
+
+CharcoalKilnBucketText:
+	text "It's a bucket."
 	done

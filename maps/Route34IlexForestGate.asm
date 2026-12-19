@@ -1,8 +1,9 @@
 Route34IlexForestGate_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_ROUTE34ILEXFORESTGATE_TEACHER_BLOCKS
 
 	def_callbacks
-	callback MAPCALLBACK_OBJECTS, UnknownScript_0x62d2d
+	callback MAPCALLBACK_OBJECTS, .IsForestRestless
 
 	def_warp_events
 	warp_event  4,  0, ROUTE_34, 1
@@ -11,35 +12,35 @@ Route34IlexForestGate_MapScriptHeader:
 	warp_event  5,  7, ILEX_FOREST, 1
 
 	def_coord_events
-	coord_event  4,  7, 0, Route34IlexForestGateCelebiEvent
+	coord_event  4,  7, SCENE_ROUTE34ILEXFORESTGATE_TEACHER_BLOCKS, Route34IlexForestGateCelebiEvent
 
 	def_bg_events
 
 	def_object_events
-	object_event  9,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateTeacherScript, EVENT_ROUTE_34_ILEX_FOREST_GATE_TEACHER_BEHIND_COUNTER
-	object_event  5,  7, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateTeacherScript, EVENT_ROUTE_34_ILEX_FOREST_GATE_TEACHER_IN_WALKWAY
-	pokemon_event  9,  4, HERACROSS, -1, -1, PAL_NPC_BLUE, Route34IlexForestGateButterfreeText, -1
-	object_event  3,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route34IlexForestGateLassText, EVENT_ROUTE_34_ILEX_FOREST_GATE_LASS
+	object_event  9,  3, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateTeacherScript, EVENT_ROUTE_34_ILEX_FOREST_GATE_TEACHER_BEHIND_COUNTER
+	object_event  5,  7, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route34IlexForestGateTeacherScript, EVENT_ROUTE_34_ILEX_FOREST_GATE_TEACHER_IN_WALKWAY
+	pokemon_event  9,  4, HERACROSS, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BLUE, Route34IlexForestGateHeracrossText, EVENT_ROUTE_34_ILEX_FOREST_GATE_TEACHER_BEHIND_COUNTER
+	object_event  3,  4, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route34IlexForestGateLassText, EVENT_ROUTE_34_ILEX_FOREST_GATE_LASS
 
 	object_const_def
 	const ROUTE34ILEXFORESTGATE_TEACHER1
 	const ROUTE34ILEXFORESTGATE_TEACHER2
 
-UnknownScript_0x62d2d:
+.IsForestRestless:
 	checkevent EVENT_FOREST_IS_RESTLESS
-	iffalse UnknownScript_0x62d38
+	iffalsefwd .Normal
 	disappear ROUTE34ILEXFORESTGATE_TEACHER1
 	appear ROUTE34ILEXFORESTGATE_TEACHER2
 	endcallback
 
-UnknownScript_0x62d38:
+.Normal:
 	disappear ROUTE34ILEXFORESTGATE_TEACHER2
 	appear ROUTE34ILEXFORESTGATE_TEACHER1
 	endcallback
 
 Route34IlexForestGateCelebiEvent:
 	checkevent EVENT_FOREST_IS_RESTLESS
-	iffalse UnknownScript_0x62d62
+	iffalsefwd .skip
 	showemote EMOTE_SHOCK, ROUTE34ILEXFORESTGATE_TEACHER2, 20
 	turnobject ROUTE34ILEXFORESTGATE_TEACHER2, LEFT
 	turnobject PLAYER, RIGHT
@@ -49,7 +50,7 @@ Route34IlexForestGateCelebiEvent:
 	turnobject PLAYER, DOWN
 	showtext Route34IlexForestGateTeacher_ForestIsRestless
 	applymovement ROUTE34ILEXFORESTGATE_TEACHER2, Route34IlexForestGateTeacherReturnsMovement
-UnknownScript_0x62d62:
+.skip:
 	end
 
 Route34IlexForestGateTeacherScript:
@@ -66,10 +67,13 @@ Route34IlexForestGateTeacherScript:
 	jumpthisopenedtext
 
 Route34IlexForestGateTeacher_GotSweetScent:
-	text "It's FALSE SWIPE."
+	text "It's False Swipe."
 
-	para "Teach it to a"
-	line "special #MON."
+	para "It won't knock"
+	line "out wild #mon,"
+
+	para "so they'll be"
+	line "easier to catch."
 	done
 
 Route34IlexForestGateTeacherBlocksPlayerMovement:
@@ -83,12 +87,12 @@ Route34IlexForestGateTeacherReturnsMovement:
 	step_end
 
 Route34IlexForestGateTeacherText:
-	text "Oh, honey. You're"
-	line "making a #DEX?"
+	text "Oh, hello. You're"
+	line "making a #dex?"
 
 	para "It must be hard to"
 	line "catch all those"
-	cont "#MON."
+	cont "#mon."
 
 	para "Here, take this"
 	line "TM."
@@ -96,14 +100,14 @@ Route34IlexForestGateTeacherText:
 
 Route34IlexForestGateTeacher_ForestIsRestless:
 	text "Something's wrong"
-	line "in ILEX FOREST…"
+	line "in Ilex Forest…"
 
 	para "You should stay"
 	line "away right now."
 	done
 
-Route34IlexForestGateButterfreeText:
-	text "HERACROSS: Cross!"
+Route34IlexForestGateHeracrossText:
+	text "Heracross: Cross!"
 	done
 
 Route34IlexForestGateLassText:
@@ -112,10 +116,10 @@ Route34IlexForestGateLassText:
 	cont "the protector?"
 
 	para "It watches over"
-	line "the FOREST from"
+	line "the Forest from"
 	cont "across time."
 
 	para "I think that it"
-	line "must be a grass-"
-	cont "type #MON."
+	line "must be a Grass-"
+	cont "type #mon."
 	done

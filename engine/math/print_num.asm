@@ -1,5 +1,23 @@
+_PrintNumFromReg::
+; Print c digits of 16bit number in de to hl. Printnum flags, but not bytecount,
+; is preserved.
+	push hl
+	ld hl, hPrintNum
+	xor a
+	ld [hli], a
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	ld [hl], e
+	pop hl
+	ld de, hPrintNum + 2
+	ld a, %11110000
+	and b
+	or 2
+	ld b, a
+	; fallthrough
 _PrintNum::
-; Print c digits of byte length b (big endian) from de to hl.
+; Print c digits of byte length b (big endian) from pointer in de to hl.
 ; High nibble of c denotes decimal point location.
 ; Works on up to 1-8 digits and up to 4 bytes (up to 99999999).
 ; The higher b nibble has some flags:
@@ -29,7 +47,7 @@ _PrintNum::
 .loop
 	ld a, b
 	cp c
-	ld a, 0
+	ld a, 0 ; no-optimize a = 0
 	jr c, .loopnext
 	ld a, [de]
 	inc de
@@ -66,12 +84,16 @@ _PrintNum::
 	rl c
 	rl b
 	; add last bit of b into [hl], then cascade into higher bytes
-rept 4
+rept 3
 	ld a, [hl]
 	adc a
 	daa ; dubious compatibility in bad emulators, should be OK for valid input
 	ld [hld], a
 endr
+	ld a, [hl]
+	adc a
+	daa ; dubious compatibility in bad emulators, should be OK for valid input
+	ld [hl], a
 	pop hl
 	dec h
 	jr nz, .loop2
@@ -152,7 +174,7 @@ PrintHLNum:
 	ret nz
 
 	; print a space
-	ld a, " "
+	ld a, ' '
 	jr .got_value
 
 .check_money
@@ -160,14 +182,14 @@ PrintHLNum:
 	jr z, .got_number
 	res PRINTNUM_MONEY_F, b
 	push af
-	ld a, "¥"
+	ld a, '¥'
 	ld [hli], a
 	bit PRINTNUM_DELAY_F, b
 	call nz, .printnum_delay
 	pop af
 
 .got_number
-	add "0"
+	add '0'
 .got_value
 	ld [hli], a
 	bit PRINTNUM_DELAY_F, b
@@ -178,7 +200,7 @@ PrintHLNum:
 	dec a
 	ldh [hPrintNum + 4], a
 	ret nz
-	ld a, "."
+	ld a, '.'
 	ld [hli], a
 	ret
 .printnum_delay

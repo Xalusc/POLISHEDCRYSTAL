@@ -4,30 +4,30 @@ ViridianGym_MapScriptHeader:
 	def_callbacks
 
 	def_warp_events
-	warp_event  6, 45, VIRIDIAN_CITY, 1
-	warp_event  7, 45, VIRIDIAN_CITY, 1
+	warp_event  6, 43, VIRIDIAN_CITY, 1
+	warp_event  7, 43, VIRIDIAN_CITY, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  4, 43, BGEVENT_READ, ViridianGymStatue
-	bg_event  9, 43, BGEVENT_READ, ViridianGymStatue
+	bg_event  4, 41, BGEVENT_READ, ViridianGymStatue
+	bg_event  9, 41, BGEVENT_READ, ViridianGymStatue
 
 	def_object_events
-	object_event  7,  2, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianGymBlueScript, EVENT_VIRIDIAN_GYM_BLUE
-	object_event  8, 43, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianGymGuyScript, EVENT_VIRIDIAN_GYM_BLUE
-	object_event  7, 35, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoAraandbela1, -1
-	object_event  6, 35, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoAraandbela2, -1
-	object_event  3, 34, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCooltrainerfSalma, -1
-	object_event  3, 20, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCooltrainerfBonita, -1
-	object_event  6,  8, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoElanandida1, -1
-	object_event  7,  8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoElanandida2, -1
+	object_event  7,  2, SPRITE_BLUE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianGymBlueScript, EVENT_VIRIDIAN_GYM_BLUE
+	object_event  8, 41, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianGymGuyScript, EVENT_VIRIDIAN_GYM_BLUE
+	object_event  7, 33, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoAraandbela1, -1
+	object_event  6, 33, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoAraandbela2, -1
+	object_event  3, 32, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCooltrainerfSalma, -1
+	object_event  3, 18, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCooltrainerfBonita, -1
+	object_event  6,  8, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoElanandida1, -1
+	object_event  7,  8, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerAceDuoElanandida2, -1
 
 ViridianGymBlueScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_EARTHBADGE
-	iftrue .FightDone
+	iftruefwd .FightDone
 	writetext LeaderBlueBeforeText
 	waitbutton
 	closetext
@@ -41,10 +41,7 @@ ViridianGymBlueScript:
 	setevent EVENT_BEAT_COOLTRAINERF_BONITA
 	setevent EVENT_BEAT_ACE_DUO_ELAN_AND_IDA
 	opentext
-	writetext Text_ReceivedEarthBadge
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_EARTHBADGE
+	givebadge EARTHBADGE, KANTO_REGION
 	setevent EVENT_FINAL_BATTLE_WITH_LYRA
 .FightDone:
 	checkevent EVENT_GOT_TM71_STONE_EDGE
@@ -53,17 +50,78 @@ ViridianGymBlueScript:
 	promptbutton
 	verbosegivetmhm TM_STONE_EDGE
 	setevent EVENT_GOT_TM71_STONE_EDGE
-	jumpopenedtext BlueOutroText
+	jumpthisopenedtext
+
+	text "It contains Stone"
+	line "Edge. It's not only"
+
+	para "for Rock-type"
+	line "#mon, got it?"
+
+	para "…"
+
+	para "All right, I was"
+	line "wrong. You're the"
+
+	para "real deal. You are"
+	line "a good trainer."
+
+	para "With eight Badges"
+	line "from Kanto, you"
+
+	para "can challenge the"
+	line "Elite Four again."
+
+	para "They won't go easy"
+	line "on a trainer who"
+	cont "beat two regions."
+
+	para "You can practice"
+	line "with me at the"
+
+	para "Fighting Dojo in"
+	line "Saffron City on"
+	cont "Mondays."
+
+	para "All of the Gym"
+	line "Leaders show up"
+	cont "there to train."
+
+	para "I'm going to beat"
+	line "you someday."
+
+	para "Don't you forget"
+	line "it!"
+	done
 
 ViridianGymGuyScript:
 	checkevent EVENT_BEAT_BLUE
 	iftrue_jumptextfaceplayer ViridianGymGuyWinText
-	jumptextfaceplayer ViridianGymGuyText
+	jumpthistextfaceplayer
+
+	text "Yo, Champ in"
+	line "making!"
+
+	para "How's it going?"
+	line "Looks like you're"
+	cont "on a roll."
+
+	para "The Gym Leader is"
+	line "a guy who battled"
+
+	para "the Champion three"
+	line "years ago."
+
+	para "He's no pushover."
+
+	para "Give it everything"
+	line "you've got!"
+	done
 
 GenericTrainerAceDuoAraandbela1:
 	generictrainer ACE_DUO, ARAANDBELA1, EVENT_BEAT_ACE_DUO_ARA_AND_BELA, AceDuoAraandbela1SeenText, AceDuoAraandbela1BeatenText
 
-	text "ARA: Me, I should"
+	text "Ara: Me, I should"
 	line "be a pretty good"
 	cont "practice partner…"
 	done
@@ -71,7 +129,7 @@ GenericTrainerAceDuoAraandbela1:
 GenericTrainerAceDuoAraandbela2:
 	generictrainer ACE_DUO, ARAANDBELA2, EVENT_BEAT_ACE_DUO_ARA_AND_BELA, AceDuoAraandbela2SeenText, AceDuoAraandbela2BeatenText
 
-	text "BELA: Our practice"
+	text "Bela: Our practice"
 	line "battles didn't pre-"
 	cont "pare us for this."
 	done
@@ -80,7 +138,7 @@ GenericTrainerCooltrainerfSalma:
 	generictrainer COOLTRAINERF, SALMA, EVENT_BEAT_COOLTRAINERF_SALMA, CooltrainerfSalmaSeenText, CooltrainerfSalmaBeatenText
 
 	text "There are many"
-	line "GYMS in the world,"
+	line "Gyms in the world,"
 
 	para "but I really like"
 	line "this one!"
@@ -97,7 +155,7 @@ GenericTrainerCooltrainerfBonita:
 GenericTrainerAceDuoElanandida1:
 	generictrainer ACE_DUO, ELANANDIDA1, EVENT_BEAT_ACE_DUO_ELAN_AND_IDA, AceDuoElanandida1SeenText, AceDuoElanandida1BeatenText
 
-	text "ELAN: You're"
+	text "Elan: You're"
 	line "stronger than we"
 	cont "anticipated!"
 	done
@@ -105,7 +163,7 @@ GenericTrainerAceDuoElanandida1:
 GenericTrainerAceDuoElanandida2:
 	generictrainer ACE_DUO, ELANANDIDA2, EVENT_BEAT_ACE_DUO_ELAN_AND_IDA, AceDuoElanandida2SeenText, AceDuoElanandida2BeatenText
 
-	text "IDA: If all you"
+	text "Ida: If all you"
 	line "have is strength,"
 	cont "you won't do well."
 
@@ -114,19 +172,19 @@ GenericTrainerAceDuoElanandida2:
 	done
 
 ViridianGymStatue:
-	gettrainername BLUE, 1, $1
+	gettrainername BLUE, 1, STRING_BUFFER_4
 	checkflag ENGINE_EARTHBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	jumpstd gymstatue2
 
 LeaderBlueBeforeText:
-	text "BLUE: Yo! Finally"
+	text "Blue: Yo! Finally"
 	line "got here, huh?"
 
 	para "I wasn't in the"
-	line "mood at CINNABAR,"
+	line "mood at Cinnabar,"
 
 	para "but now I'm ready"
 	line "to battle you."
@@ -135,9 +193,9 @@ LeaderBlueBeforeText:
 
 	para "You're telling me"
 	line "you conquered all"
-	cont "the GYMS in JOHTO?"
+	cont "the Gyms in Johto?"
 
-	para "Heh! JOHTO's GYMS"
+	para "Heh! Johto's Gyms"
 	line "must be pretty"
 	cont "pathetic then."
 
@@ -150,12 +208,12 @@ LeaderBlueBeforeText:
 	para "battling you right"
 	line "now."
 
-	para "Ready, JOHTO"
-	line "CHAMP?"
+	para "Ready, Johto"
+	line "Champ?"
 	done
 
 LeaderBlueWinText:
-	text "BLUE: What?"
+	text "Blue: What?"
 
 	para "How the heck did I"
 	line "lose to you?"
@@ -165,90 +223,24 @@ LeaderBlueWinText:
 	para "Tch, all right…"
 	line "Here, take this--"
 
-	para "it's the EARTH"
-	line "BADGE."
-	done
-
-Text_ReceivedEarthBadge:
-	text "<PLAYER> received"
-	line "the EARTH BADGE."
+	para "it's the Earth"
+	line "Badge."
 	done
 
 LeaderBlueAfterText:
-	text "BLUE: Here! Take"
+	text "Blue: Here! Take"
 	line "this as well!"
 	done
 
-BlueOutroText:
-	text "It contains STONE"
-	line "EDGE. It's not only"
-
-	para "for rock-type"
-	line "#MON, got it?"
-
-	para "…"
-
-	para "All right, I was"
-	line "wrong. You're the"
-
-	para "real deal. You are"
-	line "a good trainer."
-
-	para "With eight BADGES"
-	line "from KANTO, you"
-
-	para "can challenge the"
-	line "ELITE FOUR again."
-
-	para "They won't go easy"
-	line "on a trainer who"
-	cont "beat two regions."
-
-	para "You can practice"
-	line "with me at the"
-
-	para "FIGHTING DOJO in"
-	line "SAFFRON CITY on"
-	cont "Mondays."
-
-	para "All of the GYM"
-	line "LEADERS show up"
-	cont "there to train."
-
-	para "I'm going to beat"
-	line "you someday."
-
-	para "Don't you forget"
-	line "it!"
-	done
 
 LeaderBlueEpilogueText:
-	text "BLUE: Listen, you."
+	text "Blue: Listen, you."
 
 	para "You'd better not"
 	line "lose until I beat"
 	cont "you. Got it?"
 	done
 
-ViridianGymGuyText:
-	text "Yo, CHAMP in"
-	line "making!"
-
-	para "How's it going?"
-	line "Looks like you're"
-	cont "on a roll."
-
-	para "The GYM LEADER is"
-	line "a guy who battled"
-
-	para "the CHAMPION three"
-	line "years ago."
-
-	para "He's no pushover."
-
-	para "Give it everything"
-	line "you've got!"
-	done
 
 ViridianGymGuyWinText:
 	text "Man, you are truly"
@@ -262,24 +254,24 @@ ViridianGymGuyWinText:
 	done
 
 AceDuoAraandbela1SeenText:
-	text "ARA: Come on,"
+	text "Ara: Come on,"
 	line "fight us and see"
 	cont "how good we are!"
 	done
 
 AceDuoAraandbela1BeatenText:
-	text "ARA: We were"
+	text "Ara: We were"
 	line "deceived!"
 	done
 
 AceDuoAraandbela2SeenText:
-	text "BELA: Come on,"
+	text "Bela: Come on,"
 	line "fight us and see"
 	cont "how good we are!"
 	done
 
 AceDuoAraandbela2BeatenText:
-	text "BELA: We were"
+	text "Bela: We were"
 	line "deceived!"
 	done
 
@@ -288,7 +280,7 @@ CooltrainerfSalmaSeenText:
 
 	para "You've never seen"
 	line "such a wonderful"
-	cont "GYM, have you?"
+	cont "Gym, have you?"
 	done
 
 CooltrainerfSalmaBeatenText:
@@ -302,33 +294,32 @@ CooltrainerfBonitaSeenText:
 	done
 
 CooltrainerfBonitaBeatenText:
-	text "All of my #MON…"
+	text "All of my #mon…"
 
 	para "All dizzy and"
 	line "fainting…"
 	done
 
 AceDuoElanandida1SeenText:
-	text "ELAN: All right,"
+	text "Elan: All right,"
 	line "let's get this"
 	cont "fight started!"
 	done
 
 AceDuoElanandida1BeatenText:
-	text "ELAN: Well, this"
+	text "Elan: Well, this"
 	line "is surprising."
 	done
 
 AceDuoElanandida2SeenText:
-	text "IDA: I'm IDA! Next"
-	line "to me is ELAN!"
+	text "Ida: I'm Ida! Next"
+	line "to me is Elan!"
 
 	para "Together, we're an"
-	line "ACE DUO!"
+	line "Ace Duo!"
 	done
 
 AceDuoElanandida2BeatenText:
-	text "IDA: Wow. You're"
+	text "Ida: Wow. You're"
 	line "really something."
 	done
-

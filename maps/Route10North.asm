@@ -1,15 +1,16 @@
 Route10North_MapScriptHeader:
 	def_scene_scripts
-	scene_script Route10NorthTrigger0
-	scene_script Route10NorthTrigger1
+	scene_script DoNothingScript, SCENE_ROUTE10NORTH_NOOP
+	scene_script Route10NorthLawrenceScene, SCENE_ROUTE10NORTH_LAWRENCE
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, Route10NorthFlyPoint
-	callback MAPCALLBACK_OBJECTS, Route10NorthZapdos
+	callback MAPCALLBACK_OBJECTS, Route10NorthZapdosCallback
+	callback MAPCALLBACK_CMDQUEUE, Route10NorthSetUpPaletteSwap
 
 	def_warp_events
 	warp_event 11, 35, ROUTE_10_POKECENTER_1F, 1
-	warp_event  3, 51, POWER_PLANT, 1
+	warp_event  4, 51, POWER_PLANT, 1
 	warp_event  4, 43, ROCK_TUNNEL_2F, 1
 	warp_event  8, 33, ROCK_TUNNEL_1F, 1
 	warp_event 10,  1, DIM_CAVE_5F, 1
@@ -17,23 +18,21 @@ Route10North_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  5, 53, BGEVENT_JUMPTEXT, PowerPlantSignText
+	bg_event  3, 53, BGEVENT_JUMPTEXT, PowerPlantSignText
 	bg_event  7, 35, BGEVENT_JUMPTEXT, RockTunnelSignText
 
 	def_object_events
-	object_event 13, 44, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, ZAPDOS, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route10Zapdos, EVENT_ROUTE_10_ZAPDOS
-	object_event  6, 52, SPRITE_LAWRENCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LAWRENCE_ROUTE_10
-	object_event 14, 52, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, ZAPDOS, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LAWRENCES_ZAPDOS_ROUTE_10
-	object_event 12, 52, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CHRIS_IN_NAVEL_ROCK
-	object_event 12, 52, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KRIS_IN_NAVEL_ROCK
+	object_event 13, 44, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, ZAPDOS, -1, PAL_MON_YELLOW_BROWN, OBJECTTYPE_SCRIPT, PLAIN_FORM, Route10Zapdos, EVENT_ROUTE_10_ZAPDOS
+	object_event  7, 52, SPRITE_LAWRENCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LAWRENCE_ROUTE_10
+	object_event 14, 52, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, ZAPDOS, -1, PAL_MON_YELLOW_BROWN, OBJECTTYPE_SCRIPT, PLAIN_FORM, ObjectEvent, EVENT_LAWRENCES_ZAPDOS_ROUTE_10
+	object_event 12, 52, SPRITE_CHRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CHRIS_IN_NAVEL_ROCK
+	object_event 12, 52, SPRITE_KRIS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KRIS_IN_NAVEL_ROCK
+	object_event 12, 52, SPRITE_CRYS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CRYS_IN_NAVEL_ROCK
+	object_event 12, 52, SPRITE_BETA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BETA_IN_NAVEL_ROCK
 	itemball_event 11,  3, FULL_RESTORE, 1, EVENT_ROUTE_10_FULL_RESTORE
-	cuttree_event  7, 21, EVENT_ROUTE_10_CUT_TREE_1
-	cuttree_event  9, 21, EVENT_ROUTE_10_CUT_TREE_2
-	cuttree_event 11, 21, EVENT_ROUTE_10_CUT_TREE_3
-	cuttree_event 13, 21, EVENT_ROUTE_10_CUT_TREE_4
-
-; SPRITE_MOM is not in this map's overworld sprite set, so it default to the
-; player sprite, whatever gender they are.
+	cuttree_event 11, 21, EVENT_ROUTE_10_CUT_TREE_1
+	cuttree_event 14, 21, EVENT_ROUTE_10_CUT_TREE_2
+	object_event  5, 10, SPRITE_FLOATING_BALL, SPRITEMOVEDATA_POKEMON, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route10NorthElectrode, EVENT_ROUTE_10_NORTH_ELECTRODE
 
 	object_const_def
 	const ROUTE10_ZAPDOS
@@ -41,21 +40,18 @@ Route10North_MapScriptHeader:
 	const ROUTE10_LAWRENCES_ZAPDOS
 	const ROUTE10_CHRIS
 	const ROUTE10_KRIS
-
-Route10NorthTrigger1:
-	sdefer Route10NorthLawrenceEncounter1Script
-Route10NorthTrigger0:
-	end
+	const ROUTE10_CRYS
+	const ROUTE10_BETA
 
 Route10NorthFlyPoint:
 	setflag ENGINE_FLYPOINT_ROCK_TUNNEL
 	endcallback
 
-Route10NorthZapdos:
+Route10NorthZapdosCallback:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iffalse .NoAppear
+	iffalsefwd .NoAppear
 	checkevent EVENT_ZAPDOS_GONE
-	iffalse .Appear
+	iffalsefwd .Appear
 .NoAppear
 	disappear ROUTE10_ZAPDOS
 	endcallback
@@ -63,7 +59,19 @@ Route10NorthZapdos:
 	appear ROUTE10_ZAPDOS
 	endcallback
 
-Route10NorthLawrenceEncounter1Script:
+Route10NorthSetUpPaletteSwap:
+	usepaletteswap .PaletteSwap
+	endcallback
+
+.PaletteSwap:
+	paletteswap 0, 255, 41, 255, PAL_BG_RED, PAL_BG_RED, PowerPlantRoofPalettes
+	db -1 ; end
+
+Route10NorthLawrenceScene:
+	sdefer .Script
+	end
+
+.Script:
 	applyonemovement PLAYER, step_down
 	showemote EMOTE_SHOCK, ROUTE10_LAWRENCE, 15
 	special Special_FadeOutMusic
@@ -77,31 +85,8 @@ Route10NorthLawrenceEncounter1Script:
 	stopfollow
 	turnobject ROUTE10_LAWRENCE, UP
 	turnobject PLAYER, UP
-	checkflag ENGINE_PLAYER_IS_FEMALE
-	iftrue .FemalePan
-	appear ROUTE10_CHRIS
-	applyonemovement PLAYER, hide_object
-	applymovement PLAYER, Route10NorthMovementData_PanUp
-	pause 40
-	disappear ROUTE10_LAWRENCE
-	moveobject ROUTE10_LAWRENCE, 13, 52
-	appear ROUTE10_LAWRENCE
-	applymovement PLAYER, Route10NorthMovementData_PanDown
-	applyonemovement PLAYER, show_object
-	disappear ROUTE10_CHRIS
-	sjump .Finish
-.FemalePan
-	appear ROUTE10_KRIS
-	applyonemovement PLAYER, hide_object
-	applymovement PLAYER, Route10NorthMovementData_PanUp
-	pause 40
-	disappear ROUTE10_LAWRENCE
-	moveobject ROUTE10_LAWRENCE, 13, 52
-	appear ROUTE10_LAWRENCE
-	applymovement PLAYER, Route10NorthMovementData_PanDown
-	applyonemovement PLAYER, show_object
-	disappear ROUTE10_KRIS
-.Finish
+	readvar VAR_PLAYERGENDER
+	scalltable Route10NorthPanTable
 	turnobject ROUTE10_LAWRENCE, LEFT
 	turnobject PLAYER, RIGHT
 	showtext Route10NorthLawrenceZapdosText
@@ -122,8 +107,51 @@ Route10NorthLawrenceEncounter1Script:
 	waitsfx
 	pause 15
 	special Special_FadeInQuickly
-	setscene $0
+	setscene SCENE_ROUTE10NORTH_NOOP
 	special RestartMapMusic
+	end
+
+Route10NorthPanTable:
+	table_width 2
+	dw .Male
+	dw .Female
+	dw .Enby
+	dw .Beta
+	assert_table_length NUM_PLAYER_GENDERS
+
+.Male:
+	appear ROUTE10_CHRIS
+	scall .PanUpAndDown
+	disappear ROUTE10_CHRIS
+	end
+
+.Female:
+	appear ROUTE10_KRIS
+	scall .PanUpAndDown
+	disappear ROUTE10_KRIS
+	end
+
+.Enby:
+	appear ROUTE10_CRYS
+	scall .PanUpAndDown
+	disappear ROUTE10_CRYS
+	end
+
+.Beta:
+	appear ROUTE10_BETA
+	scall .PanUpAndDown
+	disappear ROUTE10_BETA
+	end
+
+.PanUpAndDown:
+	applyonemovement PLAYER, hide_object
+	applymovement PLAYER, Route10NorthMovementData_PanUp
+	pause 40
+	disappear ROUTE10_LAWRENCE
+	moveobject ROUTE10_LAWRENCE, 13, 52
+	appear ROUTE10_LAWRENCE
+	applymovement PLAYER, Route10NorthMovementData_PanDown
+	applyonemovement PLAYER, show_object
 	end
 
 Route10NorthLawrenceEncounter2Script:
@@ -131,30 +159,30 @@ Route10NorthLawrenceEncounter2Script:
 	special Special_FadeOutMusic
 	pause 15
 	readvar VAR_FACING
-	ifequal UP, .up
-	ifequal DOWN, .down
-	ifequal LEFT, .left
+	ifequalfwd UP, .up
+	ifequalfwd DOWN, .down
+	ifequalfwd LEFT, .left
 .right
 	moveobject ROUTE10_LAWRENCE, 7, 44
 	moveobject ROUTE10_LAWRENCES_ZAPDOS, 10, 44
 	appear ROUTE10_LAWRENCE
 	applymovement ROUTE10_LAWRENCE, Route10NorthMovementData_LawrenceApproach2LeftRight
 	turnobject PLAYER, LEFT
-	sjump .continue
+	sjumpfwd .continue
 .up
 	moveobject ROUTE10_LAWRENCE, 8, 44
 	moveobject ROUTE10_LAWRENCES_ZAPDOS, 12, 44
 	appear ROUTE10_LAWRENCE
 	applymovement ROUTE10_LAWRENCE, Route10NorthMovementData_LawrenceApproach2UpDown
 	turnobject ROUTE10_LAWRENCE, DOWN
-	sjump .continue
+	sjumpfwd .continue
 .down
 	moveobject ROUTE10_LAWRENCE, 8, 44
 	moveobject ROUTE10_LAWRENCES_ZAPDOS, 12, 44
 	appear ROUTE10_LAWRENCE
 	applymovement ROUTE10_LAWRENCE, Route10NorthMovementData_LawrenceApproach2UpDown
 	turnobject ROUTE10_LAWRENCE, UP
-	sjump .continue
+	sjumpfwd .continue
 .left
 	moveobject ROUTE10_LAWRENCE, 9, 44
 	moveobject ROUTE10_LAWRENCES_ZAPDOS, 12, 44
@@ -200,18 +228,16 @@ Route10Zapdos:
 	setevent EVENT_ZAPDOS_GONE
 	setevent EVENT_ROUTE_10_ZAPDOS
 	reloadmapafterbattle
-	setval ZAPDOS
-	special SpecialMonCheck
-	iffalse .NoSpark
-	setevent EVENT_CELADON_UNIVERSITY_SPARK
-	clearevent EVENT_SHAMOUTI_COAST_SPARK
-.NoSpark
+	special CheckBattleCaughtResult
+	iffalsefwd .NoCatch
+	setflag ENGINE_PLAYER_CAUGHT_ZAPDOS
+.NoCatch
 	checkevent EVENT_SEAFOAM_ISLANDS_ARTICUNO
-	iffalse .end
+	iffalsefwd .end
 	checkevent EVENT_CINNABAR_VOLCANO_MOLTRES
-	iffalse .end
+	iffalsefwd .end
 	special SpecialBirdsCheck
-	iffalse .end
+	iffalsefwd .end
 	sjump Route10NorthLawrenceEncounter2Script
 .end
 	end
@@ -219,6 +245,14 @@ Route10Zapdos:
 ZapdosText:
 	text "Gyaoo!"
 	done
+
+Route10NorthElectrode:
+	cry ELECTRODE
+	loadwildmon ELECTRODE, 50
+	startbattle
+	disappear LAST_TALKED
+	reloadmapafterbattle
+	end
 
 Route10NorthLawrenceGreetingText:
 	text "LAWRENCE: We meet"
@@ -325,7 +359,6 @@ Route10NorthMovementData_LawrenceApproach1:
 	step_end
 
 Route10NorthMovementData_LawrenceShowZapdos:
-	step_right
 	step_right
 	step_right
 	step_right

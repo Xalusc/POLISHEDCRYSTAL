@@ -17,11 +17,11 @@ FastShipCabins_SW_SSW_NW_MapScriptHeader:
 	bg_event  7,  2, BGEVENT_READ, FastShipBed
 
 	def_object_events
-	object_event  1, 15, SPRITE_FIREBREATHER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFirebreatherLyle, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
-	object_event  6, 15, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerBug_catcherKen, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
-	object_event  5, 27, SPRITE_RICH_BOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRichBoyWinston, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
-	object_event  1, 26, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBeautyCassie, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
-	object_event  3, 28, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGuitaristmClyde, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
+	object_event  1, 15, SPRITE_FIREBREATHER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerFirebreatherLyle, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
+	object_event  6, 15, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerBug_catcherKen, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
+	object_event  5, 27, SPRITE_RICH_BOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRichBoyWinston, EVENT_FAST_SHIP_PASSENGERS_FIRST_TRIP
+	object_event  1, 26, SPRITE_BEAUTY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBeautyCassie, EVENT_FAST_SHIP_PASSENGERS_EASTBOUND
+	object_event  3, 28, SPRITE_ROCKER, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerGuitaristmClyde, EVENT_FAST_SHIP_PASSENGERS_WESTBOUND
 
 GenericTrainerFirebreatherLyle:
 	generictrainer FIREBREATHER, LYLE, EVENT_BEAT_FIREBREATHER_LYLE, FirebreatherLyleSeenText, FirebreatherLyleBeatenText
@@ -37,8 +37,8 @@ GenericTrainerBug_catcherKen:
 	generictrainer BUG_CATCHER, KEN, EVENT_BEAT_BUG_CATCHER_KEN, Bug_catcherKenSeenText, Bug_catcherKenBeatenText
 
 	text "You can find lots"
-	line "of #MON in the"
-	cont "trees of JOHTO!"
+	line "of #mon in the"
+	cont "trees of Johto!"
 	done
 
 GenericTrainerRichBoyWinston:
@@ -55,7 +55,7 @@ GenericTrainerBeautyCassie:
 	line "for getting over"
 	cont "a broken heart."
 
-	para "But a FAST SHIP"
+	para "But a Fast Ship"
 	line "trip is too short"
 	cont "for grieving."
 	done
@@ -67,11 +67,27 @@ GuitaristmClydeScript:
 	endifjustbattled
 	opentext
 	checkbp 0
-	iffalse .BattleTower
-	jumpopenedtext GuitaristClydeAfterBattleText
+	iffalsefwd .BattleTower
+	jumpthisopenedtext
+
+	text "Speaking of the"
+	line "Radio Station,"
+
+	para "what's this week's"
+	line "lucky number?"
+	done
 
 .BattleTower:
-	jumpopenedtext GuitaristClydeAfterBattleMobileText
+	jumpthisopenedtext
+
+	text "I was going to"
+	line "make my debut at"
+	cont "the Battle Tower…"
+
+	para "I should go back"
+	line "to Vermilion and"
+	cont "redo my training…"
+	done
 
 FastShipBed:
 	showtext FastShipBedText1
@@ -80,34 +96,35 @@ FastShipBed:
 	special HealParty
 	playmusic MUSIC_HEAL
 	pause 60
+	turnobject PLAYER, LEFT
 	special RestartMapMusic
 	special Special_FadeInQuickly
 	showtext FastShipBedText2
 	checkevent EVENT_FAST_SHIP_HAS_ARRIVED
-	iftrue UnknownScript_0x75ae1
+	iftruefwd .AlreadyArrived
 	checkevent EVENT_FAST_SHIP_FOUND_GIRL
-	iftrue UnknownScript_0x75ae2
+	iftruefwd .CanArrive
 	checkevent EVENT_FAST_SHIP_FIRST_TIME
-	iftrue UnknownScript_0x75ae2
-UnknownScript_0x75ae1:
+	iftruefwd .CanArrive
+.AlreadyArrived:
 	end
 
-UnknownScript_0x75ae2:
+.CanArrive:
 	playsound SFX_ELEVATOR_END
 	pause 30
 	checkevent EVENT_FAST_SHIP_DESTINATION_OLIVINE
-	iftrue UnknownScript_0x75af7
+	iftruefwd .ArrivedOlivine
 	showtext FastShipArrivedVermilionText
 	setevent EVENT_FAST_SHIP_HAS_ARRIVED
 	end
 
-UnknownScript_0x75af7:
+.ArrivedOlivine:
 	showtext FastShipArrivedOlivineText
 	setevent EVENT_FAST_SHIP_HAS_ARRIVED
 	end
 
 FirebreatherLyleSeenText:
-	text "I'm going to KANTO"
+	text "I'm going to Kanto"
 	line "to put on fire-"
 	cont "breathing shows!"
 	done
@@ -139,7 +156,7 @@ RichBoyWinstonSeenText:
 
 RichBoyWinstonBeatenText:
 	text "Wow! Who'd you buy"
-	line "your #MON from?"
+	line "your #mon from?"
 	done
 
 BeautyCassieSeenText:
@@ -156,8 +173,8 @@ GuitaristmClydeSeenText:
 	text "I'm going to audi-"
 	line "tion my songs at"
 
-	para "GOLDENROD's RADIO"
-	line "STATION."
+	para "Goldenrod's Radio"
+	line "Station."
 	done
 
 GuitaristmClydeBeatenText:
@@ -165,23 +182,7 @@ GuitaristmClydeBeatenText:
 	line "Total distortion!"
 	done
 
-GuitaristClydeAfterBattleText:
-	text "Speaking of the"
-	line "RADIO STATION,"
 
-	para "what's this week's"
-	line "lucky number?"
-	done
-
-GuitaristClydeAfterBattleMobileText:
-	text "I was going to"
-	line "make my debut at"
-	cont "the BATTLE TOWER…"
-
-	para "I should go back"
-	line "to VERMILION and"
-	cont "redo my training…"
-	done
 
 FastShipBedText1:
 	text "A comfy bed!"
@@ -194,13 +195,13 @@ FastShipBedText2:
 	done
 
 FastShipArrivedOlivineText:
-	text "FAST SHIP S.S.AQUA"
+	text "Fast Ship S.S.Aqua"
 	line "has arrived in"
-	cont "OLIVINE CITY."
+	cont "Olivine City."
 	done
 
 FastShipArrivedVermilionText:
-	text "FAST SHIP S.S.AQUA"
+	text "Fast Ship S.S.Aqua"
 	line "has arrived in"
-	cont "VERMILION CITY."
+	cont "Vermilion City."
 	done

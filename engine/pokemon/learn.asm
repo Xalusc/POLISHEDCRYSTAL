@@ -92,13 +92,48 @@ LearnMove:
 	jr nz, .pp_ok
 ; Is the old move's current PP less than the new move's PP?
 	ld a, [hl]
+	and PP_MASK
 	cp b
 	jr nc, .pp_ok
-; TMs won't give free PP
+; TMs and HMs won't give free PP
 	ld b, a
 .pp_ok
 	ld [hl], b
 
+; Changes Pikachu's form if it learns Fly or Surf. Several assumptions:
+;   -- Pikachu can't forget Fly or Surf outside a move deleter, so we only care if it learns one of those moves
+;   -- player Pikachu cannot legally learn both Fly and Surf
+;   -- Pikachu can't learn Fly or Surf during a battle
+	ld a, MON_SPECIES
+	call GetPartyParamLocationAndValue
+	cp LOW(PIKACHU)
+	jr nz, .done_pikachu
+	assert !HIGH(PIKACHU)
+	ld bc, MON_FORM - MON_SPECIES
+	add hl, bc
+	ld a, [hl]
+	and EXTSPECIES_MASK
+	jr nz, .done_pikachu
+	ld a, [wPutativeTMHMMove]
+	ld b, PIKACHU_FLY_FORM
+	cp FLY
+	jr z, .got_form
+	assert PIKACHU_FLY_FORM + 1 == PIKACHU_SURF_FORM
+	inc b
+	cp SURF
+	jr nz, .done_pikachu
+.got_form
+	ld a, [hl]
+	and ~FORM_MASK
+	or b
+	ld [hl], a
+
+	ld c, PIKACHU
+	push de
+	call SetSeenAndCaughtMon
+	pop de
+
+.done_pikachu
 	ld a, [wBattleMode]
 	and a
 	jr z, .learned
@@ -177,30 +212,20 @@ ForgetMove:
 
 Text_LearnedMove:
 ; <MON> learned <MOVE>!
-	text_far _LearnedMoveText
-	text_end
-
+	text_farend _LearnedMoveText
 Text_ForgetWhich:
 ; Which move should be forgotten?
-	text_far _MoveAskForgetText
-	text_end
-
+	text_farend _MoveAskForgetText
 Text_StopLearning:
 ; Stop learning <MOVE>?
-	text_far _StopLearningMoveText
-	text_end
-
+	text_farend _StopLearningMoveText
 Text_DidNotLearn:
 ; <MON> did not learn <MOVE>.
-	text_far _DidNotLearnMoveText
-	text_end
-
+	text_farend _DidNotLearnMoveText
 Text_TryingToLearn:
 ; <MON> is trying to learn <MOVE>. But <MON> can't learn more than
 ; four moves. Delete an older move to make room for <MOVE>?
-	text_far _AskForgetMoveText
-	text_end
-
+	text_farend _AskForgetMoveText
 Text_1_2_and_Poof:
 	text_far Text_MoveForgetCount ; 1, 2 and…
 	text_asm
@@ -213,5 +238,4 @@ Text_1_2_and_Poof:
 
 .PoofForgot:
 ; Poof! <MON> forgot <MOVE>. And…
-	text_far _MoveForgotText
-	text_end
+	text_farend _MoveForgotText

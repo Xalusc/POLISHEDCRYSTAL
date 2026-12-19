@@ -314,7 +314,7 @@ CheckSelectableKeyItem:
 ; Return 1 in wItemAttributeParamBuffer and carry if wCurKeyItem can be selected.
 	ld a, KEYITEMATTR_PERMISSIONS
 	call GetKeyItemAttr
-	and a
+	and KEYITEM_SELECTABLE
 	ret z
 	ld a, 1
 	ld [wItemAttributeParamBuffer], a
@@ -368,6 +368,13 @@ CheckItemParam:
 	ld [wItemAttributeParamBuffer], a
 	ret
 
+CheckItemHeldEffect:
+; Return the pocket for wCurItem in wItemAttributeParamBuffer.
+	ld a, ITEMATTR_EFFECT
+	call GetItemAttr
+	ld [wItemAttributeParamBuffer], a
+	ret
+
 GetItemAttr:
 ; Get attribute a of wCurItem.
 
@@ -376,11 +383,10 @@ GetItemAttr:
 
 	ld hl, ItemAttributes
 	ld c, a
-	ld b, 0
-	add hl, bc
-
 	xor a
+	ld b, a
 	ld [wItemAttributeParamBuffer], a
+	add hl, bc
 
 	ld a, [wCurItem]
 	dec a

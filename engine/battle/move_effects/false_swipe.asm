@@ -1,4 +1,9 @@
 BattleCommand_falseswipe:
+	; We can't use CheckSubHit because we haven't set it yet,
+	; if we're using False Swipe.
+	call CheckSubstituteOpp
+	jr nz, .done
+
 	ld hl, wEnemyMonHP
 	ldh a, [hBattleTurn]
 	and a
@@ -26,12 +31,6 @@ BattleCommand_falseswipe:
 	dec a
 	ld [de], a
 .okay
-	ld a, [wCriticalHit]
-	cp $2
-	jr nz, .carry
-	xor a
-	ld [wCriticalHit], a
-.carry
 	scf
 	ret
 

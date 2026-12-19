@@ -14,16 +14,16 @@ PewterGym_MapScriptHeader:
 	bg_event  7, 11, BGEVENT_READ, PewterGymStatue
 
 	def_object_events
-	object_event  5,  1, SPRITE_BROCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymBrockScript, -1
-	object_event  2,  7, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperJerry, -1
-	object_event  7,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHikerEdwin, -1
-	object_event  6, 11, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, PewterGymGuyScript, -1
+	object_event  5,  1, SPRITE_BROCK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, PewterGymBrockScript, -1
+	object_event  2,  7, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperJerry, -1
+	object_event  7,  5, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHikerEdwin, -1
+	object_event  6, 11, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 1, PewterGymGuyScript, -1
 
 PewterGymBrockScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_BOULDERBADGE
-	iftrue .FightDone
+	iftruefwd .FightDone
 	writetext BrockIntroText
 	waitbutton
 	closetext
@@ -35,25 +35,8 @@ PewterGymBrockScript:
 	setevent EVENT_BEAT_CAMPER_JERRY
 	setevent EVENT_BEAT_HIKER_EDWIN
 	opentext
-	writetext ReceivedBoulderBadgeText
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_BOULDERBADGE
-	readvar VAR_BADGES
-	ifequal 9, .FirstBadge
-	ifequal 10, .SecondBadge
-	ifequal 12, .LyrasEgg
-	sjump .FightDone
-.FirstBadge:
-	specialphonecall SPECIALCALL_FIRSTBADGE
-	sjump .FightDone
-.SecondBadge:
-	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
-	iftrue .FightDone
-	specialphonecall SPECIALCALL_SECONDBADGE
-	sjump .FightDone
-.LyrasEgg:
-	specialphonecall SPECIALCALL_LYRASEGG
+	givebadge BOULDERBADGE, KANTO_REGION
+	callstd kantopostgymevents
 .FightDone:
 	checkevent EVENT_GOT_TM48_ROCK_SLIDE
 	iftrue_jumpopenedtext BrockFightDoneText
@@ -72,7 +55,7 @@ GenericTrainerCamperJerry:
 	generictrainer CAMPER, JERRY, EVENT_BEAT_CAMPER_JERRY, CamperJerrySeenText, CamperJerryBeatenText
 
 	text "Hey, you! Trainer"
-	line "from JOHTO! BROCK"
+	line "from Johto! Brock"
 
 	para "is tough. He'll"
 	line "punish you if you"
@@ -91,30 +74,46 @@ GenericTrainerHikerEdwin:
 PewterGymGuyScript:
 	checkevent EVENT_BEAT_BROCK
 	iftrue_jumptextfaceplayer PewterGymGuyWinText
-	jumptextfaceplayer PewterGymGuyText
+	jumpthistextfaceplayer
+
+	text "Yo! Champ in"
+	line "making! You're"
+
+	para "really rocking."
+	line "Are you battling"
+
+	para "the Gym Leaders of"
+	line "Kanto?"
+
+	para "They're strong and"
+	line "dedicated people,"
+
+	para "just like Johto's"
+	line "Gym Leaders."
+	done
 
 PewterGymStatue:
-	gettrainername BROCK, 1, $1
+	gettrainername BROCK, 1, STRING_BUFFER_4
 	checkflag ENGINE_BOULDERBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	jumpstd gymstatue2
 
 BrockIntroText:
-	text "BROCK: Wow, it's"
+	text "Brock: Wow, it's"
 	line "not often that we"
 
 	para "get a challenger"
-	line "from JOHTO."
+	line "from Johto."
 
-	para "I'm BROCK, the"
-	line "PEWTER GYM LEADER."
+	para "I'm Brock, the"
+	line "Pewter Gym Leader."
 
 	para "I'm an expert on"
-	line "rock-type #MON."
+	line "Rock-type #mon."
 
-	para "My #MON are im-"
+	para "My #mon are im-"
 	line "pervious to most"
 
 	para "physical attacks."
@@ -127,8 +126,8 @@ BrockIntroText:
 	done
 
 BrockWinLossText:
-	text "BROCK: Your #-"
-	line "MON's powerful at-"
+	text "Brock: Your #-"
+	line "mon's powerful at-"
 	cont "tacks overcame my"
 	cont "rock-hard defense…"
 
@@ -136,16 +135,11 @@ BrockWinLossText:
 	line "than I expected…"
 
 	para "Go ahead--take"
-	line "this BADGE."
-	done
-
-ReceivedBoulderBadgeText:
-	text "<PLAYER> received"
-	line "the BOULDER BADGE."
+	line "this Badge."
 	done
 
 BrockBoulderBadgeText:
-	text "BROCK: <PLAYER>,"
+	text "Brock: <PLAYER>,"
 	line "thanks. I enjoyed"
 
 	para "battling you, even"
@@ -153,12 +147,12 @@ BrockBoulderBadgeText:
 	cont "upset."
 
 	para "I'll give you the"
-	line "TM for ROCK SLIDE,"
+	line "TM for Rock Slide,"
 	cont "too."
 	done
 
 BrockFightDoneText:
-	text "BROCK: The world"
+	text "Brock: The world"
 	line "is huge. There are"
 
 	para "still many strong"
@@ -172,11 +166,11 @@ BrockFightDoneText:
 
 CamperJerrySeenText:
 	text "The trainers of"
-	line "this GYM use rock-"
-	cont "type #MON."
+	line "this Gym use Rock-"
+	cont "type #mon."
 
-	para "The rock-type has"
-	line "high DEFENSE."
+	para "The Rock-type has"
+	line "high Defense."
 
 	para "Battles could end"
 	line "up going a long"
@@ -190,34 +184,18 @@ CamperJerryBeatenText:
 	line "these battles…"
 	done
 
-HikerEdwinSeenText:
+HikerEdwinSeenText: ; text > text
 	text "R-r-r-R-R--CRASH!"
 	done
 
-HikerEdwinBeatenText:
+HikerEdwinBeatenText: ; text > text
 	text "BOOM!"
 	done
 
-PewterGymGuyText:
-	text "Yo! CHAMP in"
-	line "making! You're"
-
-	para "really rocking."
-	line "Are you battling"
-
-	para "the GYM LEADERS of"
-	line "KANTO?"
-
-	para "They're strong and"
-	line "dedicated people,"
-
-	para "just like JOHTO's"
-	line "GYM LEADERS."
-	done
 
 PewterGymGuyWinText:
-	text "Yo! CHAMP in"
-	line "making! That GYM"
+	text "Yo! Champ in"
+	line "making! That Gym"
 
 	para "didn't give you"
 	line "much trouble."

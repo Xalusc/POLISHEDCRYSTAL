@@ -1,79 +1,81 @@
 VictoryRoad2F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_VICTORYROAD2F_RIVAL_BATTLE
+	scene_const SCENE_VICTORYROAD2F_NOOP
 
 	def_callbacks
 
 	def_warp_events
-	warp_event 25,  9, ROUTE_23, 4
+	warp_event 25,  9, ROUTE_23_NORTH, 2
 	warp_event  3, 11, VICTORY_ROAD_1F, 2
 	warp_event  3,  4, VICTORY_ROAD_3F, 1
 	warp_event 15,  7, VICTORY_ROAD_3F, 2
 	warp_event 19,  9, VICTORY_ROAD_3F, 3
 
 	def_coord_events
-	coord_event 25,  9, 0, VictoryRoadRivalLeft
+	coord_event 25,  9, SCENE_VICTORYROAD2F_RIVAL_BATTLE, VictoryRoadRivalLeft
 
 	def_bg_events
 	bg_event  5,  5, BGEVENT_ITEM + MAX_POTION, EVENT_VICTORY_ROAD_2F_HIDDEN_MAX_POTION
 
 	def_object_events
-	object_event 20,  9, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_VICTORY_ROAD
-	object_event 11, 11, SPRITE_VETERAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerVeteranfJoanne, -1
-	object_event  5,  3, SPRITE_VETERAN_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerVeteranfSylvie, -1
+	object_event 20,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_VICTORY_ROAD
+	object_event 11, 11, SPRITE_VETERAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerVeteranfJoanne, -1
+	object_event  5,  3, SPRITE_VETERAN_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerVeteranfJonet, -1
 	tmhmball_event  8,  4, TM_EARTHQUAKE, EVENT_VICTORY_ROAD_2F_TM_EARTHQUAKE
 	itemball_event 20,  5, FULL_RESTORE, 1, EVENT_VICTORY_ROAD_2F_FULL_RESTORE
 	itemball_event  9, 14, HP_UP, 1, EVENT_VICTORY_ROAD_2F_HP_UP
 
 	object_const_def
-	const VICTORYROAD2F_SILVER
+	const VICTORYROAD2F_RIVAL
 
 VictoryRoadRivalLeft:
 	showemote EMOTE_SHOCK, PLAYER, 15
 	turnobject PLAYER, LEFT
 	special Special_FadeOutMusic
 	pause 15
-	appear VICTORYROAD2F_SILVER
-	applymovement VICTORYROAD2F_SILVER, VictoryRoadRivalBattleApproachMovement1
+	appear VICTORYROAD2F_RIVAL
+	applymovement VICTORYROAD2F_RIVAL, VictoryRoadRivalBattleApproachMovement1
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	showtext VictoryRoadRivalBeforeText
 	setevent EVENT_RIVAL_VICTORY_ROAD
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue UnknownScript_0x744ff
+	iftruefwd .GotTotodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue UnknownScript_0x7450f
+	iftruefwd .GotChikorita
 	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD2F_SILVER
+	setlasttalked VICTORYROAD2F_RIVAL
 	loadtrainer RIVAL1, RIVAL1_15
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump UnknownScript_0x7451f
+	sjumpfwd .AfterBattle
 
-UnknownScript_0x744ff:
+.GotTotodile:
 	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD2F_SILVER
+	setlasttalked VICTORYROAD2F_RIVAL
 	loadtrainer RIVAL1, RIVAL1_13
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump UnknownScript_0x7451f
+	sjumpfwd .AfterBattle
 
-UnknownScript_0x7450f:
+.GotChikorita:
 	winlosstext VictoryRoadRivalDefeatText, VictoryRoadRivalVictoryText
-	setlasttalked VICTORYROAD2F_SILVER
+	setlasttalked VICTORYROAD2F_RIVAL
 	loadtrainer RIVAL1, RIVAL1_14
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
-	sjump UnknownScript_0x7451f
+	; fallthrough
 
-UnknownScript_0x7451f:
+.AfterBattle:
 	special DeleteSavedMusic
 	playmusic MUSIC_RIVAL_AFTER
 	showtext VictoryRoadRivalAfterText
-	applymovement VICTORYROAD2F_SILVER, VictoryRoadRivalBattleExitMovement1
-	disappear VICTORYROAD2F_SILVER
-	setscene $1
+	applymovement VICTORYROAD2F_RIVAL, VictoryRoadRivalBattleExitMovement1
+	disappear VICTORYROAD2F_RIVAL
+	setscene SCENE_VICTORYROAD2F_NOOP
 	playmapmusic
 	end
 
@@ -85,8 +87,8 @@ GenericTrainerVeteranfJoanne:
 	cont "VICTORY ROAD!"
 	done
 
-GenericTrainerVeteranfSylvie:
-	generictrainer VETERANF, SYLVIE, EVENT_BEAT_VETERANF_SYLVIE, VeteranfSylvieSeenText, VeteranfSylvieBeatenText
+GenericTrainerVeteranfJonet:
+	generictrainer VETERANF, JONET, EVENT_BEAT_VETERANF_JONET, VeteranfJonetSeenText, VeteranfJonetBeatenText
 
 	text "Did somebody"
 	line "capture MOLTRES"
@@ -192,7 +194,7 @@ VeteranfJoanneBeatenText:
 	text "Aiyah!"
 	done
 
-VeteranfSylvieSeenText:
+VeteranfJonetSeenText:
 	text "There's supposed"
 	line "to be a MOLTRES"
 	cont "roosting here."
@@ -201,9 +203,8 @@ VeteranfSylvieSeenText:
 	line "it!"
 	done
 
-VeteranfSylvieBeatenText:
+VeteranfJonetBeatenText:
 	text "I'd have won if"
 	line "I had a legendary"
 	cont "#MON…"
 	done
-

@@ -1,6 +1,7 @@
 BellchimeTrail_MapScriptHeader:
 	def_scene_scripts
-	scene_script BellchimeTrailStepDownTrigger
+	scene_script BellchimeTrailStepDownScene, SCENE_BELLCHIMETRAIL_STEP_DOWN
+	scene_const SCENE_BELLCHIMETRAIL_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, SetupValerieMorningWalkCallback
@@ -9,42 +10,45 @@ BellchimeTrail_MapScriptHeader:
 	warp_event  4,  4, WISE_TRIOS_ROOM, 1
 	warp_event  4,  5, WISE_TRIOS_ROOM, 2
 	warp_event 21,  9, TIN_TOWER_1F, 1 ; hole
+	warp_event 12,  4, HIDDEN_TREE_GROTTO, 1
 
 	def_coord_events
-	coord_event 21,  9, 1, BellchimeTrailPanUpTrigger
+	coord_event 21,  9, SCENE_BELLCHIMETRAIL_NOOP, BellchimeTrailPanUpTrigger
 
 	def_bg_events
 	bg_event 22, 12, BGEVENT_JUMPTEXT, TinTowerSignText
+	bg_event 12,  3, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_BELLCHIME_TRAIL
+	bg_event 13,  3, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_BELLCHIME_TRAIL
 
 	def_object_events
-	object_event 16,  6, SPRITE_VALERIE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BellchimeTrailValerieScript, EVENT_VALERIE_BELLCHIME_TRAIL
+	object_event 16,  6, SPRITE_VALERIE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BellchimeTrailValerieScript, EVENT_VALERIE_BELLCHIME_TRAIL
 
 	object_const_def
 	const BELLCHIMETRAIL_VALERIE
 
-BellchimeTrailStepDownTrigger:
+BellchimeTrailStepDownScene:
 	sdefer .Script
 	end
 
 .Script:
-	readvar VAR_YCOORD
-	ifnotequal $9, .Done
 	readvar VAR_XCOORD
-	ifnotequal $15, .Done
+	ifnotequal 21, .Done
+	readvar VAR_YCOORD
+	ifnotequal 9, .Done
 	applyonemovement PLAYER, step_down
 .Done
-	setscene $1
+	setscene SCENE_BELLCHIMETRAIL_NOOP
 	end
 
 SetupValerieMorningWalkCallback:
 	checkevent EVENT_FOUGHT_SUICUNE
-	iffalse .Disappear
+	iffalsefwd .Disappear
 	checkevent EVENT_BEAT_VALERIE
-	iffalse .Appear
+	iffalsefwd .Appear
 	checkflag ENGINE_VALERIE_MORNING_WALK
-	iftrue .Disappear
+	iftruefwd .Disappear
 	checktime 1 << MORN
-	iffalse .Disappear
+	iffalsefwd .Disappear
 .Appear:
 	appear BELLCHIMETRAIL_VALERIE
 	endcallback
@@ -63,7 +67,7 @@ BellchimeTrailPanUpTrigger:
 	special Special_FadeOutMusic
 	special FadeOutPalettes
 	pause 15
-	setscene $0
+	setscene SCENE_BELLCHIMETRAIL_STEP_DOWN
 	warpfacing UP, TIN_TOWER_1F, 7, 15
 	end
 
@@ -87,9 +91,9 @@ BellchimeTrailValerieScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_VALERIE
-	iftrue .Rematch
+	iftruefwd .Rematch
 	checkevent EVENT_LISTENED_TO_VALERIE
-	iftrue .Listened
+	iftruefwd .Listened
 	writetext .IntroText
 	waitbutton
 	setevent EVENT_LISTENED_TO_VALERIE
@@ -132,25 +136,25 @@ BellchimeTrailValerieScript:
 	winlosstext .RematchBeatenText, 0
 	setlasttalked BELLCHIMETRAIL_VALERIE
 	readvar VAR_BADGES
-	ifequal 16, .Battle3
+	ifequalfwd 16, .Battle3
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .Battle2
+	iftruefwd .Battle2
 	loadtrainer VALERIE, 1
 	startbattle
 	reloadmapafterbattle
-	sjump .AfterRematch
+	sjumpfwd .AfterRematch
 
 .Battle2:
 	loadtrainer VALERIE, 2
 	startbattle
 	reloadmapafterbattle
-	sjump .AfterRematch
+	sjumpfwd .AfterRematch
 
 .Battle3:
 	loadtrainer VALERIE, 3
 	startbattle
 	reloadmapafterbattle
-	sjump .AfterRematch
+	; fallthrough
 
 .AfterRematch:
 	opentext

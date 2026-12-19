@@ -1,35 +1,21 @@
 SECTION "HRAM", HRAM
 
-HRAM_START::
+hScriptVar:: dw
 
-hPushOAM:: ds 5
-
-hScriptVar:: db
-
+hROMBank:: db
 hROMBankBackup:: db
 
-; TODO: come up with other names for hBuffer
-; related to home/audio.asm and home/decompress.asm
-hTempBank::
-hBuffer:: db
-hLYOverrideStackCopyAmount:: db
-
-hRTCDayHi::   db
-hRTCDayLo::   db
-hRTCHours::   db
-hRTCMinutes:: db
-hRTCSeconds:: db
+hScriptBank:: db
+hScriptPos:: dw
 
 hHours:: db
 hMinutes:: db
 hSeconds:: db
 
+hVBlank:: db
 hVBlankCounter:: db
-
 hVBlankOccurred:: db
 
-hROMBank:: db
-hVBlank:: db
 hMapEntryMethod:: db
 hMenuReturn:: db
 
@@ -46,7 +32,7 @@ hInMenu:: db
 
 UNION
 hGraphicStartTile:: db
-hMoveMon:: db
+hIsMapObject:: db ; 0 = object, 1 = mapobject
 hMapObjectIndexBuffer:: db
 hObjectStructIndexBuffer:: db
 NEXTU
@@ -54,19 +40,14 @@ hMapBorderBlock:: db
 hMapWidthPlus6:: db
 hConnectionStripLength:: db
 hConnectedMapWidth:: db
-ENDU
-
-UNION
-hFarCallSavedHL::
-hFarCallSavedL:: db
-hFarCallSavedH:: db
 NEXTU
-hLZAddress:: dw
+	ds 1
+hMoveMon:: db
 ENDU
 
-UNION
-; math-related values
+hPrinter:: db
 
+; math-related values
 UNION
 ; inputs to Multiply
 	ds 1
@@ -84,13 +65,20 @@ NEXTU
 	ds 1
 hQuotient::     ds 3
 hRemainder::    db
-ENDU
-
-hMathBuffer:: ds 5
-
 NEXTU
 ; PrintNum scratch space
 hPrintNum:: ds 5
+ENDU
+
+UNION
+hMathBuffer:: ds 5
+NEXTU
+; FacingPlayerDistance scratch space
+hLineOfSightXLo:: db
+hLineOfSightXHi:: db
+hLineOfSightYLo:: db
+hLineOfSightYHi:: db
+hTrainerSeeing::  db
 ENDU
 
 UNION
@@ -109,7 +97,7 @@ hChartValues::
 hChartHP::  db
 hChartAtk:: db
 hChartDef:: db
-hChartSpd:: db
+hChartSpe:: db
 hChartSat:: db
 hChartSdf:: db
 ENDU
@@ -119,39 +107,25 @@ hMoneyTemp:: ds 3
 hLCDCPointer::     db
 hLYOverrideStart:: db
 hLYOverrideEnd::   db
-
-hSerialReceivedNewData::     db
-hSerialConnectionStatus::    db
-hSerialIgnoringInitialData:: db
-hSerialSend::                db
-hSerialReceive::             db
+hLYOverrideStackCopyAmount:: db
 
 hSCX:: db
 hSCY:: db
 hWX::  db
 hWY::  db
 
-hTilesPerCycle::
-; 0 - no update
-; 1 - vBGMap0 tiles
-; 2 - vBGMap0 attributes
-; 3 - vBGMap0 tiles
-; 4 - vBGMap0 attributes
+hBGMapCopyNRows:: ; How many rows the `_OFS` modes (in hBGMapMode) ought to copy
+hNbRowsToCopy::   ; Temporary counter for `CopyTilemapInHBlank`
+hNbTilesToCopy::  ; Temporary counter for the `gfx.asm` functions
 	db
-hBGMapMode::
-; 0 - top third
-; 1 - middle third
-; 2 - bottom third
-	db
-hBGMapHalf::     db
-hBGMapAddress::  dw
-
-hOAMUpdate:: db
-
-hSPBuffer:: dw
+hBGMapMode::    db ; See `ram_constants.asm`
+hBGMapHalf::    db ; Either 0 (top half), or 1 (bottom half)
+hBGMapAddress:: dw
 
 hBGMapUpdate::    db
 hBGMapTileCount:: db
+
+hOAMUpdate:: db
 
 hMapAnims::      db
 hTileAnimFrame:: db
@@ -162,7 +136,13 @@ hRandom::
 hRandomAdd:: db
 hRandomSub:: db
 
-hSecondsBackup:: db
+hSerialReceivedNewData::     db
+hSerialConnectionStatus::    db
+	vc_assert hSerialConnectionStatus == $ffcb, \
+		"hSerialConnectionStatus is no longer located at 00:ffcb."
+hSerialIgnoringInitialData:: db
+hSerialSend::                db
+hSerialReceive::             db
 
 UNION
 ; 0 - player
@@ -171,9 +151,14 @@ hBattleTurn:: db
 hBattlePalFadeMode:: db
 hTimeOfDayPalOffset:: db
 NEXTU
-hChartScreen:: db
+hChartScreen:: db ; $00 = EVs, $FF = IVs
 hChartFillCoord:: db
 hChartLineCoord:: db
+NEXTU
+hPokedexAreaMode:: ; %xyyyzzzz, x: area unknown, y: region, z: location type
+hPokedexStatsCurAbil:: db
+hPokedexROMBankBackup:: db
+	ds 1
 ENDU
 
 hCGBPalUpdate:: db
@@ -181,14 +166,9 @@ hCGB::          db
 
 hDMATransfer:: db
 
-hFarCallSavedA:: db
-
 hDelayFrameLY:: db
 
 hClockResetTrigger:: db
-
-hMPState::  db
-hMPBuffer:: db
 
 hRequested2bpp::        db
 hRequested1bpp::        db
@@ -197,34 +177,74 @@ hRequestedVTileSource:: dw
 hRequestOpaque1bpp::    db
 
 UNION
+; PrintMagikarpLength
 hTmpd:: db
 hTmpe:: db
 	ds 1
 NEXTU
+; Judge Machine
 hDX::  db
 hDY::  db
 hErr:: db
+NEXTU
+; Music Player
+hMPState::  db
+hNextMPState:: db
+NEXTU
+; Cable car cutscene
+hLY:: db
 ENDU
 
 hCrashCode:: db
 
-	ds 8
+hStopPrintingString:: db
 
+UNION
+; vwf
 hAppendVWFText:: ds 4
+NEXTU
+; ctxt
+hPlaceStringCoords:: dw
+hCompressedTextBuffer:: ds 2 ; one character and "@"
+hTextPendingChar:: db ; second character of a pair, or zero
+hTextSourceBank:: db ; source bank while reading a pair token
+ENDU
+
+hUsedWeatherSpriteIndex:: db
+hUsedOAMIndex:: db
+
+hOverworldMapAnchor:: dw
+hMetatileStandingY:: db
+hMetatileStandingX:: db
+hPlayerStepDirection:: db
+hStreamMapWalkedPatch:: db ; Step renderer scratch.
+
+
+SECTION "HRAM tail", HRAM
 
 hLCDInterruptFunction::
-hFunctionJump::     db ; $c3 jp
-hFunctionTarget::
-hFunctionTargetLo:: db ; LOW(target)
-hFunctionTargetHi:: db ; HIGH(target)
+hLCDInterruptFunctionJump::     db ; $c3 jp
+hLCDInterruptFunctionTarget::
+hLCDInterruptFunctionTargetLo:: db ; LOW(target)
+hLCDInterruptFunctionTargetHi:: db ; HIGH(target)
 
-hBitwiseOperation::
-hBitwisePrefix:: db ; $cb prefix
-hBitwiseOpcode:: db ; opcode
-hBitwiseRet::    db ; $c9 ret
+; functions used by Judge Machine
 
-hSingleOperation::
-hSingleOpcode:: db ; opcode
-hSingleRet::    db ; $c9 ret
+hBitwiseFunction:: ; also used by ObjectFlags1Step
+hBitwiseFunctionPrefix:: db ; $cb prefix
+hBitwiseFunctionOpcode:: db ; opcode
+hBitwiseFunctionRet::    db ; $c9 ret
 
-HRAM_END::
+hSingleFunction::
+hSingleFunctionOpcode:: db ; opcode
+hSingleFunctionRet::    db ; $c9 ret
+
+hJumpFunction::
+hJumpFunctionJump::     db ; $c3 jp
+hJumpFunctionTarget::
+hJumpFunctionTargetLo:: db ; LOW(target)
+hJumpFunctionTargetHi:: db ; HIGH(target)
+
+; The variables above need to be within `jr` range of some code in early ROM0, so we place them
+; at the very end of HRAM to help with that.
+	align 16, $ffff

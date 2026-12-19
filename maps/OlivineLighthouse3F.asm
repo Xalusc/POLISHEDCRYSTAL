@@ -19,10 +19,10 @@ OlivineLighthouse3F_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  9, 14, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineLighthouse3FBattleGirlEmy, -1
-	object_event  9,  2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSailorTerrell, -1
-	object_event 13,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerGentlemanPreston, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
-	object_event  3,  9, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerBird_keeperTheo, -1
+	object_event  9, 14, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineLighthouse3FBattleGirlEmy, -1
+	object_event  9,  2, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSailorTerrell, -1
+	object_event 13,  5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerGentlemanPreston, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
+	object_event  3,  9, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerBird_keeperTheo, -1
 	itemball_event  8,  2, ETHER, 1, EVENT_OLIVINE_LIGHTHOUSE_3F_ETHER
 
 	object_const_def
@@ -33,7 +33,7 @@ OlivineLighthouse3FBattleGirlEmy:
 	iftrue_jumptextfaceplayer .AfterText2
 	faceplayer
 	checkevent EVENT_BEAT_BATTLE_GIRL_EMY
-	iftrue .Beaten
+	iftruefwd .Beaten
 	opentext
 	checkevent EVENT_BEAT_GENTLEMAN_ALFRED
 	iffalse_jumpopenedtext .IntroText
@@ -69,14 +69,13 @@ OlivineLighthouse3FBattleGirlEmy:
 	opentext
 	writetext .AfterText1
 	promptbutton
-	verbosegiveitem PROTECT_PADS
-	iffalse_endtext
+	verbosegiveitem PROTECT_PADS, iffalse_endtext
 	setevent EVENT_GOT_PROTECT_PADS_FROM_LIGHTHOUSE_LEADER
 	jumpthisopenedtext
 
 .AfterText2:
-	text "One of the ELITE"
-	line "FOUR, BRUNO, is a"
+	text "One of the Elite"
+	line "Four, Bruno, is a"
 	cont "fighter like me."
 
 	para "To become as"
@@ -85,7 +84,7 @@ OlivineLighthouse3FBattleGirlEmy:
 	done
 
 .IntroText:
-	text "As a BATTLE GIRL,"
+	text "As a Battle Girl,"
 	line "I train intensely"
 	cont "every day."
 
@@ -94,7 +93,7 @@ OlivineLighthouse3FBattleGirlEmy:
 
 	para "Can you beat all"
 	line "the trainers in"
-	cont "this LIGHTHOUSE?"
+	cont "this Lighthouse?"
 
 	para "If you can, then"
 	line "I will battle you."
@@ -106,7 +105,7 @@ OlivineLighthouse3FBattleGirlEmy:
 
 	para "Then you have one"
 	line "opponent left--"
-	cont "CHUCK's own stu-"
+	cont "Chuck's own stu-"
 	cont "dent--me!"
 
 	para "Ready to spar?"
@@ -119,7 +118,7 @@ OlivineLighthouse3FBattleGirlEmy:
 
 .SeenText:
 	text "From behind my"
-	line "PROTECT PADS, I"
+	line "Protect Pads, I"
 	cont "attack! Ki-yaah!"
 	done
 
@@ -135,7 +134,7 @@ OlivineLighthouse3FBattleGirlEmy:
 	para "But you can become"
 	line "even stronger."
 
-	para "These PROTECT PADS"
+	para "These Protect Pads"
 	line "will let you make"
 
 	para "contact with your"
@@ -150,25 +149,35 @@ Bird_keeperTheoScript:
 	endifjustbattled
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
 	iftrue_jumptextfaceplayer Bird_keeperTheoFinalText
-	jumptextfaceplayer BirdKeeperTheoAfterBattleText
+	jumpthistextfaceplayer
+
+	text "How the heck do"
+	line "you go up?"
+
+	para "I want to visit"
+	line "the sick #mon,"
+
+	para "but I can't get up"
+	line "there…"
+	done
 
 GenericTrainerGentlemanPreston:
 	generictrainer GENTLEMAN, PRESTON, EVENT_BEAT_GENTLEMAN_PRESTON, GentlemanPrestonSeenText, GentlemanPrestonBeatenText
 
-	text "JASMINE used to"
-	line "use rock #MON"
-	cont "like ONIX."
+	text "Jasmine used to"
+	line "use Rock #mon"
+	cont "like Onix."
 	done
 
 GenericTrainerSailorTerrell:
 	generictrainer SAILOR, TERRELL, EVENT_BEAT_SAILOR_TERRELL, SailorTerrellSeenText, SailorTerrellBeatenText
 
 	text "Every time I come"
-	line "back to OLIVINE, I"
-	cont "visit the GYM."
+	line "back to Olivine, I"
+	cont "visit the Gym."
 
-	para "The GYM LEADER's"
-	line "#MON type has"
+	para "The Gym Leader's"
+	line "#mon type has"
 
 	para "changed without me"
 	line "noticing."
@@ -187,23 +196,12 @@ Bird_keeperTheoBeatenText:
 	line "concerned…"
 	done
 
-BirdKeeperTheoAfterBattleText:
-	text "How the heck do"
-	line "you go up?"
-
-	para "I want to visit"
-	line "the sick #MON,"
-
-	para "but I can't get up"
-	line "there…"
-	done
-
 Bird_keeperTheoFinalText:
 	text "How the heck do"
 	line "you go up?"
 
 	para "I heard the sick"
-	line "#MON is better"
+	line "#mon is better"
 	cont "now, but I can't"
 	cont "get up there…"
 	done
@@ -222,7 +220,7 @@ SailorTerrellBeatenText:
 GentlemanPrestonSeenText:
 	text "I travel the world"
 	line "to train my #-"
-	cont "MON. I wish to"
+	cont "mon. I wish to"
 	cont "battle with you."
 	done
 
@@ -230,4 +228,3 @@ GentlemanPrestonBeatenText:
 	text "…sigh… I must"
 	line "train some more…"
 	done
-

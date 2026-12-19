@@ -4,11 +4,15 @@ EvolutionAnimation:
 	push bc
 	ld a, [wCurSpecies]
 	push af
+	ld a, [wCurForm]
+	push af
 	ldh a, [rOBP0]
 	push af
 	call .EvolutionAnimation
 	pop af
 	ldh [rOBP0], a
+	pop af
+	ld [wCurForm], a
 	pop af
 	ld [wCurSpecies], a
 	pop bc
@@ -26,20 +30,82 @@ EvolutionAnimation:
 	ld a, %11100100
 	ldh [rOBP0], a
 
-	ld de, MUSIC_NONE
+	ld e, MUSIC_NONE
 	call PlayMusic
 
 	call ClearSpriteAnims
 
-	ld de, .GFX
+	ld de, EvoBubbleGFX
 	ld hl, vTiles0
-	lb bc, BANK(.GFX), 8
+	lb bc, BANK(EvoBubbleGFX), 8
 	call Request2bpp
+
+	ld hl, EvoSpotlightGFX
+	ld de, vTiles2 tile $62
+	lb bc, BANK(EvoSpotlightGFX), 12
+	call DecompressRequest2bpp
+
+	hlcoord 0, 0
+	lb bc, 12, 20
+	ld a, '<BLACK>'
+	call FillBoxWithByte
+	hlcoord 7, 0
+	lb bc, 9, 7
+	ld a, ' '
+	ldcoord_a 6, 6
+	ldcoord_a 14, 6
+	ldcoord_a 6, 7
+	ldcoord_a 14, 7
+	call FillBoxWithByte
+	ld a, $62
+	ldcoord_a 6, 2
+	ldcoord_a 14, 2
+	ldcoord_a 5, 6
+	ldcoord_a 15, 6
+	inc a ; $63
+	ldcoord_a 6, 3
+	ldcoord_a 14, 3
+	ldcoord_a 5, 7
+	ldcoord_a 15, 7
+	inc a ; $64
+	ldcoord_a 7, 0
+	ldcoord_a 13, 0
+	ldcoord_a 6, 4
+	ldcoord_a 14, 4
+	inc a ; $65
+	ldcoord_a 7, 1
+	ldcoord_a 13, 1
+	ldcoord_a 6, 5
+	ldcoord_a 14, 5
+	inc a ; $66
+	ldcoord_a 5, 8
+	ldcoord_a 15, 8
+	inc a ; $67
+	ldcoord_a 6, 8
+	ldcoord_a 14, 8
+	inc a ; $68
+	ldcoord_a 5, 9
+	ldcoord_a 15, 9
+	inc a ; $69
+	ldcoord_a 6, 9
+	ldcoord_a 14, 9
+	inc a ; $6a
+	ldcoord_a 7, 9
+	ldcoord_a 13, 9
+	inc a ; $6b
+	ldcoord_a 8, 9
+	ldcoord_a 12, 9
+	inc a ; $6c
+	ldcoord_a 9, 9
+	ldcoord_a 11, 9
+	inc a ; $6d
+	ldcoord_a 10, 9
 
 	xor a
 	ld [wLowHealthAlarm], a
 	call ApplyTilemapInVBlank
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ld a, [wEvolutionOldSpecies]
 	ld [wPlayerHPPal], a
@@ -57,36 +123,39 @@ EvolutionAnimation:
 	ld bc, 7 * 7
 	call Request2bpp
 
-	ld a, 7 * 7
-	ld [wEvolutionPicOffset], a
-	call .ReplaceFrontpic
-	ld a, [wEvolutionNewSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
-	call .LoadFrontpic
-	ld a, [wEvolutionOldSpecies]
-	ld [wCurPartySpecies], a
-	ld [wCurSpecies], a
-
-	ld a, $1
+	ld a, TRANSFER_TILEMAP
 	ldh [hBGMapMode], a
 	call .check_statused
 	jr c, .skip_cry
 
-	ld a, [wEvolutionOldSpecies]
-	call PlayCry
+	ld hl, wEvolutionOldSpecies
+	ld a, [hli]
+	ld c, a
+	ld b, [hl]
+	call PlayMonCry
 
 .skip_cry
-	ld de, MUSIC_EVOLUTION
+	ld e, MUSIC_EVOLUTION
 	call PlayMusic
 
+	ld a, 7 * 7
+	ld [wEvolutionPicOffset], a
+	call .ReplaceFrontpic
+	ld hl, wEvolutionNewSpecies
+	ld a, [hli]
+	ld [wCurPartySpecies], a
+	ld [wCurSpecies], a
+	ld a, [hl]
+	ld [wCurForm], a
+
+	call .LoadFrontpic
 	ld c, 80
 	call DelayFrames
 
 	ld c, TRUE
 	call .GetCGBLayout
 	call .AnimationSequence
-	jr c, .cancel_evo
+	jmp c, .cancel_evo
 
 	ld a, -7 * 7
 	ld [wEvolutionPicOffset], a
@@ -94,11 +163,45 @@ EvolutionAnimation:
 	xor a
 	ld [wEvolutionCanceled], a
 
+	ld a, [wEvolutionNewForm]
+	ld [wTempMonForm], a
+
 	ld a, [wEvolutionNewSpecies]
 	ld [wPlayerHPPal], a
+	ld [wTempMonSpecies], a
 
 	call .GetColoredCGBLayout
-	call .PlayEvolvedSFX
+	ld de, SFX_EVOLVED
+	call PlaySFX
+	ld hl, wJumptableIndex
+	ld a, [hl]
+	push af
+	ld [hl], $0
+.loop4
+	ld hl, wJumptableIndex
+	ld a, [hl]
+	cp 32
+	jr nc, .done
+	ld d, a
+	inc [hl]
+	and $1
+	jr nz, .done_balls
+	ld e, a
+	call .GenerateBallOfLight
+	ld e, $10
+	call .GenerateBallOfLight
+.done_balls
+	call .AnimateBallsOfLight
+	jr .loop4
+
+.done
+	ld c, 32
+.loop5
+	call .AnimateBallsOfLight
+	dec c
+	jr nz, .loop5
+	pop af
+	ld [wJumptableIndex], a
 	call ClearSpriteAnims
 	call .check_statused
 	ret c
@@ -109,13 +212,17 @@ EvolutionAnimation:
 	ld [wBoxAlignment], a
 	ld a, [wCurPartySpecies]
 	push af
+	ld a, [wCurForm]
+	push af
 
 	ld a, [wPlayerHPPal]
 	ld [wCurPartySpecies], a
 	hlcoord 7, 2
 	lb de, $0, ANIM_MON_EVOLVE
-	predef AnimateFrontpic
+	farcall AnimateFrontpic
 
+	pop af
+	ld [wCurForm], a
 	pop af
 	ld [wCurPartySpecies], a
 	pop af
@@ -123,20 +230,25 @@ EvolutionAnimation:
 	ret
 
 .cancel_evo
-	ld a, $1
+	ld a, TRUE
 	ld [wEvolutionCanceled], a
 
 	ld a, [wEvolutionOldSpecies]
 	ld [wPlayerHPPal], a
 
+	ld e, MUSIC_NONE
+	call PlayMusic
+
 	call .GetColoredCGBLayout
-	call .PlayEvolvedSFX
 	call ClearSpriteAnims
 	call .check_statused
 	ret c
 
-	ld a, [wPlayerHPPal]
-	jmp PlayCry
+	ld hl, wEvolutionOldSpecies
+	ld a, [hli]
+	ld c, a
+	ld b, [hl]
+	jmp PlayMonCry
 
 .GetColoredCGBLayout:
 	ld c, FALSE
@@ -149,7 +261,7 @@ EvolutionAnimation:
 	ld a, $1
 	ld [wBoxAlignment], a
 	ld de, vTiles2
-	predef FrontpicPredef
+	farcall PrepareAnimatedFrontpic
 	xor a
 	ld [wBoxAlignment], a
 	ret
@@ -190,6 +302,7 @@ EvolutionAnimation:
 .ReplaceFrontpic:
 	push bc
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	hlcoord 7, 2
 	lb bc, 7, 7
@@ -206,7 +319,7 @@ EvolutionAnimation:
 	add hl, de
 	dec b
 	jr nz, .loop1
-	ld a, $1
+	ld a, TRANSFER_TILEMAP
 	ldh [hBGMapMode], a
 	call ApplyTilemapInVBlank
 	pop bc
@@ -218,7 +331,7 @@ EvolutionAnimation:
 	call JoyTextDelay
 	ldh a, [hJoyDown]
 	pop bc
-	and B_BUTTON
+	and PAD_B
 	jr nz, .pressed_b
 .loop3
 	dec c
@@ -241,60 +354,16 @@ EvolutionAnimation:
 	ld c, l
 	jmp CheckFaintedFrzSlp
 
-.PlayEvolvedSFX:
-	ld a, [wEvolutionCanceled]
-	and a
-	ret nz
-	ld de, SFX_EVOLVED
-	call PlaySFX
-	ld hl, wJumptableIndex
-	ld a, [hl]
-	push af
-	ld [hl], $0
-.loop4
-	call .balls_of_light
-	jr nc, .done
-	call .AnimateBallsOfLight
-	jr .loop4
-
-.done
-	ld c, 32
-.loop5
-	call .AnimateBallsOfLight
-	dec c
-	jr nz, .loop5
-	pop af
-	ld [wJumptableIndex], a
-	ret
-
-.balls_of_light
-	ld hl, wJumptableIndex
-	ld a, [hl]
-	cp 32
-	ret nc
-	ld d, a
-	inc [hl]
-	and $1
-	jr nz, .done_balls
-	ld e, a
-	call .GenerateBallOfLight
-	ld e, $10
-	call .GenerateBallOfLight
-
-.done_balls
-	scf
-	ret
-
 .GenerateBallOfLight:
 	push de
 	depixel 9, 11
 	ld a, SPRITE_ANIM_INDEX_EVOLUTION_BALL_OF_LIGHT
-	call _InitSpriteAnimStruct
+	call InitSpriteAnimStruct
 	ld hl, SPRITEANIMSTRUCT_JUMPTABLE_INDEX
 	add hl, bc
 	ld a, [wJumptableIndex]
 	and %1110
-	sla a
+	add a
 	pop de
 	add e
 	ld [hl], a
@@ -317,7 +386,7 @@ EvolutionAnimation:
 	inc a
 	and $7
 	ld b, a
-	ld hl, wVirtualOAM + 3 ; attributes
+	ld hl, wShadowOAM + 3 ; attributes
 	ld c, 40
 .loop6
 	ld a, [hl]
@@ -330,7 +399,3 @@ EvolutionAnimation:
 	jr nz, .loop6
 	pop bc
 	jmp DelayFrame
-
-.GFX:
-INCBIN "gfx/evo/bubble_large.2bpp"
-INCBIN "gfx/evo/bubble.2bpp"

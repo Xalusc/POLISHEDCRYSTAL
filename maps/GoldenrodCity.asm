@@ -1,16 +1,18 @@
 GoldenrodCity_MapScriptHeader:
 	def_scene_scripts
-	scene_script GoldenrodCityTrigger0
+	scene_script GoldenrodCityStepDownScene, SCENE_GOLDENRODCITY_STEP_DOWN
+	scene_const SCENE_GOLDENRODCITY_NOOP
 
 	def_callbacks
-	callback MAPCALLBACK_NEWMAP, GoldenrodCityFlyPointAndFloria
+	callback MAPCALLBACK_NEWMAP, GoldenrodCityFlyPoint
 	callback MAPCALLBACK_OBJECTS, GoldenrodCityMoveTutor
+	callback MAPCALLBACK_CMDQUEUE, GoldenrodCitySetUpPaletteSwap
 
 	def_warp_events
 	warp_event 28,  7, GOLDENROD_GYM, 1
 	warp_event 33, 29, GOLDENROD_BIKE_SHOP, 1
-	warp_event 37, 15, GOLDENROD_HAPPINESS_RATER, 1
-	warp_event  9, 25, GOLDENROD_BILLS_HOUSE, 1
+	warp_event 35, 15, GOLDENROD_HAPPINESS_RATER, 1
+	warp_event  8, 25, GOLDENROD_BILLS_HOUSE, 1
 	warp_event 13, 13, GOLDENROD_MAGNET_TRAIN_STATION, 2
 	warp_event 33,  5, GOLDENROD_FLOWER_SHOP, 1
 	warp_event 37,  9, GOLDENROD_PP_SPEECH_HOUSE, 1
@@ -19,70 +21,71 @@ GoldenrodCity_MapScriptHeader:
 	warp_event 18, 21, GOLDENROD_GAME_CORNER, 1
 	warp_event  9, 15, RADIO_TOWER_1F, 1 ; hole
 	warp_event 23,  1, ROUTE_35_GOLDENROD_GATE, 3
-	warp_event 13,  5, UNDERGROUND_PATH_SWITCH_ROOM_ENTRANCES, 8
-	warp_event 13, 29, UNDERGROUND_PATH_SWITCH_ROOM_ENTRANCES, 5
+	warp_event 13,  5, GOLDENROD_UNDERGROUND_ENTRANCES, 5
+	warp_event 13, 29, GOLDENROD_UNDERGROUND_ENTRANCES, 2
 	warp_event 18, 27, GOLDENROD_POKECOM_CENTER_1F, 2
 	warp_event  4, 16, GOLDENROD_HARBOR_GATE, 3
 	warp_event  4, 17, GOLDENROD_HARBOR_GATE, 4
-	warp_event 30, 15, GOLDENROD_MUSEUM_1F, 2
+	warp_event 30, 15, GOLDENROD_MUSEUM_1F, 1
 	warp_event 37, 19, GOLDENROD_NET_BALL_HOUSE, 1
 	warp_event 33, 23, GOLDENROD_BAND_HOUSE, 1
-	warp_event 13, 21, GOLDENROD_HP_UP_HOUSE, 1
+	warp_event 11, 21, GOLDENROD_HONEY_HOUSE, 1
+	warp_event 39, 25, GOLDENROD_UNDERGROUND_ENTRANCES, 8
+	warp_event 19, 21, GOLDENROD_GAME_CORNER, 2
+	warp_event 29, 27, GOLDENROD_DEPT_STORE_1F, 2
+	warp_event 31, 15, GOLDENROD_MUSEUM_1F, 2
 
 	def_coord_events
-	coord_event  9, 15, 1, GoldenrodCityPanUpScript
+	coord_event  9, 15, SCENE_GOLDENRODCITY_NOOP, GoldenrodCityPanUpScript
 
 	def_bg_events
-	bg_event 14, 14, BGEVENT_JUMPTEXT, GoldenrodCityStationSignText
+	bg_event 15, 14, BGEVENT_JUMPTEXT, GoldenrodCityStationSignText
 	bg_event  7, 15, BGEVENT_JUMPTEXT, GoldenrodCityRadioTowerSignText
 	bg_event 30, 27, BGEVENT_JUMPTEXT, GoldenrodDeptStoreSignText
-	bg_event 30,  9, BGEVENT_JUMPTEXT, GoldenrodGymSignText
+	bg_event 29,  7, BGEVENT_JUMPTEXT, GoldenrodGymSignText
 	bg_event 26, 18, BGEVENT_JUMPTEXT, GoldenrodCitySignText
 	bg_event 32, 30, BGEVENT_JUMPTEXT, GoldenrodCityBikeShopSignText
 	bg_event 20, 22, BGEVENT_JUMPTEXT, GoldenrodCityGameCornerSignText
-	bg_event 16,  7, BGEVENT_JUMPTEXT, GoldenrodCityNameRaterSignText
-	bg_event 12,  6, BGEVENT_JUMPTEXT, GoldenrodCityUndergroundSignNorthText
-	bg_event 14, 30, BGEVENT_JUMPTEXT, GoldenrodCityUndergroundSignSouthText
+	bg_event 17,  7, BGEVENT_JUMPTEXT, GoldenrodCityNameRaterSignText
+	bg_event 12,  6, BGEVENT_JUMPTEXT, GoldenrodCityUndergroundSignText
+	bg_event 14, 30, BGEVENT_JUMPTEXT, GoldenrodCityUndergroundSignText
+	bg_event 40, 26, BGEVENT_JUMPTEXT, GoldenrodCityUndergroundSignText
 	bg_event 20, 27, BGEVENT_JUMPTEXT, PokeComCenterSignText
-	bg_event 34,  6, BGEVENT_JUMPTEXT, GoldenrodCityFlowerShopSignText
+	bg_event 35,  6, BGEVENT_JUMPTEXT, GoldenrodCityFlowerShopSignText
 	bg_event 27, 15, BGEVENT_JUMPTEXT, GoldenrodMuseumSignText
+	bg_event 38, 15, BGEVENT_ITEM + SILVER_LEAF, EVENT_GOLDENROD_CITY_HIDDEN_SILVER_LEAF
 
 	def_object_events
-	object_event 16, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MoveTutor, EVENT_GOLDENROD_CITY_MOVE_TUTOR
-	object_event 28,  8, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityGymLassText, EVENT_GOLDENROD_GYM_WHITNEY
-	object_event 38, 24, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityBeautyText, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 11, 18, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityPokefanMText, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 38, 17, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityYoungster1Text, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 16, 16, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF1Script, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 25, 25, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF2Script, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 25, 17, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodCityYoungster2Script, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 20, 10, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityLassText, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 15, 27, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityGrampsText, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event  8, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityRocketScoutScript, EVENT_GOLDENROD_CITY_ROCKET_SCOUT
-	object_event 29, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket1Text, EVENT_GOLDENROD_CITY_ROCKET_TAKEOVER
-	object_event 29, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket4Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 12, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket2Text, EVENT_GOLDENROD_CITY_ROCKET_TAKEOVER
-	object_event 20, 23, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket3Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 33,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket5Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 35, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket6Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 16, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MoveTutor, EVENT_GOLDENROD_CITY_MOVE_TUTOR
+	object_event 28,  8, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityGymLassText, EVENT_GOLDENROD_GYM_WHITNEY
+	object_event 11, 18, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityPokefanMText, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 34, 17, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityYoungster1Text, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 16, 16, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF1Script, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 25, 25, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WANDER, 2, 1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF2Script, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 25, 17, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodCityYoungster2Script, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 20, 10, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityLassText, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 15, 27, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityGrampsText, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event  8, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityRocketScoutScript, EVENT_GOLDENROD_CITY_ROCKET_SCOUT
+	object_event 29, 16, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket1Text, EVENT_GOLDENROD_CITY_ROCKET_TAKEOVER
+	object_event 29, 17, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket4Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 12, 15, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket2Text, EVENT_GOLDENROD_CITY_ROCKET_TAKEOVER
+	object_event 20, 23, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket3Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 33,  7, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket5Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 35, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityRocket6Text, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
 
 	object_const_def
 	const GOLDENRODCITY_POKEFAN_M2
 
-GoldenrodCityFlyPointAndFloria:
+GoldenrodCityFlyPoint:
 	setflag ENGINE_FLYPOINT_GOLDENROD
-	checkevent EVENT_MET_FLORIA
-	iftrue .Done
-	clearevent EVENT_FLORIA_AT_SUDOWOODO
-.Done:
 	endcallback
 
 GoldenrodCityMoveTutor:
 ; Move Tutor
 	checkevent EVENT_BEAT_WHITNEY
-	iffalse .MoveTutorDisappear
+	iffalsefwd .MoveTutorDisappear
 	checkkeyitem COIN_CASE
-	iffalse .MoveTutorDisappear
+	iffalsefwd .MoveTutorDisappear
 	appear GOLDENRODCITY_POKEFAN_M2
 	endcallback
 
@@ -90,18 +93,29 @@ GoldenrodCityMoveTutor:
 	disappear GOLDENRODCITY_POKEFAN_M2
 	endcallback
 
-GoldenrodCityTrigger0:
-	sdefer GoldenrodCityStepDownScript
+GoldenrodCitySetUpPaletteSwap:
+	usepaletteswap .PaletteSwap
+	endcallback
+
+.PaletteSwap:
+	paletteswap 22, 39, 7, 19, PAL_BG_WATER, PAL_BG_WATER, GoldenrodMuseumRoofPalettes
+	; The unswapped NULL case will keep whichever palette was chosen by the previous case
+	paletteswap 26, 41, 21, 33, PAL_BG_WATER, NULL, GoldenrodBikeShopRoofPalettes
+	paletteswap 8, 27, 12, 28, PAL_BG_GREEN, PAL_BG_GREEN, GameCornerExteriorPalettes
+	db -1 ; end
+
+GoldenrodCityStepDownScene:
+	sdefer .Script
 	end
 
-GoldenrodCityStepDownScript:
-	readvar VAR_YCOORD
-	ifnotequal $f, .Done
+.Script:
 	readvar VAR_XCOORD
-	ifnotequal $9, .Done
+	ifnotequal 9, .Done
+	readvar VAR_YCOORD
+	ifnotequal 15, .Done
 	applyonemovement PLAYER, step_down
 .Done
-	setscene $1
+	setscene SCENE_GOLDENRODCITY_NOOP
 	end
 
 GoldenrodCityPanUpScript:
@@ -114,7 +128,7 @@ GoldenrodCityPanUpScript:
 	special Special_FadeOutMusic
 	special FadeOutPalettes
 	pause 15
-	setscene $0
+	setscene SCENE_GOLDENRODCITY_STEP_DOWN
 	warpfacing UP, RADIO_TOWER_1F, 2, 7
 	end
 
@@ -129,51 +143,50 @@ MoveTutor:
 	yesorno
 	iffalse_jumpopenedtext GoldenrodCityMoveTutorHmTooBadText
 	checkcoins 200
-	ifequal $2, .NotEnoughMoney
+	ifequalfwd HAVE_LESS, .NotEnoughMoney
 	writetext GoldenrodCityMoveTutorWhichMoveShouldITeachText
 	loadmenu .MoveMenuDataHeader
 	verticalmenu
 	closewindow
-	ifequal $1, .FirePunch
-	ifequal $2, .ThunderPunch
-	ifequal $3, .IcePunch
+	ifequalfwd $1, .FirePunch
+	ifequalfwd $2, .ThunderPunch
+	ifequalfwd $3, .IcePunch
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .FirePunch:
 	setval FIRE_PUNCH
 	writetext ClearText
 	special Special_MoveTutor
-	ifequal $0, .TeachMove
+	ifequalfwd $0, .TeachMove
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .ThunderPunch:
 	setval THUNDERPUNCH
 	writetext ClearText
 	special Special_MoveTutor
-	ifequal $0, .TeachMove
+	ifequalfwd $0, .TeachMove
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .IcePunch:
 	setval ICE_PUNCH
 	writetext ClearText
 	special Special_MoveTutor
-	ifequal $0, .TeachMove
+	ifequalfwd $0, .TeachMove
 	jumpopenedtext GoldenrodCityMoveTutorBButText
 
 .MoveMenuDataHeader:
-	db $40 ; flags
-	db 02, 00 ; start coords
-	db 11, 15 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, 11
 	dw .MenuData2
 	db 1 ; default option
 
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "FIRE PUNCH@"
-	db "THUNDERPUNCH@"
-	db "ICE PUNCH@"
-	db "CANCEL@"
+	db "Fire Punch@"
+	db "ThunderPunch@"
+	db "Ice Punch@"
+	db "Cancel@"
 
 .TeachMove:
 	writetext GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
@@ -182,33 +195,62 @@ MoveTutor:
 	waitsfx
 	playsound SFX_TRANSACTION
 	special Special_DisplayCoinCaseBalance
-	jumpopenedtext GoldenrodCityMoveTutorFarewellKidText
+	jumpthisopenedtext
+
+	text "Wahahah!"
+	line "Good day, kid!"
+	done
 
 .NotEnoughMoney:
-	jumpopenedtext GoldenrodCityMoveTutorYouDontHaveEnoughCoinsText
+	jumpthisopenedtext
+
+	text "…You don't have"
+	line "enough coins here…"
+	done
 
 GoldenrodCityCooltrainerF1Script:
 	checkevent EVENT_CLEARED_RADIO_TOWER
 	iftrue_jumptextfaceplayer GoldenrodCityCooltrainerF1Text_ClearedRadioTower
-	jumptextfaceplayer GoldenrodCityCooltrainerF1Text
+	jumpthistextfaceplayer
+
+	text "Is that man in"
+	line "black dressed up"
+
+	para "like a Team Rocket"
+	line "member? How silly!"
+	done
 
 GoldenrodCityCooltrainerF2Script:
 	checkflag ENGINE_RADIO_CARD
 	iffalse_jumptextfaceplayer GoldenrodCityCooltrainerF2Text
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
 	iffalse_jumptextfaceplayer GoldenrodCityCooltrainerFOlivineText
-	jumptextfaceplayer GoldenrodCityCooltrainerF2Text_GotRadioCard
+	jumpthistextfaceplayer
+
+	text "I came here on the"
+	line "Magnet Train."
+
+	para "Time to do some"
+	line "shopping!"
+	done
 
 GoldenrodCityYoungster2Script:
 	faceplayer
 	opentext
 	checktime (1 << EVE) | (1 << NITE)
 	iftrue_jumpopenedtext GoldenrodCityYoungster2Text
-	jumpopenedtext GoldenrodCityYoungsterDayText
+	jumpthisopenedtext
+
+	text "Have you been to"
+	line "the Museum?"
+
+	para "It's full of cool"
+	line "exhibits!"
+	done
 
 GoldenrodCityRocketScoutScript:
 	checkevent EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	iftrue .RocketScout
+	iftruefwd .RocketScout
 	jumptextfaceplayer GoldenrodCityRocket4Text
 
 .RocketScout:
@@ -234,16 +276,16 @@ GoldenrodCityPanUpMovementData:
 
 GoldenrodCityPokefanMText:
 	text "They built the new"
-	line "RADIO TOWER to"
+	line "Radio Tower to"
 
 	para "replace the old,"
 	line "creaky one."
 
 	para "Now it transmits"
-	line "every #GEAR"
+	line "every #gear"
 
 	para "broadcast in"
-	line "JOHTO."
+	line "Johto."
 	done
 
 GoldenrodCityYoungster1Text:
@@ -254,25 +296,18 @@ GoldenrodCityYoungster1Text:
 	line "anywhere."
 	done
 
-GoldenrodCityCooltrainerF1Text:
-	text "Is that man in"
-	line "black dressed up"
-
-	para "like a TEAM ROCKET"
-	line "member? How silly!"
-	done
 
 GoldenrodCityCooltrainerF1Text_ClearedRadioTower:
 	text "Was that man in"
 	line "black really part"
 
-	para "of TEAM ROCKET? I"
+	para "of Team Rocket? I"
 	line "can't believe it!"
 	done
 
 GoldenrodCityCooltrainerF2Text:
-	text "The RADIO TOWER in"
-	line "GOLDENROD CITY is"
+	text "The Radio Tower in"
+	line "Goldenrod City is"
 	cont "a landmark."
 
 	para "They're running a"
@@ -280,7 +315,7 @@ GoldenrodCityCooltrainerF2Text:
 	cont "paign right now."
 
 	para "They'll modify"
-	line "your #GEAR,"
+	line "your #gear,"
 
 	para "so it can also"
 	line "serve as a radio."
@@ -288,35 +323,14 @@ GoldenrodCityCooltrainerF2Text:
 
 GoldenrodCityCooltrainerFOlivineText:
 	text "I came here on"
-	line "the S.S.AQUA."
+	line "the S.S.Aqua."
 
 	para "It's slower than"
-	line "the MAGNET TRAIN,"
+	line "the Magnet Train,"
 	cont "but more scenic."
 	done
 
-GoldenrodCityCooltrainerF2Text_GotRadioCard:
-	text "I came here on the"
-	line "MAGNET TRAIN."
 
-	para "Time to do some"
-	line "shopping!"
-	done
-
-GoldenrodCityYoungsterDayText:
-;	text "Have you been to"
-;	line "the Museum?"
-;
-;	para "It's full of cool"
-;	line "exhibits!"
-	text "I can't wait to"
-	line "visit the MUSEUM"
-	cont "once it's open!"
-
-	para "I heard they have"
-	line "some beautiful"
-	cont "paintings."
-	done
 
 GoldenrodCityYoungster2Text:
 	text "E-he-he-he…"
@@ -325,16 +339,16 @@ GoldenrodCityYoungster2Text:
 	line "for playing in the"
 
 	para "basement of the"
-	line "DEPT.STORE."
+	line "Dept.Store."
 	done
 
 GoldenrodCityLassText:
 	text "The man at that"
 	line "house rates your"
-	cont "#MON names."
+	cont "#mon names."
 
 	para "He can help rename"
-	line "your #MON too."
+	line "your #mon too."
 
 	para "He liked all of"
 	line "my nicknames, even"
@@ -351,7 +365,7 @@ GoldenrodCityGrampsText:
 
 GoldenrodCityRocketScoutText1:
 	text "So this is the"
-	line "RADIO TOWER…"
+	line "Radio Tower…"
 	done
 
 GoldenrodCityRocketScoutText2:
@@ -366,14 +380,14 @@ GoldenrodCityRocket1Text:
 
 GoldenrodCityRocket2Text:
 	text "Take over the"
-	line "RADIO TOWER…"
+	line "Radio Tower…"
 
 	para "What? It's none of"
 	line "your business!"
 	done
 
 GoldenrodCityRocket3Text:
-	text "#MON? They're"
+	text "#mon? They're"
 	line "nothing more than"
 
 	para "tools for making"
@@ -397,58 +411,49 @@ GoldenrodCityRocket5Text:
 GoldenrodCityRocket6Text:
 	text "Come taste the"
 	line "true terror of"
-	cont "TEAM ROCKET!"
+	cont "Team Rocket!"
 	done
 
 GoldenrodCityGymLassText:
-	text "The GYM LEADER,"
-	line "WHITNEY, went"
-	cont "flying by saying,"
+	text "Whitney isn't here"
+	line "right now."
+
+	para "She bolted out of"
+	line "here and shouted,"
 
 	para "“I have got to get"
-	line "a RADIO CARD!”"
-	done
-
-GoldenrodCityBeautyText:
-	text "I went on a tour"
-	line "of the RADIO"
-
-	para "TOWER. I saw all"
-	line "three studios and"
-
-	para "even ate in the"
-	line "café."
+	line "a Radio Card!”"
 	done
 
 GoldenrodCityStationSignText:
-	text "GOLDENROD CITY"
-	line "STATION"
+	text "Goldenrod City"
+	line "Station"
 	done
 
 GoldenrodCityRadioTowerSignText:
-	text "GOLDENROD CITY"
-	line "RADIO TOWER"
+	text "Goldenrod City"
+	line "Radio Tower"
 	done
 
 GoldenrodDeptStoreSignText:
 	text "Full Selection of"
-	line "#MON Goods!"
+	line "#mon Goods!"
 
-	para "GOLDENROD CITY"
-	line "DEPT.STORE"
+	para "Goldenrod City"
+	line "Dept.Store"
 	done
 
 GoldenrodGymSignText:
-	text "GOLDENROD CITY"
-	line "#MON GYM"
-	cont "LEADER: WHITNEY"
+	text "Goldenrod City"
+	line "#mon Gym"
+	cont "Leader: Whitney"
 
 	para "The Incredibly"
 	line "Pretty Girl!"
 	done
 
 GoldenrodCitySignText:
-	text "GOLDENROD CITY"
+	text "Goldenrod City"
 
 	para "The Festive City"
 	line "of Opulent Charm"
@@ -458,51 +463,49 @@ GoldenrodCityBikeShopSignText:
 	text "The World is a"
 	line "Cycle Path!"
 
-	para "MIRACLE CYCLE"
+	para "Miracle Cycle"
 	done
 
 GoldenrodCityGameCornerSignText:
 	text "Your Playground!"
 
-	para "GOLDENROD CITY"
-	line "GAME CORNER"
+	para "Goldenrod City"
+	line "Game Corner"
 	done
 
 GoldenrodCityNameRaterSignText:
-	text "NAME RATER"
+	text "Name Rater"
 
-	para "Get Your #MON"
+	para "Get Your #mon"
 	line "Nicknames Rated"
 	done
 
-GoldenrodCityUndergroundSignNorthText:
-	text "UNDERGROUND"
-	line "ENTRANCE"
-	done
-
-GoldenrodCityUndergroundSignSouthText:
-	text "UNDERGROUND"
-	line "ENTRANCE"
+GoldenrodCityUndergroundSignText:
+	text "Underground"
+	line "Entrance"
 	done
 
 PokeComCenterSignText:
 	text "Connect the World!"
-	line "#COM CENTER"
+	line "#Com Center"
 	done
 
 GoldenrodCityFlowerShopSignText:
 	text "Blooming Beautiful"
-	line "FLOWER SHOP"
+	line "Flower Shop"
 	done
 
 GoldenrodMuseumSignText:
-	text "GOLDENROD MUSEUM"
-	line "Opening Soon!"
+	text "Goldenrod Museum"
+	line "Grand Opening!"
+
+	para "Explore the"
+	line "history of Johto!"
 	done
 
 GoldenrodCityMoveTutorAskTeachAMoveText:
 	text "I can teach your"
-	line "#MON amazing"
+	line "#mon amazing"
 
 	para "moves if you'd"
 	line "like."
@@ -544,16 +547,7 @@ GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText:
 	cont "a trainer."
 	done
 
-GoldenrodCityMoveTutorFarewellKidText:
-	text "Wahahah!"
-	line "Good day, kid!"
-	done
 
 GoldenrodCityMoveTutorBButText:
 	text "B-but…"
-	done
-
-GoldenrodCityMoveTutorYouDontHaveEnoughCoinsText:
-	text "…You don't have"
-	line "enough coins here…"
 	done

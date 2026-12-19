@@ -11,16 +11,16 @@ ViridianSchoolHouse_MapScriptHeader:
 
 	def_bg_events
 	bg_event  3,  0, BGEVENT_JUMPTEXT, ViridianSchoolHouseBlackboardText
-	bg_event  6,  1, BGEVENT_JUMPTEXT, ViridianSchoolHouseBookshelfText
-	bg_event  7,  1, BGEVENT_JUMPTEXT, ViridianSchoolHouseBookshelfText
+	bg_event  6,  1, BGEVENT_READ, PokemonJournalKiyoScript
+	bg_event  7,  1, BGEVENT_READ, PokemonJournalKiyoScript
 
 	def_object_events
-	object_event  4,  1, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianSchoolHouseTeacherText, -1
-	object_event  3,  3, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptext, ViridianSchoolHouseNotesText, -1
-	object_event  3,  4, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianSchoolHouseLass1Text, -1
-	object_event  5,  4, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ViridianSchoolHouseYoungsterScript, -1
-	object_event  2,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianSchoolHouseLass2Text, -1
-	object_event  3,  6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianSchoolHouseGameBoyKidScript, -1
+	object_event  4,  1, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianSchoolHouseTeacherText, -1
+	object_event  3,  3, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptext, ViridianSchoolHouseNotesText, -1
+	object_event  3,  4, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianSchoolHouseLass1Text, -1
+	object_event  5,  4, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ViridianSchoolHouseYoungsterScript, -1
+	object_event  2,  6, SPRITE_LASS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianSchoolHouseLass2Text, -1
+	object_event  3,  6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianSchoolHouseGameBoyKidScript, -1
 
 ViridianSchoolHouseTeacherText:
 	text "I know this is a"
@@ -41,7 +41,7 @@ ViridianSchoolHouseLass1Text:
 	text "Wait! I thought"
 	line "that, like, all"
 
-	para "fire-type moves"
+	para "Fire-type moves"
 	line "were special?"
 	done
 
@@ -52,18 +52,17 @@ ViridianSchoolHouseYoungsterScript:
 	opentext
 	writetext .Text1
 	promptbutton
-	verbosegiveitem WEAK_POLICY
-	iffalse_endtext
+	verbosegiveitem WEAK_POLICY, iffalse_endtext
 	setevent EVENT_GOT_WEAK_POLICY_FROM_VIRIDIAN
 	jumpthisopenedtext
 
 .Text2:
 	text "“What doesn't KO"
-	line "a #MON makes"
+	line "a #mon makes"
 	cont "it stronger.”"
 
 	para "That's the effect"
-	line "of a WEAK POLICY."
+	line "of a Weak Policy."
 	done
 
 .Text1:
@@ -97,20 +96,34 @@ ViridianSchoolHouseLass2Text:
 
 ViridianSchoolHouseBlackboardText:
 	text "Physical moves use"
-	line "the ATTACK and"
-	cont "DEFENSE stats."
+	line "the Attack and"
+	cont "Defense stats."
 
 	para "Special moves use"
-	line "the SPCL.ATK and"
-	cont "SPCL.DEF stats."
+	line "the Sp.Atk and"
+	cont "Sp.Def stats."
 
 	para "Status moves do"
 	line "not cause damage"
 	cont "directly."
 	done
 
-ViridianSchoolHouseBookshelfText:
-	text "It's full of text-"
-	line "books and study"
-	cont "guides."
+PokemonJournalKiyoScript:
+	setflag ENGINE_READ_KIYO_JOURNAL
+	jumpthistext
+
+	text "#mon Journal"
+
+	para "Special Feature:"
+	line "Karate King Kiyo!"
+
+	para "Kiyo is said to"
+	line "have studied under"
+
+	para "Chuck of Cianwood"
+	line "City. He is"
+
+	para "rumored to still"
+	line "be training some-"
+	cont "where in Johto."
 	done

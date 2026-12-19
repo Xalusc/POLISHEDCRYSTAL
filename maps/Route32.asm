@@ -1,5 +1,9 @@
 Route32_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_ROUTE32_COOLTRAINER_M_BLOCKS
+	scene_const SCENE_ROUTE32_LYRA_GROTTOES
+	scene_const SCENE_ROUTE32_OFFER_SLOWPOKETAIL
+	scene_const SCENE_ROUTE32_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, Route32FlyPoint
@@ -13,17 +17,19 @@ Route32_MapScriptHeader:
 	warp_event  4, 24, HIDDEN_TREE_GROTTO, 1
 
 	def_coord_events
-	coord_event 18,  8, 0, Route32CooltrainerMStopsYou
-	coord_event 10, 24, 1, Route32LyraIntroducesHiddenGrottoes1
-	coord_event 11, 24, 1, Route32LyraIntroducesHiddenGrottoes2
-	coord_event 12, 24, 1, Route32LyraIntroducesHiddenGrottoes3
-	coord_event 13, 24, 1, Route32LyraIntroducesHiddenGrottoes4
-	coord_event  7, 71, 2, Route32WannaBuyASlowpokeTailScript
+	coord_event 18,  8, SCENE_ROUTE32_COOLTRAINER_M_BLOCKS, Route32CooltrainerMStopsYou
+	coord_event 10, 24, SCENE_ROUTE32_LYRA_GROTTOES, Route32LyraIntroducesHiddenGrottoes1
+	coord_event 11, 24, SCENE_ROUTE32_LYRA_GROTTOES, Route32LyraIntroducesHiddenGrottoes2
+	coord_event 12, 24, SCENE_ROUTE32_LYRA_GROTTOES, Route32LyraIntroducesHiddenGrottoes3
+	coord_event 13, 24, SCENE_ROUTE32_LYRA_GROTTOES, Route32LyraIntroducesHiddenGrottoes4
+	coord_event  7, 71, SCENE_ROUTE32_OFFER_SLOWPOKETAIL, Route32WannaBuyASlowpokeTailScript
 
 	def_bg_events
 	bg_event 13,  5, BGEVENT_JUMPTEXT, Route32SignText
-	bg_event  9,  1, BGEVENT_JUMPTEXT, Route32RuinsSignText
+	bg_event  7,  1, BGEVENT_JUMPTEXT, Route32RuinsSignText
 	bg_event 10, 84, BGEVENT_JUMPTEXT, Route32UnionCaveSignText
+	bg_event 14,  1, BGEVENT_JUMPTEXT, Route32AdvancedTips1Text
+	bg_event  1, 59, BGEVENT_JUMPTEXT, Route32AdvancedTips2Text
 	bg_event 12, 67, BGEVENT_ITEM + GREAT_BALL, EVENT_ROUTE_32_HIDDEN_GREAT_BALL_1
 	bg_event 11, 40, BGEVENT_ITEM + SUPER_POTION, EVENT_ROUTE_32_HIDDEN_SUPER_POTION_1
 	bg_event  8, 10, BGEVENT_ITEM + SUPER_POTION, EVENT_ROUTE_32_HIDDEN_SUPER_POTION_2
@@ -33,24 +39,24 @@ Route32_MapScriptHeader:
 	bg_event  5, 23, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_ROUTE_32
 
 	def_object_events
-	object_event 19,  8, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32CooltrainermPetrieScript, -1
-	object_event  7, 70, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, SlowpokeTailSalesmanScript, EVENT_SLOWPOKE_WELL_ROCKETS
-	object_event 12, 67, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FriedaScript, EVENT_ROUTE_32_FRIEDA_OF_FRIDAY
-	object_event 13, 29, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LYRA_ROUTE_32
-	object_event  8, 49, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherJustin, -1
-	object_event 12, 56, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerFisherRalph1, -1
-	object_event 12, 33, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerPicnickerLiz1, -1
-	object_event  6, 48, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherHenry, -1
-	object_event 16, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterAlbert, -1
-	object_event  4, 63, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterGordon, -1
-	object_event  3, 45, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperRoland, -1
-	object_event 11, 82, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperPeter, -1
+	object_event 19,  8, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route32CooltrainermPetrieScript, -1
+	object_event  7, 70, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, SlowpokeTailSalesmanScript, EVENT_SLOWPOKE_WELL_ROCKETS
+	object_event 12, 67, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FriedaScript, EVENT_ROUTE_32_FRIEDA_OF_FRIDAY
+	object_event 13, 29, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LYRA_ROUTE_32
+	object_event  8, 49, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherJustin, -1
+	object_event 12, 56, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerFisherRalph1, -1
+	object_event 12, 33, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 1, TrainerPicnickerLiz1, -1
+	object_event  6, 48, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherHenry, -1
+	object_event 16, 18, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterAlbert, -1
+	object_event  4, 63, SPRITE_YOUNGSTER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterGordon, -1
+	object_event  3, 45, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCamperRoland, -1
+	object_event 11, 82, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperPeter, -1
 	itemball_event  6, 53, GREAT_BALL, 1, EVENT_ROUTE_32_GREAT_BALL
-	object_event 15, 13, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route32RoarTMGuyScript, -1
+	object_event 15, 13, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route32RoarTMGuyScript, -1
 	itemball_event  6, 32, REPEL, 1, EVENT_ROUTE_32_REPEL
 	cuttree_event 10, 19, EVENT_ROUTE_32_CUT_TREE
-	cuttree_event -1, 29, EVENT_MAGNET_TUNNEL_EAST_CUT_TREE
-	cuttree_event 23, 32, EVENT_CHERRYGROVE_BAY_CUT_TREE
+	cuttree_event -3, 29, EVENT_MAGNET_TUNNEL_EAST_CUT_TREE
+	cuttree_event 19, 32, EVENT_CHERRYGROVE_BAY_CUT_TREE_1
 
 	object_const_def
 	const ROUTE32_COOLTRAINER_M
@@ -64,7 +70,7 @@ Route32FlyPoint:
 
 Route32Frieda:
 	readvar VAR_WEEKDAY
-	ifequal FRIDAY, .FriedaAppears
+	ifequalfwd FRIDAY, .FriedaAppears
 	disappear ROUTE32_FRIEDA
 	endcallback
 
@@ -82,7 +88,7 @@ Route32CooltrainerMTrigger:
 	checkevent EVENT_GOT_MIRACLE_SEED_FROM_ROUTE_32_LEADER
 	iftrue_jumptext .AfterText2
 	checkevent EVENT_BEAT_COOLTRAINERM_PETRIE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	checkevent EVENT_BEAT_CAMPER_ROLAND
 	iffalse_jumptext .IntroText
 	checkevent EVENT_BEAT_FISHER_JUSTIN
@@ -116,15 +122,14 @@ Route32CooltrainerMTrigger:
 	opentext
 	writetext .AfterText1
 	promptbutton
-	verbosegiveitem MIRACLE_SEED
-	iffalse_endtext
+	verbosegiveitem MIRACLE_SEED, iffalse_endtext
 	setevent EVENT_GOT_MIRACLE_SEED_FROM_ROUTE_32_LEADER
 .GotMiracleSeed:
 	jumpthisopenedtext
 
 .AfterText2:
 	text "Your experiences"
-	line "in VIOLET CITY"
+	line "in Violet City"
 
 	para "should be useful"
 	line "for your journey."
@@ -132,13 +137,13 @@ Route32CooltrainerMTrigger:
 
 .IntroText:
 	text "You have some good"
-	line "#MON there."
+	line "#mon there."
 
 	para "It must be from"
 	line "the training you"
 
 	para "gave them around"
-	line "VIOLET CITY."
+	line "Violet City."
 
 	para "You should have no"
 	line "trouble beating"
@@ -157,13 +162,13 @@ Route32CooltrainerMTrigger:
 	cont "here."
 
 	para "Your training at"
-	line "the GYM must have"
+	line "the Gym must have"
 
 	para "been especially"
 	line "helpful."
 
 	para "I, too, have a"
-	line "ZEPHYR BADGE."
+	line "Zephyr Badge."
 
 	para "Will you battle"
 	line "with me?"
@@ -176,8 +181,8 @@ Route32CooltrainerMTrigger:
 
 .SeenText:
 	text "My training in"
-	line "SPROUT TOWER over-"
-	cont "came even FALKNER."
+	line "Sprout Tower over-"
+	cont "came even Falkner."
 
 	para "Let's see how you"
 	line "compare!"
@@ -197,7 +202,7 @@ Route32CooltrainerMTrigger:
 	cont "this."
 
 	para "It increases the"
-	line "power of grass-"
+	line "power of Grass-"
 	cont "type moves."
 	done
 
@@ -277,10 +282,15 @@ Route32LyraIntroducesHiddenGrottoesMainScript:
 	opentext
 	writetext .GreetingText
 	promptbutton
+	checkevent EVENT_TOGEPI_HATCHED
+	iftruefwd .HatchedEgg
 	checkegg
-	iftrue .HaveEgg
+	iftruefwd .HaveEgg
 	writetext .NoEggText
-	sjump .Continue
+	sjumpfwd .Continue
+.HatchedEgg
+	writetext .HatchedEggText
+	sjumpfwd .Continue
 .HaveEgg
 	writetext .HaveEggText
 .Continue
@@ -297,30 +307,44 @@ Route32LyraIntroducesHiddenGrottoesMainScript:
 .GreetingText:
 	text "<PLAYER>!"
 	line "Hi there!"
+
+	para "Prof.Elm said his"
+	line "aide was deliver-"
+	cont "ing an Egg to you."
 	done
 
 .NoEggText:
-	text "PROF.ELM said his"
-	line "AIDE was deliver-"
-	cont "ing an EGG to you."
+	text "Be sure to carry"
+	line "it with you."
 
-	para "Be sure to carry"
-	line "it. I'm curious"
-
-	para "what #MON it"
-	line "could be!"
+	para "I'm so curious"
+	line "what #mon it"
+	cont "could be!"
 	done
 
 .HaveEggText:
 	text "Oh good! You're"
-	line "carrying that EGG"
-
-	para "just like PROF."
-	line "ELM asked."
+	line "carrying it just"
+	cont "like he wanted."
 
 	para "I'm so curious"
-	line "what #MON it"
+	line "what #mon it"
 	cont "could be!"
+	done
+
+.HatchedEggText:
+	text "…What? You already"
+	line "hatched it?"
+
+	para "Oh my gosh! So it"
+	line "was a Togepi!"
+	cont "They're so rare!"
+
+	para "You should show"
+	line "it to Prof.Elm"
+
+	para "while you're not"
+	line "too far from home!"
 	done
 
 .QuestionText:
@@ -359,7 +383,7 @@ Route32LyraIntroducesHiddenGrottoesOutroScript:
 	turnobject PLAYER, DOWN
 	applymovement ROUTE32_LYRA, .LeaveMovement2
 	disappear ROUTE32_LYRA
-	setscene $2
+	setscene SCENE_ROUTE32_OFFER_SLOWPOKETAIL
 	playmusic MUSIC_ROUTE_30
 	end
 
@@ -371,16 +395,16 @@ Route32LyraIntroducesHiddenGrottoesOutroScript:
 	para "I've heard of these"
 	line "places before."
 
-	para "It's a HIDDEN"
-	line "GROTTO!"
+	para "It's a Hidden"
+	line "Grotto!"
 
-	para "HIDDEN GROTTOES"
+	para "Hidden Grottoes"
 	line "are found among"
 	cont "trees and cliff-"
 	cont "sides."
 
 	para "Some amazing #-"
-	line "MON might be"
+	line "mon might be"
 	cont "hiding in there!"
 
 	para "I wish I had time"
@@ -391,7 +415,7 @@ Route32LyraIntroducesHiddenGrottoesOutroScript:
 
 	para "<PLAYER>, keep an"
 	line "eye out for more"
-	cont "HIDDEN GROTTOES!"
+	cont "Hidden Grottoes!"
 	done
 
 .LeaveMovement1:
@@ -410,26 +434,35 @@ Route32LyraIntroducesHiddenGrottoesOutroScript:
 Route32WannaBuyASlowpokeTailScript:
 	turnobject ROUTE32_FISHER4, DOWN
 	turnobject PLAYER, UP
-	sjump _OfferToSellSlowpokeTail
+	sjumpfwd _OfferToSellSlowpokeTail
 
 SlowpokeTailSalesmanScript:
 	faceplayer
 _OfferToSellSlowpokeTail:
-	setscene $3
+	setscene SCENE_ROUTE32_NOOP
 	opentext
 	writetext Text_MillionDollarSlowpokeTail
 	yesorno
-	iffalse .refused
-	jumpopenedtext Text_ThoughtKidsWereLoaded
+	iffalsefwd .refused
+	jumpthisopenedtext
+
+	text "Tch! I thought"
+	line "kids these days"
+	cont "were loaded…"
+	done
 
 .refused
-	jumpopenedtext Text_RefusedToBuySlowpokeTail
+	jumpthisopenedtext
+
+	text "You don't want it?"
+	line "Then scram. Shoo!"
+	done
 
 Route32RoarTMGuyScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_TM05_ROAR
-	iftrue .AlreadyHaveRoar
+	iftruefwd .AlreadyHaveRoar
 	writetext Text_RoarIntro
 	promptbutton
 	verbosegivetmhm TM_ROAR
@@ -452,7 +485,7 @@ GenericTrainerFisherJustin:
 	line "The essence of"
 
 	para "fishing and #-"
-	line "MON is the same."
+	line "mon is the same."
 	done
 
 TrainerFisherRalph1:
@@ -462,26 +495,26 @@ TrainerFisherRalph1:
 	loadvar VAR_CALLERID, PHONE_FISHER_RALPH
 	opentext
 	checkflag ENGINE_RALPH_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftruefwd .Rematch
 	checkflag ENGINE_FISH_SWARM
-	iftrue .Swarm
+	iftruefwd .Swarm
 	checkcellnum PHONE_FISHER_RALPH
-	iftrue .NumberAccepted
+	iftruefwd .NumberAccepted
 	checkevent EVENT_RALPH_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftruefwd .AskAgain
 	writetext FisherRalphAfterText
 	promptbutton
 	setevent EVENT_RALPH_ASKED_FOR_PHONE_NUMBER
 	callstd asknumber1m
-	sjump .AskForNumber
+	sjumpfwd .AskForNumber
 
 .AskAgain:
 	callstd asknumber2m
 .AskForNumber:
 	askforphonenumber PHONE_FISHER_RALPH
-	ifequal $1, .PhoneFull
-	ifequal $2, .NumberDeclined
-	gettrainername FISHER, RALPH1, $0
+	ifequalfwd $1, .PhoneFull
+	ifequalfwd $2, .NumberDeclined
+	gettrainername FISHER, RALPH1, STRING_BUFFER_3
 	callstd registerednumberm
 	jumpstd numberacceptedm
 
@@ -489,23 +522,23 @@ TrainerFisherRalph1:
 	callstd rematchm
 	winlosstext FisherRalph1BeatenText, 0
 	readmem wRalphFightCount
-	ifequal 4, .Fight4
-	ifequal 3, .Fight3
-	ifequal 2, .Fight2
-	ifequal 1, .Fight1
-	ifequal 0, .LoadFight0
+	ifequalfwd 4, .Fight4
+	ifequalfwd 3, .Fight3
+	ifequalfwd 2, .Fight2
+	ifequalfwd 1, .Fight1
+	ifequalfwd 0, .LoadFight0
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
+	iftruefwd .LoadFight4
 .Fight3:
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
+	iftruefwd .LoadFight3
 .Fight2:
 	checkflag ENGINE_FLYPOINT_LAKE_OF_RAGE
-	iftrue .LoadFight2
+	iftruefwd .LoadFight2
 .Fight1:
 	checkflag ENGINE_FLYPOINT_ECRUTEAK
-	iftrue .LoadFight1
+	iftruefwd .LoadFight1
 .LoadFight0:
 	loadtrainer FISHER, RALPH1
 	startbattle
@@ -546,7 +579,17 @@ TrainerFisherRalph1:
 	end
 
 .Swarm:
-	jumpopenedtext FisherRalphSwarmText
+	jumpthisopenedtext
+
+	text "One, two, three…"
+	line "Muahahaha, what a"
+
+	para "great haul!"
+	line "I'm done! Go ahead"
+
+	para "and catch as many"
+	line "as you can, kid!"
+	done
 
 .NumberAccepted:
 	jumpstd numberacceptedm
@@ -561,7 +604,7 @@ GenericTrainerFisherHenry:
 	generictrainer FISHER, HENRY, EVENT_BEAT_FISHER_HENRY, FisherHenrySeenText, FisherHenryBeatenText
 
 	text "Freshly caught"
-	line "#MON are no"
+	line "#mon are no"
 
 	para "match for properly"
 	line "raised ones."
@@ -574,24 +617,24 @@ TrainerPicnickerLiz1:
 	loadvar VAR_CALLERID, PHONE_PICNICKER_LIZ
 	opentext
 	checkflag ENGINE_LIZ_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftruefwd .Rematch
 	checkcellnum PHONE_PICNICKER_LIZ
-	iftrue .NumberAccepted
+	iftruefwd .NumberAccepted
 	checkevent EVENT_LIZ_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftruefwd .AskAgain
 	writetext PicnickerLiz1AfterText
 	promptbutton
 	setevent EVENT_LIZ_ASKED_FOR_PHONE_NUMBER
 	callstd asknumber1f
-	sjump .AskForNumber
+	sjumpfwd .AskForNumber
 
 .AskAgain:
 	callstd asknumber2f
 .AskForNumber:
 	askforphonenumber PHONE_PICNICKER_LIZ
-	ifequal $1, .PhoneFull
-	ifequal $2, .NumberDeclined
-	gettrainername PICNICKER, LIZ1, $0
+	ifequalfwd $1, .PhoneFull
+	ifequalfwd $2, .NumberDeclined
+	gettrainername PICNICKER, LIZ1, STRING_BUFFER_3
 	callstd registerednumberf
 	jumpstd numberacceptedf
 
@@ -599,23 +642,23 @@ TrainerPicnickerLiz1:
 	callstd rematchf
 	winlosstext PicnickerLiz1BeatenText, 0
 	readmem wLizFightCount
-	ifequal 4, .Fight4
-	ifequal 3, .Fight3
-	ifequal 2, .Fight2
-	ifequal 1, .Fight1
-	ifequal 0, .LoadFight0
+	ifequalfwd 4, .Fight4
+	ifequalfwd 3, .Fight3
+	ifequalfwd 2, .Fight2
+	ifequalfwd 1, .Fight1
+	ifequalfwd 0, .LoadFight0
 .Fight4:
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight4
+	iftruefwd .LoadFight4
 .Fight3:
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight3
+	iftruefwd .LoadFight3
 .Fight2:
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .LoadFight2
+	iftruefwd .LoadFight2
 .Fight1:
 	checkflag ENGINE_FLYPOINT_ECRUTEAK
-	iftrue .LoadFight1
+	iftruefwd .LoadFight1
 .LoadFight0:
 	loadtrainer PICNICKER, LIZ1
 	startbattle
@@ -672,7 +715,7 @@ GenericTrainerYoungsterAlbert:
 	cont "with my favorites."
 
 	para "I'm not using the"
-	line "same tough #MON"
+	line "same tough #mon"
 	cont "as everyone else."
 	done
 
@@ -687,8 +730,8 @@ GenericTrainerBird_keeperPeter:
 	generictrainer BIRD_KEEPER, PETER, EVENT_BEAT_BIRD_KEEPER_PETER, Bird_keeperPeterSeenText, Bird_keeperPeterBeatenText
 
 	text "I should train"
-	line "again at the GYM"
-	cont "in VIOLET CITY."
+	line "again at the Gym"
+	cont "in Violet City."
 	done
 
 FriedaScript:
@@ -699,20 +742,39 @@ FriedaScript:
 	faceplayer
 	opentext
 	checkevent EVENT_MET_FRIEDA_OF_FRIDAY
-	iftrue .MetFrieda
+	iftruefwd .MetFrieda
 	writetext MeetFriedaText
 	promptbutton
 	setevent EVENT_MET_FRIEDA_OF_FRIDAY
 .MetFrieda:
 	writetext FriedaGivesGiftText
 	promptbutton
-	verbosegiveitem POISON_BARB
-	iffalse_endtext
+	verbosegiveitem POISON_BARB, iffalse_endtext
 	setevent EVENT_GOT_POISON_BARB_FROM_FRIEDA
-	jumpopenedtext FriedaGaveGiftText
+	jumpthisopenedtext
+
+	text "Frieda: Give it to"
+	line "a #mon that has"
+	cont "Poison-type moves."
+
+	para "Oh!"
+
+	para "It's wicked!"
+
+	para "You'll be shocked"
+	line "how good it makes"
+	cont "Poison moves!"
+	done
 
 .NotFriday:
-	jumptextfaceplayer FriedaNotFridayText
+	jumpthistextfaceplayer
+
+	text "Frieda: Isn't it"
+	line "Friday today?"
+
+	para "It's so boring"
+	line "when it's not!"
+	done
 
 Movement_Route32CooltrainerMPushesYouBackToViolet:
 	step_up
@@ -739,16 +801,16 @@ Route32CooltrainerMText_AideIsWaiting:
 	para "See for yourself."
 	line "He's waiting for"
 
-	para "you at the #MON"
-	line "CENTER."
+	para "you at the #mon"
+	line "Center."
 	done
 
 Route32CooltrainerMText_VioletGym:
 	text "Have you gone to"
-	line "the #MON GYM?"
+	line "the #mon Gym?"
 
 	para "You can test your"
-	line "#MON and your-"
+	line "#mon and your-"
 	cont "self there."
 
 	para "It's a rite of"
@@ -761,7 +823,7 @@ Text_MillionDollarSlowpokeTail:
 	line "to have this"
 
 	para "tasty, nutritious"
-	line "SLOWPOKETAIL?"
+	line "SlowpokeTail?"
 
 	para "For you right now,"
 	line "just ¥10,000,000!"
@@ -769,16 +831,7 @@ Text_MillionDollarSlowpokeTail:
 	para "You'll want this!"
 	done
 
-Text_ThoughtKidsWereLoaded:
-	text "Tch! I thought"
-	line "kids these days"
-	cont "were loaded…"
-	done
 
-Text_RefusedToBuySlowpokeTail:
-	text "You don't want it?"
-	line "Then scram. Shoo!"
-	done
 
 FisherJustinSeenText:
 	text "Whoa!"
@@ -794,7 +847,7 @@ FisherJustinBeatenText:
 FisherRalph1SeenText:
 	text "I'm really good at"
 	line "both fishing and"
-	cont "#MON."
+	cont "#mon."
 
 	para "I'm not about to"
 	line "lose to any kid!"
@@ -809,28 +862,18 @@ FisherRalphAfterText:
 	text "Fishing is a life-"
 	line "long passion."
 
-	para "#MON are life-"
+	para "#mon are life-"
 	line "long friends!"
 	done
 
-FisherRalphSwarmText:
-	text "One, two, three…"
-	line "Muahahaha, what a"
-
-	para "great haul!"
-	line "I'm done! Go ahead"
-
-	para "and catch as many"
-	line "as you can, kid!"
-	done
 
 FisherHenrySeenText:
-	text "My #MON?"
+	text "My #mon?"
 	line "Freshly caught!"
 	done
 
 FisherHenryBeatenText:
-	text "SPLASH?"
+	text "Splash?"
 	done
 
 YoungsterAlbertSeenText:
@@ -847,7 +890,7 @@ YoungsterAlbertBeatenText:
 
 YoungsterGordonSeenText:
 	text "I found some good"
-	line "#MON in the"
+	line "#mon in the"
 	cont "grass!"
 
 	para "I think they'll do"
@@ -891,10 +934,10 @@ PicnickerLiz1AfterText:
 	done
 
 Bird_keeperPeterSeenText:
-	text "That BADGE! It's"
-	line "from VIOLET CITY!"
+	text "That Badge! It's"
+	line "from Violet City!"
 
-	para "You beat FALKNER?"
+	para "You beat Falkner?"
 	done
 
 Bird_keeperPeterBeatenText:
@@ -902,7 +945,7 @@ Bird_keeperPeterBeatenText:
 	line "weaknesses are."
 	done
 
-Text_RoarIntro:
+Text_RoarIntro: ; text > text
 	text "WROOOOAR!"
 	line "PEOPLE RUN WHEN I"
 
@@ -913,7 +956,7 @@ Text_RoarIntro:
 	line "NOW TAKE THIS!"
 	done
 
-Text_RoarOutro:
+Text_RoarOutro: ; text > text
 	text "WROOOAR!"
 	line "IT'S ROAR!"
 
@@ -922,36 +965,23 @@ Text_RoarOutro:
 	done
 
 MeetFriedaText:
-	text "FRIEDA: Yahoo!"
+	text "Frieda: Yahoo!"
 	line "It's Friday!"
 
-	para "I'm FRIEDA of"
+	para "I'm Frieda of"
 	line "Friday!"
 
 	para "Nice to meet you!"
 	done
 
 FriedaGivesGiftText:
-	text "Here's a POISON"
-	line "BARB for you!"
+	text "Here's a Poison"
+	line "Barb for you!"
 	done
 
-FriedaGaveGiftText:
-	text "FRIEDA: Give it to"
-	line "a #MON that has"
-	cont "poison-type moves."
-
-	para "Oh!"
-
-	para "It's wicked!"
-
-	para "You'll be shocked"
-	line "how good it makes"
-	cont "Ppison moves!"
-	done
 
 FriedaFridayText:
-	text "FRIEDA: Hiya! What"
+	text "Frieda: Hiya! What"
 	line "day do you like?"
 
 	para "I love Friday. No"
@@ -961,27 +991,40 @@ FriedaFridayText:
 	line "it's great too?"
 	done
 
-FriedaNotFridayText:
-	text "FRIEDA: Isn't it"
-	line "Friday today?"
-
-	para "It's so boring"
-	line "when it's not!"
-	done
 
 Route32SignText:
-	text "ROUTE 32"
+	text "Route 32"
 
-	para "VIOLET CITY -"
-	line "AZALEA TOWN"
+	para "Violet City -"
+	line "Azalea Town"
 	done
 
 Route32RuinsSignText:
-	text "RUINS OF ALPH"
-	line "EAST ENTRANCE"
+	text "Ruins of Alph"
+	line "East Entrance"
 	done
 
 Route32UnionCaveSignText:
-	text "UNION CAVE"
-	line "AHEAD"
+	text "Union Cave"
+	line "Ahead"
+	done
+
+Route32AdvancedTips1Text:
+	text "Advanced Tips!"
+
+	para "Items may be found"
+	line "by fishing or by"
+	cont "smashing rocks!"
+	done
+
+Route32AdvancedTips2Text:
+	text "Advanced Tips!"
+
+	para "If you lose a bat-"
+	line "tle with another"
+	cont "trainer, you pay"
+
+	para "them money based"
+	line "on how many Badges"
+	cont "you own!"
 	done

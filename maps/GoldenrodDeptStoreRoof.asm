@@ -17,18 +17,18 @@ GoldenrodDeptStoreRoof_MapScriptHeader:
 	bg_event  3,  0, BGEVENT_UP, PokeDollVendingMachine
 
 	def_object_events
-	object_event  2,  1, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStoreRoofFisherScript, -1
-	object_event 10,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofPokefanFText, -1
-	object_event 14,  6, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStoreRoofSuperNerdScript, EVENT_GOLDENROD_SALE_ON
-	object_event  3,  4, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofTwinText, EVENT_GOLDENROD_SALE_ON
-	object_event  1,  4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_ROOFTOP, 0, EVENT_GOLDENROD_SALE_OFF
-	object_event  7,  0, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofPokefanMText, EVENT_GOLDENROD_SALE_OFF
-	object_event  5,  3, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofTeacherText, EVENT_GOLDENROD_SALE_OFF
-	object_event  1,  6, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofBugCatcherText, EVENT_GOLDENROD_SALE_OFF
+	object_event  2,  1, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStoreRoofFisherScript, -1
+	object_event 10,  3, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofPokefanFText, -1
+	object_event 14,  6, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodDeptStoreRoofSuperNerdScript, EVENT_GOLDENROD_SALE_ON
+	object_event  3,  4, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofTwinText, EVENT_GOLDENROD_SALE_ON
+	object_event  1,  4, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_ROOFTOP, 0, EVENT_GOLDENROD_SALE_OFF
+	object_event  7,  0, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofPokefanMText, EVENT_GOLDENROD_SALE_OFF
+	object_event  5,  3, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofTeacherText, EVENT_GOLDENROD_SALE_OFF
+	object_event  1,  6, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStoreRoofBugCatcherText, EVENT_GOLDENROD_SALE_OFF
 
 GoldenrodDeptStoreRoofCheckSaleChangeBlock:
 	checkflag ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON
-	iftrue .ChangeBlock
+	iftruefwd .ChangeBlock
 	endcallback
 
 .ChangeBlock:
@@ -38,7 +38,7 @@ GoldenrodDeptStoreRoofCheckSaleChangeBlock:
 
 GoldenrodDeptStoreRoofCheckSaleChangeClerk:
 	checkflag ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON
-	iftrue .ChangeClerk
+	iftruefwd .ChangeClerk
 	setevent EVENT_GOLDENROD_SALE_OFF
 	clearevent EVENT_GOLDENROD_SALE_ON
 	endcallback
@@ -52,7 +52,7 @@ GoldenrodDeptStoreRoofFisherScript:
 	faceplayer
 	opentext
 	checkevent EVENT_DECO_VOLTORB_DOLL
-	iftrue .AlreadyGotVoltorbDoll
+	iftruefwd .AlreadyGotVoltorbDoll
 	writetext GoldenrodDeptStoreRoofFisherText
 	waitbutton
 	writetext GoldenrodDeptStoreRoofFisherDuplicateText
@@ -79,64 +79,99 @@ GoldenrodDeptStoreRoofSuperNerdScript:
 	end
 
 Binoculars1:
-	jumptext Binoculars1Text
+	jumpthistext
+
+	text "These binoculars"
+	line "let me see far"
+
+	para "away. Maybe I can"
+	line "see my own house."
+
+	para "Is it the one with"
+	line "the green roof?"
+	done
 
 Binoculars2:
-	jumptext Binoculars2Text
+	jumpthistext
+
+	text "Hey! Some trainers"
+	line "are battling on"
+	cont "the road!"
+
+	para "A #mon fired a"
+	line "flurry of leaves!"
+
+	para "That makes me feel"
+	line "like battling"
+	cont "right now!"
+	done
 
 Binoculars3:
-	jumptext Binoculars3Text
+	jumpthistext
+
+	text "A Fisher caught a"
+	line "lot of Magikarp…"
+
+	para "They're Splashing"
+	line "at the same time!"
+
+	para "Look at the water"
+	line "going everywhere!"
+	done
 
 PokeDollVendingMachine:
 	opentext
 	writetext PokeDollVendingMachineText
-.Start:
 	special PlaceMoneyTopRight
+.Start:
 	loadmenu .MenuData
 	verticalmenu
 	closewindow
-	ifequal $1, .JigglypuffDoll
-	ifequal $2, .DittoDoll
-	ifequal $3, .MeowthDoll
+	ifequalfwd $1, .JigglypuffDoll
+	ifequalfwd $2, .DittoDoll
+	ifequalfwd $3, .MeowthDoll
 	endtext
 
 .JigglypuffDoll:
-	checkmoney $0, 2400
-	ifequal $2, .NotEnoughMoney
+	checkmoney YOUR_MONEY, 2400
+	ifequalfwd HAVE_LESS, .NotEnoughMoney
 	checkevent EVENT_DECO_JIGGLYPUFF_DOLL
-	iftrue .AlreadyBought
-	takemoney $0, 2400
+	iftruefwd .AlreadyBought
+	takemoney YOUR_MONEY, 2400
 	setevent EVENT_DECO_JIGGLYPUFF_DOLL
 	writetext BoughtJigglypuffDollText
 	playsound SFX_TRANSACTION
+	special PlaceMoneyTopRight
 	waitbutton
 	writetext JigglypuffDollSentText
 	waitbutton
 	sjump .Start
 
 .DittoDoll:
-	checkmoney $0, 2400
-	ifequal $2, .NotEnoughMoney
+	checkmoney YOUR_MONEY, 2400
+	ifequalfwd HAVE_LESS, .NotEnoughMoney
 	checkevent EVENT_DECO_DITTO_DOLL
-	iftrue .AlreadyBought
-	takemoney $0, 2400
+	iftruefwd .AlreadyBought
+	takemoney YOUR_MONEY, 2400
 	setevent EVENT_DECO_DITTO_DOLL
 	writetext BoughtDittoDollText
 	playsound SFX_TRANSACTION
+	special PlaceMoneyTopRight
 	waitbutton
 	writetext DittoDollSentText
 	waitbutton
 	sjump .Start
 
 .MeowthDoll:
-	checkmoney $0, 2400
-	ifequal $2, .NotEnoughMoney
+	checkmoney YOUR_MONEY, 2400
+	ifequalfwd HAVE_LESS, .NotEnoughMoney
 	checkevent EVENT_DECO_MEOWTH_DOLL
-	iftrue .AlreadyBought
-	takemoney $0, 2400
+	iftruefwd .AlreadyBought
+	takemoney YOUR_MONEY, 2400
 	setevent EVENT_DECO_MEOWTH_DOLL
 	writetext BoughtMeowthDollText
 	playsound SFX_TRANSACTION
+	special PlaceMoneyTopRight
 	waitbutton
 	writetext MeowthDollSentText
 	waitbutton
@@ -153,19 +188,18 @@ PokeDollVendingMachine:
 	sjump .Start
 
 .MenuData:
-	db $40 ; flags
-	db 02, 00 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 19, 11
 	dw .MenuData2
 	db 1 ; default option
 
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "JIGGLYPUFF  ¥2400@"
-	db "DITTO       ¥2400@"
-	db "MEOWTH      ¥2400@"
-	db "CANCEL@"
+	db "Jigglypuff  ¥2400@"
+	db "Ditto       ¥2400@"
+	db "Meowth      ¥2400@"
+	db "Cancel@"
 
 GoldenrodDeptStoreRoofPokefanFText:
 	text "Whew, I'm tired."
@@ -197,11 +231,11 @@ GoldenrodDeptStoreRoofFisherDuplicateText:
 
 GotVoltorbDollText:
 	text "<PLAYER> received"
-	line "VOLTORB DOLL."
+	line "Voltorb Doll."
 	done
 
 VoltorbDollSentText:
-	text "VOLTORB DOLL"
+	text "Voltorb Doll"
 	line "was sent home."
 	done
 
@@ -233,7 +267,7 @@ GoldenrodDeptStoreRoofPokefanMText:
 	line "necessary cash…"
 
 	para "Maybe I'll sell"
-	line "off the BERRIES"
+	line "off the Berries"
 	cont "I've collected…"
 	done
 
@@ -242,61 +276,29 @@ GoldenrodDeptStoreRoofTeacherText:
 	line "so cheap!"
 
 	para "I bought so much,"
-	line "my PACK's crammed!"
+	line "my Bag's crammed!"
 	done
 
 GoldenrodDeptStoreRoofBugCatcherText:
-	text "My #MON always"
+	text "My #mon always"
 	line "get paralyzed or"
 
 	para "poisoned when the"
 	line "chips are down…"
 
 	para "So I came to buy"
-	line "some FULL HEAL."
+	line "some Full Heal."
 
 	para "I wonder if"
 	line "there's any left?"
 	done
 
-Binoculars1Text:
-	text "These binoculars"
-	line "let me see far"
 
-	para "away. Maybe I can"
-	line "see my own house."
 
-	para "Is it the one with"
-	line "the green roof?"
-	done
-
-Binoculars2Text:
-	text "Hey! Some trainers"
-	line "are battling on"
-	cont "the road!"
-
-	para "A #MON fired a"
-	line "flurry of leaves!"
-
-	para "That makes me feel"
-	line "like battling"
-	cont "right now!"
-	done
-
-Binoculars3Text:
-	text "A FISHER caught a"
-	line "lot of MAGIKARP…"
-
-	para "They're SPLASHing"
-	line "at the same time!"
-
-	para "Look at the water"
-	line "going everywhere!"
-	done
 
 PokeDollVendingMachineText:
 	text "A vending machine"
-	line "for #MON dolls!"
+	line "for #mon dolls!"
 	done
 
 PokeDollVendingMachineNoMoneyText:
@@ -309,30 +311,30 @@ PokeDollVendingMachineAlreadyBoughtText:
 
 BoughtJigglypuffDollText:
 	text "<PLAYER> bought"
-	line "JIGGLYPUFF DOLL."
+	line "Jigglypuff Doll."
 	done
 
 JigglypuffDollSentText:
-	text "JIGGLYPUFF DOLL"
+	text "Jigglypuff Doll"
 	line "was sent home."
 	done
 
 BoughtDittoDollText:
 	text "<PLAYER> bought"
-	line "DITTO DOLL."
+	line "Ditto Doll."
 	done
 
 DittoDollSentText:
-	text "DITTO DOLL"
+	text "Ditto Doll"
 	line "was sent home."
 	done
 
 BoughtMeowthDollText:
 	text "<PLAYER> bought"
-	line "MEOWTH DOLL."
+	line "Meowth Doll."
 	done
 
 MeowthDollSentText:
-	text "MEOWTH DOLL"
+	text "Meowth Doll"
 	line "was sent home."
 	done

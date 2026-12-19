@@ -9,22 +9,20 @@ SilphCo3F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3,  2, BGEVENT_JUMPTEXT, SilphCo3FDeptSignText
-	bg_event  9,  2, BGEVENT_JUMPTEXT, SilphCo3FDeptSignText
-	bg_event  5,  0, BGEVENT_JUMPTEXT, SilphCo3FElevatorText
-	bg_event  0,  3, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event  6,  3, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event  7,  3, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event 12,  3, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event 13,  3, BGEVENT_JUMPSTD, difficultbookshelf
+	bg_event  8,  0, BGEVENT_JUMPTEXT, SilphCoElevatorText
+	bg_event  4,  3, BGEVENT_JUMPTEXT, SilphCo3FDeptSignText
+	bg_event 10,  3, BGEVENT_JUMPTEXT, SilphCo3FDeptSignText
+	bg_event  0,  5, BGEVENT_JUMPTEXT, SilphCo3FPhotoText
+	bg_event  1,  5, BGEVENT_JUMPSTD, difficultbookshelf
+	bg_event  5,  0, BGEVENT_JUMPSTD, difficultbookshelf
 
 	def_object_events
-	object_event 10,  5, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo3FSilphEmployeeScript, -1
-	object_event  2,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FScientist1Text, -1
-	object_event  8,  7, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FScientist2Text, -1
-	object_event 14,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_SILPH, MART_SILPH_CO, -1
-	object_event 13,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FOfficerText, -1
-	object_event  6,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FGentlemanText, -1
+	object_event 10,  7, SPRITE_SILPH_EMPLOYEE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SilphCo3FSilphEmployeeScript, -1
+	object_event  2,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FScientist1Text, -1
+	object_event  9,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FScientist2Text, -1
+	object_event 14,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_SILPH, MART_SILPH_CO, -1
+	object_event 13,  1, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FOfficerText, -1
+	object_event  7,  6, SPRITE_GENTLEMAN, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, SilphCo3FGentlemanText, -1
 
 SilphCo3FSilphEmployeeScript:
 	checkevent EVENT_GOT_CHERISH_BALL_FROM_SAFFRON
@@ -33,37 +31,36 @@ SilphCo3FSilphEmployeeScript:
 	opentext
 	writetext .Text1
 	promptbutton
-	verbosegiveitem CHERISH_BALL
-	iffalse_endtext
+	verbosegiveitem CHERISH_BALL, iffalse_endtext
 	setevent EVENT_GOT_CHERISH_BALL_FROM_SAFFRON
 	jumpthisopenedtext
 
 .Text2:
 	text "That's a very"
 	line "rare type of"
-	cont "# BALL."
+	cont "# Ball."
 
 	para "Don't waste it!"
 	done
 
 .Text1:
 	text "I'm from a family"
-	line "of # BALL"
+	line "of # Ball"
 	cont "creators."
 
-	para "My father KURT is"
+	para "My father Kurt is"
 	line "teaching my daugh-"
 	cont "ter how to make"
 
-	para "APRICORN BALLS"
+	para "Apricorn Balls"
 	line "while I'm busy"
 	cont "working here."
 
 	para "You helped them"
-	line "out in AZALEA"
-	cont "TOWN? Great!"
+	line "out in Azalea"
+	cont "Town? Great!"
 
-	para "I'm glad my MAIZIE"
+	para "I'm glad my Maizie"
 	line "is doing well."
 
 	para "Take this as a"
@@ -71,9 +68,9 @@ SilphCo3FSilphEmployeeScript:
 	done
 
 SilphCo3FScientist1Text:
-	text "SILPH just entered"
+	text "Silph just entered"
 	line "a partnership with"
-	cont "DEVON CORP."
+	cont "Devon Corp."
 
 	para "We licensed some"
 	line "of each others'"
@@ -81,13 +78,13 @@ SilphCo3FScientist1Text:
 	done
 
 SilphCo3FScientist2Text:
-	text "# BALLS work on"
+	text "# Balls work on"
 	line "the same principle"
 
 	para "as the PC Storage"
 	line "System."
 
-	para "#MON are con-"
+	para "#mon are con-"
 	line "verted into"
 	cont "digital data and"
 
@@ -108,20 +105,24 @@ SilphCo3FOfficerText:
 
 SilphCo3FGentlemanText:
 	text "I'm visiting from"
-	line "DEVON CORPORATION."
+	line "Devon Corporation."
 
 	para "We are working to-"
 	line "gether to advance"
 
-	para "# BALL techno-"
+	para "# Ball techno-"
 	line "logy even further!"
 	done
 
 SilphCo3FDeptSignText:
-	text "SILPH CO. 3F"
-	line "# BALL TECH"
+	text "Silph Co. 3F"
+	line "# Ball Tech"
 	done
 
-SilphCo3FElevatorText:
-	text "OUT OF ORDER"
+SilphCo3FPhotoText:
+	text "It's a photo of"
+	line "Silph's Chief."
+
+	para "He looks upset"
+	line "about something."
 	done

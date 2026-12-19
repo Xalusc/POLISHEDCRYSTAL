@@ -4,14 +4,15 @@
 ; https://pigu-a.bandcamp.com/album/pok-mon-anniversary-crystal-pigus-arranges
 
 Music_HoOhBattleHGSS:
-	dbw $80, Music_HoOhBattleHGSS_Ch1
-	dbw $01, Music_HoOhBattleHGSS_Ch2
-	dbw $02, Music_HoOhBattleHGSS_Ch3
+	channel_count 3
+	channel 1, Music_HoOhBattleHGSS_Ch1
+	channel 2, Music_HoOhBattleHGSS_Ch2
+	channel 3, Music_HoOhBattleHGSS_Ch3
 
 Music_HoOhBattleHGSS_Ch1:
-	tempo $6a
-	dutycycle $3
-	notetype $c, $c2
+	tempo 106
+	duty_cycle 3
+	note_type 12, 12, 2
 	octave 3
 	note B_, 1
 	note A#, 1
@@ -48,28 +49,28 @@ Music_HoOhBattleHGSS_Ch1:
 	octave 3
 	note C_, 1
 Music_HoOhBattleHGSS_Ch1_L:
-	intensity $c2
+	volume_envelope 12, 2
 	octave 2
 	note B_, 2
 	note B_, 4
 	note B_, 4
 	note B_, 4
-	intensity $c7
+	volume_envelope 12, 7
 	note B_, 6
 	note A_, 6
 	octave 3
 	note C_, 6
-	loopchannel 3, Music_HoOhBattleHGSS_Ch1_L
-	intensity $c2
+	sound_loop 3, Music_HoOhBattleHGSS_Ch1_L
+	volume_envelope 12, 2
 	octave 2
 	note B_, 2
 	note B_, 4
 	note B_, 4
 	note B_, 4
-	intensity $c7
+	volume_envelope 12, 7
 	note B_, 6
 	note A_, 4
-	intensity $c2
+	volume_envelope 12, 2
 	octave 3
 	note E_, 1
 	note D_, 1
@@ -82,63 +83,21 @@ Music_HoOhBattleHGSS_Ch1_L:
 	note A_, 1
 	octave 3
 	note D#, 1
-	octave 2
-	note B_, 1
-	intensity $c8
-	octave 3
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
-	note E_, 11
-	note D_, 2
-	note E_, 2
-	intensity $c8
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
-	note E_, 11
-	note D_, 2
-	note E_, 2
-	intensity $c8
-	soundinput $47
-	note G_, 1
-	intensity $c7
-	soundinput $00
-	note A_, 11
-	intensity $c8
-	soundinput $57
-	note A_, 1
-	intensity $c7
-	soundinput $00
-	note B_, 3
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty1
 	note E_, 12
 	note D_, 2
 	note F_, 2
-	intensity $c8
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty2
 	note E_, 11
 	note F_, 2
 	note D_, 2
-	intensity $c8
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty2
 	note E_, 11
 	note D_, 2
 	note E_, 2
-	intensity $c8
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty2
 	note E_, 15
-	intensity $c2
+	volume_envelope 12, 2
 	octave 2
 	note B_, 1
 	note E_, 1
@@ -162,78 +121,40 @@ Music_HoOhBattleHGSS_Ch1_L:
 	note A_, 1
 	note A#, 1
 	note E_, 1
-	octave 2
-	note B_, 1
-	intensity $c8
-	octave 3
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
-	note E_, 11
-	note D_, 2
-	note E_, 2
-	intensity $c8
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
-	note E_, 11
-	note D_, 2
-	note E_, 2
-	intensity $c8
-	soundinput $47
-	note G_, 1
-	intensity $c7
-	soundinput $00
-	note A_, 11
-	intensity $c8
-	soundinput $57
-	note A_, 1
-	intensity $c7
-	soundinput $00
-	note B_, 3
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty1
 	octave 4
 	note D_, 10
 	octave 3
 	note B_, 2
 	note F_, 2
 	note A_, 2
-	intensity $c8
-	soundinput $47
+	volume_envelope 12, 8
+	pitch_sweep 4, 7
 	note F#, 1
-	intensity $c7
-	soundinput $00
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
 	note G#, 9
 	note B_, 2
 	note E_, 2
 	note A_, 2
-	intensity $c8
-	soundinput $37
+	volume_envelope 12, 8
+	pitch_sweep 3, 7
 	note D#, 1
-	intensity $c7
-	soundinput $00
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
 	note F_, 9
 	note A_, 2
 	note D_, 2
 	note F_, 2
-	intensity $c8
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty2
 	note E_, 9
 	note E_, 2
 	note F_, 2
 	note D_, 2
-	intensity $c8
-	soundinput $37
-	note D_, 1
-	intensity $c7
-	soundinput $00
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty2
 	note E_, 7
-	notetype $8, $b7
-	vibrato $7, $26
+	note_type 8, 11, 7
+	vibrato 7, 2, 6
 	octave 4
 	note D_, 2
 	note F_, 2
@@ -242,7 +163,7 @@ Music_HoOhBattleHGSS_Ch1_L:
 	octave 5
 	note D_, 2
 	note D#, 2
-	notetype $c, $b7
+	note_type 12, 11, 7
 	note E_, 1
 	note F_, 1
 	note E_, 12
@@ -260,12 +181,12 @@ Music_HoOhBattleHGSS_Ch1_L:
 	note E_, 2
 	note F#, 2
 	note A_, 2
-	intensity $c8
-	vibrato $0, $0
+	volume_envelope 12, 8
+	vibrato 0, 0, 0
 	octave 5
 	note D_, 8
-	intensity $b7
-	vibrato $7, $26
+	volume_envelope 11, 7
+	vibrato 7, 2, 6
 	note D_, 12
 	octave 4
 	note B_, 1
@@ -298,14 +219,14 @@ Music_HoOhBattleHGSS_Ch1_L:
 	note B_, 2
 	octave 5
 	note D_, 4
-	intensity $c8
-	vibrato $0, $0
+	volume_envelope 12, 8
+	vibrato 0, 0, 0
 	note E_, 8
-	intensity $b7
-	vibrato $7, $26
+	volume_envelope 11, 7
+	vibrato 7, 2, 6
 	note E_, 16
-	intensity $c7
-	vibrato $0, $0
+	volume_envelope 12, 7
+	vibrato 0, 0, 0
 	octave 4
 	note E_, 1
 	note F_, 1
@@ -324,10 +245,10 @@ Music_HoOhBattleHGSS_Ch1_L:
 	note E_, 2
 	note F#, 2
 	note A_, 2
-	intensity $c8
+	volume_envelope 12, 8
 	octave 4
 	note D_, 8
-	intensity $c7
+	volume_envelope 12, 7
 	note D_, 12
 	octave 3
 	note B_, 1
@@ -354,66 +275,38 @@ Music_HoOhBattleHGSS_Ch1_L:
 	note B_, 2
 	octave 4
 	note D_, 4
-	intensity $c8
+	volume_envelope 12, 8
 	note E_, 8
-	intensity $c7
+	volume_envelope 12, 7
 	note E_, 16
-	octave 2
-	note E_, 4
-	intensity $c8
-	note A_, 2
-	intensity $c7
-	soundinput $6f
-	note A_, 2
-	soundinput $00
-	note G_, 2
-	note A_, 2
-	intensity $c8
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty4
+	volume_envelope 12, 8
 	octave 3
 	note C_, 2
-	intensity $c7
-	soundinput $6f
+	volume_envelope 12, 7
+	pitch_sweep 6, -7
 	note C_, 2
 	octave 2
-	soundinput $00
+	pitch_sweep 0, 0
 	note A_, 2
 	octave 3
 	note C_, 2
-	intensity $c8
+	volume_envelope 12, 8
 	note D_, 2
-	intensity $c7
-	soundinput $6f
+	volume_envelope 12, 7
+	pitch_sweep 6, -7
 	note D_, 2
-	soundinput $00
-	note C_, 2
-	note D_, 2
-	intensity $c8
-	note G_, 2
-	intensity $c7
-	soundinput $6f
-	note G_, 2
-	soundinput $00
-	note E_, 2
-	note __, 16
-	note __, 14
-	octave 2
-	note E_, 4
-	intensity $c8
-	note A_, 2
-	intensity $c7
-	soundinput $6f
-	note A_, 2
-	soundinput $00
-	note G_, 2
-	note A_, 2
+	pitch_sweep 0, 0
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty3
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty4
 	octave 3
-	intensity $c8
+	volume_envelope 12, 8
 	note C_, 2
-	intensity $c7
-	soundinput $6f
+	volume_envelope 12, 7
+	pitch_sweep 6, -7
 	note C_, 2
 	octave 2
-	soundinput $00
+	pitch_sweep 0, 0
 	note A_, 2
 	octave 3
 	note C_, 2
@@ -422,172 +315,86 @@ Music_HoOhBattleHGSS_Ch1_L:
 	octave 2
 	note A_, 2
 	octave 3
-	note C_, 2
-	note D_, 2
-	intensity $c8
-	note G_, 2
-	intensity $c7
-	soundinput $6f
-	note G_, 2
-	soundinput $00
-	note E_, 2
-	note __, 16
-	note __, 14
-	dutycycle $0
-	intensity $c4
-	vibrato $1, $25
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty3
+	duty_cycle 0
+	volume_envelope 12, 4
+	vibrato 1, 2, 5
 	octave 2
 	note E_, 2
 	note E_, 6
-	intensity $93
+	volume_envelope 9, 3
 	note E_, 1
 	note E_, 1
 	note E_, 2
 	note E_, 1
 	note E_, 1
 	note E_, 2
-	intensity $c4
+	volume_envelope 12, 4
 	note E_, 1
-	intensity $93
+	volume_envelope 9, 3
 	note E_, 1
-	intensity $c4
+	volume_envelope 12, 4
 	note E_, 2
 	note E_, 1
-	intensity $93
+	volume_envelope 9, 3
 	note E_, 1
-	intensity $c4
-	note E_, 2
-	note E_, 1
-	note E_, 1
+	volume_envelope 12, 4
 	note E_, 2
 	note E_, 1
 	note E_, 1
 	note E_, 2
-	dutycycle $3
-	intensity $c8
-	vibrato $0, $0
-	octave 3
-	soundinput $47
-	note D_, 1
-	intensity $c7
-	soundinput $00
-	note E_, 3
-	note D_, 2
+	note E_, 1
+	note E_, 1
 	note E_, 2
-	note __, 2
-	note G_, 2
+	duty_cycle 3
+	volume_envelope 12, 8
+	vibrato 0, 0, 0
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty5
 	note A_, 2
 	octave 2
 	note B_, 2
-	intensity $c8
-	octave 3
-	soundinput $47
-	note D_, 1
-	intensity $c7
-	soundinput $00
-	note E_, 3
-	note D_, 2
-	note E_, 2
-	note __, 2
-	note G_, 2
+	volume_envelope 12, 8
+	sound_call Music_HoOhBattleHGSS_Ch1_ditty5
 	note A_, 4
-	intensity $c8
+	volume_envelope 12, 8
 	note A#, 16
-	intensity $c7
+	volume_envelope 12, 7
 	note A#, 16
-	loopchannel 0, Music_HoOhBattleHGSS_Ch1_L
+	sound_jump Music_HoOhBattleHGSS_Ch1_L
 
 Music_HoOhBattleHGSS_Ch2:
-	dutycycle $3
-	notetype $c, $c2
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
-	octave 4
-	note E_, 1
-	note D#, 1
-	note D_, 1
-	octave 5
-	note E_, 1
+	duty_cycle 3
+	note_type 12, 12, 2
+Music_HoOhBattleHGSS_Ch2_loop_opt1:
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty1
+	sound_loop 4, Music_HoOhBattleHGSS_Ch2_loop_opt1
 Music_HoOhBattleHGSS_Ch2_L:
-	intensity $c2
+	volume_envelope 12, 2
 	octave 3
 	note E_, 2
 	note E_, 4
 	note E_, 4
 	note E_, 4
-	intensity $c7
+	volume_envelope 12, 7
 	note E_, 6
 	note D_, 6
 	note F_, 6
-	loopchannel 3, Music_HoOhBattleHGSS_Ch2_L
-	intensity $c2
+	sound_loop 3, Music_HoOhBattleHGSS_Ch2_L
+	volume_envelope 12, 2
 	note E_, 2
 	note E_, 4
 	note E_, 4
 	note E_, 4
-	intensity $c7
+	volume_envelope 12, 7
 	note E_, 6
 	note D_, 6
 	note F_, 4
-	dutycycle $0
-	intensity $c4
-	vibrato $1, $25
+	duty_cycle 0
+	volume_envelope 12, 4
+	vibrato 1, 2, 5
 	octave 2
 	note E_, 2
-	note E_, 14
-	note E_, 2
-	note E_, 4
-	note D_, 2
-	note E_, 6
-	note E_, 2
-	note E_, 2
-	note E_, 4
-	note D_, 2
-	note E_, 12
-	note E_, 8
-	note E_, 2
-	note E_, 2
-	note E_, 2
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty2
 	note E_, 14
 	note E_, 2
 	note E_, 4
@@ -609,37 +416,11 @@ Music_HoOhBattleHGSS_Ch2_L:
 	octave 1
 	note B_, 2
 	octave 2
-	note E_, 14
-	note E_, 2
-	note E_, 4
-	note D_, 2
-	note E_, 6
-	note E_, 2
-	note E_, 2
-	note E_, 4
-	note D_, 2
-	note E_, 12
-	note E_, 8
-	note E_, 2
-	note E_, 2
-	note E_, 2
-	note E_, 14
-	note E_, 2
-	note E_, 4
-	note D_, 2
-	note E_, 6
-	note E_, 2
-	note E_, 2
-	note E_, 4
-	note D_, 2
-	note E_, 12
-	note E_, 8
-	note E_, 2
-	note E_, 2
-	note E_, 2
-	dutycycle $2
-	intensity $93
-	vibrato $0, $0
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty2
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty2
+	duty_cycle 2
+	volume_envelope 9, 3
+	vibrato 0, 0, 0
 	octave 4
 	note E_, 2
 	octave 5
@@ -663,13 +444,7 @@ Music_HoOhBattleHGSS_Ch2_L:
 	note D_, 2
 	note A_, 2
 	note F#, 2
-	octave 4
-	note E_, 2
-	note D_, 2
-	octave 3
-	note A_, 2
-	note B_, 2
-	note A_, 2
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty3
 	note F#, 2
 	note D_, 2
 	octave 5
@@ -712,34 +487,22 @@ Music_HoOhBattleHGSS_Ch2_L:
 	note B_, 2
 	octave 3
 	note D_, 2
-	octave 4
-	note E_, 2
-	note D_, 2
-	octave 3
-	note A_, 2
-	note B_, 2
-	note A_, 2
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty3
 	note F#, 2
 	note D_, 6
-	dutycycle $3
-	intensity $b7
-	vibrato $7, $26
+	duty_cycle 3
+	volume_envelope 11, 7
+	vibrato 7, 2, 6
 	octave 5
 	note F_, 2
 	note D_, 2
 	note E_, 8
-	dutycycle $0
-	intensity $93
-	vibrato $1, $25
+	duty_cycle 0
+	volume_envelope 9, 3
+	vibrato 1, 2, 5
 	octave 3
 	note E_, 2
-	octave 4
-	note E_, 2
-	note D_, 2
-	octave 3
-	note A_, 2
-	note B_, 2
-	note A_, 2
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty3
 	note E_, 2
 	note F_, 2
 	note E_, 2
@@ -779,13 +542,7 @@ Music_HoOhBattleHGSS_Ch2_L:
 	octave 3
 	note B_, 2
 	note E_, 2
-	octave 4
-	note E_, 2
-	note D_, 2
-	octave 3
-	note A_, 2
-	note B_, 2
-	note A_, 2
+	sound_call Music_HoOhBattleHGSS_Ch2_ditty3
 	note F_, 2
 	note D_, 2
 	octave 2
@@ -823,10 +580,10 @@ Music_HoOhBattleHGSS_Ch2_L:
 	note B_, 2
 	note A_, 2
 	note G_, 2
-	note __, 16
-	note __, 16
-	note __, 1
-	intensity $c4
+	rest 16
+	rest 16
+	rest 1
+	volume_envelope 12, 4
 	note D_, 1
 	note E_, 4
 	octave 2
@@ -849,8 +606,8 @@ Music_HoOhBattleHGSS_Ch2_L:
 	note D_, 1
 	note E_, 1
 	note G_, 2
-	note __, 16
-	note __, 16
+	rest 16
+	rest 16
 	octave 3
 	note A_, 1
 	note G_, 1
@@ -878,43 +635,43 @@ Music_HoOhBattleHGSS_Ch2_L:
 	note G_, 2
 	note B_, 2
 	note B_, 6
-	intensity $93
+	volume_envelope 9, 3
 	note B_, 1
 	note B_, 1
 	note B_, 2
 	note B_, 1
 	note B_, 1
 	note B_, 2
-	intensity $c4
+	volume_envelope 12, 4
 	note B_, 1
-	intensity $93
+	volume_envelope 9, 3
 	note B_, 1
-	intensity $c4
+	volume_envelope 12, 4
 	note B_, 2
 	note B_, 1
-	intensity $93
+	volume_envelope 9, 3
 	note B_, 1
-	intensity $c4
-	note B_, 2
-	note B_, 1
-	note B_, 1
+	volume_envelope 12, 4
 	note B_, 2
 	note B_, 1
 	note B_, 1
 	note B_, 2
-	note __, 16
-	note __, 16
-	dutycycle $3
-	intensity $c8
-	vibrato $0, $0
+	note B_, 1
+	note B_, 1
+	note B_, 2
+	rest 16
+	rest 16
+	duty_cycle 3
+	volume_envelope 12, 8
+	vibrato 0, 0, 0
 	octave 3
 	note F_, 16
-	intensity $c7
+	volume_envelope 12, 7
 	note F_, 16
-	loopchannel 0, Music_HoOhBattleHGSS_Ch2_L
+	sound_jump Music_HoOhBattleHGSS_Ch2_L
 
 Music_HoOhBattleHGSS_Ch3:
-	notetype $c, $16
+	note_type 12, 1, 6
 	octave 2
 	note E_, 16
 	note D_, 8
@@ -924,7 +681,7 @@ Music_HoOhBattleHGSS_Ch3_L:
 	note B_, 2
 	octave 2
 	note E_, 2
-	loopchannel 93, Music_HoOhBattleHGSS_Ch3_L
+	sound_loop 93, Music_HoOhBattleHGSS_Ch3_L
 	note F_, 2
 	note D_, 2
 	note E_, 2
@@ -936,65 +693,49 @@ Music_HoOhBattleHGSS_Ch3_L:
 	note E_, 2
 	octave 2
 	note F_, 2
-	note __, 2
+	rest 2
 	note E_, 2
-	note __, 2
+	rest 2
 	note B_, 6
 	note A_, 2
 	note F#, 2
 	note D_, 12
 	note F#, 1
-	note __, 1
+	rest 1
 	note F#, 2
-	note __, 2
+	rest 2
 	note D_, 8
-	note __, 4
+	rest 4
 	note D_, 1
-	note __, 1
+	rest 1
 	note D_, 6
-	note __, 4
+	rest 4
 	note D_, 2
-	note __, 2
+	rest 2
 	note D_, 2
-	note __, 2
+	rest 2
 	octave 3
 	note D_, 4
 	octave 2
 	note B_, 4
 	note A_, 4
-	note __, 2
+	rest 2
 	note E_, 6
-	note __, 4
+	rest 4
 	note E_, 1
-	note __, 1
+	rest 1
 	note E_, 2
 	octave 3
 	note D_, 2
 	octave 2
 	note E_, 1
-	note __, 1
+	rest 1
 	note E_, 2
 	note B_, 2
 	note E_, 2
 	note B_, 2
 	note G_, 2
-	note E_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note A_, 2
-	note F#, 2
+	sound_call Music_HoOhBattleHGSS_Ch3_ditty2
 	note D_, 2
 	note A_, 2
 	note D_, 2
@@ -1010,23 +751,7 @@ Music_HoOhBattleHGSS_Ch3_L:
 	note D_, 2
 	note A_, 2
 	note F#, 2
-	note E_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note F_, 2
-	note B_, 2
-	note A_, 2
-	note F#, 2
+	sound_call Music_HoOhBattleHGSS_Ch3_ditty2
 	note E_, 2
 	note B_, 2
 	note E_, 2
@@ -1044,63 +769,15 @@ Music_HoOhBattleHGSS_Ch3_L:
 	note F#, 2
 	note D_, 2
 Music_HoOhBattleHGSS_Ch3_L1:
-	octave 1
+	sound_call Music_HoOhBattleHGSS_Ch3_ditty1
 	note A_, 2
 	octave 2
 	note E_, 2
-	octave 1
+	sound_call Music_HoOhBattleHGSS_Ch3_ditty1
 	note A_, 2
 	octave 2
 	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	octave 1
+	sound_call Music_HoOhBattleHGSS_Ch3_ditty1
 	note G_, 2
 	octave 2
 	note D_, 2
@@ -1108,7 +785,7 @@ Music_HoOhBattleHGSS_Ch3_L1:
 	note G_, 2
 	octave 2
 	note D_, 2
-	loopchannel 2, Music_HoOhBattleHGSS_Ch3_L1
+	sound_loop 2, Music_HoOhBattleHGSS_Ch3_L1
 	note F_, 4
 	note B_, 4
 	note F_, 4
@@ -1122,7 +799,7 @@ Music_HoOhBattleHGSS_Ch3_L1:
 	note E_, 4
 	note D_, 2
 	note E_, 2
-	note __, 2
+	rest 2
 	note G_, 2
 	note A_, 2
 	octave 1
@@ -1131,7 +808,7 @@ Music_HoOhBattleHGSS_Ch3_L1:
 	note E_, 4
 	note D_, 2
 	note E_, 2
-	note __, 2
+	rest 2
 	note G_, 2
 	note A_, 4
 	note A#, 16
@@ -1139,4 +816,168 @@ Music_HoOhBattleHGSS_Ch3_L1:
 	note G_, 2
 	note A_, 2
 	note E_, 2
-	loopchannel 0, Music_HoOhBattleHGSS_Ch3_L
+	sound_jump Music_HoOhBattleHGSS_Ch3_L
+
+Music_HoOhBattleHGSS_Ch1_ditty1:
+	octave 2
+	note B_, 1
+	volume_envelope 12, 8
+	octave 3
+	pitch_sweep 3, 7
+	note D_, 1
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
+	note E_, 11
+	note D_, 2
+	note E_, 2
+	volume_envelope 12, 8
+	pitch_sweep 3, 7
+	note D_, 1
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
+	note E_, 11
+	note D_, 2
+	note E_, 2
+	volume_envelope 12, 8
+	pitch_sweep 4, 7
+	note G_, 1
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
+	note A_, 11
+	volume_envelope 12, 8
+	pitch_sweep 5, 7
+	note A_, 1
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
+	note B_, 3
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch1_ditty2:
+	volume_envelope 12, 8
+	pitch_sweep 3, 7
+	note D_, 1
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch1_ditty3:
+	note C_, 2
+	note D_, 2
+	volume_envelope 12, 8
+	note G_, 2
+	volume_envelope 12, 7
+	pitch_sweep 6, -7
+	note G_, 2
+	pitch_sweep 0, 0
+	note E_, 2
+	rest 16
+	rest 14
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch1_ditty4:
+	octave 2
+	note E_, 4
+	volume_envelope 12, 8
+	note A_, 2
+	volume_envelope 12, 7
+	pitch_sweep 6, -7
+	note A_, 2
+	pitch_sweep 0, 0
+	note G_, 2
+	note A_, 2
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch1_ditty5:
+	octave 3
+	pitch_sweep 4, 7
+	note D_, 1
+	volume_envelope 12, 7
+	pitch_sweep 0, 0
+	note E_, 3
+	note D_, 2
+	note E_, 2
+	rest 2
+	note G_, 2
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch2_ditty1:
+	octave 4
+	note E_, 1
+	note D#, 1
+	note D_, 1
+	octave 5
+	note E_, 1
+	octave 4
+	note E_, 1
+	note D#, 1
+	note D_, 1
+	octave 5
+	note E_, 1
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch2_ditty2:
+	note E_, 14
+	note E_, 2
+	note E_, 4
+	note D_, 2
+	note E_, 6
+	note E_, 2
+	note E_, 2
+	note E_, 4
+	note D_, 2
+	note E_, 12
+	note E_, 8
+	note E_, 2
+	note E_, 2
+	note E_, 2
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch2_ditty3:
+	octave 4
+	note E_, 2
+	note D_, 2
+	octave 3
+	note A_, 2
+	note B_, 2
+	note A_, 2
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch3_ditty1:
+	octave 1
+	note A_, 2
+	octave 2
+	note E_, 2
+	octave 1
+	note A_, 2
+	octave 2
+	note E_, 2
+	octave 1
+	note A_, 2
+	octave 2
+	note E_, 2
+	octave 1
+	note A_, 2
+	octave 2
+	note E_, 2
+	octave 1
+	sound_ret
+
+Music_HoOhBattleHGSS_Ch3_ditty2:
+	note E_, 2
+	note F_, 2
+	note B_, 2
+	note F_, 2
+	note B_, 2
+	note F_, 2
+	note B_, 2
+	note F_, 2
+	note B_, 2
+	note F_, 2
+	note B_, 2
+	note F_, 2
+	note B_, 2
+	note F_, 2
+	note B_, 2
+	note A_, 2
+	note F#, 2
+	sound_ret

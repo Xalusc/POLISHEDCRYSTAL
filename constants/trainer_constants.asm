@@ -1,8 +1,8 @@
-__trainer_class__ = 0
+DEF __trainer_class__ = 0
 
 MACRO trainerclass
-\1 EQU __trainer_class__
-__trainer_class__ += 1
+	DEF \1 EQU __trainer_class__
+	DEF __trainer_class__ += 1
 	const_def 1
 ENDM
 
@@ -18,71 +18,78 @@ ENDM
 ; - BTTrainerClassSprites (see data/trainers/sprites.asm)
 ; - BTTrainerClassGenders (see data/trainers/genders.asm)
 ; trainer constants are indexes for the sub-tables of TrainerGroups (see data/trainers/parties.asm)
-CHRIS EQU __trainer_class__
-	trainerclass TRAINER_NONE ; 0
+	trainerclass TRAINER_NONE
 	const PHONECONTACT_MOM
 	const PHONECONTACT_BIKESHOP
 	const PHONECONTACT_BILL
 	const PHONECONTACT_ELM
 	const PHONECONTACT_LYRA
 	const PHONECONTACT_BUENA
+DEF NUM_NONTRAINER_PHONECONTACTS EQU const_value - 1
 
-KRIS EQU __trainer_class__
-	trainerclass CARRIE ; 1
+DEF CHRIS EQU __trainer_class__
+	trainerclass CAL
 
-	trainerclass CAL ; 2
+DEF KRIS EQU __trainer_class__
+	trainerclass CARRIE
 
-	trainerclass FALKNER ; 3
+DEF CRYS EQU __trainer_class__
+	trainerclass JACKY
 
-	trainerclass BUGSY ; 4
+DEF BETA EQU __trainer_class__
+	trainerclass EUNA
 
-	trainerclass WHITNEY ; 5
+	trainerclass FALKNER
 
-	trainerclass MORTY ; 6
+	trainerclass BUGSY
 
-	trainerclass CHUCK ; 7
+	trainerclass WHITNEY
 
-	trainerclass JASMINE ; 8
+	trainerclass MORTY
 
-	trainerclass PRYCE ; 9
+	trainerclass CHUCK
 
-	trainerclass CLAIR ; a
+	trainerclass JASMINE
 
-	trainerclass WILL ; b
+	trainerclass PRYCE
 
-	trainerclass KOGA ; c
+	trainerclass CLAIR
 
-	trainerclass BRUNO ; d
+	trainerclass WILL
 
-	trainerclass KAREN ; e
+	trainerclass KOGA
 
-	trainerclass CHAMPION ; f
+	trainerclass BRUNO
+
+	trainerclass KAREN
+
+	trainerclass CHAMPION
 	const LANCE
 	const LANCE2
 
-	trainerclass BROCK ; 10
+	trainerclass BROCK
 
-	trainerclass MISTY ; 11
+	trainerclass MISTY
 
-	trainerclass LT_SURGE ; 12
+	trainerclass LT_SURGE
 
-	trainerclass ERIKA ; 13
+	trainerclass ERIKA
 
-	trainerclass JANINE ; 14
+	trainerclass JANINE
 
-	trainerclass SABRINA ; 15
+	trainerclass SABRINA
 
-	trainerclass BLAINE ; 16
+	trainerclass BLAINE
 
-	trainerclass BLUE ; 17
+	trainerclass BLUE
 
-	trainerclass RED ; 18
+	trainerclass RED
 
-	trainerclass LEAF ; 19
+	trainerclass LEAF
 
-	trainerclass RIVAL0 ; 1a
+	trainerclass RIVAL0
 
-	trainerclass RIVAL1 ; 1b
+	trainerclass RIVAL1
 	const RIVAL1_4
 	const RIVAL1_5
 	const RIVAL1_6
@@ -96,9 +103,9 @@ KRIS EQU __trainer_class__
 	const RIVAL1_14
 	const RIVAL1_15
 
-	trainerclass RIVAL2 ; 1c
+	trainerclass RIVAL2
 
-	trainerclass LYRA1 ; 1d
+	trainerclass LYRA1
 	const LYRA1_1
 	const LYRA1_2
 	const LYRA1_3
@@ -112,9 +119,9 @@ KRIS EQU __trainer_class__
 	const LYRA1_11
 	const LYRA1_12
 
-	trainerclass LYRA2 ; 1e
+	trainerclass LYRA2
 
-	trainerclass YOUNGSTER ; 1f
+	trainerclass YOUNGSTER
 	const JOEY1
 	const JOEY2
 	const JOEY3
@@ -133,8 +140,9 @@ KRIS EQU __trainer_class__
 	const OLIVER
 	const CHAZ
 	const TYLER
+	const ARDEN
 
-	trainerclass BUG_CATCHER ; 20
+	trainerclass BUG_CATCHER
 	const WADE1
 	const WADE2
 	const WADE3
@@ -152,10 +160,8 @@ KRIS EQU __trainer_class__
 	const KEN
 	const WAYNE
 	const OSCAR
-	const CALLUM
-	const DAVID
 
-	trainerclass CAMPER ; 21
+	trainerclass CAMPER
 	const TODD1
 	const TODD2
 	const TODD3
@@ -172,7 +178,7 @@ KRIS EQU __trainer_class__
 	const JERRY
 	const SPENCER
 	const QUENTIN
-	const GRANT
+	const GRANT ; custom pal
 	const CRAIG
 	const FELIX
 	const TANNER
@@ -180,7 +186,7 @@ KRIS EQU __trainer_class__
 	const PEDRO
 	const AMOS
 
-	trainerclass PICNICKER ; 22
+	trainerclass PICNICKER
 	const LIZ1
 	const LIZ2
 	const LIZ3
@@ -211,10 +217,11 @@ KRIS EQU __trainer_class__
 	const GINGER
 	const CHEYENNE
 	const ADRIAN
+	const ZANE
 
-	trainerclass TWINS ; 23
-	const AMYANDMAY1
-	const AMYANDMAY2
+	trainerclass TWINS
+	const AMYANDMIMI1
+	const AMYANDMIMI2
 	const ANNANDANNE1
 	const ANNANDANNE2
 	const JOANDZOE1
@@ -228,7 +235,7 @@ KRIS EQU __trainer_class__
 	const KAYANDTIA1
 	const KAYANDTIA2
 
-	trainerclass FISHER ; 24
+	trainerclass FISHER
 	const RALPH1
 	const RALPH2
 	const RALPH3
@@ -262,11 +269,11 @@ KRIS EQU __trainer_class__
 	const MURPHY
 	const LIAM
 	const GIDEON
-	const DUNDEE
 	const HALL
 	const DALLAS
+	const CARLOS
 
-	trainerclass BIRD_KEEPER ; 25
+	trainerclass BIRD_KEEPER
 	const VANCE1
 	const VANCE2
 	const VANCE3
@@ -286,7 +293,7 @@ KRIS EQU __trainer_class__
 	const PERRY
 	const BRET
 	const MICK
-	const POWELL
+	const POWELL ; custom pal
 	const BIRD_KEEPER_TONY
 	const JULIAN
 	const BIRD_KEEPER_JUSTIN
@@ -298,8 +305,9 @@ KRIS EQU __trainer_class__
 	const EASTON
 	const BRYAN
 	const TRENT
+	const SALIM ; custom pal
 
-	trainerclass HIKER ; 26
+	trainerclass HIKER
 	const ANTHONY1
 	const ANTHONY2
 	const ANTHONY3
@@ -336,12 +344,14 @@ KRIS EQU __trainer_class__
 	const STEVE
 	const DERRICK
 	const FLOYD
+	const ELIJAH
+	const MAYNARD
 
-	trainerclass GRUNTM ; 27
+	trainerclass GRUNTM
 
-	trainerclass GRUNTF ; 28
+	trainerclass GRUNTF
 
-	trainerclass POKEFANM ; 29
+	trainerclass POKEFANM
 	const DEREK1
 	const DEREK2
 	const DEREK3
@@ -357,34 +367,37 @@ KRIS EQU __trainer_class__
 	const REX
 	const ALLAN
 
-	trainerclass POKEFANF ; 2a
+	trainerclass POKEFANF
 	const BEVERLY1
 	const BEVERLY2
 	const BEVERLY3
 	const RUTH
 	const GEORGIA
-	const JAIME
+	const JAIME ; custom pal
 	const BOONE
 	const ELEANOR
 
-	trainerclass OFFICERM ; 2b
+	trainerclass OFFICERM
 	const KEITH
 	const DIRK
 
-	trainerclass OFFICERF ; 2c
+	trainerclass OFFICERF
 	const JAMIE
 	const MARA
 	const JENNY
 
-	trainerclass NURSE ; 2d
+	trainerclass NURSE
+	const BEATRICE
+	const KEIKO
 	const JOY
+	const WINIFRED
 
-	trainerclass POKEMANIAC ; 2e
+	trainerclass POKEMANIAC
 	const BRENT1
 	const BRENT2
 	const BRENT3
 	const BRENT4
-	const LARRY
+	const POKEMANIAC_LARRY
 	const ANDREW
 	const CALVIN
 	const SHANE
@@ -394,17 +407,18 @@ KRIS EQU __trainer_class__
 	const ISSAC
 	const DONALD
 	const ZACH
+	const ENZO
 	const MILLER
 	const AIDAN
-	const CLIVE
 
-	trainerclass COSPLAYER ; 2f
+	trainerclass COSPLAYER
 	const CLARA
 	const CHLOE
 	const BROOKE
 	const KUROKO
+	const LYRIC
 
-	trainerclass SUPER_NERD ; 30
+	trainerclass SUPER_NERD
 	const STAN
 	const ERIC
 	const SAM
@@ -424,15 +438,15 @@ KRIS EQU __trainer_class__
 	const GREGG
 	const FOOTE
 	const DAVE
-	const MAKO
+	const KOUTA
 
-	trainerclass LASS ; 31
+	trainerclass LASS
 	const DANA1
 	const DANA2
 	const DANA3
 	const DANA4
 	const DANA5
-	const CATHY
+	const CATHY ; custom pal
 	const AMANDA
 	const KRISE
 	const CONNIE
@@ -443,6 +457,7 @@ KRIS EQU __trainer_class__
 	const ELLEN
 	const IRIS
 	const MIRIAM
+	const ABIGAIL
 	const LAYLA
 	const ROSE
 	const MEADOW
@@ -450,8 +465,9 @@ KRIS EQU __trainer_class__
 	const GINA
 	const ALICE
 	const DUPLICA
+	const MAVIS
 
-	trainerclass BEAUTY ; 32
+	trainerclass BEAUTY
 	const VICTORIA
 	const SAMANTHA
 	const CASSIE
@@ -459,7 +475,7 @@ KRIS EQU __trainer_class__
 	const VALENCIA
 	const OLIVIA
 	const CALLIE
-	const CASSANDRA
+	const CASSANDRA ; custom pal
 	const CHARLOTTE
 	const BRIDGET
 	const VERONICA
@@ -467,7 +483,7 @@ KRIS EQU __trainer_class__
 	const RACHAEL
 	const IOANA
 
-	trainerclass BUG_MANIAC ; 33
+	trainerclass BUG_MANIAC
 	const LOU
 	const ROB
 	const ED
@@ -483,14 +499,14 @@ KRIS EQU __trainer_class__
 	const DYLAN
 	const KAI
 
-	trainerclass RUIN_MANIAC ; 34
+	trainerclass RUIN_MANIAC
 	const JONES
 	const LELAND
 	const PETRY
 	const GLYN
 	const SMILTE
 
-	trainerclass FIREBREATHER ; 35
+	trainerclass FIREBREATHER
 	const OTIS
 	const DICK
 	const NED
@@ -502,8 +518,9 @@ KRIS EQU __trainer_class__
 	const JAY
 	const OLEG
 	const TALA
+	const CYD
 
-	trainerclass JUGGLER ; 36
+	trainerclass JUGGLER
 	const IRWIN1
 ;	const IRWIN2
 ;	const IRWIN3
@@ -511,7 +528,7 @@ KRIS EQU __trainer_class__
 	const FRITZ
 	const HORTON
 
-	trainerclass SCHOOLBOY ; 37
+	trainerclass SCHOOLBOY
 	const JACK1
 	const JACK2
 	const JACK3
@@ -541,15 +558,15 @@ KRIS EQU __trainer_class__
 	const TORIN
 	const TRAVIS
 
-	trainerclass SCHOOLGIRL ; 38
+	trainerclass SCHOOLGIRL
 	const MOLLY
 	const ELIZA
 	const FAITH
 	const SARAH
 	const ISABEL
-	const IMOGEN
+	const IMOGEN ; custom pal
 
-	trainerclass PSYCHIC_T ; 39
+	trainerclass PSYCHIC_T
 	const NATHAN
 	const FRANKLIN
 	const HERMAN
@@ -566,7 +583,7 @@ KRIS EQU __trainer_class__
 	const URI
 	const VIRGIL
 
-	trainerclass HEX_MANIAC ; 3a
+	trainerclass HEX_MANIAC
 	const TAMARA
 	const ASHLEY
 	const AMY
@@ -576,8 +593,9 @@ KRIS EQU __trainer_class__
 	const ESTHER
 	const MATILDA
 	const BETHANY
+	const CORYN
 
-	trainerclass SAGE ; 3b
+	trainerclass SAGE
 	const CHOW
 	const NICO
 	const JIN
@@ -587,34 +605,29 @@ KRIS EQU __trainer_class__
 	const EDMOND
 	const NEAL
 
-	trainerclass MEDIUM ; 3c
+	trainerclass MEDIUM
 	const MARTHA
 	const GRACE
 	const REBECCA
 	const DORIS
 
-	trainerclass KIMONO_GIRL_1 ; 3d
+	trainerclass KIMONO_GIRL
 	const NAOKO
+	const SAYO ; custom pal
+	const ZUKI ; custom pal
+	const KUNI ; custom pal
+	const MIKI ; custom pal
+	const MAKO ; custom pal
+	const AMI ; custom pal
+	const MINA ; custom pal
 
-	trainerclass KIMONO_GIRL_2 ; 3e
-	const SAYO
-
-	trainerclass KIMONO_GIRL_3 ; 3f
-	const ZUKI
-
-	trainerclass KIMONO_GIRL_4 ; 40
-	const KUNI
-
-	trainerclass KIMONO_GIRL_5 ; 41
-	const MIKI
-
-	trainerclass ELDER ; 42
+	trainerclass ELDER
 	const LI
-	const GAKU
-	const MASA
-	const KOJI
+	const GAKU ; custom pal
+	const MASA ; custom pal
+	const KOJI ; custom pal
 
-	trainerclass SR_AND_JR ; 43
+	trainerclass SR_AND_JR
 	const JOANDCATH1
 	const JOANDCATH2
 	const IVYANDAMY1
@@ -622,7 +635,7 @@ KRIS EQU __trainer_class__
 	const BEAANDMAY1
 	const BEAANDMAY2
 
-	trainerclass COUPLE ; 44
+	trainerclass COUPLE
 	const GAILANDELI1
 	const GAILANDELI2
 	const DUFFANDEDA1
@@ -635,10 +648,12 @@ KRIS EQU __trainer_class__
 	const VICANDTARA2
 	const TIMANDSUE1
 	const TIMANDSUE2
-	const JOEANDJO1
-	const JOEANDJO2
+	const JOEANDJO1 ; custom pal
+	const JOEANDJO2 ; custom pal
+	const ERIKANDSARA1
+	const ERIKANDSARA2
 
-	trainerclass GENTLEMAN ; 45
+	trainerclass GENTLEMAN
 	const PRESTON
 	const EDWARD
 	const GREGORY
@@ -647,15 +662,16 @@ KRIS EQU __trainer_class__
 	const CAMUS
 	const GEOFFREY
 
-	trainerclass RICH_BOY ; 46
+	trainerclass RICH_BOY
 	const WINSTON
 	const GERALD
 	const IRVING
+	const TOBIN ; custom pal
 
-	trainerclass LADY ; 47
+	trainerclass LADY
 	const JESSICA
 
-	trainerclass BREEDER ; 48
+	trainerclass BREEDER
 	const JULIE
 	const THERESA
 	const JODY
@@ -663,36 +679,36 @@ KRIS EQU __trainer_class__
 	const SOPHIE
 	const BRENDA
 
-	trainerclass BAKER ; 49
+	trainerclass BAKER
 	const CHELSIE
 	const SHARYN
 	const MARGARET
 	const OLGA
 
-	trainerclass COWGIRL ; 4a
+	trainerclass COWGIRL
 	const ANNIE
 	const APRIL
 	const DANIELA
 
-	trainerclass SAILOR ; 4b
+	trainerclass SAILOR
 	const HUEY1
 	const HUEY2
 	const HUEY3
 	const HUEY4
 	const EUGENE
 	const TERRELL
-	const KENT
+	const KENT ; custom pal
 	const ERNEST
 	const JEFF
-	const GARRETT
+	const GARRETT ; custom pal
 	const KENNETH
 	const STANLY
-	const HARRY
+	const HARRY ; custom pal
 	const PARKER
 	const EDDIE
 	const HARVEY
 
-	trainerclass SWIMMERM ; 4c
+	trainerclass SWIMMERM
 	const HAROLD
 	const SIMON
 	const RANDALL
@@ -711,12 +727,12 @@ KRIS EQU __trainer_class__
 	const WALTER
 	const LEWIS
 	const MICHEL
-	const LUCAS
+	const LUCAS ; custom pal
 	const FRANK
-	const NADAR
+	const NADAR ; custom pal
 	const CONRAD
 	const ROMEO
-	const MALCOLM
+	const MALCOLM ; custom pal
 	const ARMAND
 	const THOMAS
 	const SWIMMERM_LUIS
@@ -724,9 +740,9 @@ KRIS EQU __trainer_class__
 	const DUANE
 	const ESTEBAN
 	const EZRA
-	const ASHE
+	const ASHE ; custom pal
 
-	trainerclass SWIMMERF ; 4d
+	trainerclass SWIMMERF
 	const ELAINE
 	const PAULA
 	const KAYLEE
@@ -742,7 +758,7 @@ KRIS EQU __trainer_class__
 	const DIANA
 	const BRIANA
 	const VIOLA
-	const KATIE
+	const KATIE ; custom pal
 	const JILL
 	const LISA
 	const ALISON
@@ -751,29 +767,30 @@ KRIS EQU __trainer_class__
 	const NATALIA
 	const BARBARA
 	const SALLY
-	const TARA
-	const MINA
+	const TARA ; custom pal
+	const MAYU
 	const LEONA
 	const CHELAN
 	const KENDRA
 	const WODA
-	const RACHEL
-	const MARINA
+	const RACHEL ; custom pal
+	const MARINA ; custom pal
 
-	trainerclass BURGLAR ; 4e
+	trainerclass BURGLAR
 	const DUNCAN
 	const ORSON
 	const COREY
 	const PETE
 	const LOUIS
+	const PIERCE
 
-	trainerclass PI ; 4f
+	trainerclass PI
 	const LOOKER
 
-	trainerclass SCIENTIST ; 50
+	trainerclass SCIENTIST
 	const LOWELL
 	const DENNETT
-	const LINDEN
+	const LINDEN ; custom pal
 	const OSKAR
 	const BRAYDON
 	const CARL
@@ -781,15 +798,16 @@ KRIS EQU __trainer_class__
 	const JOSEPH
 	const NIGEL
 	const PIOTR
+	const SANDERS
 
-	trainerclass ROCKET_SCIENTIST ; 51
+	trainerclass ROCKET_SCIENTIST
 	const ROSS
 	const MITCH
 	const JED
 	const MARC
 	const RICH
 
-	trainerclass BOARDER ; 52
+	trainerclass BOARDER
 	const RONALD
 	const BRAD
 	const DOUGLAS
@@ -798,14 +816,14 @@ KRIS EQU __trainer_class__
 	const STEFAN
 	const MAX
 
-	trainerclass SKIER ; 53
+	trainerclass SKIER
 	const ROXANNE
 	const CLARISSA
 	const CADY
 	const MARIA
 	const BECKY
 
-	trainerclass BLACKBELT_T ; 54
+	trainerclass BLACKBELT_T
 	const KENJI1
 ;	const KENJI2
 ;	const KENJI3
@@ -818,8 +836,9 @@ KRIS EQU __trainer_class__
 	const MANFORD
 	const ANDER
 	const TAKEO
+	const RYLAN
 
-	trainerclass BATTLE_GIRL ; 55
+	trainerclass BATTLE_GIRL
 	const SUBARU
 	const DIANE
 	const KAGAMI
@@ -827,8 +846,10 @@ KRIS EQU __trainer_class__
 	const RONDA
 	const PADMA
 	const EMY
+	const SASHA
+	const MEI
 
-	trainerclass DRAGON_TAMER ; 56
+	trainerclass DRAGON_TAMER
 	const PAUL
 	const DARIN
 	const ADAM
@@ -836,40 +857,47 @@ KRIS EQU __trainer_class__
 	const KAZU
 	const AEGON
 
-	trainerclass ENGINEER ; 57
+	trainerclass ENGINEER
 	const SMITH
 	const BERNIE
 	const CAMDEN
 	const LANG
 	const HUGO
 	const HOWARD
+	const GRADEN
+	const GUSTAV
+	const NICOLAS
 
-	trainerclass TEACHER ; 58
+	trainerclass TEACHER_F
 	const COLETTE
-	const HILLARY
+	const HILLARY ; custom pal
 	const SHIRLEY
 	const KATHRYN
 	const CLARICE
+	const SERENA
 
-	trainerclass GUITARISTM ; 59
+	trainerclass TEACHER_M
+	const NOLAN
+
+	trainerclass GUITARISTM
 	const CLYDE
 	const VINCENT
 	const ROGER
 	const EZEKIEL
-	const BIFF
+	const BIFF ; custom pal
 	const GEDDY
 
-	trainerclass GUITARISTF ; 5a
+	trainerclass GUITARISTF
 	const JANET
 	const MORGAN
 	const RITSUKO
 	const WANDA
 	const JACLYN
 
-	trainerclass BIKER ; 5b
-	const DWAYNE
-	const HARRIS
-	const ZEKE
+	trainerclass BIKER
+	const DWAYNE ; custom pal
+	const HARRIS ; custom pal
+	const ZEKE ; custom pal
 	const CHARLES
 	const REILLY
 	const JOEL
@@ -881,55 +909,58 @@ KRIS EQU __trainer_class__
 	const TEDDY
 	const TYRONE
 
-	trainerclass ROUGHNECK ; 5c
+	trainerclass ROUGHNECK
 	const BRIAN
 	const THERON
 	const MARKEY
 
-	trainerclass TAMER ; 5d
+	trainerclass TAMER
 	const BRETT
 	const VINCE
 	const OSWALD
 	const JORDAN
 
-	trainerclass ARTIST ; 5e
+	trainerclass ARTIST
 	const REINA
 	const ALINA
 	const MARLENE
 	const RIN
 
-	trainerclass AROMA_LADY ; 5f
+	trainerclass AROMA_LADY
 	const DAHLIA
 	const BRYONY
 	const HEATHER
 	const HOLLY
 	const PEONY
 
-	trainerclass WAITER ; 60
+	trainerclass SOLDIER
 
-	trainerclass WAITRESS ; 61
+	trainerclass WAITER
+	const DAVID
 
-	trainerclass SIGHTSEERM ; 62
+	trainerclass WAITRESS
+
+	trainerclass SIGHTSEERM
 	const JASKA
 	const BLAISE
 	const GARETH
 	const CHESTER
 	const HARI
 
-	trainerclass SIGHTSEERF ; 63
+	trainerclass SIGHTSEERF
 	const ROSIE
 	const KAMILA
 	const NOELLE
 	const PILAR
 	const LENIE
 
-	trainerclass SIGHTSEERS ; 64
+	trainerclass SIGHTSEERS
 	const LIANDSU1
 	const LIANDSU2
 	const CYANDVI1
 	const CYANDVI2
 
-	trainerclass COOLTRAINERM ; 65
+	trainerclass COOLTRAINERM
 	const GAVEN1
 	const GAVEN2
 	const GAVEN3
@@ -952,8 +983,9 @@ KRIS EQU __trainer_class__
 	const COOLTRAINERM_COREY
 	const COOLTRAINERM_RAYMOND
 	const FERGUS
+	const DARIC
 
-	trainerclass COOLTRAINERF ; 66
+	trainerclass COOLTRAINERF
 	const BETH1
 	const BETH2
 	const BETH3
@@ -980,7 +1012,7 @@ KRIS EQU __trainer_class__
 	const NEESHA
 	const CHIARA
 
-	trainerclass ACE_DUO ; 67
+	trainerclass ACE_DUO
 	const ELANANDIDA1
 	const ELANANDIDA2
 	const ARAANDBELA1
@@ -994,120 +1026,176 @@ KRIS EQU __trainer_class__
 	const DANANDCARA1
 	const DANANDCARA2
 
-	trainerclass VETERANM ; 68
+	trainerclass VETERANM
 	const MATT
 	const REMY
 	const BARKHORN
+	const EN
 
-	trainerclass VETERANF ; 69
+	trainerclass VETERANF
 	const JOANNE
-	const SYLVIE
+	const JONET
 	const LITVYAK
+	const MADOKA
 
-	trainerclass PROTON ; 6a
+	trainerclass PROTON
 	const PROTON1
 	const PROTON2
 
-	trainerclass PETREL ; 6b
+	trainerclass PETREL
 	const PETREL1
 	const PETREL2
 
-	trainerclass ARCHER ; 6c
+	trainerclass ARCHER
 	const ARCHER1
 	const ARCHER2
 
-	trainerclass ARIANA ; 6d
+	trainerclass ARIANA
 	const ARIANA1
 	const ARIANA2
 
-	trainerclass GIOVANNI ; 6e
+	trainerclass GIOVANNI
 	const GIOVANNI1
 	const GIOVANNI2
 
-	trainerclass PROF_OAK ; 6f
+	trainerclass PROF_OAK
 
-	trainerclass PROF_ELM ; 70
+	trainerclass PROF_ELM
 
-	trainerclass PROF_IVY ; 71
+	trainerclass PROF_IVY
 
-	trainerclass MYSTICALMAN ; 72
+	trainerclass MYSTICALMAN
 	const EUSINE
 
-	trainerclass KARATE_KING ; 73
+	trainerclass KARATE_KING
 	const KIYO
 
-	trainerclass TOWERTYCOON ; 74
+	trainerclass TOWERTYCOON
 
-	trainerclass JESSIE_JAMES ; 75
+	trainerclass FACTORYHEAD
 
-	trainerclass LORELEI ; 76
+	trainerclass JESSIE_JAMES
 
-	trainerclass AGATHA ; 77
+	trainerclass LORELEI
 
-	trainerclass STEVEN ; 78
+	trainerclass AGATHA
 
-	trainerclass CYNTHIA ; 79
+	trainerclass STEVEN
 
-	trainerclass INVER ; 7a
+	trainerclass CYNTHIA
 
-	trainerclass CHERYL ; 7b
+	trainerclass INVER
 
-	trainerclass RILEY ; 7c
+	trainerclass CHERYL
 
-	trainerclass BUCK ; 7d
+	trainerclass RILEY
 
-	trainerclass MARLEY ; 7e
+	trainerclass BUCK
 
-	trainerclass MIRA ; 7f
+	trainerclass MARLEY
 
-	trainerclass ANABEL ; 80
+	trainerclass MIRA
 
-	trainerclass DARACH ; 81
+	trainerclass ANABEL
 
-	trainerclass CAITLIN ; 82
+	trainerclass DARACH
 
-	trainerclass CANDELA ; 83
+	trainerclass CAITLIN
 
-	trainerclass BLANCHE ; 84
+	trainerclass CANDELA
 
-	trainerclass SPARK_T ; 85
+	trainerclass BLANCHE
 
-	trainerclass FLANNERY ; 86
+	trainerclass SPARK_T
 
-	trainerclass MAYLENE ; 87
+	trainerclass FLANNERY
 
-	trainerclass SKYLA ; 88
+	trainerclass MAYLENE
 
-	trainerclass VALERIE ; 89
+	trainerclass MARLON
 
-	trainerclass KUKUI ; 8a
+	trainerclass VALERIE
 
-	trainerclass VICTOR  ; 8b
+	trainerclass KUKUI
 
-	trainerclass BILL_T ; 8c
+	trainerclass PIERS
 
-	trainerclass YELLOW ; 8d
+	trainerclass LARRY
 
-	trainerclass WALKER ; 8e
+	trainerclass VICTOR  ; 8e
 
-	trainerclass IMAKUNI ; 8f
+	trainerclass BILL_T
 
-	trainerclass LAWRENCE ; 90
+	trainerclass YELLOW
 
-	trainerclass REI ; 91
+	trainerclass WALKER
 
-NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
+	trainerclass IMAKUNI
 
-	trainerclass OMASTAR_FOSSIL ; 92
+	trainerclass LAWRENCE
 
-	trainerclass KABUTOPS_FOSSIL ; 93
+	trainerclass REI
 
-	trainerclass AERODACTYL_FOSSIL ; 94
+	trainerclass FIREBREATHER_ASHES
 
-	trainerclass CUBONE_ARMOR ; 95
+DEF NUM_TRAINER_CLASSES EQU __trainer_class__ - 1
 
-	trainerclass METEORITE ; 96
+	trainerclass OMASTAR_FOSSIL
 
-	trainerclass SILHOUETTE ; 97
+	trainerclass KABUTOPS_FOSSIL
 
-NUM_TRAINER_CLASS_PICS EQU __trainer_class__ - 1
+	trainerclass AERODACTYL_FOSSIL
+
+	trainerclass CUBONE_ARMOR
+
+	trainerclass METEORITE
+
+	trainerclass SILHOUETTE
+
+DEF NUM_TRAINER_CLASS_PICS EQU __trainer_class__ - 1
+
+DEF __trainer_pal__ = 0
+
+MACRO trainerpal
+	DEF TRAINERPAL_\1 = __trainer_pal__
+	DEF __trainer_pal__ += 1
+ENDM
+
+	trainerpal NONE
+
+; kimono girls
+	trainerpal SAYO
+	trainerpal ZUKI
+	trainerpal KUNI
+	trainerpal MIKI
+	trainerpal MAKO
+	trainerpal AMI
+	trainerpal MINA
+
+; elders (wise trio)
+	trainerpal GAKU
+	trainerpal MASA
+	trainerpal KOJI
+
+; bikers (kanto pokemon federation)
+	trainerpal BIKER_DWAYNE
+	trainerpal BIKER_HARRIS
+	trainerpal BIKER_ZEKE
+
+; dark-skinned or tanned trainers
+	trainerpal DARK_CAMPER
+	trainerpal DARK_BIRD_KEEPER
+	trainerpal DARK_POKEFANF
+	trainerpal DARK_LASS
+	trainerpal DARK_BEAUTY
+	trainerpal DARK_SCHOOLGIRL
+	trainerpal DARK_COUPLE
+	trainerpal DARK_RICH_BOY
+	trainerpal DARK_SAILOR
+	trainerpal DARK_SWIMMERM
+	trainerpal DARK_SWIMMERF
+	trainerpal DARK_SCIENTIST
+	trainerpal DARK_TEACHER_F
+	trainerpal DARK_GUITARIST_M
+
+DEF NUM_TRAINER_PALS EQU __trainer_pal__ - 1

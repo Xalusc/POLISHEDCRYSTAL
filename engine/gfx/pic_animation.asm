@@ -1,10 +1,10 @@
 ; Pic animation arrangement.
 
-MACRO POKEANIM
-for i, 1, _NARG + 1
-	db (PokeAnim_\<i>_ - PokeAnim_SetupCommands) / 2
-endr
-	db (PokeAnim_Finish_ - PokeAnim_SetupCommands) / 2
+MACRO pokeanim
+	for i, 1, _NARG + 1
+		db (PokeAnim_\<i>_SetupCommand - PokeAnim_SetupCommands) / 2
+	endr
+	db (PokeAnim_Finish_SetupCommand - PokeAnim_SetupCommands) / 2
 ENDM
 
 PokeAnims:
@@ -18,60 +18,37 @@ PokeAnims:
 	dw .Egg1
 	dw .Egg2
 
-.Slow:   POKEANIM StereoCry, Setup2, Play
-.Normal: POKEANIM StereoCry, Setup, Play
-.Menu:   POKEANIM CryNoWait, Setup, Play, SetWait, Wait, Extra, Play
-.Trade:  POKEANIM Extra, Play2, Extra, Play, SetWait, Wait, Cry, Setup, Play
-.Evolve: POKEANIM Extra, Play, SetWait, Wait, CryNoWait, Setup, Play
-.Hatch:  POKEANIM Extra, Play, CryNoWait, Setup, Play, SetWait, Wait, Extra, Play
-.Egg1:   POKEANIM Setup, Play
-.Egg2:   POKEANIM Extra, Play
+.Slow:   pokeanim StereoCry, Setup2, Play
+.Normal: pokeanim StereoCry, Setup, Play
+.Menu:   pokeanim CryNoWait, Setup, Play, SetWait, Wait, Extra, Play
+.Trade:  pokeanim Extra, Play2, Extra, Play, SetWait, Wait, CryNoWait, Setup, Play
+.Evolve: pokeanim Extra, Play, SetWait, Wait, CryNoWait, Setup, Play
+.Hatch:  pokeanim Extra, Play, CryNoWait, Setup, Play, SetWait, Wait, Extra, Play
+.Egg1:   pokeanim Setup, Play
+.Egg2:   pokeanim Extra, Play
 
-AnimateFrontpic:
-	call AnimateMon_CheckIfPokemon
+AnimateFrontpic::
+	call IsCurPartySpeciesAPokemon
 	ret c
+
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wPokeAnimStruct)
+	ldh [rWBK], a
+
 	call LoadMonAnimation
 .loop
-	call SetUpPokeAnim
-	push af
-	farcall HDMATransferTileMapToWRAMBank3
-	pop af
+	call TickPokeAnim
 	jr nc, .loop
+
+	pop af
+	ldh [rWBK], a
 	ret
 
+LoadFrontpicAnim::
+	ld a, BANK(wPokeAnimStruct)
+	call StackCallInWRAMBankA
 LoadMonAnimation:
-	push hl
-	ld c, e
-	ld b, 0
-	ld hl, PokeAnims
-	add hl, bc
-	add hl, bc
-	ld a, [hli]
-	ld b, [hl]
-	ld c, a
-	pop hl
-
-	ldh a, [rSVBK]
-	push af
-	ld a, $2
-	ldh [rSVBK], a
-
-	push bc
-	push de
-	push hl
-	ld hl, wPokeAnimSceneIndex
-	ld bc, wPokeAnimStructEnd - wPokeAnimSceneIndex
-	xor a
-	rst ByteFill
-	pop hl
-	pop de
-	pop bc
-
-; bc contains anim pointer
-	ld a, c
-	ld [wPokeAnimPointer], a
-	ld a, b
-	ld [wPokeAnimPointer + 1], a
 ; hl contains TileMap coords
 	ld a, l
 	ld [wPokeAnimCoord], a
@@ -80,30 +57,56 @@ LoadMonAnimation:
 ; d = start tile
 	ld a, d
 	ld [wPokeAnimGraphicStartTile], a
+; e = PokeAnims index
+	ld d, 0
+	ld hl, PokeAnims
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld [wPokeAnimPointer], a
+	ld a, [hl]
+	ld [wPokeAnimPointer + 1], a
 
-	ld a, $1
+	xor a
+	ld [wPokeAnimSceneIndex], a
+
+	ld a, BANK(wCurPartySpecies)
 	ld hl, wCurPartySpecies
 	call GetFarWRAMByte
 	ld [wPokeAnimSpecies], a
 
-	ld a, $1
+	ld a, BANK(wCurForm)
 	ld hl, wCurForm
 	call GetFarWRAMByte
 	ld [wPokeAnimVariant], a
 
-	call PokeAnim_GetFrontpicDims
+	call GetFrontpicDims
 	ld a, c
 	ld [wPokeAnimFrontpicHeight], a
-
-	pop af
-	ldh [rSVBK], a
 	ret
 
-SetUpPokeAnim:
-	ldh a, [rSVBK]
+GetFrontpicDims:
+	ldh a, [rWBK]
 	push af
-	ld a, $2
-	ldh [rSVBK], a
+	ld a, $1
+	ldh [rWBK], a
+
+	; This is no longer needed for the pic size, but do it just
+	; in case subsequent code expects base data available
+	ld a, [wCurPartySpecies]
+	ld [wCurSpecies], a
+	call GetBaseData ; [wCurForm] is already set
+
+	call GetPicSize
+	ld c, a
+	pop af
+	ldh [rWBK], a
+	ret
+
+TickFrontpicAnim::
+	ld a, BANK(wPokeAnimStruct)
+	call StackCallInWRAMBankA
+TickPokeAnim:
 	ld a, [wPokeAnimSceneIndex]
 	ld c, a
 	ld b, 0
@@ -115,74 +118,65 @@ SetUpPokeAnim:
 	ld a, [hl]
 	ld hl, PokeAnim_SetupCommands
 	call JumpTable
+	farcall HDMATransferTileMapToWRAMBank3
 	ld a, [wPokeAnimSceneIndex]
-	ld c, a
-	pop af
-	ldh [rSVBK], a
-	ld a, c
-	and $80
-	ret z
-	scf
+	add a ; return in carry whether bit 7 got set to end the anim
 	ret
 
-PokeAnim_SetupCommands:
-MACRO setup_command
-\1_: dw \1
+MACRO add_setup_command
+\1_SetupCommand:
+	dw \1
 ENDM
-	setup_command PokeAnim_Finish
-	setup_command PokeAnim_BasePic
-	setup_command PokeAnim_SetWait
-	setup_command PokeAnim_Wait
-	setup_command PokeAnim_Setup
-	setup_command PokeAnim_Setup2
-	setup_command PokeAnim_Extra
-	setup_command PokeAnim_Play
-	setup_command PokeAnim_Play2
-	setup_command PokeAnim_Cry
-	setup_command PokeAnim_CryNoWait
-	setup_command PokeAnim_StereoCry
+
+PokeAnim_SetupCommands:
+	add_setup_command PokeAnim_Finish
+	add_setup_command PokeAnim_BasePic
+	add_setup_command PokeAnim_SetWait
+	add_setup_command PokeAnim_Wait
+	add_setup_command PokeAnim_Setup
+	add_setup_command PokeAnim_Setup2
+	add_setup_command PokeAnim_Extra
+	add_setup_command PokeAnim_Play
+	add_setup_command PokeAnim_Play2
+	add_setup_command PokeAnim_CryNoWait
+	add_setup_command PokeAnim_StereoCry
 
 PokeAnim_SetWait:
 	ld a, 18
 	ld [wPokeAnimWaitCounter], a
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
-
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
+	;fall-through
 PokeAnim_Wait:
 	ld hl, wPokeAnimWaitCounter
 	dec [hl]
 	ret nz
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_Setup:
 	lb bc, 0, FALSE
 	call PokeAnim_InitAnim
 	call PokeAnim_SetVBank1
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_Setup2:
 	lb bc, 4, FALSE
 	call PokeAnim_InitAnim
 	call PokeAnim_SetVBank1
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_Extra:
 	lb bc, 0, TRUE
 	call PokeAnim_InitAnim
 	call PokeAnim_SetVBank1
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_Play:
@@ -191,9 +185,8 @@ PokeAnim_Play:
 	bit 7, a
 	ret z
 	call PokeAnim_PlaceGraphic
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_Play2:
@@ -201,16 +194,14 @@ PokeAnim_Play2:
 	ld a, [wPokeAnimJumptableIndex]
 	bit 7, a
 	ret z
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_BasePic:
 	call PokeAnim_DeinitFrames
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_Finish:
@@ -219,80 +210,50 @@ PokeAnim_Finish:
 	set 7, [hl]
 	ret
 
-PokeAnim_Cry:
-	ld a, [wPokeAnimSpecies]
-	call _PlayCry
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
-	ret
-
 PokeAnim_CryNoWait:
 	ld a, [wPokeAnimSpecies]
-	call PlayCry2
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld c, a
+	ld a, [wPokeAnimVariant]
+	ld b, a
+	call PlayMonCry2
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_StereoCry:
 	ld a, $f
 	ld [wCryTracks], a
 	ld a, [wPokeAnimSpecies]
+	ld c, a
+	ld a, [wPokeAnimVariant]
+	ld b, a
 	call PlayStereoCry2
-	ld a, [wPokeAnimSceneIndex]
-	inc a
-	ld [wPokeAnimSceneIndex], a
+	ld hl, wPokeAnimSceneIndex
+	inc [hl]
 	ret
 
 PokeAnim_DeinitFrames:
-	ldh a, [rSVBK]
-	push af
-	ld a, $2
-	ldh [rSVBK], a
 	call PokeAnim_PlaceGraphic
 	farcall HDMATransferTileMapToWRAMBank3
 	call PokeAnim_SetVBank0
-	farcall HDMATransferAttrMapToWRAMBank3
-	pop af
-	ldh [rSVBK], a
-	ret
-
-AnimateMon_CheckIfPokemon:
-	ld a, [wCurPartySpecies]
-	call IsAPokemon
-	jr c, .fail
-	and a
-	ret
-
-.fail
-	scf
-	ret
+	farjp HDMATransferAttrMapToWRAMBank3
 
 PokeAnim_InitAnim:
-	ldh a, [rSVBK]
-	push af
-	ld a, $2
-	ldh [rSVBK], a
-	push bc
-	ld hl, wPokeAnimIdleFlag
-	ld bc, wPokeAnimStructEnd - wPokeAnimIdleFlag
-	xor a
-	rst ByteFill
-	pop bc
 	ld a, b
 	ld [wPokeAnimSpeed], a
 	ld a, c
 	ld [wPokeAnimIdleFlag], a
+	ld hl, wPokeAnimFrame
+	ld bc, wPokeAnimStructEnd - wPokeAnimFrame
+	xor a
+	rst ByteFill
 	call GetMonAnimPointer
 	call GetMonFramesPointer
-	call GetMonBitmaskPointer
-	pop af
-	ldh [rSVBK], a
-	ret
+	jmp GetMonBitmaskPointer
 
 PokeAnim_DoAnimScript:
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 
 .loop:
@@ -305,12 +266,14 @@ PokeAnim_DoAnimScript:
 	dw .WaitAnim
 
 .RunAnim:
-	call PokeAnim_GetPointer
-	ld a, [wPokeAnimCommand]
+	call PokeAnim_ReadAnimCmd
+	assert endanim_command == -1
 	inc a ; $ff endanim
 	jr z, PokeAnim_End
+	assert setrepeat_command == -2
 	inc a ; $fe setrepeat
 	jr z, .SetRepeat
+	assert dorepeat_command == -3
 	inc a ; $fd dorepeat
 	jr z, .DoRepeat
 	call PokeAnim_GetFrame
@@ -319,9 +282,8 @@ PokeAnim_DoAnimScript:
 	ld [wPokeAnimWaitCounter], a
 	call PokeAnim_StartWaitAnim
 .WaitAnim:
-	ld a, [wPokeAnimWaitCounter]
-	dec a
-	ld [wPokeAnimWaitCounter], a
+	ld hl, wPokeAnimWaitCounter
+	dec [hl]
 	ret nz
 	jr PokeAnim_StopWaitAnim
 
@@ -331,11 +293,8 @@ PokeAnim_DoAnimScript:
 	jr .loop
 
 .DoRepeat:
-	ld a, [wPokeAnimRepeatTimer]
-	and a
-	ret z
-	dec a
-	ld [wPokeAnimRepeatTimer], a
+	ld hl, wPokeAnimRepeatTimer
+	dec [hl]
 	ret z
 	ld a, [wPokeAnimParameter]
 	ld [wPokeAnimFrame], a
@@ -364,53 +323,33 @@ PokeAnim_GetDuration:
 	add c
 	ret
 
-PokeAnim_GetFrame:
-	call PokeAnim_PlaceGraphic
-	ld a, [wPokeAnimCommand]
-	and a
-	ret z
-	call PokeAnim_GetBitmaskIndex
-	push hl
-	call PokeAnim_CopyBitmaskToBuffer
-	pop hl
-	jmp PokeAnim_ConvertAndApplyBitmask
-
 PokeAnim_StartWaitAnim:
-	ld a, [wPokeAnimJumptableIndex]
-	inc a
-	ld [wPokeAnimJumptableIndex], a
+	ld hl, wPokeAnimJumptableIndex
+	inc [hl]
 	ret
 
 PokeAnim_StopWaitAnim:
-	ld a, [wPokeAnimJumptableIndex]
-	dec a
-	ld [wPokeAnimJumptableIndex], a
+	ld hl, wPokeAnimJumptableIndex
+	dec [hl]
 	ret
 
-PokeAnim_GetPointer:
-	push hl
-	ld a, [wPokeAnimFrame]
-	ld e, a
-	ld d, $0
-	ld hl, wPokeAnimPointerAddr
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	add hl, de
-	add hl, de
-	ld a, [wPokeAnimPointerBank]
-	call GetFarWord
-	ld a, l
-	ld [wPokeAnimCommand], a
-	ld a, h
-	ld [wPokeAnimParameter], a
+PokeAnim_ReadAnimCmd:
 	ld hl, wPokeAnimFrame
+	ld a, [hl]
 	inc [hl]
-	pop hl
+	add a
+	add LOW(wPokeAnimDecompressed + 1)
+	ld l, a
+	adc HIGH(wPokeAnimDecompressed + 1)
+	sub l
+	ld h, a
+	ld a, [hld]
+	ld [wPokeAnimParameter], a
+	ld a, [hl]
+	ld [wPokeAnimCommand], a
 	ret
 
 PokeAnim_GetBitmaskIndex:
-	ld a, [wPokeAnimCommand]
 	dec a
 	ld c, a
 	ld b, $0
@@ -429,7 +368,11 @@ PokeAnim_GetBitmaskIndex:
 	ret
 
 PokeAnim_CopyBitmaskToBuffer:
-	call .GetSize
+	ld a, [wPokeAnimFrontpicHeight] ; 5, 6, or 7
+	sub 7 ; -2 with carry, -1 with carry, or 0 without carry
+	sbc -7 ; 4, 5, or 7 (the desired wPokeAnimBitmaskBuffer size)
+	ld c, a
+	ld b, 0
 	push bc
 	ld hl, wPokeAnimBitmaskAddr
 	ld a, [hli]
@@ -442,22 +385,17 @@ PokeAnim_CopyBitmaskToBuffer:
 	ld a, [wPokeAnimBitmaskBank]
 	jmp FarCopyBytes
 
-.GetSize:
+PokeAnim_GetFrame:
+	call PokeAnim_PlaceGraphic
+	ld a, [wPokeAnimCommand]
+	and a
+	ret z
+
+	call PokeAnim_GetBitmaskIndex
 	push hl
-	ld a, [wPokeAnimFrontpicHeight]
-	sub 5 ; to get a number 0, 1, or 2
-	ld c, a
-	ld b, 0
-	ld hl, .Sizes
-	add hl, bc
-	ld c, [hl]
-	ld b, 0
+	call PokeAnim_CopyBitmaskToBuffer
 	pop hl
-	ret
 
-.Sizes: db 4, 5, 7
-
-PokeAnim_ConvertAndApplyBitmask:
 	xor a
 	ld [wPokeAnimBitmaskCurBit], a
 	ld [wPokeAnimBitmaskCurRow], a
@@ -606,11 +544,11 @@ PokeAnim_ConvertAndApplyBitmask:
 	ret
 
 MACRO poke_anim_box
-for y, 7, 7 * (\1 + 1), 7
-for x, 7 - \1, 7
-	db x + y
-endr
-endr
+	for y, 7, 7 * (\1 + 1), 7
+		for x, 7 - \1, 7
+			db x + y
+		endr
+	endr
 ENDM
 
 ._5by5:
@@ -660,19 +598,17 @@ ENDM
 	ret
 
 .NextBit:
-	ld a, [wPokeAnimBitmaskCurRow]
-	inc a
-	ld [wPokeAnimBitmaskCurRow], a
-	ld c, a
+	ld hl, wPokeAnimBitmaskCurRow
+	inc [hl]
+	ld c, [hl]
 	ld a, [wPokeAnimFrontpicHeight]
 	cp c
 	jr nz, .no_carry
 	xor a
 	ld [wPokeAnimBitmaskCurRow], a
-	ld a, [wPokeAnimBitmaskCurCol]
-	inc a
-	ld [wPokeAnimBitmaskCurCol], a
-	ld c, a
+	ld hl, wPokeAnimBitmaskCurCol
+	inc [hl]
+	ld c, [hl]
 	ld a, [wPokeAnimFrontpicHeight]
 	cp c
 	jr nz, .no_carry
@@ -732,58 +668,40 @@ PokeAnim_PlaceGraphic:
 	jmp ClearBox
 
 PokeAnim_SetVBank1:
-	ldh a, [rSVBK]
-	push af
-	ld a, $2
-	ldh [rSVBK], a
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
-	call .SetFlag
-	farcall HDMATransferAttrMapToWRAMBank3
-	pop af
-	ldh [rSVBK], a
-	ret
 
-.SetFlag:
 	call PokeAnim_GetAttrMapCoord
-	lb bc, 7, 7
-	ld de, SCREEN_WIDTH
-.row
-	push bc
-	push hl
+	ld de, SCREEN_WIDTH - 7
+	ld a, 7
 .col
-	ld a, [hl]
-	or 8
-	ld [hl], a
-	add hl, de
-	dec c
-	jr nz, .col
-	pop hl
+	ld c, 7
+.row
+	set B_BG_BANK1, [hl]
 	inc hl
-	pop bc
-	dec b
+	dec c
 	jr nz, .row
-	ret
+	add hl, de ; Advance to the next row.
+	dec a
+	jr nz, .col
+
+	farjp HDMATransferAttrMapToWRAMBank3
 
 PokeAnim_SetVBank0:
 	call PokeAnim_GetAttrMapCoord
-	lb bc, 7, 7
-	ld de, SCREEN_WIDTH
-.row
-	push bc
-	push hl
+	ld de, SCREEN_WIDTH - 7
+	ld a, 7
 .col
-	ld a, [hl]
-	and $f7
-	ld [hl], a
-	add hl, de
-	dec c
-	jr nz, .col
-	pop hl
+	ld c, 7
+.row
+	res B_BG_BANK1, [hl]
 	inc hl
-	pop bc
-	dec b
+	dec c
 	jr nz, .row
+	add hl, de ; Advance to the next row.
+	dec a
+	jr nz, .col
 	ret
 
 PokeAnim_GetAttrMapCoord:
@@ -791,23 +709,8 @@ PokeAnim_GetAttrMapCoord:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
-	ld de, wAttrMap - wTileMap
+	ld de, wAttrmap - wTilemap
 	add hl, de
-	ret
-
-PokeAnim_GetFrontpicDims:
-	ldh a, [rSVBK]
-	push af
-	ld a, $1
-	ldh [rSVBK], a
-	ld a, [wCurPartySpecies]
-	ld [wCurSpecies], a
-	call GetBaseData ; [wCurForm] is already set
-	ld a, [wBasePicSize]
-	and $f
-	ld c, a
-	pop af
-	ldh [rSVBK], a
 	ret
 
 GetMonAnimDataIndex:
@@ -830,41 +733,97 @@ GetMonAnimPointer:
 	ld hl, AnimationExtraPointers
 	ld a, BANK(AnimationExtraPointers)
 .extras
-	dec bc
 	add hl, bc
 	add hl, bc
 	ld [wPokeAnimPointerBank], a
 	call GetFarWord
-	ld a, l
-	ld [wPokeAnimPointerAddr], a
-	ld a, h
-	ld [wPokeAnimPointerAddr + 1], a
+	ld de, wPokeAnimDecompressed
+
+.loop
+	ld a, [wPokeAnimPointerBank]
+	call GetFarByte
+	inc hl
+	ld b, a ; the compressed byte
+	assert PIC_ANIM_CMD_MASK == %01100000
+rept 3
+	rlca
+endr
+	and (PIC_ANIM_CMD_MASK << 3) >> 8 ; %11
+	jr z, .decode_frame
+	dec a
+	jr z, .decode_setrepeat
+	dec a
+	jr z, .decode_dorepeat
+
+; frame with implicit duration
+	ld a, b
+	and PIC_ANIM_PARAM_MASK
+	ld [de], a
+	inc de
+	ld a, IMPLICIT_FRAME_DURATION
+	jr .check_end
+
+.decode_setrepeat
+	ld a, setrepeat_command
+	jr .decode_repeat
+
+.decode_dorepeat
+	ld a, dorepeat_command
+.decode_repeat
+	ld [de], a
+	inc de
+	ld a, b
+	and PIC_ANIM_PARAM_MASK
+	jr .check_end
+
+.decode_frame
+	ld a, b
+	assert PIC_ANIM_END_MASK == 1 << 7
+	bit 7, b
+	jr nz, .end_anim
+	and PIC_ANIM_PARAM_MASK
+	ld [de], a
+	inc de
+	ld a, [wPokeAnimPointerBank]
+	call GetFarByte
+	inc hl
+	ld b, a
+	and ~PIC_ANIM_END_MASK
+.check_end
+	ld [de], a
+	inc de
+	bit 7, b
+	jr z, .loop
+.end_anim
+	ld a, endanim_command
+	ld [de], a
 	ret
 
 GetMonFramesPointer:
 	call GetMonAnimDataIndex
-	dec bc
-	ld hl, FramesPointers
+	ld h, b
+	ld l, c
+	add hl, hl
 	add hl, bc
+	add hl, hl
 	add hl, bc
-	ld a, BANK(FramesPointers)
+	ld bc, PokemonPicPointers
+	add hl, bc
+	ld a, BANK(PokemonPicPointers)
+	call GetFarByte
+	ld [wPokeAnimFramesBank], a
+	ld bc, 5
+	add hl, bc
+	ld a, BANK(PokemonPicPointers)
 	call GetFarWord
 	ld a, l
 	ld [wPokeAnimFramesAddr], a
 	ld a, h
 	ld [wPokeAnimFramesAddr + 1], a
-	ld a, [wPokeAnimSpecies]
-	cp CHIKORITA
-	; a = carry ? BANK(KantoFrames) : BANK(JohtoFrames)
-	assert BANK(KantoFrames) + 1 == BANK(JohtoFrames)
-	sbc a
-	add BANK(JohtoFrames)
-	ld [wPokeAnimFramesBank], a
 	ret
 
 GetMonBitmaskPointer:
 	call GetMonAnimDataIndex
-	dec bc
 	ld hl, BitmasksPointers
 	add hl, bc
 	add hl, bc
@@ -878,14 +837,14 @@ GetMonBitmaskPointer:
 	ret
 
 HOF_AnimateFrontpic:
-	call AnimateMon_CheckIfPokemon
+	call IsCurPartySpeciesAPokemon
 	jr c, .fail
 	ld h, d
 	ld l, e
 	push bc
 	push hl
 	ld de, vTiles2
-	predef FrontpicPredef
+	farcall PrepareAnimatedFrontpic
 	pop hl
 	pop bc
 	ld d, 0

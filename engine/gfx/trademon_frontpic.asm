@@ -1,16 +1,12 @@
 GetTrademonFrontpic:
 	ld a, [wOTTrademonSpecies]
-	ld hl, wOTTrademonForm
-	ld de, vTiles2
-	push de
-	push af
-	predef GetVariant
-	pop af
 	ld [wCurPartySpecies], a
 	ld [wCurSpecies], a
+	ld a, [wOTTrademonForm]
+	ld [wCurForm], a
 	call GetBaseData
-	pop de
-	predef_jump FrontpicPredef
+	ld de, vTiles2
+	farjp PrepareAnimatedFrontpic
 
 AnimateTrademonFrontpic:
 	ld a, [wOTTrademonSpecies]
@@ -32,4 +28,4 @@ AnimateTrademonFrontpic:
 	ld [wCurPartySpecies], a
 	hlcoord 7, 2
 	lb de, $0, ANIM_MON_TRADE
-	predef_jump AnimateFrontpic
+	farjp AnimateFrontpic

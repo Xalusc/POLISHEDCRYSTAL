@@ -1,5 +1,7 @@
 Route34_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_ROUTE34_NOOP
+	scene_const SCENE_ROUTE34_LYRA_DAYCARE
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, Route34EggCheckCallback
@@ -12,31 +14,32 @@ Route34_MapScriptHeader:
 	warp_event 13, 15, DAYCARE, 3
 
 	def_coord_events
-	coord_event  8, 17, 1, Route34LyraTrigger1
-	coord_event  9, 17, 1, Route34LyraTrigger2
-	coord_event 10, 17, 1, Route34LyraTrigger3
+	coord_event  8, 17, SCENE_ROUTE34_LYRA_DAYCARE, Route34LyraTrigger1
+	coord_event  9, 17, SCENE_ROUTE34_LYRA_DAYCARE, Route34LyraTrigger2
+	coord_event 10, 17, SCENE_ROUTE34_LYRA_DAYCARE, Route34LyraTrigger3
 
 	def_bg_events
 	bg_event 12,  6, BGEVENT_JUMPTEXT, Route34SignText
 	bg_event 13, 33, BGEVENT_JUMPTEXT, Route34TrainerTipsText
+	bg_event 18, 23, BGEVENT_JUMPTEXT, Route34AdvancedTipsSignText
 	bg_event 10, 13, BGEVENT_JUMPTEXT, DayCareSignText
 	bg_event  8, 32, BGEVENT_ITEM + RARE_CANDY, EVENT_ROUTE_34_HIDDEN_RARE_CANDY
 	bg_event 17, 19, BGEVENT_ITEM + SUPER_POTION, EVENT_ROUTE_34_HIDDEN_SUPER_POTION
 
 	def_object_events
-	object_event 11, 20, SPRITE_RICH_BOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route34RichBoyIrvingScript, -1
-	object_event 10, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareManScript_Outside, EVENT_DAYCARE_MAN_ON_ROUTE_34
-	object_event  8, 12, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LYRA_ROUTE_34
-	object_event 13,  7, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 5, TrainerCamperTodd1, -1
-	object_event 15, 32, SPRITE_BREEDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBreederJulie, -1
-	object_event 10, 26, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerPicnickerGina1, -1
-	object_event  6, 10, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficerfMaraScript, -1
-	object_event 18, 28, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokefanmBrandon, -1
-	object_event 14, 18, SPRITE_DAYCARE_MON_1, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon1Script, EVENT_DAYCARE_MON_1
-	object_event 17, 19, SPRITE_DAYCARE_MON_2, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon2Script, EVENT_DAYCARE_MON_2
-	object_event 11, 48, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 5, TrainerCooltrainerfIrene, -1
-	object_event  3, 48, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfJenn, -1
-	object_event  6, 51, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerfKate, -1
+	object_event 11, 20, SPRITE_RICH_BOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Route34RichBoyIrvingScript, -1
+	object_event 10, 15, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareManScript_Outside, EVENT_DAYCARE_MAN_ON_ROUTE_34
+	object_event  8, 12, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LYRA_ROUTE_34
+	object_event 13,  7, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 5, TrainerCamperTodd1, -1
+	object_event 15, 32, SPRITE_BREEDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBreederJulie, -1
+	object_event 10, 26, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerPicnickerGina1, -1
+	object_event  6, 10, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficerfMaraScript, -1
+	object_event 18, 28, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokefanmBrandon, -1
+	object_event 14, 18, SPRITE_DAYCARE_MON_1, SPRITEMOVEDATA_POKEMON, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon1Script, EVENT_DAYCARE_MON_1
+	object_event 17, 19, SPRITE_DAYCARE_MON_2, SPRITEMOVEDATA_POKEMON, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareMon2Script, EVENT_DAYCARE_MON_2
+	object_event 11, 48, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 5, TrainerCooltrainerfIrene, -1
+	object_event  3, 48, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerCooltrainerfJenn, -1
+	object_event  6, 51, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerCooltrainerfKate, -1
 	itemball_event  7, 30, NUGGET, 1, EVENT_ROUTE_34_NUGGET
 
 	object_const_def
@@ -46,31 +49,31 @@ Route34_MapScriptHeader:
 
 Route34EggCheckCallback:
 	checkflag ENGINE_DAY_CARE_MAN_HAS_EGG
-	iftrue .PutDayCareManOutside
+	iftruefwd .PutDayCareManOutside
 	checkscene
-	iftrue .PutDayCareManOutside
+	iftruefwd .PutDayCareManOutside
 	clearevent EVENT_DAYCARE_MAN_IN_DAYCARE
 	setevent EVENT_DAYCARE_MAN_ON_ROUTE_34
-	sjump .CheckMon1
+	sjumpfwd .CheckMon1
 
 .PutDayCareManOutside:
 	setevent EVENT_DAYCARE_MAN_IN_DAYCARE
 	clearevent EVENT_DAYCARE_MAN_ON_ROUTE_34
-	sjump .CheckMon1
+	; fallthrough
 
 .CheckMon1:
 	checkflag ENGINE_DAY_CARE_MAN_HAS_MON
-	iffalse .HideMon1
+	iffalsefwd .HideMon1
 	clearevent EVENT_DAYCARE_MON_1
-	sjump .CheckMon2
+	sjumpfwd .CheckMon2
 
 .HideMon1:
 	setevent EVENT_DAYCARE_MON_1
-	sjump .CheckMon2
+	; fallthrough
 
 .CheckMon2:
 	checkflag ENGINE_DAY_CARE_LADY_HAS_MON
-	iffalse .HideMon2
+	iffalsefwd .HideMon2
 	clearevent EVENT_DAYCARE_MON_2
 	endcallback
 
@@ -80,7 +83,7 @@ Route34EggCheckCallback:
 
 Route34LyraTrigger1:
 	applyonemovement PLAYER, step_right
-	sjump Route34LyraTrigger2
+	sjumpfwd Route34LyraTrigger2
 
 Route34LyraTrigger3:
 	applyonemovement PLAYER, step_left
@@ -102,24 +105,15 @@ Route34LyraTrigger2:
 	applyonemovement PLAYER, step_up
 	pause 10
 	turnobject ROUTE34_LYRA, RIGHT
-	opentext
-	checkflag ENGINE_PLAYER_IS_FEMALE
-	iftrue .IntroduceFemale
-	writetext Route34LyraIntroductionText1
-	sjump .Continue
-.IntroduceFemale:
-	writetext Route34LyraIntroductionText2
-.Continue:
-	waitbutton
-	closetext
+	showtext Route34LyraIntroductionText
 	turnobject ROUTE34_LYRA, DOWN
 	pause 10
 	showtext Route34LyraChallengeText
 	setevent EVENT_LYRA_ROUTE_34
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftruefwd .Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftruefwd .Chikorita
 	winlosstext Route34LyraWinText, Route34LyraLossText
 	setlasttalked ROUTE34_LYRA
 	loadtrainer LYRA1, LYRA1_4
@@ -128,7 +122,7 @@ Route34LyraTrigger2:
 	reloadmapafterbattle
 	special DeleteSavedMusic
 	playmusic MUSIC_LYRA_DEPARTURE_HGSS
-	sjump .AfterBattle
+	sjumpfwd .AfterBattle
 
 .Totodile:
 	winlosstext Route34LyraWinText, Route34LyraLossText
@@ -138,7 +132,7 @@ Route34LyraTrigger2:
 	dontrestartmapmusic
 	reloadmapafterbattle
 	playmusic MUSIC_LYRA_DEPARTURE_HGSS
-	sjump .AfterBattle
+	sjumpfwd .AfterBattle
 
 .Chikorita:
 	winlosstext Route34LyraWinText, Route34LyraLossText
@@ -159,12 +153,11 @@ Route34LyraTrigger2:
 	playsound SFX_EXIT_BUILDING
 	disappear ROUTE34_LYRA
 	applyonemovement PLAYER, step_right
-	playsound SFX_EXIT_BUILDING
-	disappear PLAYER
-	setscene $0
-	special FadeOutPalettes
+	setscene SCENE_ROUTE34_NOOP
 	pause 15
-	warpfacing RIGHT, DAYCARE, 0, 4
+	warpcheck
+	warpsound
+	newloadmap MAPSETUP_DOOR
 	end
 
 DayCareManScript_Outside:
@@ -173,11 +166,11 @@ DayCareManScript_Outside:
 	special Special_DayCareManOutside
 	waitbutton
 	closetext
-	ifequal $1, .end_fail
+	ifequalfwd $1, .end_fail
 	clearflag ENGINE_DAY_CARE_MAN_HAS_EGG
 	setevent EVENT_BRED_AN_EGG
 	readvar VAR_FACING
-	ifequal LEFT, .walk_around_player
+	ifequalfwd LEFT, .walk_around_player
 	applyonemovement ROUTE34_GRAMPS, slow_step_right
 	playsound SFX_ENTER_DOOR
 	disappear ROUTE34_GRAMPS
@@ -207,26 +200,26 @@ TrainerCamperTodd1:
 	loadvar VAR_CALLERID, PHONE_CAMPER_TODD
 	opentext
 	checkflag ENGINE_TODD_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftruefwd .Rematch
 	checkflag ENGINE_GOLDENROD_DEPT_STORE_SALE_IS_ON
 	iftrue_jumpopenedtext CamperToddSaleText
 	checkcellnum PHONE_CAMPER_TODD
-	iftrue .NumberAccepted
+	iftruefwd .NumberAccepted
 	checkevent EVENT_TODD_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftruefwd .AskAgain
 	writetext CamperTodd1AfterText
 	promptbutton
 	setevent EVENT_TODD_ASKED_FOR_PHONE_NUMBER
 	callstd asknumber1m
-	sjump .FinishAsk
+	sjumpfwd .FinishAsk
 
 .AskAgain:
 	callstd asknumber2m
 .FinishAsk:
 	askforphonenumber PHONE_CAMPER_TODD
-	ifequal $1, .PhoneFull
-	ifequal $2, .NumberDeclined
-	gettrainername CAMPER, TODD1, $0
+	ifequalfwd $1, .PhoneFull
+	ifequalfwd $2, .NumberDeclined
+	gettrainername CAMPER, TODD1, STRING_BUFFER_3
 	callstd registerednumberm
 	jumpstd numberacceptedm
 
@@ -234,23 +227,23 @@ TrainerCamperTodd1:
 	callstd rematchm
 	winlosstext CamperTodd1BeatenText, 0
 	readmem wToddFightCount
-	ifequal 4, .Fight4
-	ifequal 3, .Fight3
-	ifequal 2, .Fight2
-	ifequal 1, .Fight1
-	ifequal 0, .LoadFight0
+	ifequalfwd 4, .Fight4
+	ifequalfwd 3, .Fight3
+	ifequalfwd 2, .Fight2
+	ifequalfwd 1, .Fight1
+	ifequalfwd 0, .LoadFight0
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
+	iftruefwd .LoadFight4
 .Fight3:
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
+	iftruefwd .LoadFight3
 .Fight2:
 	checkflag ENGINE_FLYPOINT_BLACKTHORN
-	iftrue .LoadFight2
+	iftruefwd .LoadFight2
 .Fight1:
 	checkflag ENGINE_FLYPOINT_CIANWOOD
-	iftrue .LoadFight1
+	iftruefwd .LoadFight1
 .LoadFight0:
 	loadtrainer CAMPER, TODD1
 	startbattle
@@ -306,26 +299,26 @@ TrainerPicnickerGina1:
 	loadvar VAR_CALLERID, PHONE_PICNICKER_GINA
 	opentext
 	checkflag ENGINE_GINA_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftruefwd .Rematch
 	checkflag ENGINE_GINA_HAS_LEAF_STONE
-	iftrue .LeafStone
+	iftruefwd .LeafStone
 	checkcellnum PHONE_PICNICKER_GINA
-	iftrue .NumberAccepted
+	iftruefwd .NumberAccepted
 	checkevent EVENT_GINA_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftruefwd .AskAgain
 	writetext PicnickerGina1AfterText
 	promptbutton
 	setevent EVENT_GINA_ASKED_FOR_PHONE_NUMBER
 	callstd asknumber1f
-	sjump .FinishAsk
+	sjumpfwd .FinishAsk
 
 .AskAgain:
 	callstd asknumber2f
 .FinishAsk:
 	askforphonenumber PHONE_PICNICKER_GINA
-	ifequal $1, .PhoneFull
-	ifequal $2, .NumberDeclined
-	gettrainername PICNICKER, GINA1, $0
+	ifequalfwd $1, .PhoneFull
+	ifequalfwd $2, .NumberDeclined
+	gettrainername PICNICKER, GINA1, STRING_BUFFER_3
 	callstd registerednumberf
 	jumpstd numberacceptedf
 
@@ -333,23 +326,23 @@ TrainerPicnickerGina1:
 	callstd rematchf
 	winlosstext PicnickerGina1BeatenText, 0
 	readmem wGinaFightCount
-	ifequal 4, .Fight4
-	ifequal 3, .Fight3
-	ifequal 2, .Fight2
-	ifequal 1, .Fight1
-	ifequal 0, .LoadFight0
+	ifequalfwd 4, .Fight4
+	ifequalfwd 3, .Fight3
+	ifequalfwd 2, .Fight2
+	ifequalfwd 1, .Fight1
+	ifequalfwd 0, .LoadFight0
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
+	iftruefwd .LoadFight4
 .Fight3:
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
+	iftruefwd .LoadFight3
 .Fight2:
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
+	iftruefwd .LoadFight2
 .Fight1:
 	checkflag ENGINE_FLYPOINT_MAHOGANY
-	iftrue .LoadFight1
+	iftruefwd .LoadFight1
 .LoadFight0:
 	loadtrainer PICNICKER, GINA1
 	startbattle
@@ -391,8 +384,7 @@ TrainerPicnickerGina1:
 
 .LeafStone:
 	callstd giftf
-	verbosegiveitem LEAF_STONE
-	iffalse .BagFull
+	verbosegiveitem LEAF_STONE, iffalsefwd .BagFull
 	clearflag ENGINE_GINA_HAS_LEAF_STONE
 	setevent EVENT_GINA_GAVE_LEAF_STONE
 	jumpstd numberacceptedf
@@ -431,11 +423,11 @@ OfficerfMaraScript:
 GenericTrainerBreederJulie:
 	generictrainer BREEDER, JULIE, EVENT_BEAT_BREEDER_JULIE, BreederJulieSeenText, BreederJulieBeatenText
 
-	text "One of my #MON"
-	line "has an ADAMANT"
+	text "One of my #mon"
+	line "has an Adamant"
 
 	para "nature. Another"
-	line "has a LAX nature."
+	line "has a Lax nature."
 
 	para "It seems to make"
 	line "a difference in"
@@ -447,7 +439,7 @@ Route34RichBoyIrvingScript:
 	iftrue_jumptextfaceplayer .AfterText2
 	faceplayer
 	checkevent EVENT_BEAT_RICH_BOY_IRVING
-	iftrue .Beaten
+	iftruefwd .Beaten
 	checkevent EVENT_BEAT_CAMPER_TODD
 	iffalse_jumptext .IntroText
 	checkevent EVENT_BEAT_PICNICKER_GINA
@@ -475,8 +467,7 @@ Route34RichBoyIrvingScript:
 	opentext
 	writetext .AfterText1
 	promptbutton
-	verbosegiveitem BIG_NUGGET
-	iffalse_endtext
+	verbosegiveitem BIG_NUGGET, iffalse_endtext
 	setevent EVENT_GOT_BIG_NUGGET_FROM_ROUTE_34_LEADER
 	jumpthisopenedtext
 
@@ -488,21 +479,27 @@ Route34RichBoyIrvingScript:
 
 .IntroText:
 	text "I don't need to"
-	line "gamble for coins."
+	line "gamble for Coins."
 
 	para "I'm rich, so I"
 	line "bought my #-"
-	cont "MON with cash!"
+	cont "mon with cash!"
 
 	para "They're strong"
 	line "enough that we"
-	cont "beat AZALEA's GYM!"
+	cont "beat Azalea's Gym!"
 
 	para "You want to battle"
 	line "them? Fine--just"
 
 	para "beat everyone else"
 	line "here first!"
+
+	para "Even the Officer,"
+	line "although she may"
+
+	para "not battle you"
+	line "until night."
 	done
 
 .QuestionText:
@@ -547,7 +544,7 @@ Route34RichBoyIrvingScript:
 GenericTrainerPokefanmBrandon:
 	generictrainer POKEFANM, BRANDON, EVENT_BEAT_POKEFANM_BRANDON, PokefanmBrandonSeenText, PokefanmBrandonBeatenText
 
-	text "My #MON knew"
+	text "My #mon knew"
 	line "moves I didn't"
 	cont "know it had."
 
@@ -564,8 +561,8 @@ TrainerCooltrainerfIrene:
 	iftrue_jumptext CooltrainerfIreneAfterText2
 	jumpthistext
 
-	text "IRENE: My sister"
-	line "KATE will get you"
+	text "Irene: My sister"
+	line "Kate will get you"
 	cont "for this!"
 	done
 
@@ -578,9 +575,9 @@ TrainerCooltrainerfJenn:
 	iftrue_jumptext CooltrainerfJennAfterText2
 	jumpthistext
 
-	text "JENN: Don't get"
+	text "Jenn: Don't get"
 	line "cocky! My sister"
-	cont "KATE is tough!"
+	cont "Kate is tough!"
 	done
 
 TrainerCooltrainerfKate:
@@ -593,13 +590,12 @@ TrainerCooltrainerfKate:
 	opentext
 	writetext CooltrainerfKateOfferPowerHerbText
 	promptbutton
-	verbosegiveitem POWER_HERB
-	iffalse_endtext
+	verbosegiveitem POWER_HERB, iffalse_endtext
 	setevent EVENT_GOT_POWER_HERB_FROM_KATE
 	jumpthisopenedtext
 
 CooltrainerfKateAfterText:
-	text "KATE: I'm sorry we"
+	text "Kate: I'm sorry we"
 	line "jumped you."
 
 	para "We never expected"
@@ -627,14 +623,14 @@ Route34MovementData_LyraEntersDayCare:
 	step_end
 
 Route34LyraText_Grandpa:
-	text "LYRA: Grandpa!"
+	text "Lyra: Grandpa!"
 	done
 
 Route34LyraGoodWorkText:
-	text "LYRA: Good work,"
+	text "Lyra: Good work,"
 	line "Grandpa!"
 
-	para "The #MON you"
+	para "The #mon you"
 	line "raised for me is"
 	cont "healthy as can be!"
 
@@ -643,26 +639,16 @@ Route34LyraGoodWorkText:
 	done
 
 Route34LyraGreetingText:
-	text "LYRA: Hi, <PLAYER>!"
+	text "Lyra: Hi, <PLAYER>!"
 	done
 
-Route34LyraIntroductionText1:
-	text "This is <PLAYER>."
-	line "He's a trainer."
+Route34LyraIntroductionText:
+	text "Grandpa, this is"
+	line "my friend!"
 
-	para "He's quite good at"
-	line "raising #MON."
-
-	para "Well, not as good"
-	line "as you, of course!"
-	done
-
-Route34LyraIntroductionText2:
-	text "This is <PLAYER>."
-	line "She's a trainer."
-
-	para "She's quite good at"
-	line "raising #MON."
+	para "<PLAYER> is quite"
+	line "good at raising"
+	cont "#mon."
 
 	para "Well, not as good"
 	line "as you, of course!"
@@ -685,7 +671,7 @@ Route34LyraLossText:
 	done
 
 Route34LyraFollowMeText:
-	text "LYRA: Let me"
+	text "Lyra: Let me"
 	line "introduce you to"
 	cont "Grandma, too!"
 	done
@@ -693,7 +679,7 @@ Route34LyraFollowMeText:
 BreederJulieSeenText:
 	text "This is where I"
 	line "train my baby"
-	cont "#MON!"
+	cont "#mon!"
 	done
 
 BreederJulieBeatenText:
@@ -704,7 +690,7 @@ BreederJulieBeatenText:
 CamperTodd1SeenText:
 	text "I'm confident in"
 	line "my ability to"
-	cont "raise #MON."
+	cont "raise #mon."
 
 	para "Want to see?"
 	done
@@ -716,9 +702,9 @@ CamperTodd1BeatenText:
 
 CamperTodd1AfterText:
 	text "Maybe I should"
-	line "take one to a DAY-"
+	line "take one to a Day-"
 
-	para "CARE. Or maybe use"
+	para "Care. Or maybe use"
 	line "some items…"
 	done
 
@@ -775,8 +761,8 @@ OfficerfMaraDaytimeText:
 
 PokefanmBrandonSeenText:
 	text "I just got my"
-	line "#MON back from"
-	cont "DAY-CARE."
+	line "#mon back from"
+	cont "Day-Care."
 
 	para "Let's see how much"
 	line "stronger it got!"
@@ -788,17 +774,17 @@ PokefanmBrandonBeatenText:
 	done
 
 CooltrainerfIreneSeenText:
-	text "IRENE: Kyaaah!"
+	text "Irene: Kyaaah!"
 	line "Someone found us!"
 	done
 
 CooltrainerfIreneBeatenText:
-	text "IRENE: Ohhh!"
+	text "Irene: Ohhh!"
 	line "Too strong!"
 	done
 
 CooltrainerfIreneAfterText2:
-	text "IRENE: Isn't this"
+	text "Irene: Isn't this"
 	line "beach great?"
 
 	para "It's our secret"
@@ -806,35 +792,35 @@ CooltrainerfIreneAfterText2:
 	done
 
 CooltrainerfJennSeenText:
-	text "JENN: You can't"
-	line "beat IRENE and go"
+	text "Jenn: You can't"
+	line "beat Irene and go"
 	cont "unpunished!"
 	done
 
 CooltrainerfJennBeatenText:
-	text "JENN: So sorry,"
-	line "IRENE! Sis!"
+	text "Jenn: So sorry,"
+	line "Irene! Sis!"
 	done
 
 CooltrainerfJennAfterText2:
-	text "JENN: Sunlight"
+	text "Jenn: Sunlight"
 	line "makes your body"
 	cont "stronger."
 	done
 
 CooltrainerfKateSeenText:
-	text "KATE: You sure"
+	text "Kate: You sure"
 	line "were mean to my"
 	cont "little sisters!"
 	done
 
 CooltrainerfKateBeatenText:
-	text "KATE: No! I can't"
+	text "Kate: No! I can't"
 	line "believe I lost."
 	done
 
 CooltrainerfKateOfferPowerHerbText:
-	text "KATE: You're too"
+	text "Kate: You're too"
 	line "strong. I didn't"
 	cont "stand a chance."
 
@@ -843,30 +829,47 @@ CooltrainerfKateOfferPowerHerbText:
 	done
 
 Route34SignText:
-	text "ROUTE 34"
+	text "Route 34"
 
-	para "GOLDENROD CITY -"
-	line "AZALEA TOWN"
+	para "Goldenrod City -"
+	line "Azalea Town"
 
-	para "ILEX FOREST"
-	line "SOMEWHERE BETWEEN"
+	para "Ilex Forest"
+	line "Somewhere Between"
 	done
 
 Route34TrainerTipsText:
-	text "TRAINER TIPS"
+	text "Trainer Tips"
 
-	para "BERRY trees grow"
-	line "new BERRIES"
+	para "Berry trees grow"
+	line "new Berries"
 	cont "every day."
 
 	para "Make a note of"
 	line "which trees bear"
-	cont "which BERRIES."
+	cont "which Berries."
+	done
+
+Route34AdvancedTipsSignText:
+	text "Advanced Tips!"
+
+	para "Some #mon have"
+	line "inherent potential"
+
+	para "to be stronger"
+	line "than others!"
+
+	para "But all #mon"
+	line "can put in effort"
+	cont "during battle, or"
+
+	para "take vitamins,"
+	line "to gain strength!"
 	done
 
 DayCareSignText:
-	text "DAY-CARE"
+	text "Day-Care"
 
 	para "Let Us Raise Your"
-	line "#MON For You!"
+	line "#mon For You!"
 	done

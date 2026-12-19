@@ -1,5 +1,7 @@
 BurnedTowerB1F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_BURNEDTOWERB1F_RELEASE_THE_BEASTS
+	scene_const SCENE_BURNEDTOWERB1F_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_TILES, BurnedTowerB1FLadderCallback
@@ -9,18 +11,18 @@ BurnedTowerB1F_MapScriptHeader:
 	warp_event  7, 15, BURNED_TOWER_1F, 4
 
 	def_coord_events
-	coord_event 10,  6, 0, ReleaseTheBeasts
+	coord_event 10,  6, SCENE_BURNEDTOWERB1F_RELEASE_THE_BEASTS, ReleaseTheBeasts
 
 	def_bg_events
 
 	def_object_events
-	object_event  7,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, RAIKOU, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
-	object_event 12,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, ENTEI, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
-	object_event 10,  4, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, SUICUNE, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_1
-	object_event  7,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, RAIKOU, -1, -1, PAL_NPC_SILVER, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
-	object_event 12,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, ENTEI, -1, -1, PAL_NPC_SILVER, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
-	object_event 10,  4, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, SUICUNE, -1, -1, PAL_NPC_SILVER, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BURNED_TOWER_B1F_BEASTS_2
-	object_event 10, 12, SPRITE_EUSINE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BurnedTowerB1FEusine, EVENT_EUSINE_IN_BURNED_TOWER
+	pokemon_event  7,  3, RAIKOU, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_1
+	pokemon_event 12,  3, ENTEI, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_RED, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_1
+	pokemon_event 10,  4, SUICUNE, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_AZURE, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_1
+	pokemon_event  7,  3, RAIKOU, SPRITEMOVEDATA_STILL, -1, PAL_MON_WHITE, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_2
+	pokemon_event 12,  3, ENTEI, SPRITEMOVEDATA_STILL, -1, PAL_MON_WHITE, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_2
+	pokemon_event 10,  4, SUICUNE, SPRITEMOVEDATA_STILL, -1, PAL_MON_WHITE, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_2
+	object_event 10, 12, SPRITE_EUSINE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BurnedTowerB1FEusine, EVENT_EUSINE_IN_BURNED_TOWER
 	strengthboulder_event 17, 8
 	tmhmball_event 16,  4, TM_FLAME_CHARGE, EVENT_BURNED_TOWER_B1F_TM_FLAME_CHARGE
 
@@ -35,7 +37,7 @@ BurnedTowerB1F_MapScriptHeader:
 
 BurnedTowerB1FLadderCallback:
 	checkevent EVENT_RELEASED_THE_BEASTS
-	iftrue .NoChange
+	iftruefwd .NoChange
 	changeblock 6, 14, $2
 .NoChange:
 	endcallback
@@ -89,34 +91,34 @@ ReleaseTheBeasts:
 	disappear BURNEDTOWERB1F_SUICUNE1
 	waitsfx
 	special RestartMapMusic
-	setscene $1
+	setscene SCENE_BURNEDTOWERB1F_NOOP
 	setevent EVENT_RELEASED_THE_BEASTS
 	special InitRoamMons
-	setmapscene ECRUTEAK_GYM, $1
-	setmapscene CIANWOOD_CITY, $1
+	setmapscene ECRUTEAK_GYM, SCENE_ECRUTEAKGYM_NOOP
+	setmapscene CIANWOOD_CITY, SCENE_CIANWOODCITY_SUICUNE_AND_EUSINE
 	clearevent EVENT_SAW_SUICUNE_AT_CIANWOOD_CITY
 	setevent EVENT_ECRUTEAK_GYM_GRAMPS
 	clearevent EVENT_ECRUTEAK_CITY_GRAMPS
 	setevent EVENT_BURNED_TOWER_MORTY
 	setevent EVENT_BURNED_TOWER_1F_EUSINE
 	appear BURNEDTOWERB1F_EUSINE
-	refreshscreen
+	reanchormap
 	changeblock 6, 14, $1b
-	reloadmappart
+	refreshmap
 	closetext
-	setscene $1
+	setscene SCENE_BURNEDTOWERB1F_NOOP
 	end
 
 BurnedTowerB1FEusine:
 	showtextfaceplayer BurnedTowerB1FEusineText
 	readvar VAR_FACING
-	ifequal $1, .Movement
+	ifequalfwd $1, .Movement
 	applymovement BURNEDTOWERB1F_EUSINE, BurnedTowerB1FEusineMovement1
-	sjump UnknownScript_0x18622a
+	sjumpfwd .Finish
 
 .Movement:
 	applymovement BURNEDTOWERB1F_EUSINE, BurnedTowerB1FEusineMovement2
-UnknownScript_0x18622a:
+.Finish:
 	disappear BURNEDTOWERB1F_EUSINE
 	playsound SFX_EXIT_BUILDING
 	waitsfx

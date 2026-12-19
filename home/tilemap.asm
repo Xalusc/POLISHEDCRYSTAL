@@ -1,21 +1,10 @@
-SetPalettes::
-; Inits the Palettes
-; depending on the system the monochromes palettes or color palettes
-	push de
-	ld a, %11100100
-	call DmgToCgbBGPals
-	lb de, %11100100, %11100100
-	call DmgToCgbObjPals
-	pop de
-	ret
-
 ClearPalettes::
 ; Make all palettes white
-	ldh a, [rSVBK]
+	ldh a, [rWBK]
 	push af
 
 	ld a, BANK(wBGPals2)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 ; Fill wBGPals2 and wOBPals2 with $ffff (white)
 	ld hl, wBGPals2
@@ -35,7 +24,7 @@ else
 endc
 
 	pop af
-	ldh [rSVBK], a
+	ldh [rWBK], a
 
 ; Request palette update
 	ld a, 1
@@ -43,19 +32,22 @@ endc
 	ret
 
 SetHPPal::
-; Set palette for hp bar pixel length e at hl.
+; Set palette at hl for the big-endian HP and max HP at bc.
+	push hl
+	ld h, b
+	ld l, c
 	call GetHPPal
+	pop hl
 	ld [hl], d
 	ret
 
 GetHPPal::
-; Get palette for hp bar pixel length e in d.
-	ld d, HP_GREEN
-	ld a, e
-	cp 25
-	ret nc
-	inc d ; HP_YELLOW
-	cp 10
-	ret nc
-	inc d ; HP_RED
-	ret
+; Get palette in d for the big-endian HP and max HP at hl.
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	farjp GetHPPalFromHP

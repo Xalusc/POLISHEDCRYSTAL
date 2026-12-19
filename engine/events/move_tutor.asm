@@ -39,18 +39,19 @@ CheckCanLearnMoveTutorMove:
 	call LoadMenuHeader
 
 	ld a, MON_FORM
-	call GetPartyParamLocation
-	ld a, [hl]
+	call GetPartyParamLocationAndValue
 	and SPECIESFORM_MASK
 	ld [wCurForm], a
-	predef CanLearnTMHMMove
 
-	push bc
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
-	pop bc
 
+	ld a, [wPutativeTMHMMove]
+	and a
+	jr z, .reminder
+
+	farcall CanLearnTMHMMove
 	ld a, c
 	and a
 	jr nz, .can_learn
@@ -64,20 +65,17 @@ CheckCanLearnMoveTutorMove:
 	jr .didnt_learn
 
 .can_learn
-	ld a, [wPutativeTMHMMove]
-	and a
-	jr z, .reminder
 	farcall KnowsMove
 	jr c, .didnt_learn
 
-	predef LearnMove
+	farcall LearnMove
 .perform_move_learn
 	ld a, b
 	and a
 	jr z, .didnt_learn
 
 	ld c, HAPPINESS_LEARNMOVE
-	predef ChangeHappiness
+	farcall ChangeHappiness
 	jr .learned
 
 .reminder
@@ -99,7 +97,7 @@ CheckCanLearnMoveTutorMove:
 	ld [wNamedObjectIndex], a
 	call GetMoveName
 	call CopyName1
-	predef LearnMove
+	farcall LearnMove
 	xor a
 	ld [wPutativeTMHMMove], a
 	jr .perform_move_learn
@@ -115,6 +113,5 @@ CheckCanLearnMoveTutorMove:
 	ret
 
 .MenuDataHeader:
-	db $40 ; flags
-	db 12, 00 ; start coords
-	db 17, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 12, 19, 17

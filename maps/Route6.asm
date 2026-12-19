@@ -2,31 +2,41 @@ Route6_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_CMDQUEUE, Route6SetUpPaletteSwap
 
 	def_warp_events
-	warp_event 21,  9, ROUTE_6_UNDERGROUND_ENTRANCE, 1
-	warp_event 10,  1, ROUTE_6_SAFFRON_GATE, 3
+	warp_event 21, 11, ROUTE_6_UNDERGROUND_PATH_ENTRANCE, 1
+	warp_event 12,  1, ROUTE_6_SAFFRON_GATE, 3
 
 	def_coord_events
 
 	def_bg_events
-	bg_event 23, 11, BGEVENT_JUMPTEXT, Route6UndergroundPathSignText
+	bg_event 23, 12, BGEVENT_JUMPTEXT, Route5UndergroundPathSignText
+	bg_event  7, 11, BGEVENT_JUMPTEXT, Route6AdvancedTipsSignText
 
 	def_object_events
-	object_event 21, 10, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route6PokefanMText, EVENT_ROUTE_5_6_POKEFAN_M_BLOCKS_UNDERGROUND_PATH
-	object_event 13, 24, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokefanmRex, -1
-	object_event 14, 24, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokefanmAllan, -1
-	object_event 16, 17, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsDayanddani1, -1
-	object_event 17, 17, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsDayanddani2, -1
-	object_event 20, 27, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterChaz, -1
-	object_event 12, 13, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerGuitaristfWanda, -1
-	object_event 21, 19, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 1, OfficerfJennyScript, -1
+	object_event 10, 26, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokefanmRex, -1
+	object_event 11, 26, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerPokefanmAllan, -1
+	object_event 14, 19, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsDayanddani1, -1
+	object_event 15, 19, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsDayanddani2, -1
+	object_event 22, 24, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerYoungsterChaz, -1
+	object_event  6, 15, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerGuitaristfWanda, -1
+	object_event  9,  7, SPRITE_OFFICER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 1, OfficerfJennyScript, -1
+	fruittree_event 17,  3, FRUITTREE_ROUTE_6, STARF_BERRY, PAL_NPC_GREEN
+
+Route6SetUpPaletteSwap:
+	usepaletteswap .PaletteSwap
+	endcallback
+
+.PaletteSwap:
+	paletteswap 0, 255, 0, 15, PAL_BG_ROOF, GROUP_VERMILION_CITY, PAL_BG_BROWN
+	db -1 ; end
 
 GenericTrainerPokefanmRex:
 	generictrainer POKEFANM, REX, EVENT_BEAT_POKEFANM_REX, PokefanmRexSeenText, PokefanmRexBeatenText
 
 	text "Look how adorable"
-	line "my PHANPY acts!"
+	line "my Phanpy acts!"
 
 	para "Isn't it cute"
 	line "enough to make"
@@ -34,20 +44,20 @@ GenericTrainerPokefanmRex:
 	done
 
 PokefanmRexSeenText:
-	text "My PHANPY is the"
+	text "My Phanpy is the"
 	line "cutest in the"
 	cont "world."
 	done
 
 PokefanmRexBeatenText:
-	text "My PHANPY!"
+	text "My Phanpy!"
 	done
 
 GenericTrainerPokefanmAllan:
 	generictrainer POKEFANM, ALLAN, EVENT_BEAT_POKEFANM_ALLAN, PokefanmAllanSeenText, PokefanmAllanBeatenText
 
 	text "Look how adorable"
-	line "my TEDDIURSA acts!"
+	line "my Teddiursa acts!"
 
 	para "Isn't it cute"
 	line "enough to make"
@@ -55,44 +65,44 @@ GenericTrainerPokefanmAllan:
 	done
 
 PokefanmAllanSeenText:
-	text "My TEDDIURSA is"
+	text "My Teddiursa is"
 	line "the cutest in the"
 	cont "world."
 	done
 
 PokefanmAllanBeatenText:
-	text "My TEDDIURSA!"
+	text "My Teddiursa!"
 	done
 
 GenericTrainerTwinsDayanddani1:
 	generictrainer TWINS, DAYANDDANI1, EVENT_BEAT_TWINS_DAY_AND_DANI, TwinsDayanddani1SeenText, TwinsDayanddani1BeatenText
 
-	text "DAY: You beat us…"
+	text "Day: You beat us…"
 	done
 
 TwinsDayanddani1SeenText:
-	text "DAY: Are you going"
+	text "Day: Are you going"
 	line "to beat us?"
 	done
 
 TwinsDayanddani1BeatenText:
-	text "DAY: Waah!"
+	text "Day: Waah!"
 	done
 
 GenericTrainerTwinsDayanddani2:
 	generictrainer TWINS, DAYANDDANI2, EVENT_BEAT_TWINS_DAY_AND_DANI, TwinsDayanddani2SeenText, TwinsDayanddani2BeatenText
 
-	text "DANI: Looks like"
+	text "Dani: Looks like"
 	line "we got bounced."
 	done
 
 TwinsDayanddani2SeenText:
-	text "DANI: We'll knock"
+	text "Dani: We'll knock"
 	line "you flat!"
 	done
 
 TwinsDayanddani2BeatenText:
-	text "DANI: Eeeeh!"
+	text "Dani: Eeeeh!"
 	done
 
 GenericTrainerYoungsterChaz:
@@ -134,7 +144,7 @@ OfficerfJennyScript:
 	checktime 1 << NITE
 	iffalse_jumptextfaceplayer .DaytimeText
 	checkevent EVENT_BEAT_OFFICERF_JENNY
-	iftrue .AfterScript
+	iftrue_jumptextfaceplayer .AfterText
 	faceplayer
 	opentext
 	special SaveMusic
@@ -149,13 +159,8 @@ OfficerfJennyScript:
 	setevent EVENT_BEAT_OFFICERF_JENNY
 	endtext
 
-.AfterScript:
-	checkflag ENGINE_PLAYER_IS_FEMALE
-	iftrue_jumptextfaceplayer .AfterTextFemale
-	jumptextfaceplayer .AfterTextMale
-
 .DaytimeText:
-	text "Us OFFICERS are"
+	text "Us Officers are"
 	line "here to keep the"
 	cont "peace."
 	done
@@ -164,42 +169,37 @@ OfficerfJennyScript:
 	text "You don't look"
 	line "familiar."
 
-	para "SQUIRTLE SQUAD,"
+	para "Squirtle Squad,"
 	line "attack!"
 	done
 
 .BeatenText:
-	text "SQUIRTLE SQUAD,"
+	text "Squirtle Squad,"
 	line "retreat…"
 	done
 
-.AfterTextMale:
+.AfterText:
 	text "Sorry to bother"
-	line "you, sir."
+	line "you, kid."
 
 	para "I get jumpy at"
 	line "night."
 	done
 
-.AfterTextFemale:
-	text "Sorry to bother"
-	line "you, miss."
+Route6AdvancedTipsSignText:
+	text "Advanced Tips!"
 
-	para "I get jumpy at"
-	line "night."
-	done
+	para "Some items may"
+	line "seem harmful to"
+	cont "the holder, like"
 
-Route6PokefanMText:
-	text "The road is closed"
-	line "until the problem"
+	para "an Iron Ball or"
+	line "a Choice Scarf."
 
-	para "at the POWER PLANT"
-	line "is solved."
-	done
+	para "But with the move"
+	line "Trick, the holder"
 
-Route6UndergroundPathSignText:
-	text "UNDERGROUND PATH"
-
-	para "CERULEAN CITY -"
-	line "VERMILION CITY"
+	para "can swap their"
+	line "item with the"
+	cont "opponent!"
 	done

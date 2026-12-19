@@ -20,8 +20,8 @@ OlivineLighthouse4F_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  7, 14, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerSailorKent, -1
-	object_event 11,  2, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerLassConnie, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
+	object_event  7, 14, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_DARK_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSailorKent, -1
+	object_event 11,  2, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerLassConnie, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
 
 GenericTrainerLassConnie:
 	generictrainer LASS, CONNIE, EVENT_BEAT_LASS_CONNIE, LassConnieSeenText, LassConnieBeatenText
@@ -33,25 +33,32 @@ GenericTrainerLassConnie:
 	line "mon were hurt."
 
 	para "I'll pray for the"
-	line "#MON here, so"
+	line "#mon here, so"
 
-	para "JASMINE can come"
-	line "back to the GYM."
+	para "Jasmine can come"
+	line "back to the Gym."
 	done
 
 TrainerSailorKent:
-	trainer SAILOR, KENT, EVENT_BEAT_SAILOR_KENT, SailorKentSeenText, SailorKentBeatenText, 0, SailorKentScript
+	trainer SAILOR, KENT, EVENT_BEAT_SAILOR_KENT, SailorKentSeenText, SailorKentBeatenText, 0, SailorKentScript, TRAINERPAL_DARK_SAILOR
 
 SailorKentScript:
 	endifjustbattled
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
 	iftrue_jumptextfaceplayer SailorKentFinalText
-	jumptextfaceplayer SailorKentAfterBattleText
+	jumpthistextfaceplayer
+
+	text "Speaking of sick,"
+	line "I've heard there's"
+
+	para "a good Pharmacy in"
+	line "Cianwood."
+	done
 
 SailorKentSeenText:
-	text "JASMINE must be"
+	text "Jasmine must be"
 	line "worried sick about"
-	cont "the #MON here."
+	cont "the #mon here."
 
 	para "She won't even"
 	line "smile these days."
@@ -62,26 +69,18 @@ SailorKentBeatenText:
 	line "smile either…"
 	done
 
-SailorKentAfterBattleText:
-	text "Speaking of sick,"
-	line "I've heard there's"
-
-	para "a good PHARMACY in"
-	line "CIANWOOD."
-	done
-
 SailorKentFinalText:
-	text "The #MON here"
+	text "The #mon here"
 	line "is well again."
 
-	para "CIANWOOD PHARMACY"
+	para "Cianwood Pharmacy"
 	line "lived up to its"
 	cont "reputation!"
 	done
 
 LassConnieSeenText:
-	text "JASMINE is this"
-	line "city's GYM LEADER."
+	text "Jasmine is this"
+	line "city's Gym Leader."
 
 	para "I mean to bring"
 	line "her back with me."
@@ -91,6 +90,5 @@ LassConnieSeenText:
 	done
 
 LassConnieBeatenText:
-	text "Aaack! My #MON!"
+	text "Aaack! My #mon!"
 	done
-

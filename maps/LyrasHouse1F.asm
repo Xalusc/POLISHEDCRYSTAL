@@ -17,49 +17,49 @@ LyrasHouse1F_MapScriptHeader:
 	bg_event  5,  1, BGEVENT_UP, LyrasTVScript
 
 	def_object_events
-	object_event  2,  3, SPRITE_DAD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LyrasDadScript, -1
+	object_event  2,  3, SPRITE_DAD, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LyrasDadScript, -1
 
 LyrasDadScript:
 	faceplayer
 	opentext
 	checkevent EVENT_LYRA_IN_HER_ROOM
-	iffalse .LyraInside
+	iffalsefwd .LyraInside
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
-	iftrue .LyraTraining
-	jumpopenedtext LyrasDadHelpingText
+	iftruefwd .LyraTraining
+	jumpthisopenedtext
 
-.LyraInside
-	jumpopenedtext LyrasDadInsideText
-
-.LyraTraining
-	jumpopenedtext LyrasDadTrainingText
-
-LyrasDadInsideText:
 	text "Hi, <PLAYER>!"
-	line "LYRA is upstairs."
-
-	para "She's playing"
-	line "with her #MON"
-	cont "as usual."
-	done
-
-LyrasDadHelpingText:
-	text "Hi, <PLAYER>!"
-	line "LYRA isn't here."
+	line "Lyra isn't here."
 
 	para "She's been busy"
 	line "helping the prof-"
 	cont "essor."
 	done
 
-LyrasDadTrainingText:
+.LyraInside
+	jumpthisopenedtext
+
 	text "Hi, <PLAYER>!"
-	line "LYRA isn't here."
+	line "Lyra is upstairs."
+
+	para "She's playing"
+	line "with her #mon"
+	cont "as usual."
+	done
+
+.LyraTraining
+	jumpthisopenedtext
+
+	text "Hi, <PLAYER>!"
+	line "Lyra isn't here."
 
 	para "She's collecting"
-	line "BADGES all over"
-	cont "JOHTO!"
+	line "Badges all over"
+	cont "Johto!"
 	done
+
+
+
 
 LyrasFridgeScript:
 	jumpthistext
@@ -67,7 +67,7 @@ LyrasFridgeScript:
 	text "Let's see what's"
 	line "in the fridge…"
 
-	para "FRESH WATER and"
+	para "Fresh Water and"
 	line "rice balls!"
 	done
 

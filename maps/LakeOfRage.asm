@@ -15,7 +15,8 @@ LakeOfRage_MapScriptHeader:
 
 	def_bg_events
 	bg_event 21, 27, BGEVENT_JUMPTEXT, LakeOfRageSignText
-	bg_event 25, 31, BGEVENT_READ, LakeOfRageFishingGuruSign
+	bg_event  3, 26, BGEVENT_JUMPTEXT, LakeOfRageAdvancedTipsSignText
+	bg_event 25, 31, BGEVENT_READ, LakeOfRageFishingDudeSign
 	bg_event  4,  4, BGEVENT_ITEM + RARE_CANDY, EVENT_LAKE_OF_RAGE_HIDDEN_RARE_CANDY
 	bg_event 35,  5, BGEVENT_ITEM + MAX_POTION, EVENT_LAKE_OF_RAGE_HIDDEN_MAX_POTION
 	bg_event 11, 28, BGEVENT_ITEM + FULL_RESTORE, EVENT_LAKE_OF_RAGE_HIDDEN_FULL_RESTORE
@@ -23,17 +24,17 @@ LakeOfRage_MapScriptHeader:
 	bg_event 11, 27, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_LAKE_OF_RAGE
 
 	def_object_events
-	object_event 21, 28, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageLanceScript, EVENT_LAKE_OF_RAGE_LANCE
-	object_event 18, 22, SPRITE_BIG_GYARADOS, SPRITEMOVEDATA_BIG_GYARADOS, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageRedGyaradosScript, EVENT_LAKE_OF_RAGE_RED_GYARADOS
-	object_event  4,  4, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WesleyScript, EVENT_LAKE_OF_RAGE_WESLEY_OF_WEDNESDAY
-	object_event 20, 29, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LakeOfRageEngineerText, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event  4, 15, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCooltrainermAaron, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event 36,  7, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerCooltrainerfLois, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event 30, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherAndre, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event 24, 26, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherRaymond, EVENT_LAKE_OF_RAGE_CIVILIANS
-	object_event 20, 26, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageGrampsScript, -1
-	object_event 36, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LakeOfRageSuperNerdText, -1
-	object_event 25, 29, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, LakeOfRageCooltrainerFText, -1
+	object_event 21, 28, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageLanceScript, EVENT_LAKE_OF_RAGE_LANCE
+	object_event 18, 22, SPRITE_BIG_GYARADOS, SPRITEMOVEDATA_BIG_GYARADOS, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageRedGyaradosScript, EVENT_LAKE_OF_RAGE_RED_GYARADOS
+	object_event  4,  4, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, WesleyScript, EVENT_LAKE_OF_RAGE_WESLEY_OF_WEDNESDAY
+	object_event 20, 29, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LakeOfRageEngineerText, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event  4, 15, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerCooltrainermAaron, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 36,  7, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerCooltrainerfLois, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 30, 23, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherAndre, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 24, 26, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerFisherRaymond, EVENT_LAKE_OF_RAGE_CIVILIANS
+	object_event 20, 26, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeOfRageGrampsScript, -1
+	object_event 36, 13, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LakeOfRageSuperNerdText, -1
+	object_event 25, 29, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, LakeOfRageCooltrainerFText, -1
 	itemball_event 13,  2, ELIXIR, 1, EVENT_LAKE_OF_RAGE_ELIXIR
 	itemball_event  7, 10, MAX_REVIVE, 1, EVENT_LAKE_OF_RAGE_MAX_REVIVE
 	tmhmball_event 35,  2, TM_SUBSTITUTE, EVENT_LAKE_OF_RAGE_TM_SUBSTITUTE
@@ -54,11 +55,11 @@ LakeOfRageFlyPoint:
 
 LakeOfRageWesleyAndEngineer:
 	checkevent EVENT_LAKE_OF_RAGE_CIVILIANS
-	iftrue .NoEngineer
+	iftruefwd .NoEngineer
 	moveobject LAKEOFRAGE_LANCE, 18, 29
 .NoEngineer
 	readvar VAR_WEEKDAY
-	ifequal WEDNESDAY, .WesleyAppears
+	ifequalfwd WEDNESDAY, .WesleyAppears
 	disappear LAKEOFRAGE_WESLEY
 	endcallback
 
@@ -68,7 +69,7 @@ LakeOfRageWesleyAndEngineer:
 
 LakeOfRageFloodScript:
 	special Special_GetOvercastIndex
-	ifequal LAKE_OF_RAGE_OVERCAST, .flood
+	ifequalfwd LAKE_OF_RAGE_OVERCAST, .flood
 	changemapblocks LakeOfRage_BlockData
 	endcallback
 
@@ -77,16 +78,31 @@ LakeOfRageFloodScript:
 	endcallback
 
 LakeOfRageSignText:
-	text "LAKE OF RAGE,"
+	text "Lake of Rage,"
 	line "also known as"
-	cont "GYARADOS LAKE."
+	cont "Gyarados Lake."
 	done
 
-LakeOfRageFishingGuruSign:
+LakeOfRageAdvancedTipsSignText:
+	text "Advanced Tips!"
+
+	para "The Hidden Power"
+	line "move can take on"
+if DEF(FAITHFUL)
+	cont "any type, except"
+else
+	cont "any type, even"
+endc
+
+	para "the newly disco-"
+	line "vered Fairy type!"
+	done
+
+LakeOfRageFishingDudeSign:
 	opentext
 	writetext .Text
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
-	iftrue .Continue
+	iftruefwd .Continue
 	waitendtext
 
 .Continue:
@@ -95,20 +111,20 @@ LakeOfRageFishingGuruSign:
 	endtext
 
 .Text:
-	text "FISHING GURU'S"
-	line "HOUSE"
+	text "Fishing Dude's"
+	line "House"
 	done
 
 LakeOfRageLanceScript:
 	checkevent EVENT_REFUSED_TO_HELP_LANCE_AT_LAKE_OF_RAGE
-	iftrue .AskForHelpAgain
+	iftruefwd .AskForHelpAgain
 	opentext
 	writetext .OverheardText
 	promptbutton
 	faceplayer
 	writetext .IntroText
 	yesorno
-	iffalse .Refused
+	iffalsefwd .Refused
 .Agreed:
 	writetext .YesText
 	waitbutton
@@ -118,12 +134,17 @@ LakeOfRageLanceScript:
 	disappear LAKEOFRAGE_LANCE
 	clearevent EVENT_MAHOGANY_MART_LANCE_AND_DRAGONITE
 	setevent EVENT_DECIDED_TO_HELP_LANCE
-	setmapscene MAHOGANY_MART_1F, $1
+	setmapscene MAHOGANY_MART_1F, SCENE_MAHOGANYMART1F_LANCE_UNCOVERS_STAIRS
 	end
 
 .Refused:
 	setevent EVENT_REFUSED_TO_HELP_LANCE_AT_LAKE_OF_RAGE
-	jumpopenedtext .Notext
+	jumpthisopenedtext
+
+	text "Oh… Well, if you"
+	line "change your mind,"
+	cont "please help me."
+	done
 
 .AskForHelpAgain:
 	faceplayer
@@ -135,10 +156,10 @@ LakeOfRageLanceScript:
 
 .OverheardText:
 	text "This lake is full"
-	line "of GYARADOS but"
+	line "of Gyarados but"
 	cont "nothing else…"
 
-	para "So the MAGIKARP"
+	para "So the Magikarp"
 	line "are being forced"
 	cont "to evolve…"
 	done
@@ -149,7 +170,7 @@ LakeOfRageLanceScript:
 	cont "rumors?"
 
 	para "You're <PLAYER>?"
-	line "I'm LANCE, a"
+	line "I'm Lance, a"
 	cont "trainer like you."
 
 	para "I heard some ru-"
@@ -172,10 +193,10 @@ LakeOfRageLanceScript:
 	done
 
 .YesText:
-	text "LANCE: Excellent!"
+	text "Lance: Excellent!"
 
 	para "It seems that the"
-	line "LAKE's MAGIKARP"
+	line "lake's Magikarp"
 
 	para "are being forced"
 	line "to evolve."
@@ -183,21 +204,16 @@ LakeOfRageLanceScript:
 	para "A mysterious radio"
 	line "broadcast coming"
 
-	para "from MAHOGANY is"
+	para "from Mahogany is"
 	line "the cause."
 
 	para "I'll be waiting"
 	line "for you, <PLAYER>."
 	done
 
-.Notext:
-	text "Oh… Well, if you"
-	line "change your mind,"
-	cont "please help me."
-	done
 
 .QuestionText:
-	text "LANCE: Hm? Are you"
+	text "Lance: Hm? Are you"
 	line "going to help me?"
 	done
 
@@ -221,9 +237,9 @@ LakeOfRageRedGyaradosScript:
 	pause 15
 	closetext
 	loadwildmon GYARADOS, GYARADOS_RED_FORM, 35
-	loadvar VAR_BATTLETYPE, BATTLETYPE_RED_GYARADOS
+	loadvar VAR_BATTLETYPE, BATTLETYPE_NEVER_SHINY
 	startbattle
-	ifequal $1, .Continue
+	ifequalfwd $1, .Continue
 	disappear LAKEOFRAGE_RED_GYARADOS
 .Continue:
 	reloadmapafterbattle
@@ -231,20 +247,21 @@ LakeOfRageRedGyaradosScript:
 	givekeyitem RED_SCALE
 	waitsfx
 	writetext .RedScaleText
-	playsound SFX_ITEM
-	waitsfx
+	special ShowKeyItemIcon
+	playsound SFX_KEY_ITEM
+	waitbutton
 	keyitemnotify
 	closetext
 	appear LAKEOFRAGE_LANCE
 	end
 
 .GyaradosText:
-	text "GYARADOS: Gyashaa!"
+	text "Gyarados: Gyashaa!"
 	done
 
 .RedScaleText:
-	text "<PLAYER> obtained a"
-	line "RED SCALE."
+	text "<PLAYER> found"
+	line "Red Scale."
 	done
 
 WesleyScript:
@@ -255,39 +272,38 @@ WesleyScript:
 	faceplayer
 	opentext
 	checkevent EVENT_MET_WESLEY_OF_WEDNESDAY
-	iftrue .MetWesley
+	iftruefwd .MetWesley
 	writetext .MeetText
 	promptbutton
 	setevent EVENT_MET_WESLEY_OF_WEDNESDAY
 .MetWesley:
 	writetext .GivesGiftText
 	promptbutton
-	verbosegiveitem BLACK_BELT
-	iffalse_endtext
+	verbosegiveitem BLACK_BELT, iffalse_endtext
 	setevent EVENT_GOT_BLACK_BELT_FROM_WESLEY
 	jumpthisopenedtext
 
-	text "WESLEY: BLACK BELT"
+	text "Wesley: Black Belt"
 	line "beefs up the power"
-	cont "of fighting moves."
+	cont "of Fighting moves."
 	done
 
 .NotWednesday:
 	jumpthisopenedtext
 
-	text "WESLEY: Today's"
+	text "Wesley: Today's"
 	line "not Wednesday."
 	cont "That's too bad."
 	done
 
 .MeetText:
-	text "WESLEY: Well, how"
+	text "Wesley: Well, how"
 	line "do you do?"
 
 	para "Seeing as how it's"
 	line "Wednesday today,"
 
-	para "I'm WESLEY of"
+	para "I'm Wesley of"
 	line "Wednesday."
 	done
 
@@ -298,7 +314,7 @@ WesleyScript:
 	done
 
 .WednesdayText:
-	text "WESLEY: Since you"
+	text "Wesley: Since you"
 	line "found me, you must"
 
 	para "have met my broth-"
@@ -311,7 +327,7 @@ WesleyScript:
 GenericTrainerCooltrainermAaron:
 	generictrainer COOLTRAINERM, AARON, EVENT_BEAT_COOLTRAINERM_AARON, .SeenText, .BeatenText
 
-	text "#MON and their"
+	text "#mon and their"
 	line "trainer become"
 
 	para "powerful through"
@@ -339,12 +355,12 @@ GenericTrainerCooltrainerfLois:
 
 	text "Come to think of"
 	line "it, I've seen a"
-	cont "pink BUTTERFREE."
+	cont "pink Butterfree."
 	done
 
 .SeenText:
 	text "What happened to"
-	line "the red GYARADOS?"
+	line "the red Gyarados?"
 
 	para "It's gone?"
 
@@ -364,12 +380,12 @@ GenericTrainerFisherAndre:
 
 	text "I won't lose as an"
 	line "angler! I catch"
-	cont "#MON all day."
+	cont "#mon all day."
 	done
 
 FisherAndreSeenText:
 	text "Let me battle with"
-	line "the #MON I just"
+	line "the #mon I just"
 	cont "caught!"
 	done
 
@@ -378,14 +394,14 @@ FisherAndreBeatenText:
 	line "pert angler, but"
 
 	para "I stink as a #-"
-	line "MON trainer…"
+	line "mon trainer…"
 	done
 
 GenericTrainerFisherRaymond:
 	generictrainer FISHER, RAYMOND, EVENT_BEAT_FISHER_RAYMOND, FisherRaymondSeenText, FisherRaymondBeatenText
 
 	text "Why can't I catch"
-	line "any good #MON?"
+	line "any good #mon?"
 	done
 
 FisherRaymondSeenText:
@@ -393,7 +409,7 @@ FisherRaymondSeenText:
 	line "do, all I catch"
 
 	para "are the same #-"
-	line "MON…"
+	line "mon…"
 	done
 
 FisherRaymondBeatenText:
@@ -406,21 +422,21 @@ LakeOfRageGrampsScript:
 	iftrue_jumptextfaceplayer .Text2
 	jumpthistextfaceplayer
 
-	text "The GYARADOS are"
+	text "The Gyarados are"
 	line "angry!"
 
 	para "It's a bad omen!"
 	done
 
 .Text2:
-	text "Hahah! The MAGI-"
-	line "KARP are biting!"
+	text "Hahah! The Magi-"
+	line "karp are biting!"
 	done
 
 LakeOfRageSuperNerdText:
 	text "I heard this lake"
 	line "was made by ram-"
-	cont "paging GYARADOS."
+	cont "paging Gyarados."
 
 	para "I wonder if there"
 	line "is any connection"
@@ -433,10 +449,10 @@ LakeOfRageCooltrainerFText:
 	text "Did my eyes de-"
 	line "ceive me? I saw a"
 
-	para "red GYARADOS in"
+	para "red Gyarados in"
 	line "the lake…"
 
 	para "But I thought"
-	line "GYARADOS were"
+	line "Gyarados were"
 	cont "usually blue?"
 	done

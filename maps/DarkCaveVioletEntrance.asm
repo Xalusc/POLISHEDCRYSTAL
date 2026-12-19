@@ -1,5 +1,7 @@
 DarkCaveVioletEntrance_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_DARKCAVEVIOLETENTRANCE_FALKNER
+	scene_const SCENE_DARKCAVEVIOLETENTRANCE_NOOP
 
 	def_callbacks
 
@@ -9,15 +11,15 @@ DarkCaveVioletEntrance_MapScriptHeader:
 	warp_event 35, 33, ROUTE_46, 3
 
 	def_coord_events
-	coord_event  5,  2, 0, DarkCaveVioletEntranceFalknerTrigger
+	coord_event  6,  2, SCENE_DARKCAVEVIOLETENTRANCE_FALKNER, DarkCaveVioletEntranceFalknerTrigger
 
 	def_bg_events
 	bg_event 26,  3, BGEVENT_ITEM + ELIXIR, EVENT_DARK_CAVE_VIOLET_ENTRANCE_HIDDEN_ELIXIR
 
 	def_object_events
-	object_event 10,  2, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, URSARING, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_URSARING
-	object_event  9,  2, SPRITE_PIDGEOTTO_SIDE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_PIDGEOTTO
-	object_event  8,  2, SPRITE_FALKNER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_FALKNER
+	pokemon_event 10, 2, URSARING, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, ClearText, EVENT_DARK_CAVE_URSARING
+	object_event  9,  2, SPRITE_PIDGEOTTO_SIDE, SPRITEMOVEDATA_POKEMON, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_PIDGEOTTO
+	object_event  8,  2, SPRITE_FALKNER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_FALKNER
 	itemball_event  6,  8, POTION, 1, EVENT_DARK_CAVE_VIOLET_ENTRANCE_POTION
 	smashrock_event 16, 14
 	smashrock_event 27, 6
@@ -35,7 +37,7 @@ DarkCaveVioletEntrance_MapScriptHeader:
 DarkCaveVioletEntranceFalknerTrigger:
 	waitsfx
 	checkdarkness
-	iftrue .Darkness
+	iftruefwd .Darkness
 	scall .BeatUrsaring
 	showemote EMOTE_SHOCK, DARKCAVEVIOLETENTRANCE_FALKNER, 15
 	opentext
@@ -52,13 +54,13 @@ DarkCaveVioletEntranceFalknerTrigger:
 	disappear DARKCAVEVIOLETENTRANCE_FALKNER
 	pause 15
 	clearevent EVENT_VIOLET_GYM_FALKNER
-	setmapscene VIOLET_GYM, $1
-	setscene $1
+	setmapscene VIOLET_GYM, SCENE_VIOLETGYM_NOOP
+	setscene SCENE_DARKCAVEVIOLETENTRANCE_NOOP
 	end
 
 .Darkness:
 	checkevent EVENT_GOT_TM70_FLASH
-	iftrue .ProgressAnyway
+	iftruefwd .ProgressAnyway
 	showtext DarkCaveVioletEntranceFalknerDarknessText
 	applyonemovement PLAYER, step_left
 	end
@@ -95,7 +97,7 @@ DarkCaveVioletEntranceFalknerTrigger:
 	closetext
 	disappear DARKCAVEVIOLETENTRANCE_PIDGEOTTO
 	pause 20
-	applymovement DARKCAVEVIOLETENTRANCE_FALKNER, DarkCaveVioletEntranceMovementData_FalknerHeadBack
+	applyonemovement DARKCAVEVIOLETENTRANCE_FALKNER, step_left
 	end
 
 DarkCaveVioletEntranceMovementData_PidgeottoAttack:
@@ -103,8 +105,8 @@ DarkCaveVioletEntranceMovementData_PidgeottoAttack:
 	run_step_left
 	step_end
 
-DarkCaveVioletEntranceMovementData_FalknerHeadBack:
 DarkCaveVioletEntranceMovementData_PlayerStepAside:
+	step_left
 	step_left
 	step_left
 	step_end
@@ -119,13 +121,13 @@ DarkCaveVioletEntranceMovementData_FalknerLeave:
 	step_end
 
 DarkCaveVioletEntranceFalknerAttackText:
-	text "FALKNER: Use WING"
-	line "ATTACK, PIDGEOTTO!"
+	text "Falkner: Use Wing"
+	line "Attack, Pidgeotto!"
 	done
 
 DarkCaveVioletEntranceFalknerReturnText:
 	text "Good job,"
-	line "PIDGEOTTO."
+	line "Pidgeotto."
 	done
 
 DarkCaveVioletEntranceFalknerIntroText:
@@ -140,35 +142,35 @@ DarkCaveVioletEntranceFalknerDarkIntroText:
 	prompt
 
 DarkCaveVioletEntranceFalknerExplanationText:
-	text "I'm FALKNER, the"
-	line "VIOLET #MON"
-	cont "GYM LEADER."
+	text "I'm Falkner, the"
+	line "Violet #mon"
+	cont "Gym Leader."
 
 	para "I don't explore"
 	line "caves for fun,"
 
-	para "but that URSARING"
+	para "but that Ursaring"
 	line "was attacking"
 
 	para "trainers too weak"
 	line "to defend them-"
 	cont "selves."
 
-	para "As a GYM LEADER,"
+	para "As a Gym Leader,"
 	line "it's my job to"
 
 	para "handle this sort"
 	line "of situation."
 
 	para "So you're here to"
-	line "earn a BADGE?"
+	line "earn a Badge?"
 
 	para "Then meet me at"
-	line "the VIOLET GYM."
+	line "the Violet Gym."
 	done
 
 DarkCaveVioletEntranceFalknerDarknessText:
-	text "FALKNER: Is"
+	text "Falkner: Is"
 	line "someone there?"
 
 	para "Don't come any"
@@ -179,11 +181,11 @@ DarkCaveVioletEntranceFalknerDarknessText:
 	done
 
 DarkCaveVioletEntranceFalknerProgressAnywayText:
-	text "FALKNER: Is"
+	text "Falkner: Is"
 	line "someone there?"
 
 	para "It's reckless to"
-	line "explore DARK CAVE"
+	line "explore Dark Cave"
 	cont "without any light!"
 
 	para "I'm in the middle"

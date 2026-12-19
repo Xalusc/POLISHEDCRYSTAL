@@ -1,5 +1,6 @@
 Music:
-	table_width 3, Music
+; entries correspond to MUSIC_* constants
+	table_width 3
 	dba Music_Nothing
 	dba Music_CrystalOpening
 	dba Music_TitleScreen
@@ -91,7 +92,7 @@ Music:
 	dba Music_SurfingRBY
 	dba Music_VermilionCity
 	dba Music_KantoGymBattle
-	dba Music_LavenderTownRBY
+	dba Music_LavenderTownFRLG
 	dba Music_PokemonTowerRBY
 	dba Music_LavenderTown
 	dba Music_KantoWildBattle
@@ -112,6 +113,7 @@ Music:
 	dba Music_Route210DPPt
 	dba Music_Route225DPPt
 	dba Music_WildBattleGo
+	dba Music_MarineTubeB2W2
 	dba Music_DiglettsCaveRBY
 	dba Music_ViridianForest
 	dba Music_LookHiker
@@ -120,6 +122,7 @@ Music:
 	dba Music_LookOfficer
 	dba Music_MtMoon
 	dba Music_MtMoonSquare
+	dba Music_CableCarRSE
 	dba Music_Route1
 	dba Music_PalletTown
 	dba Music_ProfOak
@@ -173,6 +176,7 @@ Music:
 	dba Music_GymLeaderBattleDPPt
 	dba Music_GymLeaderBattleBW
 	dba Music_GymLeaderBattleXY
+	dba Music_GymLeaderBattleSwSh
 	dba Music_GymLeaderBattleGo
 	dba Music_EliteFourBattleBW
 	dba Music_CelestialTowerBW_NoIntro
@@ -183,13 +187,12 @@ Music:
 	dba Music_ChampionBattleB2W2
 	dba Music_Credits
 	dba Music_PostCredits
+	dba Music_Printer
 	dba Music_TitleScreenXY
 	dba Music_DewfordTownRSE
-	dba Music_MarineTubeB2W2
 	dba Music_LegendaryBattleXY
 	dba Music_WildBattlePrism
 	dba Music_TrainerBattlePrism
 	dba Music_GymLeaderBattlePrism
 	dba Music_PaletteBattlePrism
-	dba Music_Megalovania
 	assert_table_length NUM_MUSIC_SONGS

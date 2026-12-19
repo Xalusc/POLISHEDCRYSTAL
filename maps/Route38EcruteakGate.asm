@@ -14,41 +14,58 @@ Route38EcruteakGate_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route38EcruteakGateOfficerText, -1
-	object_event  8,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ProfOaksAide2Script, -1
+	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route38EcruteakGateOfficerText, -1
+	object_event  8,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ProfOaksAide2Script, -1
 
 ProfOaksAide2Script:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_EXP_SHARE_FROM_PROF_OAKS_AIDE
-	iftrue .Explain
+	checkevent EVENT_GOT_LINKING_CORD_FROM_PROF_OAKS_AIDE
+	iftruefwd .Explain
 	writetext ProfOaksAide2HiText
 	waitbutton
-	countseencaught
-	readvar VAR_DEXCAUGHT
-	ifgreater 29, .HereYouGo
+	setval16 30
+	special CountCaught
+	iftruefwd .HereYouGo
 .UhOh
 	jumpopenedtext ProfOaksAide2UhOhText
 
 .HereYouGo
 	writetext ProfOaksAide2HereYouGoText
 	waitbutton
-	verbosegiveitem EXP_SHARE
-	iffalse .NoRoom
-	setevent EVENT_GOT_EXP_SHARE_FROM_PROF_OAKS_AIDE
+	verbosegiveitem LINKING_CORD, iffalsefwd .NoRoom
+	setevent EVENT_GOT_LINKING_CORD_FROM_PROF_OAKS_AIDE
 .Explain
-	jumpopenedtext ProfOaksAide2ExplainText
+	jumpthisopenedtext
+
+	text "That Linking Cord"
+	line "gives certain"
+
+	para "#mon a sense"
+	line "of connection"
+
+	para "that may help"
+	line "them evolve."
+
+	para "Use it to com-"
+	line "plete the #dex!"
+	done
 
 .NoRoom
-	jumpopenedtext ProfOaksAide2NoRoomText
+	jumpthisopenedtext
+
+	text "Oh! I see you"
+	line "don't have any"
+	cont "room for this."
+	done
 
 Route38EcruteakGateOfficerText:
 	text "Where did you say"
 	line "you're from?"
 
-	para "NEW BARK TOWN?"
+	para "New Bark Town?"
 
-	para "PROF.ELM lives"
+	para "Prof.Elm lives"
 	line "over there, right?"
 
 	para "You've come a long"
@@ -57,10 +74,10 @@ Route38EcruteakGateOfficerText:
 
 ProfOaksAide2HiText:
 	text "Hello there! I'm"
-	line "PROF.OAK's AIDE."
+	line "Prof.Oak's aide."
 
 	para "If you caught 30"
-	line "kinds of #MON,"
+	line "kinds of #mon,"
 
 	para "I'm supposed to"
 	line "give you an item."
@@ -69,7 +86,7 @@ ProfOaksAide2HiText:
 	line "have you caught"
 
 	para "at least 30 kinds"
-	line "of #MON?"
+	line "of #mon?"
 	done
 
 ProfOaksAide2UhOhText:
@@ -77,9 +94,9 @@ ProfOaksAide2UhOhText:
 	line "Uh-oh! You've only"
 
 	para "caught "
-	text_decimal wTempPokedexCaughtCount, 1, 3
+	text_decimal wTempDexOwn, 2, 3
 	text " kinds"
-	line "of #MON."
+	line "of #mon."
 
 	para "Come back and see"
 	line "me when you catch"
@@ -91,28 +108,10 @@ ProfOaksAide2HereYouGoText:
 	line "Great job! You've"
 
 	para "caught "
-	text_decimal wTempPokedexCaughtCount, 1, 3
+	text_decimal wTempDexOwn, 2, 3
 	text " kinds"
-	line "of #MON."
+	line "of #mon."
 
 	para "Congratulations!"
 	line "Here you go!"
-	done
-
-ProfOaksAide2NoRoomText:
-	text "Oh! I see you"
-	line "don't have any"
-	cont "room for this."
-	done
-
-ProfOaksAide2ExplainText:
-	text "That EXP.SHARE"
-	line "helps a #MON"
-
-	para "gain experience"
-	line "without even"
-	cont "battling."
-
-	para "Use it to com-"
-	line "plete the #DEX!"
 	done

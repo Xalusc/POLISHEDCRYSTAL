@@ -18,20 +18,20 @@ NationalPark_MapScriptHeader:
 	bg_event  8, 47, BGEVENT_ITEM + FULL_HEAL, EVENT_NATIONAL_PARK_HIDDEN_FULL_HEAL
 
 	def_object_events
-	object_event 17, 24, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, NationalParkLassText, -1
-	object_event 16,  4, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, NationalParkPokefanFText, -1
-	object_event 29, 40, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher1Script, -1
-	object_event 28,  6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkGameboyKidScript, -1
-	object_event 13, 41, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerSchoolgirlEliza, -1
-	object_event 12, 41, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerSchoolboyJohnny, -1
-	object_event 19, 41, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, NationalParkTeacher2Text, -1
-	pokemon_event 28, 40, PERSIAN, -1, -1, PAL_NPC_BROWN, NationalParkPersianText, -1
-	object_event 29, 23, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJack1, -1
-	object_event 20, 29, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerPokefanfBeverly1, -1
-	object_event 18,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPokefanmWilliam, -1
-	object_event 10, 14, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerLassKrise, -1
-	object_event 28, 13, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBugManiacLou, -1
-	object_event  4, 19, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficermKeithScript, -1
+	object_event 17, 24, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, NationalParkLassText, -1
+	object_event 16,  4, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, NationalParkPokefanFText, -1
+	object_event 29, 40, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, NationalParkTeacher1Script, -1
+	object_event 28,  6, SPRITE_GAMEBOY_KID, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NationalParkGameboyKidScript, -1
+	object_event 13, 41, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerSchoolgirlEliza, -1
+	object_event 12, 41, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerSchoolboyJohnny, -1
+	object_event 19, 41, SPRITE_POKEFAN_F, SPRITEMOVEDATA_WANDER, 2, 1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, NationalParkTeacher2Text, -1
+	pokemon_event 28, 40, PERSIAN, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, NationalParkPersianText, -1
+	object_event 29, 23, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerSchoolboyJack1, -1
+	object_event 20, 29, SPRITE_POKEFAN_F, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerPokefanfBeverly1, -1
+	object_event 18,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPokefanmWilliam, -1
+	object_event 10, 14, SPRITE_LASS, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerLassKrise, -1
+	object_event 28, 13, SPRITE_BUG_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBugManiacLou, -1
+	object_event  4, 19, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OfficermKeithScript, -1
 	itemball_event 37, 12, SHINY_STONE, 1, EVENT_NATIONAL_PARK_SHINY_STONE
 	tmhmball_event  3, 43, TM_DIG, EVENT_NATIONAL_PARK_TM_DIG
 
@@ -39,16 +39,15 @@ NationalParkTeacher1Script:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_QUICK_CLAW
-	iftrue UnknownScript_0x5c01d
+	iftruefwd .GotQuickClaw
 	writetext NationalParkTeacher1Text
 	promptbutton
-	verbosegiveitem QUICK_CLAW
-	iffalse UnknownScript_0x5c021
+	verbosegiveitem QUICK_CLAW, iffalsefwd .NoRoom
 	setevent EVENT_GOT_QUICK_CLAW
-UnknownScript_0x5c01d:
+.GotQuickClaw:
 	writetext NationalParkTeacher1Text_GotQuickClaw
 	waitbutton
-UnknownScript_0x5c021:
+.NoRoom:
 	endtext
 
 OfficermKeithScript:
@@ -74,10 +73,10 @@ GenericTrainerBugManiacLou:
 	generictrainer BUG_MANIAC, LOU, EVENT_BEAT_BUG_MANIAC_LOU, BugManiacLouSeenText, BugManiacLouBeatenText
 
 	text "I used to be just"
-	line "a BUG CATCHER,"
+	line "a Bug Catcher,"
 
 	para "but I evolved into"
-	line "a BUG MANIAC!"
+	line "a Bug Maniac!"
 	done
 
 GenericTrainerSchoolgirlEliza:
@@ -85,7 +84,7 @@ GenericTrainerSchoolgirlEliza:
 
 	text "I don't care!"
 	line "I still love"
-	cont "ODDISH."
+	cont "Oddish."
 	done
 
 GenericTrainerSchoolboyJohnny:
@@ -93,7 +92,7 @@ GenericTrainerSchoolboyJohnny:
 
 	text "Yeah, well, I"
 	line "still prefer"
-	cont "BELLSPROUT."
+	cont "Bellsprout."
 	done
 
 NationalParkGameboyKidScript:
@@ -108,48 +107,48 @@ SchoolboyJack1Script:
 	loadvar VAR_CALLERID, PHONE_SCHOOLBOY_JACK
 	opentext
 	checkflag ENGINE_JACK_READY_FOR_REMATCH
-	iftrue UnknownScript_0x5c088
+	iftruefwd .Rematch
 	checkcellnum PHONE_SCHOOLBOY_JACK
-	iftrue UnknownScript_0x5c108
+	iftruefwd .NumberAccepted
 	checkevent EVENT_JACK_ASKED_FOR_PHONE_NUMBER
-	iftrue UnknownScript_0x5c071
+	iftruefwd .AskAgain
 	writetext SchoolboyJackTradeMonText
 	promptbutton
 	setevent EVENT_JACK_ASKED_FOR_PHONE_NUMBER
-	scall UnknownScript_0x5c0fc
-	sjump UnknownScript_0x5c074
+	scall .AskNumber1
+	sjumpfwd .RequestNumber
 
-UnknownScript_0x5c071:
-	scall UnknownScript_0x5c100
-UnknownScript_0x5c074:
+.AskAgain:
+	scall .AskNumber2
+.RequestNumber:
 	askforphonenumber PHONE_SCHOOLBOY_JACK
-	ifequal $1, UnknownScript_0x5c110
-	ifequal $2, UnknownScript_0x5c10c
-	gettrainername SCHOOLBOY, JACK1, $0
-	scall UnknownScript_0x5c104
-	sjump UnknownScript_0x5c108
+	ifequalfwd $1, .PhoneFull
+	ifequalfwd $2, .NumberDeclined
+	gettrainername SCHOOLBOY, JACK1, STRING_BUFFER_3
+	scall .RegisteredNumber
+	sjumpfwd .NumberAccepted
 
-UnknownScript_0x5c088:
-	scall UnknownScript_0x5c114
+.Rematch:
+	scall .RematchStd
 	winlosstext SchoolboyJack1BeatenText, 0
 	readmem wJackFightCount
-	ifequal 4, .Fight4
-	ifequal 3, .Fight3
-	ifequal 2, .Fight2
-	ifequal 1, .Fight1
-	ifequal 0, .LoadFight0
+	ifequalfwd 4, .Fight4
+	ifequalfwd 3, .Fight3
+	ifequalfwd 2, .Fight2
+	ifequalfwd 1, .Fight1
+	ifequalfwd 0, .LoadFight0
 .Fight4:
 	checkevent EVENT_RESTORED_POWER_TO_KANTO
-	iftrue .LoadFight4
+	iftruefwd .LoadFight4
 .Fight3:
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight3
+	iftruefwd .LoadFight3
 .Fight2:
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight2
+	iftruefwd .LoadFight2
 .Fight1:
 	checkflag ENGINE_FLYPOINT_OLIVINE
-	iftrue .LoadFight1
+	iftruefwd .LoadFight1
 .LoadFight0:
 	loadtrainer SCHOOLBOY, JACK1
 	startbattle
@@ -189,32 +188,32 @@ UnknownScript_0x5c088:
 	clearflag ENGINE_JACK_READY_FOR_REMATCH
 	end
 
-UnknownScript_0x5c0fc:
+.AskNumber1:
 	jumpstd asknumber1m
 
-UnknownScript_0x5c100:
+.AskNumber2:
 	jumpstd asknumber2m
 
-UnknownScript_0x5c104:
+.RegisteredNumber:
 	jumpstd registerednumberm
 
-UnknownScript_0x5c108:
+.NumberAccepted:
 	jumpstd numberacceptedm
 
-UnknownScript_0x5c10c:
+.NumberDeclined:
 	jumpstd numberdeclinedm
 
-UnknownScript_0x5c110:
+.PhoneFull:
 	jumpstd phonefullm
 
-UnknownScript_0x5c114:
+.RematchStd:
 	jumpstd rematchm
 
 GenericTrainerPokefanmWilliam:
 	generictrainer POKEFANM, WILLIAM, EVENT_BEAT_POKEFANM_WILLIAM, PokefanmWilliamSeenText, PokefanmWilliamBeatenText
 
 	text "I lost the battle,"
-	line "but my #MON win"
+	line "but my #mon win"
 
 	para "the prize for"
 	line "being most lovely."
@@ -227,64 +226,73 @@ PokefanfBeverly1Script:
 	loadvar VAR_CALLERID, PHONE_POKEFAN_BEVERLY
 	opentext
 	checkflag ENGINE_BEVERLY_HAS_NUGGET
-	iftrue UnknownScript_0x5c177
+	iftruefwd .GiveNugget
 	checkcellnum PHONE_POKEFAN_BEVERLY
-	iftrue UnknownScript_0x5c19b
+	iftruefwd .NumberAccepted
 	checkpoke MARILL
-	iffalse UnknownScript_0x5c189
+	iffalsefwd .NoMarill
 	checkevent EVENT_BEVERLY_ASKED_FOR_PHONE_NUMBER
-	iftrue UnknownScript_0x5c160
+	iftruefwd .AskAgain
 	writetext PokefanBeverlyCuteMonText
 	promptbutton
 	setevent EVENT_BEVERLY_ASKED_FOR_PHONE_NUMBER
-	scall UnknownScript_0x5c18f
-	sjump UnknownScript_0x5c163
+	scall .AskNumber1
+	sjumpfwd .RequestNumber
 
-UnknownScript_0x5c160:
-	scall UnknownScript_0x5c193
-UnknownScript_0x5c163:
+.AskAgain:
+	scall .AskNumber2
+.RequestNumber:
 	askforphonenumber PHONE_POKEFAN_BEVERLY
-	ifequal $1, UnknownScript_0x5c1a3
-	ifequal $2, UnknownScript_0x5c19f
-	gettrainername POKEFANF, BEVERLY1, $0
-	scall UnknownScript_0x5c197
-	sjump UnknownScript_0x5c19b
+	ifequalfwd $1, .PhoneFull
+	ifequalfwd $2, .NumberDeclined
+	gettrainername POKEFANF, BEVERLY1, STRING_BUFFER_3
+	scall .RegisteredNumber
+	sjumpfwd .NumberAccepted
 
-UnknownScript_0x5c177:
-	scall UnknownScript_0x5c1a7
-	verbosegiveitem NUGGET
-	iffalse UnknownScript_0x5c186
+.GiveNugget:
+	scall .Gift
+	verbosegiveitem NUGGET, iffalsefwd .NoRoom
 	clearflag ENGINE_BEVERLY_HAS_NUGGET
-	sjump UnknownScript_0x5c19b
+	sjumpfwd .NumberAccepted
 
-UnknownScript_0x5c186:
-	sjump UnknownScript_0x5c1ab
+.NoRoom:
+	sjumpfwd .PackFull
 
-UnknownScript_0x5c189:
-	jumpopenedtext PokefanFBeverlyMarillFriendText
+.NoMarill:
+	jumpthisopenedtext
 
-UnknownScript_0x5c18f:
+	text "My friend keeps a"
+	line "Marill!"
+
+	para "I find them very"
+	line "endearing."
+
+	para "Oh, I wish for a"
+	line "Marill of my own…"
+	done
+
+.AskNumber1:
 	jumpstd asknumber1f
 
-UnknownScript_0x5c193:
+.AskNumber2:
 	jumpstd asknumber2f
 
-UnknownScript_0x5c197:
+.RegisteredNumber:
 	jumpstd registerednumberf
 
-UnknownScript_0x5c19b:
+.NumberAccepted:
 	jumpstd numberacceptedf
 
-UnknownScript_0x5c19f:
+.NumberDeclined:
 	jumpstd numberdeclinedf
 
-UnknownScript_0x5c1a3:
+.PhoneFull:
 	jumpstd phonefullf
 
-UnknownScript_0x5c1a7:
+.Gift:
 	jumpstd giftf
 
-UnknownScript_0x5c1ab:
+.PackFull:
 	jumpstd packfullf
 
 GenericTrainerLassKrise:
@@ -299,12 +307,12 @@ NationalParkLassText:
 	text "Look! Check out my"
 	line "bag!"
 
-	para "I pinned my badges"
+	para "I pinned my Badges"
 	line "onto it."
 	done
 
 NationalParkPokefanFText:
-	text "This is MAIL I got"
+	text "This is Mail I got"
 	line "from my daughter."
 	cont "It cheers me up."
 	done
@@ -320,7 +328,7 @@ NationalParkTeacher1Text:
 	line "time."
 
 	para "You must be a"
-	line "#MON trainer."
+	line "#mon trainer."
 
 	para "Since you're work-"
 	line "ing so hard, I"
@@ -330,8 +338,8 @@ NationalParkTeacher1Text:
 	done
 
 NationalParkTeacher1Text_GotQuickClaw:
-	text "Let a #MON hold"
-	line "that QUICK CLAW."
+	text "Let a #mon hold"
+	line "that Quick Claw."
 
 	para "Sometimes it will"
 	line "strike first"
@@ -339,25 +347,25 @@ NationalParkTeacher1Text_GotQuickClaw:
 	done
 
 SchoolgirlElizaSeenText:
-	text "ODDISH is just"
+	text "Oddish is just"
 	line "the cutest!"
 
 	para "Don't you agree?"
 	done
 
 SchoolgirlElizaBeatenText:
-	text "My poor ODDISH…"
+	text "My poor Oddish…"
 	done
 
 SchoolboyJohnnySeenText:
-	text "BELLSPROUT is just"
+	text "Bellsprout is just"
 	line "the coolest!"
 
 	para "Aren't I right?"
 	done
 
 SchoolboyJohnnyBeatenText:
-	text "BELLSPROUT, no…"
+	text "Bellsprout, no…"
 	done
 
 NationalParkTeacher2Text:
@@ -370,23 +378,23 @@ NationalParkTeacher2Text:
 	done
 
 NationalParkPersianText:
-	text "PERSIAN: Fufushaa!"
+	text "Persian: Fufushaa!"
 	done
 
 NationalParkGameboyKidText:
 	text "I'm studying my"
-	line "#DEX."
+	line "#dex."
 
 	para "I want to collect"
 	line "a living #-"
 
-	para "DEX with one of"
-	line "each #MON."
+	para "dex with one of"
+	line "each #mon."
 	done
 
 SchoolboyJack1SeenText:
 	text "The world of"
-	line "#MON is deep."
+	line "#mon is deep."
 
 	para "There are still"
 	line "lots of things we"
@@ -409,12 +417,12 @@ SchoolboyJackTradeMonText:
 	para "There are {d:NUM_TMS} kinds"
 	line "of TMs."
 
-	para "Traded #MON"
+	para "Traded #mon"
 	line "level up faster."
 	done
 
 PokefanfBeverly1SeenText:
-	text "My #MON are"
+	text "My #mon are"
 	line "simply darling."
 
 	para "Let me tell you"
@@ -429,13 +437,13 @@ PokefanfBeverly1BeatenText:
 
 PokefanBeverlyCuteMonText:
 	text "I must say, your"
-	line "#MON are quite"
+	line "#mon are quite"
 	cont "cute, too."
 	done
 
 PokefanmWilliamSeenText:
 	text "We adore our #-"
-	line "MON, even if they"
+	line "mon, even if they"
 	cont "dislike us."
 
 	para "That's what being"
@@ -443,19 +451,9 @@ PokefanmWilliamSeenText:
 	done
 
 PokefanmWilliamBeatenText:
-	text "M-my #MON!"
+	text "M-my #mon!"
 	done
 
-PokefanFBeverlyMarillFriendText:
-	text "My friend keeps a"
-	line "MARILL!"
-
-	para "I find them very"
-	line "endearing."
-
-	para "Oh, I wish for a"
-	line "MARILL of my own…"
-	done
 
 LassKriseSeenText:
 	text "Hello? Why are you"
@@ -464,14 +462,14 @@ LassKriseSeenText:
 	para "Oh, a battle?"
 	done
 
-LassKriseBeatenText:
+LassKriseBeatenText: ; text > text
 	text "…Hmmm…"
 	done
 
 BugManiacLouSeenText:
 	text "Nobody can beat"
 	line "my passion for"
-	cont "bug #MON!"
+	cont "bug #mon!"
 	done
 
 BugManiacLouBeatenText:
@@ -493,7 +491,7 @@ OfficermKeithAfterText:
 	text "The park stays"
 	line "open at night,"
 
-	para "because OFFICERS"
+	para "because Officers"
 	line "like me keep it"
 	cont "safe!"
 	done
@@ -503,15 +501,15 @@ OfficermKeithDaytimeText:
 	line "park, are you?"
 
 	para "Always take a"
-	line "#MON with you"
+	line "#mon with you"
 
 	para "if you go in the"
 	line "tall grass!"
 	done
 
 NationalParkRelaxationSquareText:
-	text "RELAXATION SQUARE"
-	line "NATIONAL PARK"
+	text "Relaxation Square"
+	line "National Park"
 	done
 
 NationalParkBattleNoticeText:
@@ -521,14 +519,14 @@ NationalParkBattleNoticeText:
 	para "Please battle only"
 	line "in the grass."
 
-	para "NATIONAL PARK"
-	line "WARDEN'S OFFICE"
+	para "National Park"
+	line "Warden's Office"
 	done
 
 NationalParkTrainerTipsText:
-	text "TRAINER TIPS"
+	text "Trainer Tips"
 
-	para "#MON become"
+	para "#mon become"
 	line "happier from"
 
 	para "haircuts, bless-"

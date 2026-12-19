@@ -1,13 +1,13 @@
 ElmsLab_MapScriptHeader:
 	def_scene_scripts
-	scene_script ElmsLabTrigger0
-	scene_script ElmsLabTrigger1
-	scene_script ElmsLabTrigger2
-	scene_script ElmsLabTrigger3
-	scene_script ElmsLabTrigger4
-	scene_script ElmsLabTrigger5
-	scene_script ElmsLabTrigger6
-	scene_script ElmsLabTrigger7
+	scene_script ElmsLabMeetElmScene, SCENE_ELMSLAB_MEET_ELM
+	scene_script DoNothingScript, SCENE_ELMSLAB_CANT_LEAVE
+	scene_script DoNothingScript, SCENE_ELMSLAB_NOOP
+	scene_script DoNothingScript, SCENE_ELMSLAB_MEET_OFFICER
+	scene_script DoNothingScript, SCENE_ELMSLAB_UNUSED
+	scene_script DoNothingScript, SCENE_ELMSLAB_AIDE_GIVES_POTION
+	scene_script DoNothingScript, SCENE_ELMSLAB_LYRA_BATTLE
+	scene_script ElmsLabAideGivesPokeBallsScene, SCENE_ELMSLAB_AIDE_GIVES_POKE_BALLS
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, ElmsLabCallback_MoveElm
@@ -17,13 +17,13 @@ ElmsLab_MapScriptHeader:
 	warp_event  5, 11, NEW_BARK_TOWN, 1
 
 	def_coord_events
-	coord_event  4,  6, 1, LabTryToLeaveScript
-	coord_event  5,  6, 1, LabTryToLeaveScript
-	coord_event  4,  5, 3, MeetCopScript
-	coord_event  5,  5, 3, MeetCopScript2
-	coord_event  4,  8, 5, AideScript_WalkPotions1
-	coord_event  5,  8, 5, AideScript_WalkPotions2
-	coord_event  4,  6, 6, LyraBattleScript
+	coord_event  4,  6, SCENE_ELMSLAB_CANT_LEAVE, LabTryToLeaveScript
+	coord_event  5,  6, SCENE_ELMSLAB_CANT_LEAVE, LabTryToLeaveScript
+	coord_event  4,  5, SCENE_ELMSLAB_MEET_OFFICER, MeetCopScript
+	coord_event  5,  5, SCENE_ELMSLAB_MEET_OFFICER, MeetCopScript2
+	coord_event  4,  8, SCENE_ELMSLAB_AIDE_GIVES_POTION, AideScript_WalkPotions1
+	coord_event  5,  8, SCENE_ELMSLAB_AIDE_GIVES_POTION, AideScript_WalkPotions2
+	coord_event  4,  6, SCENE_ELMSLAB_LYRA_BATTLE, LyraBattleScript
 
 	def_bg_events
 	bg_event  2,  1, BGEVENT_READ, ElmsLabHealingMachine
@@ -44,13 +44,13 @@ ElmsLab_MapScriptHeader:
 	bg_event  3,  5, BGEVENT_DOWN, ElmsLabPC
 
 	def_object_events
-	object_event  5,  2, SPRITE_ELM, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ProfElmScript, -1
-	object_event  2,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ElmsAideScript, EVENT_ELMS_AIDE_IN_LAB
-	object_event  6,  3, SPRITE_BALL_CUT_FRUIT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CyndaquilPokeBallScript, EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
-	object_event  7,  3, SPRITE_BALL_CUT_FRUIT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, TotodilePokeBallScript, EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
-	object_event  8,  3, SPRITE_BALL_CUT_FRUIT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ChikoritaPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
-	object_event  5,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
-	object_event  5, 11, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ElmsLabLyraScript, EVENT_LYRA_IN_ELMS_LAB
+	object_event  5,  2, SPRITE_ELM, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ProfElmScript, -1
+	object_event  2,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ElmsAideScript, EVENT_ELMS_AIDE_IN_LAB
+	object_event  6,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_RED, OBJECTTYPE_SCRIPT, 0, CyndaquilPokeBallScript, EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
+	object_event  7,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_BLUE, OBJECTTYPE_SCRIPT, 0, TotodilePokeBallScript, EVENT_TOTODILE_POKEBALL_IN_ELMS_LAB
+	object_event  8,  3, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_ENV_GREEN, OBJECTTYPE_SCRIPT, 0, ChikoritaPokeBallScript, EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
+	object_event  5,  3, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CopScript, EVENT_COP_IN_ELMS_LAB
+	object_event  5, 11, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ElmsLabLyraScript, EVENT_LYRA_IN_ELMS_LAB
 
 	object_const_def
 	const ELMSLAB_ELM
@@ -61,28 +61,18 @@ ElmsLab_MapScriptHeader:
 	const ELMSLAB_OFFICER
 	const ELMSLAB_LYRA
 
-ElmsLabTrigger0:
-	sdefer ElmsLab_AutowalkUpToElm
-ElmsLabTrigger1:
-ElmsLabTrigger2:
-ElmsLabTrigger3:
-ElmsLabTrigger4:
-ElmsLabTrigger5:
-ElmsLabTrigger6:
-	end
-
-ElmsLabTrigger7:
-	sdefer ElmsLab_AutoAideSpeech
-	end
-
 ElmsLabCallback_MoveElm:
 	checkscene
-	iftrue .Skip
+	iftruefwd .Skip
 	moveobject ELMSLAB_ELM, 3, 4
 .Skip:
 	endcallback
 
-ElmsLab_AutowalkUpToElm:
+ElmsLabMeetElmScene:
+	sdefer .Script
+	end
+
+.Script:
 	follow PLAYER, ELMSLAB_LYRA
 	applymovement PLAYER, ElmsLab_WalkUpToElmMovement
 	stopfollow
@@ -90,11 +80,11 @@ ElmsLab_AutowalkUpToElm:
 	turnobject ELMSLAB_ELM, RIGHT
 	opentext
 	writetext ElmText_Intro
-ElmsLab_RefuseLoop:
+.Loop:
 	yesorno
-	iftrue ElmsLab_ElmGetsEmail
+	iftruefwd ElmsLab_ElmGetsEmail
 	writetext ElmText_Refused
-	sjump ElmsLab_RefuseLoop
+	sjump .Loop
 
 ElmsLab_ElmGetsEmail:
 if !DEF(DEBUG)
@@ -119,64 +109,70 @@ endc
 	applymovement ELMSLAB_ELM, ElmsLab_ElmToDefaultPositionMovement
 	turnobject PLAYER, RIGHT
 	showtext ElmText_ChooseAPokemon
-	setscene $1
+	setscene SCENE_ELMSLAB_CANT_LEAVE
 	end
 
-ElmsLab_AutoAideSpeech:
+ElmsLabAideGivesPokeBallsScene:
+	sdefer .Script
+	end
+
+.Script:
 	turnobject ELMSLAB_ELMS_AIDE, DOWN
 	showemote EMOTE_SHOCK, ELMSLAB_ELMS_AIDE, 15
 	applymovement ELMSLAB_ELMS_AIDE, AideWalksDownMovement
 	showtext AideText_ThiefReturnedMon
 	applymovement ELMSLAB_ELMS_AIDE, AideWalksBackMovement
 	turnobject ELMSLAB_ELMS_AIDE, DOWN
-	setscene $2
+	setscene SCENE_ELMSLAB_NOOP
 	end
 
 ProfElmScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
-	iftrue ElmCheckMasterBall
+	iftruefwd .CheckMasterBall
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue ElmGiveTicketScript
-ElmCheckMasterBall:
+.CheckMasterBall:
 	checkevent EVENT_GOT_MASTER_BALL_FROM_ELM
-	iftrue ElmCheckEverstone
+	iftruefwd .CheckOddSouvenir
 	checkflag ENGINE_RISINGBADGE
 	iftrue ElmGiveMasterBallScript
-ElmCheckEverstone:
-	checkevent EVENT_GOT_EVERSTONE_FROM_ELM
-	iftrue_jumpopenedtext ElmText_CallYou
+.CheckOddSouvenir:
+	checkevent EVENT_GOT_ODD_SOUVENIR_FROM_ELM
+	iftrue ElmCheckBattleScript
 	checkevent EVENT_SHOWED_TOGEPI_TO_ELM
-	iftrue ElmGiveEverstoneScript
+	iftrue ElmGiveOddSouvenirScript
+	checkevent EVENT_ELM_WANTS_TO_BATTLE
+	iftrue ElmAskBattleScript
 	checkevent EVENT_TOLD_ELM_ABOUT_TOGEPI_OVER_THE_PHONE
-	iffalse ElmCheckTogepiEgg
-	setval TOGEPI
-	special Special_FindThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	setval TOGETIC
-	special Special_FindThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	setval TOGEKISS
-	special Special_FindThatSpeciesYourTrainerID
-	iftrue ShowElmTogepiScript
-	jumpopenedtext ElmThoughtEggHatchedText
+	iffalsefwd ElmCheckTogepiEgg
+	; fallthrough
 
 ElmEggHatchedScript:
-	setval TOGEPI
+	setmonval TOGEPI
 	special Special_FindThatSpeciesYourTrainerID
 	iftrue ShowElmTogepiScript
-	setval TOGETIC
+	setmonval TOGETIC
 	special Special_FindThatSpeciesYourTrainerID
 	iftrue ShowElmTogepiScript
-	setval TOGEKISS
+	setmonval TOGEKISS
 	special Special_FindThatSpeciesYourTrainerID
 	iftrue ShowElmTogepiScript
-	sjump ElmCheckGotEggAgain
+	checkevent EVENT_TOLD_ELM_ABOUT_TOGEPI_OVER_THE_PHONE
+	iffalsefwd ElmCheckGotEggAgain
+	jumpthisopenedtext
+
+	text "<PLAYER>? I thought"
+	line "the Egg hatched."
+
+	para "Where is the"
+	line "#mon?"
+	done
 
 ElmCheckTogepiEgg:
 	checkevent EVENT_GOT_TOGEPI_EGG_FROM_ELMS_AIDE
-	iffalse ElmCheckGotEggAgain
+	iffalsefwd ElmCheckGotEggAgain
 	checkevent EVENT_TOGEPI_HATCHED
 	iftrue ElmEggHatchedScript
 ElmCheckGotEggAgain:
@@ -190,7 +186,12 @@ ElmCheckGotEggAgain:
 	iftrue ElmAfterTheftScript
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumpopenedtext ElmDescribesMrPokemonText
-	jumpopenedtext ElmText_LetYourMonBattleIt
+	jumpthisopenedtext
+
+	text "If a wild #mon"
+	line "appears, let your"
+	cont "#mon battle it!"
+	done
 
 LabTryToLeaveScript:
 	turnobject ELMSLAB_ELM, DOWN
@@ -202,7 +203,7 @@ CyndaquilPokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
-	refreshscreen
+	reanchormap
 	pokepic CYNDAQUIL
 	cry CYNDAQUIL
 	waitbutton
@@ -216,7 +217,7 @@ CyndaquilPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke CYNDAQUIL, NO_FORM, 5, ORAN_BERRY
+	givepoke CYNDAQUIL, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -234,15 +235,15 @@ CyndaquilPokeBallScript:
 	closetext
 	applymovement ELMSLAB_LYRA, LyraAfterChikoritaMovement
 	readvar VAR_FACING
-	ifequal RIGHT, ElmDirectionsScript
+	ifequalfwd RIGHT, ElmDirectionsScript
 	applymovement PLAYER, AfterCyndaquilMovement
-	sjump ElmDirectionsScript
+	sjumpfwd ElmDirectionsScript
 
 TotodilePokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
-	refreshscreen
+	reanchormap
 	pokepic TOTODILE
 	cry TOTODILE
 	waitbutton
@@ -256,7 +257,7 @@ TotodilePokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke TOTODILE, NO_FORM, 5, ORAN_BERRY
+	givepoke TOTODILE, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -274,13 +275,13 @@ TotodilePokeBallScript:
 	closetext
 	applymovement ELMSLAB_LYRA, LyraAfterCyndaquilMovement
 	applymovement PLAYER, AfterTotodileMovement
-	sjump ElmDirectionsScript
+	sjumpfwd ElmDirectionsScript
 
 ChikoritaPokeBallScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iftrue_jumptext ElmPokeBallText
 	turnobject ELMSLAB_ELM, DOWN
-	refreshscreen
+	reanchormap
 	pokepic CHIKORITA
 	cry CHIKORITA
 	waitbutton
@@ -294,7 +295,7 @@ ChikoritaPokeBallScript:
 	writetext ChoseStarterText
 	promptbutton
 	waitsfx
-	givepoke CHIKORITA, NO_FORM, 5, ORAN_BERRY
+	givepoke CHIKORITA, PLAIN_FORM, 5, ORAN_BERRY
 	writetext LyraChoosesStarterText
 	waitbutton
 	closetext
@@ -312,7 +313,7 @@ ChikoritaPokeBallScript:
 	closetext
 	applymovement ELMSLAB_LYRA, LyraAfterTotodileMovement
 	applymovement PLAYER, AfterChikoritaMovement
-	sjump ElmDirectionsScript
+	; fallthrough
 
 ElmDirectionsScript:
 	turnobject PLAYER, UP
@@ -332,19 +333,23 @@ endc
 	showtext ElmDirectionsText3
 	setevent EVENT_GOT_A_POKEMON_FROM_ELM
 	setevent EVENT_RIVAL_CHERRYGROVE_CITY
-	setscene $6
+	setscene SCENE_ELMSLAB_LYRA_BATTLE
 	end
 
 ElmsLabHealingMachine:
 	opentext
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
-	iftrue .CanHeal
-	jumpopenedtext ElmsLabHealingMachineText1
+	iftruefwd .CanHeal
+	jumpthisopenedtext
+
+	text "I wonder what this"
+	line "does?"
+	done
 
 .CanHeal:
 	writetext ElmsLabHealingMachineText2
 	yesorno
-	iftrue ElmsLabHealingMachine_HealParty
+	iftruefwd ElmsLabHealingMachine_HealParty
 	endtext
 
 ElmsLabHealingMachine_HealParty:
@@ -377,13 +382,17 @@ ElmAfterTheftScript:
 	writetext ElmAfterTheftText5
 	promptbutton
 	setevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	setflag ENGINE_BUG_CONTEST_ON
 	clearevent EVENT_LYRA_ROUTE_29
-	setmapscene ROUTE_29, $1
+	setmapscene ROUTE_29, SCENE_ROUTE29_CATCH_TUTORIAL
 	clearevent EVENT_ROUTE_30_YOUNGSTER_JOEY
 	setevent EVENT_ROUTE_30_BATTLE
-	setscene $2
-	jumpopenedtext ElmAfterTheftText6
+	setscene SCENE_ELMSLAB_NOOP
+	writetext ElmAfterTheftText6
+	promptbutton
+	closetext
+	showemote EMOTE_SHOCK, ELMSLAB_ELM, 15
+	showtext ElmAfterTheftText7
+	end
 
 ShowElmTogepiScript:
 	writetext ShowElmTogepiText1
@@ -396,35 +405,80 @@ ShowElmTogepiScript:
 	promptbutton
 	writetext ShowElmTogepiText3
 	promptbutton
-ElmGiveEverstoneScript:
-	writetext ElmGiveEverstoneText1
+ElmGiveOddSouvenirScript:
+	writetext ElmGiveOddSouvenirText1
 	promptbutton
-	verbosegiveitem EVERSTONE
-	iffalse_endtext
-	setevent EVENT_GOT_EVERSTONE_FROM_ELM
-	jumpopenedtext ElmGiveEverstoneText2
+	verbosegiveitem ODD_SOUVENIR, iffalse_endtext
+	setevent EVENT_GOT_ODD_SOUVENIR_FROM_ELM
+	writetext ElmGiveOddSouvenirText2
+	waitbutton
+	checkevent EVENT_BATTLED_PROF_ELM
+	iffalsefwd ElmAlsoBattleScript
+	endtext
 
 ElmGiveMasterBallScript:
 	writetext ElmGiveMasterBallText1
 	promptbutton
-	verbosegiveitem MASTER_BALL
-	iffalse_endtext
+	verbosegiveitem MASTER_BALL, iffalse_endtext
 	setevent EVENT_GOT_MASTER_BALL_FROM_ELM
-	jumpopenedtext ElmGiveMasterBallText2
+	writetext ElmGiveMasterBallText2
+	waitbutton
+	checkevent EVENT_BATTLED_PROF_ELM
+	iftrue_endtext
+ElmAlsoBattleScript:
+	writetext ElmByTheWayText
+	waitbutton
+	sjumpfwd ElmAskBattleScript
 
-ElmGiveTicketScript:
-	writetext ElmChallengeText
+ElmCheckBattleScript:
+	checkevent EVENT_BATTLED_PROF_ELM
+	iftrue_jumpopenedtext ElmText_CallYou
+	checkevent EVENT_BEAT_FALKNER
+	iffalse_jumpopenedtext ElmText_CallYou
+	writetext ElmBeforeBattleText
+	waitbutton
+ElmAskBattleScript:
+	setevent EVENT_ELM_WANTS_TO_BATTLE
+	writetext ElmAskBattleText
 	yesorno
 	iffalse_jumpopenedtext ElmRefusedBattleText
 	writetext ElmSeenText
 	waitbutton
 	closetext
-	winlosstext ElmWinText, 0
+	winlosstext ElmWinText, ElmLoseText
 	setlasttalked ELMSLAB_ELM
+	readvar VAR_BADGES
+	ifless 2, .Team1
+	ifless 4, .Team2
+	ifless 8, .Team3
+	loadtrainer PROF_ELM, 4
+	sjumpfwd .GotTeam
+.Team1:
 	loadtrainer PROF_ELM, 1
+	sjumpfwd .GotTeam
+.Team2:
+	loadtrainer PROF_ELM, 2
+	sjumpfwd .GotTeam
+.Team3:
+	loadtrainer PROF_ELM, 3
+.GotTeam:
+	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
+	clearevent EVENT_ELM_WANTS_TO_BATTLE
+	setevent EVENT_BATTLED_PROF_ELM
 	startbattle
-	reloadmapafterbattle
-	opentext
+	reloadmap
+	special HealParty
+	jumpthistextfaceplayer
+
+	text "Elm: I'm proud"
+	line "of you, <PLAYER>."
+
+	para "I was right to"
+	line "trust you with"
+	cont "a #mon!"
+	done
+
+ElmGiveTicketScript:
 	writetext ElmGiveTicketText1
 	promptbutton
 	verbosegivekeyitem S_S_TICKET
@@ -435,14 +489,14 @@ ElmGiveTicketScript:
 	special Special_FadeOutMusic
 	pause 10
 	readvar VAR_FACING
-	ifequal UP, .Shortest
-	ifequal DOWN, .Longest
+	ifequalfwd UP, .Shortest
+	ifequalfwd DOWN, .Longest
 	disappear ELMSLAB_LYRA
 	moveobject ELMSLAB_LYRA, 4, 7
 	scall .LyraEntryShort
 	scall .LyraAnnouncesGymChallenge
 	turnobject PLAYER, RIGHT
-	sjump .Continue
+	sjumpfwd .Continue
 
 .Longest
 	disappear ELMSLAB_LYRA
@@ -454,7 +508,7 @@ ElmGiveTicketScript:
 	turnobject PLAYER, LEFT
 	scall .LyraAnnouncesGymChallenge
 	turnobject PLAYER, DOWN
-	sjump .Continue
+	sjumpfwd .Continue
 
 .Shortest
 	disappear ELMSLAB_LYRA
@@ -490,20 +544,24 @@ ElmGiveTicketScript:
 ElmJumpBackScript1:
 	closetext
 	readvar VAR_FACING
-	ifequal DOWN, ElmJumpDownScript
-	ifequal UP, ElmJumpUpScript
-	ifequal LEFT, ElmJumpLeftScript
-	ifequal RIGHT, ElmJumpRightScript
+	scalltable .JumpBackScript1Table
 	end
+.JumpBackScript1Table
+	dw ElmJumpDownScript
+	dw ElmJumpUpScript
+	dw ElmJumpLeftScript
+	dw ElmJumpRightScript
 
 ElmJumpBackScript2:
 	closetext
 	readvar VAR_FACING
-	ifequal DOWN, ElmJumpUpScript
-	ifequal UP, ElmJumpDownScript
-	ifequal LEFT, ElmJumpRightScript
-	ifequal RIGHT, ElmJumpLeftScript
+	scalltable .JumpBackScript2Table
 	end
+.JumpBackScript2Table
+	dw ElmJumpUpScript
+	dw ElmJumpDownScript
+	dw ElmJumpRightScript
+	dw ElmJumpLeftScript
 
 ElmJumpUpScript:
 	applymovement ELMSLAB_ELM, ElmJumpUpMovement
@@ -534,9 +592,9 @@ LyraBattleScript:
 	winlosstext ElmsLabLyraWinText, ElmsLabLyraLossText
 	setlasttalked ELMSLAB_LYRA
 	checkevent EVENT_GOT_TOTODILE_FROM_ELM
-	iftrue .Totodile
+	iftruefwd .Totodile
 	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
-	iftrue .Chikorita
+	iftruefwd .Chikorita
 	loadtrainer LYRA1, LYRA1_1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_CANLOSE
 	startbattle
@@ -544,8 +602,8 @@ LyraBattleScript:
 	reloadmap
 	special DeleteSavedMusic
 	playmusic MUSIC_LYRA_DEPARTURE_HGSS
-	iftrue .AfterYourDefeat
-	sjump .AfterVictorious
+	iftruefwd .AfterYourDefeat
+	sjumpfwd .AfterVictorious
 
 .Totodile:
 	loadtrainer LYRA1, LYRA1_2
@@ -555,8 +613,8 @@ LyraBattleScript:
 	reloadmap
 	special DeleteSavedMusic
 	playmusic MUSIC_LYRA_DEPARTURE_HGSS
-	iftrue .AfterVictorious
-	sjump .AfterYourDefeat
+	iftruefwd .AfterVictorious
+	sjumpfwd .AfterYourDefeat
 
 .Chikorita:
 	loadtrainer LYRA1, LYRA1_3
@@ -566,12 +624,12 @@ LyraBattleScript:
 	reloadmap
 	special DeleteSavedMusic
 	playmusic MUSIC_LYRA_DEPARTURE_HGSS
-	iftrue .AfterVictorious
-	sjump .AfterYourDefeat
+	iftruefwd .AfterVictorious
+	sjumpfwd .AfterYourDefeat
 
 .AfterVictorious:
 	showtext ElmsLabLyraText_YouWon
-	sjump .FinishLyra
+	sjumpfwd .FinishLyra
 
 .AfterYourDefeat:
 	showtext ElmsLabLyraText_YouLost
@@ -587,8 +645,8 @@ LyraBattleScript:
 	turnobject PLAYER, DOWN
 	applymovement ELMSLAB_LYRA, LyraLeavesMovement
 	disappear ELMSLAB_LYRA
-	special HealPartyEvenForNuzlocke
-	setscene $5
+	special HealParty
+	setscene SCENE_ELMSLAB_AIDE_GIVES_POTION
 	playmapmusic
 	end
 
@@ -610,8 +668,9 @@ AideScript_GivePotions:
 	opentext
 	writetext AideText_GiveYouPotions
 	promptbutton
-	verbosegiveitem POTION
-	setscene $2
+	; Finish the introductory scene even if the Bag cannot fit the Potion.
+	verbosegiveitem_unsafe POTION
+	setscene SCENE_ELMSLAB_NOOP
 	jumpopenedtext AideText_AlwaysBusy
 
 ElmsAideScript:
@@ -656,7 +715,7 @@ CopScript:
 	showtext ElmsLabLyraTheftGoodbyeText
 	applymovement ELMSLAB_LYRA, LyraLeavesMovement
 	disappear ELMSLAB_LYRA
-	setscene $2
+	setscene SCENE_ELMSLAB_NOOP
 	pause 10
 	applymovement PLAYER, MeetCopScript_GiveEgg
 	opentext
@@ -665,7 +724,11 @@ CopScript:
 ElmsLabLyraScript:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
 	iffalse_jumptextfaceplayer ElmsLabLyraWhichPokemonText
-	jumptextfaceplayer ElmsLabLyraGoodChoiceText
+	jumpthistextfaceplayer
+
+	text "Your #mon"
+	line "looks cute too!"
+	done
 
 ElmsLabWindow:
 	checkflag ENGINE_FLYPOINT_VIOLET
@@ -675,7 +738,14 @@ ElmsLabWindow:
 	jumptext ElmsLabWindowText1
 
 ElmsLabPC:
-	jumptext ElmsLabPCText
+	jumpthistext
+
+	text "Observations On"
+	line "#mon Evolution"
+
+	para "…It says on the"
+	line "screen…"
+	done
 
 ElmsLab_WalkUpToElmMovement:
 	step_up
@@ -856,12 +926,12 @@ AfterChikoritaMovement:
 	step_end
 
 ElmText_Intro:
-	text "ELM: <PLAYER>!"
+	text "Elm: <PLAYER>!"
 	line "There you are!"
 
 if !DEF(DEBUG)
 	para "Hello to you too,"
-	line "LYRA."
+	line "Lyra."
 
 	para "I needed to ask"
 	line "you both a favor."
@@ -883,7 +953,7 @@ if !DEF(DEBUG)
 	para "So!"
 
 	para "I'd like you both"
-	line "to raise #MON"
+	line "to raise #mon"
 
 	para "that I recently"
 	line "caught."
@@ -910,7 +980,7 @@ ElmText_ResearchAmbitions:
 	line "deeper into the"
 
 	para "many mysteries of"
-	line "#MON."
+	line "#mon."
 
 	para "You can count on"
 	line "it!"
@@ -930,8 +1000,8 @@ ElmText_MissionFromMrPokemon:
 	text "Hey, listen."
 
 	para "I have an acquain-"
-	line "tance called MR."
-	cont "#MON."
+	line "tance called Mr."
+	cont "#mon."
 
 	para "He keeps finding"
 	line "weird things and"
@@ -948,7 +1018,7 @@ ElmText_MissionFromMrPokemon:
 	para "It is intriguing,"
 	line "but we're busy"
 
-	para "with our #MON"
+	para "with our #mon"
 	line "research…"
 
 	para "Wait!"
@@ -963,47 +1033,42 @@ ElmText_ChooseAPokemon:
 	text "I want you to"
 	line "raise one of the"
 
-	para "#MON contained"
-	line "in these BALLS."
+	para "#mon contained"
+	line "in these Balls."
 
 	para "You'll be that"
-	line "#MON's first"
+	line "#mon's first"
 	cont "partner, <PLAYER>!"
 
 	para "Go on. Pick one!"
 	done
 
-ElmText_LetYourMonBattleIt:
-	text "If a wild #MON"
-	line "appears, let your"
-	cont "#MON battle it!"
-	done
 
 LabWhereGoingText:
-	text "ELM: Wait! Where"
+	text "Elm: Wait! Where"
 	line "are you going?"
 	done
 
 TakeCyndaquilText:
-	text "ELM: You'll take"
-	line "CYNDAQUIL, the"
-	cont "fire #MON?"
+	text "Elm: You'll take"
+	line "Cyndaquil, the"
+	cont "fire #mon?"
 	done
 
 TakeTotodileText:
-	text "ELM: Do you want"
-	line "TOTODILE, the"
-	cont "water #MON?"
+	text "Elm: Do you want"
+	line "Totodile, the"
+	cont "water #mon?"
 	done
 
 TakeChikoritaText:
-	text "ELM: So, you like"
-	line "CHIKORITA, the"
-	cont "grass #MON?"
+	text "Elm: So, you like"
+	line "Chikorita, the"
+	cont "grass #mon?"
 	done
 
 DidntChooseStarterText:
-	text "ELM: Think it over"
+	text "Elm: Think it over"
 	line "carefully."
 
 	para "Your partner is"
@@ -1011,23 +1076,16 @@ DidntChooseStarterText:
 	done
 
 ChoseStarterText:
-	text "ELM: I think"
+	text "Elm: I think"
 	line "that's a great"
-	cont "#MON too!"
-	done
-
-ReceivedStarterText:
-	text "<PLAYER> received"
-	line ""
-	text_ram wStringBuffer3
-	text "!"
+	cont "#mon too!"
 	done
 
 ElmDirectionsText1:
-	text "MR.#MON lives a"
+	text "Mr.#mon lives a"
 	line "little bit beyond"
 
-	para "CHERRYGROVE, the"
+	para "Cherrygrove, the"
 	line "next city over."
 
 	para "It's almost a"
@@ -1044,7 +1102,7 @@ ElmDirectionsText1:
 	done
 
 ElmDirectionsText2:
-	text "If your #MON is"
+	text "If your #mon is"
 	line "hurt, you should"
 
 	para "heal it with this"
@@ -1060,12 +1118,12 @@ ElmDirectionsText3:
 	done
 
 GotElmsNumberText:
-	text "<PLAYER> got ELM's"
+	text "<PLAYER> got Elm's"
 	line "phone number."
 	done
 
 ElmDescribesMrPokemonText:
-	text "Mr.#MON goes"
+	text "Mr.#mon goes"
 	line "everywhere and"
 	cont "finds rarities."
 
@@ -1076,53 +1134,49 @@ ElmDescribesMrPokemonText:
 
 ElmPokeBallText:
 	text "It contains a"
-	line "#MON caught by"
-	cont "PROF.ELM."
+	line "#mon caught by"
+	cont "Prof.Elm."
 	done
 
-ElmsLabHealingMachineText1:
-	text "I wonder what this"
-	line "does?"
-	done
 
 ElmsLabHealingMachineText2:
 	text "Would you like to"
-	line "heal your #MON?"
+	line "heal your #mon?"
 	done
 
 ElmAfterTheftText1:
-	text "ELM: <PLAYER>, this"
+	text "Elm: <PLAYER>, this"
 	line "is terrible…"
 
 	para "Oh, yes, what was"
-	line "MR.#MON's big"
+	line "Mr.#mon's big"
 	cont "discovery?"
 	done
 
 ElmAfterTheftText2:
 	text "<PLAYER> handed"
-	line "the MYSTERY EGG to"
-	cont "PROF.ELM."
+	line "the Mystery Egg to"
+	cont "Prof.Elm."
 	done
 
 ElmAfterTheftText3:
-	text "ELM: This?"
+	text "Elm: This?"
 	done
 
 ElmAfterTheftText4:
 	text "But… Is it a"
-	line "#MON EGG?"
+	line "#mon Egg?"
 
 	para "If it is, it is a"
 	line "great discovery!"
 	done
 
 ElmAfterTheftText5:
-	text "ELM: What?!"
+	text "Elm: What?!"
 
 if !DEF(DEBUG)
-	para "PROF.OAK gave you"
-	line "a #DEX?"
+	para "Prof.Oak gave you"
+	line "a #dex?"
 
 	para "<PLAYER>, is that"
 	line "true? Th-that's"
@@ -1137,19 +1191,19 @@ if !DEF(DEBUG)
 	line "may have what it"
 
 	para "takes to become"
-	line "the CHAMPION."
+	line "the Champion."
 
 	para "You seem to be"
 	line "getting on great"
-	cont "with #MON too."
+	cont "with #mon too."
 
 	para "You should take"
-	line "the #MON GYM"
+	line "the #mon Gym"
 	cont "challenge."
 
-	para "The closest GYM"
+	para "The closest Gym"
 	line "would be the one"
-	cont "in VIOLET CITY."
+	cont "in Violet City."
 endc
 	done
 
@@ -1165,24 +1219,38 @@ ElmAfterTheftText6:
 	cont "talk to your mom."
 	done
 
+ElmAfterTheftText7:
+	text "And give me a call"
+	line "sometimes too."
+
+	para "If you want to"
+	line "know how your"
+
+	para "#mon might"
+	line "evolve, then"
+
+	para "my research will"
+	line "be invaluable!"
+	done
+
 ElmStudyingEggText:
-	text "ELM: Don't give"
+	text "Elm: Don't give"
 	line "up! I'll call if"
 
 	para "I learn anything"
-	line "about that EGG!"
+	line "about that Egg!"
 	done
 
 ElmAideHasEggText:
-	text "ELM: <PLAYER>?"
+	text "Elm: <PLAYER>?"
 	line "Didn't you meet my"
 	cont "assistant?"
 
 	para "He should have met"
-	line "you with the EGG"
+	line "you with the Egg"
 
-	para "at VIOLET CITY's"
-	line "#MON CENTER."
+	para "at Violet City's"
+	line "#mon Center."
 
 	para "You must have just"
 	line "missed him. Try to"
@@ -1190,46 +1258,39 @@ ElmAideHasEggText:
 	done
 
 ElmWaitingEggHatchText:
-	text "ELM: Hey, has that"
-	line "EGG changed any?"
+	text "Elm: Hey, has that"
+	line "Egg changed any?"
 	done
 
-ElmThoughtEggHatchedText:
-	text "<PLAYER>? I thought"
-	line "the EGG hatched."
-
-	para "Where is the"
-	line "#MON?"
-	done
 
 ShowElmTogepiText1:
-	text "ELM: <PLAYER>, you"
+	text "Elm: <PLAYER>, you"
 	line "look great!"
 	done
 
 ShowElmTogepiText2:
 	text "What?"
-	line "That #MON?!"
+	line "That #mon?!"
 	done
 
 ShowElmTogepiText3:
-	text "The EGG hatched!"
-	line "So, #MON are"
-	cont "born from EGGS…"
+	text "The Egg hatched!"
+	line "So, #mon are"
+	cont "born from Eggs…"
 
 	para "No, perhaps not"
-	line "all #MON are."
+	line "all #mon are."
 
 	para "Wow, there's still"
 	line "a lot of research"
 	cont "to be done."
 	done
 
-ElmGiveEverstoneText1:
+ElmGiveOddSouvenirText1:
 	text "Thanks, <PLAYER>!"
 	line "You're helping"
 
-	para "unravel #MON"
+	para "unravel #mon"
 	line "mysteries for us!"
 
 	para "I want you to have"
@@ -1237,39 +1298,38 @@ ElmGiveEverstoneText1:
 	cont "our appreciation."
 	done
 
-ElmGiveEverstoneText2:
-	text "That's an"
-	line "EVERSTONE."
+ElmGiveOddSouvenirText2:
+	text "That's an oddity"
+	line "I was given by"
+	cont "Mr. #mon."
 
-	para "Some species of"
-	line "#MON evolve"
+	para "He told me it's a"
+	line "souvenir from his"
 
-	para "when they grow to"
-	line "certain levels."
+	para "trip to a tropical"
+	line "island."
 
-	para "A #MON holding"
-	line "the EVERSTONE"
-	cont "won't evolve."
+	para "Supposedly there"
+	line "are a few species"
 
-	para "Give it to a #-"
-	line "MON you don't want"
-	cont "to evolve."
+	para "of #mon that"
+	line "like to hold it."
 	done
 
 ElmText_CallYou:
-	text "ELM: <PLAYER>, I'll"
+	text "Elm: <PLAYER>, I'll"
 	line "call you if any-"
 	cont "thing comes up."
 	done
 
 AideText_AfterTheft:
 	text "…sigh… That"
-	line "stolen #MON."
+	line "stolen #mon."
 
 	para "I wonder how it's"
 	line "doing."
 
-	para "They say a #MON"
+	para "They say a #mon"
 	line "raised by a bad"
 
 	para "person turns bad"
@@ -1281,20 +1341,20 @@ AideText_ThiefReturnedMon:
 	line "Guess what!"
 
 	para "The boy who took"
-	line "the PROFESSOR's"
-	cont "#MON…"
+	line "the Professor's"
+	cont "#mon…"
 
 	para "…came back to"
 	line "return it!"
 
-	para "But PROF.ELM said"
+	para "But Prof.Elm said"
 	line "to him…"
 
 	para "“It seems that"
-	line "the #MON likes"
+	line "the #mon likes"
 	cont "you very much."
 
-	para "#MON do their"
+	para "#mon do their"
 	line "best with someone"
 	cont "they love."
 
@@ -1312,7 +1372,7 @@ AideText_ThiefReturnedMon:
 	done
 
 ElmGiveMasterBallText1:
-	text "ELM: Hi, <PLAYER>!"
+	text "Elm: Hi, <PLAYER>!"
 	line "Thanks to you, my"
 
 	para "research is going"
@@ -1324,17 +1384,17 @@ ElmGiveMasterBallText1:
 	done
 
 ElmGiveMasterBallText2:
-	text "The MASTER BALL is"
+	text "The Master Ball is"
 	line "the best!"
 
 	para "It's the ultimate"
-	line "BALL! It'll catch"
+	line "Ball! It'll catch"
 
-	para "any #MON with-"
+	para "any #mon with-"
 	line "out fail."
 
 	para "It's given only to"
-	line "recognized #MON"
+	line "recognized #mon"
 	cont "researchers."
 
 	para "I think you can"
@@ -1344,64 +1404,27 @@ ElmGiveMasterBallText2:
 	line "can, <PLAYER>!"
 	done
 
-ElmChallengeText:
-	text "ELM: <PLAYER>!"
+ElmGiveTicketText1:
+	text "Elm: <PLAYER>!"
 	line "There you are!"
 
 	para "I called because I"
 	line "have something for"
 	cont "you."
 
-	para "But first…"
-
-	para "I'd like to try"
-	line "battling the new"
-	cont "CHAMPION!"
-
-	para "How about it,"
-	line "<PLAYER>?"
-	done
-
-ElmSeenText:
-	text "Show me how much"
-	line "you've grown since"
-
-	para "you left NEW BARK"
-	line "TOWN!"
-	done
-
-ElmWinText:
-	text "Astounding!"
-	done
-
-ElmRefusedBattleText:
-	text "If your #MON"
-	line "need healing,"
-
-	para "just use the"
-	line "machine here."
-	done
-
-ElmGiveTicketText1:
-	text "ELM: I'm proud"
-	line "of you, <PLAYER>."
-
-	para "You're clearly"
-	line "ready for this."
-
 	para "See? It's an"
-	line "S.S.TICKET."
+	line "S.S.Ticket."
 
 	para "Now you can catch"
-	line "#MON in KANTO."
+	line "#mon in Kanto."
 
 	para "You can also take"
-	line "on new GYMS."
+	line "on new Gyms."
 
 	para "If you earn eight"
-	line "more BADGES,"
+	line "more Badges,"
 
-	para "the ELITE FOUR"
+	para "the Elite Four"
 	line "will battle you"
 
 	para "with all their"
@@ -1410,33 +1433,33 @@ ElmGiveTicketText1:
 
 ElmGiveTicketText2:
 	text "The ship departs"
-	line "from OLIVINE CITY."
+	line "from Olivine City."
 
 	para "But you knew that"
 	line "already, <PLAYER>."
 
 	para "After all, you've"
 	line "traveled all over"
-	cont "with your #MON."
+	cont "with your #mon."
 
 	para "Oh, that reminds"
 	line "me!"
 
-	para "BATTLE TOWER has"
+	para "Battle Tower has"
 	line "just opened up"
-	cont "near OLIVINE."
+	cont "near Olivine."
 
-	para "A CHAMP like you"
+	para "A champ like you"
 	line "should do well"
 	cont "competing there!"
 	done
 
 LyraAnnouncesGymChallengeText:
-	text "LYRA: There you"
+	text "Lyra: There you"
 	line "are, <PLAYER>!"
 
 	para "I saw your battle"
-	line "with the CHAMPION"
+	line "with the Champion"
 	cont "on TV."
 
 	para "You were incred-"
@@ -1452,35 +1475,83 @@ LyraAnnouncesGymChallengeText:
 	para "I want to see what"
 	line "I'm capable of."
 
-	para "PROF.ELM, I'm"
+	para "Prof.Elm, I'm"
 	line "sorry I can't keep"
 	cont "helping out here."
 
 	para "I'm going to"
 	line "challenge all the"
 
-	para "GYMS in JOHTO and"
+	para "Gyms in Johto and"
 	line "make it to the"
-	cont "#MON LEAGUE!"
+	cont "#mon League!"
 
 	para "Wish me luck!"
 	line "See you later!"
 	done
 
 ElmAfterTicketText:
-	text "ELM: Well then,"
+	text "Elm: Well then,"
 	line "<PLAYER>, you both"
 
 	para "have your own"
 	line "journeys now."
 
 	para "I wonder if she'll"
-	line "reach the LEAGUE"
+	line "reach the League"
 	cont "first?"
 
 	para "Give my regards to"
-	line "PROF.OAK in KANTO!"
+	line "Prof.Oak in Kanto!"
 	done
+
+ElmBeforeBattleText:
+	text "Elm: <PLAYER>!"
+	line "How is your #-"
+	cont "journey so far?"
+	done
+
+ElmByTheWayText:
+	text "While you're here,"
+	line "<PLAYER>…"
+	done
+
+ElmAskBattleText:
+	text "I could use some"
+	line "practice battling"
+
+	para "a talented trainer"
+	line "like yourself."
+
+	para "How about it,"
+	line "<PLAYER>?"
+	done
+
+ElmSeenText:
+	text "Show me how much"
+	line "you've grown since"
+
+	para "you left New Bark"
+	line "Town!"
+	done
+
+ElmWinText:
+	text "Astounding!"
+	done
+
+ElmLoseText:
+	text "Were you going"
+	line "easy on me?"
+	done
+
+ElmRefusedBattleText:
+	text "If your #mon"
+	line "need healing,"
+
+	para "just use the"
+	line "machine here."
+	done
+
 
 AideText_GiveYouPotions:
 	text "<PLAYER>, I want"
@@ -1500,19 +1571,19 @@ AideText_TheftTestimony:
 
 	para "When we went to"
 	line "look, someone"
-	cont "stole a #MON."
+	cont "stole a #mon."
 
 	para "It's unbelievable"
 	line "that anyone would"
 	cont "do that!"
 
 	para "…sigh… That"
-	line "stolen #MON."
+	line "stolen #mon."
 
 	para "I wonder how it's"
 	line "doing."
 
-	para "They say a #MON"
+	para "They say a #mon"
 	line "raised by a bad"
 
 	para "person turns bad"
@@ -1520,7 +1591,7 @@ AideText_TheftTestimony:
 	done
 
 ElmsLabOfficerText1:
-	text "I heard a #MON"
+	text "I heard a #mon"
 	line "was stolen here."
 
 	para "Rule number one!"
@@ -1553,51 +1624,47 @@ ElmsLabOfficerText3:
 	done
 
 ElmsLabLyraWhichPokemonText:
-	text "Which #MON are"
+	text "Which #mon are"
 	line "you going to pick,"
 	cont "<PLAYER>?"
 	done
 
 LyraChoosesStarterText:
-	text "LYRA: Then I'll"
+	text "Lyra: Then I'll"
 	line "pick this one!"
 	done
 
 LyraReceivedStarterText:
-	text "LYRA received"
+	text "Lyra received"
 	line ""
 	text_ram wStringBuffer3
 	text "!"
 	done
 
 LyraNicknamedChikoritaText:
-	text "LYRA: It's so"
+	text "Lyra: It's so"
 	line "cute! I'll nick-"
-	cont "name it CHICORY!"
+	cont "name it Chicory!"
 	done
 
 LyraNicknamedCyndaquilText:
-	text "LYRA: It's so"
+	text "Lyra: It's so"
 	line "cute! I'll nick-"
-	cont "name it CINDER!"
+	cont "name it Cinder!"
 	done
 
 LyraNicknamedTotodileText:
-	text "LYRA: It's so"
+	text "Lyra: It's so"
 	line "cute! I'll nick-"
-	cont "name it TOTO!"
+	cont "name it Toto!"
 	done
 
-ElmsLabLyraGoodChoiceText:
-	text "Your #MON"
-	line "looks cute too!"
-	done
 
 ElmsLabLyraChallengeText:
-	text "LYRA: <PLAYER>!"
+	text "Lyra: <PLAYER>!"
 	line "Let's get to know"
 
-	para "our #MON with"
+	para "our #mon with"
 	line "a battle!"
 	done
 
@@ -1618,8 +1685,8 @@ ElmsLabLyraText_YouLost:
 
 ElmsLabLyraThankYouText:
 	text "Thank you for the"
-	line "#MON, PROF."
-	cont "ELM."
+	line "#mon, Prof."
+	cont "Elm."
 	done
 
 ElmsLabLyraSeeYouText:
@@ -1631,7 +1698,7 @@ ElmsLabLyraSeeYouText:
 	done
 
 ElmsLabLyraTheftInnocentText:
-	text "LYRA: Hold on!"
+	text "Lyra: Hold on!"
 	line "<PLAYER> has noth-"
 	cont "ing to do with it!"
 
@@ -1641,7 +1708,7 @@ ElmsLabLyraTheftInnocentText:
 	done
 
 ElmsLabLyraTheftGoodbyeText:
-	text "LYRA: <PLAYER>,"
+	text "Lyra: <PLAYER>,"
 	line "I'm glad he under-"
 
 	para "stood that you're"
@@ -1649,7 +1716,7 @@ ElmsLabLyraTheftGoodbyeText:
 
 	para "I hope he makes"
 	line "the thief return"
-	cont "that #MON…"
+	cont "that #mon…"
 
 	para "Well then, see"
 	line "you later!"
@@ -1673,7 +1740,7 @@ ElmsLabTravelTip1Text:
 
 	para "Travel Tip 1:"
 
-	para "Press START to"
+	para "Press Start to"
 	line "open the Menu."
 	done
 
@@ -1684,7 +1751,7 @@ ElmsLabTravelTip2Text:
 	para "Travel Tip 2:"
 
 	para "Record your trip"
-	line "with SAVE!"
+	line "with Save!"
 	done
 
 ElmsLabTravelTip3Text:
@@ -1693,8 +1760,8 @@ ElmsLabTravelTip3Text:
 
 	para "Travel Tip 3:"
 
-	para "Open your PACK and"
-	line "press SELECT to"
+	para "Open your Bag and"
+	line "press Select to"
 	cont "move items."
 	done
 
@@ -1704,7 +1771,7 @@ ElmsLabTravelTip4Text:
 
 	para "Travel Tip 4:"
 
-	para "Check your #MON"
+	para "Check your #mon"
 	line "moves. Press the"
 
 	para "A Button to switch"
@@ -1713,14 +1780,6 @@ ElmsLabTravelTip4Text:
 
 ElmsLabTrashcanText:
 	text "The wrapper from"
-	line "the snack PROF.ELM"
+	line "the snack Prof.Elm"
 	cont "ate is in there…"
-	done
-
-ElmsLabPCText:
-	text "Observations On"
-	line "#MON Evolution"
-
-	para "…It says on the"
-	line "screen…"
 	done

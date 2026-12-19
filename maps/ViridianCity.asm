@@ -5,9 +5,9 @@ ViridianCity_MapScriptHeader:
 	callback MAPCALLBACK_NEWMAP, ViridianCityFlyPoint
 
 	def_warp_events
-	warp_event 32,  7, VIRIDIAN_GYM, 1
+	warp_event 30,  7, VIRIDIAN_GYM, 1
 	warp_event 21,  5, VIRIDIAN_NICKNAME_SPEECH_HOUSE, 1
-	warp_event 23, 15, TRAINER_HOUSE_1F, 1
+	warp_event 21, 15, TRAINER_HOUSE_1F, 1
 	warp_event 29, 19, VIRIDIAN_MART, 2
 	warp_event 23, 25, VIRIDIAN_POKECENTER_1F, 1
 	warp_event 20, 33, ROUTE_1_VIRIDIAN_GATE, 1
@@ -18,18 +18,18 @@ ViridianCity_MapScriptHeader:
 
 	def_bg_events
 	bg_event 17, 17, BGEVENT_JUMPTEXT, ViridianCitySignText
-	bg_event 27,  7, BGEVENT_JUMPTEXT, ViridianGymSignText
+	bg_event 31,  7, BGEVENT_JUMPTEXT, ViridianGymSignText
 	bg_event 19,  1, BGEVENT_JUMPTEXT, ViridianCityTrainerTips1Text
 	bg_event 21, 29, BGEVENT_JUMPTEXT, ViridianCityTrainerTips2Text
-	bg_event 21, 15, BGEVENT_JUMPTEXT, TrainerHouseSignText
+	bg_event 24, 16, BGEVENT_JUMPTEXT, TrainerHouseSignText
 
 	def_object_events
-	object_event 18,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 2, 2, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityCoffeeGramps, -1
-	object_event 32,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_BLUE_IN_CINNABAR
-	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_VIRIDIAN_GYM_BLUE
-	object_event  6, 23, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
-	object_event 17, 21, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 3, 3, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungsterText, -1
-	object_event 31, 23, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 2, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungster2Text, -1
+	object_event 18,  5, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 2, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, ViridianCityCoffeeGramps, -1
+	object_event 30,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_BLUE_IN_CINNABAR
+	object_event 33,  8, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, ViridianCityGrampsNearGym, EVENT_VIRIDIAN_GYM_BLUE
+	object_event  6, 23, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ViridianCityDreamEaterFisher, -1
+	object_event 17, 21, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_WANDER, 3, 3, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungsterText, -1
+	object_event 31, 23, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 2, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, ViridianCityYoungster2Text, -1
 	cuttree_event 14,  4, EVENT_VIRIDIAN_CITY_CUT_TREE_1
 	cuttree_event  8, 22, EVENT_VIRIDIAN_CITY_CUT_TREE_2
 
@@ -43,18 +43,36 @@ ViridianCityCoffeeGramps:
 	writetext ViridianCityCoffeeGrampsQuestionText
 	yesorno
 	iffalse_jumpopenedtext ViridianCityCoffeeGrampsDoubtedText
-	jumpopenedtext ViridianCityCoffeeGrampsBelievedText
+	jumpthisopenedtext
+
+	text "Good, good. Yes, I"
+	line "was something out"
+
+	para "of the ordinary,"
+	line "let me tell you!"
+	done
 
 ViridianCityGrampsNearGym:
 	checkevent EVENT_BLUE_IN_CINNABAR
 	iftrue_jumptextfaceplayer ViridianCityGrampsNearGymBlueReturnedText
-	jumptextfaceplayer ViridianCityGrampsNearGymText
+	jumpthistextfaceplayer
+
+	text "This Gym didn't"
+	line "have a Leader"
+	cont "until recently."
+
+	para "A young man from"
+	line "Pallet became the"
+
+	para "Leader, but he's"
+	line "often away."
+	done
 
 ViridianCityDreamEaterFisher:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_DREAM_EATER_INTRO
-	iftrue ViridianCityTutorDreamEaterScript
+	iftruefwd ViridianCityTutorDreamEaterScript
 	writetext ViridianCityDreamEaterFisherText
 	waitbutton
 	setevent EVENT_LISTENED_TO_DREAM_EATER_INTRO
@@ -62,23 +80,34 @@ ViridianCityTutorDreamEaterScript:
 	writetext Text_ViridianCityTutorDreamEater
 	waitbutton
 	checkitem SILVER_LEAF
-	iffalse .NoSilverLeaf
+	iffalsefwd .NoSilverLeaf
 	writetext Text_ViridianCityTutorQuestion
 	yesorno
-	iffalse .TutorRefused
+	iffalsefwd .TutorRefused
 	setval DREAM_EATER
 	writetext ClearText
 	special Special_MoveTutor
-	ifequal $0, .TeachMove
+	ifequalfwd $0, .TeachMove
 .TutorRefused
 	jumpopenedtext Text_ViridianCityTutorRefused
 
 .NoSilverLeaf
-	jumpopenedtext Text_ViridianCityTutorNoSilverLeaf
+	jumpthisopenedtext
+
+	text "You don't have any"
+	line "Silver Leaves…"
+	done
 
 .TeachMove
 	takeitem SILVER_LEAF
-	jumpopenedtext Text_ViridianCityTutorTaught
+	jumpthisopenedtext
+
+	text "Now your #mon"
+	line "knows how to use"
+	cont "Dream Eater…"
+
+	para "…Zzzzz…"
+	done
 
 ViridianCityCoffeeGrampsQuestionText:
 	text "Hey, kid! I just"
@@ -95,18 +124,11 @@ ViridianCityCoffeeGrampsQuestionText:
 	line "like much now, but"
 
 	para "I was an expert at"
-	line "catching #MON."
+	line "catching #mon."
 
 	para "Do you believe me?"
 	done
 
-ViridianCityCoffeeGrampsBelievedText:
-	text "Good, good. Yes, I"
-	line "was something out"
-
-	para "of the ordinary,"
-	line "let me tell you!"
-	done
 
 ViridianCityCoffeeGrampsDoubtedText:
 	text "What? You little"
@@ -119,21 +141,10 @@ ViridianCityCoffeeGrampsDoubtedText:
 	line "or two. Humph!"
 	done
 
-ViridianCityGrampsNearGymText:
-	text "This GYM didn't"
-	line "have a LEADER"
-	cont "until recently."
-
-	para "A young man from"
-	line "PALLET became the"
-
-	para "LEADER, but he's"
-	line "often away."
-	done
 
 ViridianCityGrampsNearGymBlueReturnedText:
 	text "Are you going to"
-	line "battle the LEADER?"
+	line "battle the Leader?"
 
 	para "Good luck to you."
 	line "You'll need it."
@@ -146,7 +157,7 @@ ViridianCityDreamEaterFisherText:
 	line "off in the sun."
 
 	para "…I had this dream"
-	line "about a DROWZEE"
+	line "about a Drowzee"
 
 	para "eating my dream."
 	line "And…"
@@ -161,79 +172,68 @@ ViridianCityDreamEaterFisherText:
 
 Text_ViridianCityTutorDreamEater:
 	text "I can teach your"
-	line "#MON to eat"
+	line "#mon to eat"
 	cont "dreams."
 
 	para "I just want a"
-	line "SILVER LEAF in"
+	line "Silver Leaf in"
 	cont "exchange."
 	done
 
-Text_ViridianCityTutorNoSilverLeaf:
-	text "You don't have any"
-	line "SILVER LEAVES…"
-	done
 
 Text_ViridianCityTutorQuestion:
 	text "Should I teach"
-	line "your #MON"
-	cont "DREAM EATER?"
+	line "your #mon"
+	cont "Dream Eater?"
 	done
 
-Text_ViridianCityTutorRefused:
+Text_ViridianCityTutorRefused: ; text > text
 	text "OK…"
 	done
 
-Text_ViridianCityTutorTaught:
-	text "Now your #MON"
-	line "knows how to use"
-	cont "DREAM EATER…"
-
-	para "…Zzzzz…"
-	done
 
 ViridianCityYoungsterText:
 	text "I heard that there"
 	line "are many items on"
 
 	para "the ground in"
-	line "VIRIDIAN FOREST."
+	line "Viridian Forest."
 	done
 
 ViridianCityYoungster2Text:
-	text "The leader of TEAM"
-	line "ROCKET was the GYM"
+	text "The leader of Team"
+	line "Rocket was the Gym"
 
-	para "LEADER here for a"
+	para "Leader here for a"
 	line "time, but one day"
 
 	para "three years ago"
 	line "he vanished."
 
 	para "He wasn't usually"
-	line "at the GYM anyway…"
+	line "at the Gym anyway…"
 	done
 
 ViridianCitySignText:
-	text "VIRIDIAN CITY"
+	text "Viridian City"
 
 	para "The Eternally"
 	line "Green Paradise"
 	done
 
 ViridianGymSignText:
-	text "VIRIDIAN CITY"
-	line "#MON GYM"
-	cont "LEADER: …"
+	text "Viridian City"
+	line "#mon Gym"
+	cont "Leader: …"
 
 	para "The rest of the"
 	line "text is illegible…"
 	done
 
 ViridianCityTrainerTips1Text:
-	text "TRAINER TIPS"
+	text "Trainer Tips"
 
-	para "Catch #MON"
+	para "Catch #mon"
 	line "and expand your"
 	cont "collection!"
 
@@ -243,13 +243,13 @@ ViridianCityTrainerTips1Text:
 	done
 
 ViridianCityTrainerTips2Text:
-	text "TRAINER TIPS"
+	text "Trainer Tips"
 
 	para "The world is a"
 	line "big place!"
 
 	para "Don't just run or"
-	line "FLY everywhere--"
+	line "Fly everywhere--"
 	cont "look around you!"
 
 	para "You'll find new and"
@@ -257,7 +257,7 @@ ViridianCityTrainerTips2Text:
 	done
 
 TrainerHouseSignText:
-	text "TRAINER HOUSE"
+	text "Trainer House"
 
 	para "The Club for Top"
 	line "Trainer Battles"

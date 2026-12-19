@@ -1,5 +1,6 @@
 TeamRocketBaseB1F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_TEAMROCKETBASEB1F_TRAPS
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, TeamRocketBaseB1FHideSecurityGruntCallback
@@ -13,38 +14,38 @@ TeamRocketBaseB1F_MapScriptHeader:
 	def_coord_events
 	; There are five security cameras in the base.
 	; Walking in front of one triggers two Rocket Grunts.
-	coord_event 24,  2, 0, SecurityCamera1a
-	coord_event 24,  3, 0, SecurityCamera1b
-	coord_event  6,  2, 0, SecurityCamera2a
-	coord_event  6,  3, 0, SecurityCamera2b
-	coord_event 24,  6, 0, SecurityCamera3a
-	coord_event 24,  7, 0, SecurityCamera3b
-	coord_event 22, 16, 0, SecurityCamera4
-	coord_event  8, 16, 0, SecurityCamera5
+	coord_event 24,  2, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera1a
+	coord_event 24,  3, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera1b
+	coord_event  6,  2, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera2a
+	coord_event  6,  3, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera2b
+	coord_event 24,  6, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera3a
+	coord_event 24,  7, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera3b
+	coord_event 22, 16, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera4
+	coord_event  8, 16, SCENE_TEAMROCKETBASEB1F_TRAPS, SecurityCamera5
 	; There are spots on the floor that trigger a Pokémon battle.
 	; Each Pokémon (Voltorb, Koffing, Geodude) knows Explosion as a unique wild move.
-	coord_event  2,  7, 0, ExplodingTrap1
-	coord_event  3,  7, 0, ExplodingTrap2
-	coord_event  4,  7, 0, ExplodingTrap3
-	coord_event  1,  8, 0, ExplodingTrap4
-	coord_event  3,  8, 0, ExplodingTrap5
-	coord_event  5,  8, 0, ExplodingTrap6
-	coord_event  3,  9, 0, ExplodingTrap7
-	coord_event  4,  9, 0, ExplodingTrap8
-	coord_event  1, 10, 0, ExplodingTrap9
-	coord_event  2, 10, 0, ExplodingTrap10
-	coord_event  3, 10, 0, ExplodingTrap11
-	coord_event  5, 10, 0, ExplodingTrap12
-	coord_event  2, 11, 0, ExplodingTrap13
-	coord_event  4, 11, 0, ExplodingTrap14
-	coord_event  1, 12, 0, ExplodingTrap15
-	coord_event  2, 12, 0, ExplodingTrap16
-	coord_event  4, 12, 0, ExplodingTrap17
-	coord_event  5, 12, 0, ExplodingTrap18
-	coord_event  1, 13, 0, ExplodingTrap19
-	coord_event  3, 13, 0, ExplodingTrap20
-	coord_event  4, 13, 0, ExplodingTrap21
-	coord_event  5, 13, 0, ExplodingTrap22
+	coord_event  2,  7, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap1
+	coord_event  3,  7, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap2
+	coord_event  4,  7, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap3
+	coord_event  1,  8, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap4
+	coord_event  3,  8, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap5
+	coord_event  5,  8, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap6
+	coord_event  3,  9, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap7
+	coord_event  4,  9, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap8
+	coord_event  1, 10, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap9
+	coord_event  2, 10, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap10
+	coord_event  3, 10, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap11
+	coord_event  5, 10, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap12
+	coord_event  2, 11, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap13
+	coord_event  4, 11, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap14
+	coord_event  1, 12, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap15
+	coord_event  2, 12, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap16
+	coord_event  4, 12, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap17
+	coord_event  5, 12, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap18
+	coord_event  1, 13, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap19
+	coord_event  3, 13, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap20
+	coord_event  4, 13, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap21
+	coord_event  5, 13, SCENE_TEAMROCKETBASEB1F_TRAPS, ExplodingTrap22
 
 	def_bg_events
 	bg_event 19, 11, BGEVENT_READ, TeamRocketBaseB1FSecretSwitch
@@ -58,9 +59,9 @@ TeamRocketBaseB1F_MapScriptHeader:
 	bg_event  3, 11, BGEVENT_ITEM + REVIVE, EVENT_TEAM_ROCKET_BASE_B1F_HIDDEN_REVIVE
 
 	def_object_events
-	object_event  0,  0, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_SECURITY_GRUNTS
-	object_event  2,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerGruntM16, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event 18, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRocketScientistJed, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event  0,  0, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_TEAM_ROCKET_BASE_SECURITY_GRUNTS
+	object_event  2,  4, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerGruntM16, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event 18, 12, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerRocketScientistJed, EVENT_TEAM_ROCKET_BASE_POPULATION
 	itemball_event 27,  6, HYPER_POTION, 1, EVENT_TEAM_ROCKET_BASE_B1F_HYPER_POTION
 	itemball_event 14, 15, NUGGET, 1, EVENT_TEAM_ROCKET_BASE_B1F_NUGGET
 	itemball_event 21, 12, GUARD_SPEC, 1, EVENT_TEAM_ROCKET_BASE_B1F_GUARD_SPEC
@@ -206,16 +207,16 @@ SecurityCamera3a:
 	appear TEAMROCKETBASEB1F_ROCKET1
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement6
 	scall TrainerCameraGrunt2
-	ifequal $1, NoSecurityCamera
+	ifequalfwd $1, NoSecurityCamera
 	setevent EVENT_SECURITY_CAMERA_3
 	end
 
 SecurityCamera3b:
 	checkevent EVENT_SECURITY_CAMERA_3
-	iftrue NoSecurityCamera
+	iftruefwd NoSecurityCamera
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
-	iftrue NoSecurityCamera
+	iftruefwd NoSecurityCamera
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special SaveMusic
 	playmusic MUSIC_ROCKET_ENCOUNTER
@@ -224,7 +225,7 @@ SecurityCamera3b:
 	turnobject PLAYER, LEFT
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement1
 	scall TrainerCameraGrunt1
-	ifequal $1, NoSecurityCamera
+	ifequalfwd $1, NoSecurityCamera
 	scall PlaySecurityCameraSounds
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special SaveMusic
@@ -234,16 +235,16 @@ SecurityCamera3b:
 	appear TEAMROCKETBASEB1F_ROCKET1
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement7
 	scall TrainerCameraGrunt2
-	ifequal $1, NoSecurityCamera
+	ifequalfwd $1, NoSecurityCamera
 	setevent EVENT_SECURITY_CAMERA_3
 	end
 
 SecurityCamera4:
 	checkevent EVENT_SECURITY_CAMERA_4
-	iftrue NoSecurityCamera
+	iftruefwd NoSecurityCamera
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
-	iftrue NoSecurityCamera
+	iftruefwd NoSecurityCamera
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special SaveMusic
 	playmusic MUSIC_ROCKET_ENCOUNTER
@@ -252,7 +253,7 @@ SecurityCamera4:
 	turnobject PLAYER, LEFT
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement1
 	scall TrainerCameraGrunt1
-	ifequal $1, NoSecurityCamera
+	ifequalfwd $1, NoSecurityCamera
 	scall PlaySecurityCameraSounds
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special SaveMusic
@@ -262,16 +263,16 @@ SecurityCamera4:
 	appear TEAMROCKETBASEB1F_ROCKET1
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement8
 	scall TrainerCameraGrunt2
-	ifequal $1, NoSecurityCamera
+	ifequalfwd $1, NoSecurityCamera
 	setevent EVENT_SECURITY_CAMERA_4
 	end
 
 SecurityCamera5:
 	checkevent EVENT_SECURITY_CAMERA_5
-	iftrue NoSecurityCamera
+	iftruefwd NoSecurityCamera
 	scall PlaySecurityCameraSounds
 	checkevent EVENT_TEAM_ROCKET_BASE_POPULATION
-	iftrue NoSecurityCamera
+	iftruefwd NoSecurityCamera
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special SaveMusic
 	playmusic MUSIC_ROCKET_ENCOUNTER
@@ -280,7 +281,7 @@ SecurityCamera5:
 	turnobject PLAYER, LEFT
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement1
 	scall TrainerCameraGrunt1
-	ifequal $1, NoSecurityCamera
+	ifequalfwd $1, NoSecurityCamera
 	scall PlaySecurityCameraSounds
 	showemote EMOTE_SHOCK, PLAYER, 15
 	special SaveMusic
@@ -290,7 +291,7 @@ SecurityCamera5:
 	appear TEAMROCKETBASEB1F_ROCKET1
 	applymovement TEAMROCKETBASEB1F_ROCKET1, SecurityCameraMovement9
 	scall TrainerCameraGrunt2
-	ifequal $1, NoSecurityCamera
+	ifequalfwd $1, NoSecurityCamera
 	setevent EVENT_SECURITY_CAMERA_5
 	end
 
@@ -389,7 +390,7 @@ ExplodingTrap7:
 
 ExplodingTrap8:
 	checkevent EVENT_EXPLODING_TRAP_8
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall KoffingExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_8
@@ -397,7 +398,7 @@ ExplodingTrap8:
 
 ExplodingTrap9:
 	checkevent EVENT_EXPLODING_TRAP_9
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall KoffingExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_9
@@ -405,7 +406,7 @@ ExplodingTrap9:
 
 ExplodingTrap10:
 	checkevent EVENT_EXPLODING_TRAP_10
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall VoltorbExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_10
@@ -413,7 +414,7 @@ ExplodingTrap10:
 
 ExplodingTrap11:
 	checkevent EVENT_EXPLODING_TRAP_11
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall GeodudeExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_11
@@ -421,7 +422,7 @@ ExplodingTrap11:
 
 ExplodingTrap12:
 	checkevent EVENT_EXPLODING_TRAP_12
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall GeodudeExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_12
@@ -429,7 +430,7 @@ ExplodingTrap12:
 
 ExplodingTrap13:
 	checkevent EVENT_EXPLODING_TRAP_13
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall GeodudeExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_13
@@ -437,7 +438,7 @@ ExplodingTrap13:
 
 ExplodingTrap14:
 	checkevent EVENT_EXPLODING_TRAP_14
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall KoffingExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_14
@@ -445,7 +446,7 @@ ExplodingTrap14:
 
 ExplodingTrap15:
 	checkevent EVENT_EXPLODING_TRAP_15
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall VoltorbExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_15
@@ -453,7 +454,7 @@ ExplodingTrap15:
 
 ExplodingTrap16:
 	checkevent EVENT_EXPLODING_TRAP_16
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall KoffingExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_16
@@ -461,7 +462,7 @@ ExplodingTrap16:
 
 ExplodingTrap17:
 	checkevent EVENT_EXPLODING_TRAP_17
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall VoltorbExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_17
@@ -469,7 +470,7 @@ ExplodingTrap17:
 
 ExplodingTrap18:
 	checkevent EVENT_EXPLODING_TRAP_18
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall GeodudeExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_18
@@ -477,7 +478,7 @@ ExplodingTrap18:
 
 ExplodingTrap19:
 	checkevent EVENT_EXPLODING_TRAP_19
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall GeodudeExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_19
@@ -485,7 +486,7 @@ ExplodingTrap19:
 
 ExplodingTrap20:
 	checkevent EVENT_EXPLODING_TRAP_20
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall VoltorbExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_20
@@ -493,7 +494,7 @@ ExplodingTrap20:
 
 ExplodingTrap21:
 	checkevent EVENT_EXPLODING_TRAP_21
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall KoffingExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_21
@@ -501,7 +502,7 @@ ExplodingTrap21:
 
 ExplodingTrap22:
 	checkevent EVENT_EXPLODING_TRAP_22
-	iftrue NoExplodingTrap
+	iftruefwd NoExplodingTrap
 	scall VoltorbExplodingTrap
 	reloadmapafterbattle
 	setevent EVENT_EXPLODING_TRAP_22
@@ -511,7 +512,7 @@ VoltorbExplodingTrap:
 	special FadeOutPalettes
 	special LoadMapPalettes
 	cry VOLTORB
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	setlasttalked -1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon VOLTORB, 30
@@ -522,7 +523,7 @@ GeodudeExplodingTrap:
 	special FadeOutPalettes
 	special LoadMapPalettes
 	cry GEODUDE
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	setlasttalked -1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon GEODUDE, 28
@@ -533,7 +534,7 @@ KoffingExplodingTrap:
 	special FadeOutPalettes
 	special LoadMapPalettes
 	cry KOFFING
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	setlasttalked -1
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon KOFFING, 28
@@ -574,12 +575,19 @@ GenericTrainerGruntM16:
 	done
 
 TeamRocketBaseB1FSecurityCamera:
-	jumptext SecurityCameraText
+	jumpthistext
+
+	text "It's a Persian"
+	line "statue…"
+
+	para "Its eyes are oddly"
+	line "shiny."
+	done
 
 TeamRocketBaseB1FSecretSwitch:
 	opentext
 	checkevent EVENT_TURNED_OFF_SECURITY_CAMERAS
-	iftrue .SecretSwitchOff
+	iftruefwd .SecretSwitchOff
 	writetext TeamRocketBaseB1FSecretSwitchText
 	playsound SFX_TALLY
 	waitbutton
@@ -593,7 +601,11 @@ TeamRocketBaseB1FSecretSwitch:
 	end
 
 .SecretSwitchOff:
-	jumpopenedtext TeamRocketBaseB1FSwitchOffText
+	jumpthisopenedtext
+
+	text "The switch is"
+	line "turned off."
+	done
 
 SecurityCameraMovement1:
 	run_step_right
@@ -699,7 +711,7 @@ CameraGrunt2SeenText:
 
 CameraGrunt2BeatenText:
 	text "Surveillance cams"
-	line "are in the #MON"
+	line "are in the #mon"
 	cont "statues."
 
 	para "We'll keep appear-"
@@ -735,20 +747,8 @@ GruntM16BeatenText:
 	text "Kaboom!"
 	done
 
-SecurityCameraText:
-	text "It's a PERSIAN"
-	line "statue…"
-
-	para "Its eyes are oddly"
-	line "shiny."
-	done
 
 TeamRocketBaseB1FSecretSwitchText:
 	text "A secret switch!"
 	line "Better press it."
-	done
-
-TeamRocketBaseB1FSwitchOffText:
-	text "The switch is"
-	line "turned off."
 	done

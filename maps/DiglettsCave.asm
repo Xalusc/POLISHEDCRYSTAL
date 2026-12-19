@@ -18,13 +18,13 @@ DiglettsCave_MapScriptHeader:
 	bg_event 34, 33, BGEVENT_ITEM + MAX_REPEL, EVENT_DIGLETTS_CAVE_HIDDEN_MAX_REPEL
 
 	def_object_events
-	object_event 11, 15, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DiglettsCaveFossilManiacScript, -1
-	object_event  5, 13, SPRITE_HIKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHikerGerard, -1
-	object_event 25, 31, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerHikerDent, -1
-	object_event 16, 21, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBlackbeltInigo, -1
-	object_event  9, 20, SPRITE_ENGINEER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerEngineerSmith, -1
-	object_event 37, 13, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, DiglettsCavePokefanMText, -1
-	object_event 20, 27, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, DiglettsCaveCooltrainerfText, -1
+	object_event 11, 15, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DiglettsCaveFossilManiacScript, -1
+	object_event  5, 13, SPRITE_HIKER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHikerGerard, -1
+	object_event 25, 31, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerHikerDent, -1
+	object_event 16, 21, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBlackbeltInigo, -1
+	object_event  9, 20, SPRITE_ENGINEER, SPRITEMOVEDATA_SPINCLOCKWISE, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerEngineerSmith, -1
+	object_event 37, 13, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, DiglettsCavePokefanMText, -1
+	object_event 20, 27, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, DiglettsCaveCooltrainerfText, -1
 	itemball_event 13, 28, RARE_BONE, 1, EVENT_DIGLETTS_CAVE_RARE_BONE
 
 DiglettsCaveFossilManiacScript:
@@ -36,12 +36,14 @@ DiglettsCaveFossilManiacScript:
 	iffalse_jumpopenedtext .NoItemText
 	special GetFossilManiacPrice
 	iffalse_jumpopenedtext .WrongItemText
+	special ItemManiac_SelectQuantity
+	iffalse_jumpopenedtext .NoItemText
+	special MultiplyMoneyByQuantity
 	writetext .OfferText
 	special PlaceMoneyTopRight
 	yesorno
 	iffalse_jumpopenedtext .NoItemText
-	readmem wCurItem
-	takeitem ITEM_FROM_MEM
+	special TakeItemFromMemWithQuantity
 	waitsfx
 	playsound SFX_TRANSACTION
 	special Give_hMoneyTemp
@@ -65,7 +67,7 @@ DiglettsCaveFossilManiacScript:
 	cont "deal for ya!"
 
 	para "You know how #-"
-	line "MON fossils turn"
+	line "mon fossils turn"
 	cont "up in rocks?"
 
 	para "If you find one,"
@@ -94,7 +96,7 @@ DiglettsCaveFossilManiacScript:
 
 .NoItemText:
 	text "…Nope, nothing"
-	line "cool in your PACK."
+	line "cool in your Bag."
 
 	para "Oh well. Maybe"
 	line "next time!"
@@ -106,7 +108,7 @@ GenericTrainerHikerGerard:
 	text "This place makes"
 	line "me so nervous."
 
-	para "What if a DIGLETT"
+	para "What if a Diglett"
 	line "attacks me out of"
 	cont "nowhere?"
 	done
@@ -125,15 +127,15 @@ GenericTrainerHikerDent:
 	generictrainer HIKER, DENT, EVENT_BEAT_HIKER_DENT, .SeenText, .BeatenText
 
 	text "I'll fit right in"
-	line "with PEWTER GYM's"
+	line "with Pewter Gym's"
 	cont "buff crew. Hohoh!"
 	done
 
 .SeenText:
 	text "I'm headed to"
-	line "PEWTER."
+	line "Pewter."
 
-	para "Its rock-type GYM"
+	para "Its Rock-type Gym"
 	line "is perfect for a"
 	cont "buff guy like me!"
 	done
@@ -158,23 +160,23 @@ GenericTrainerBlackbeltInigo:
 .SeenText:
 	text "Prepare for"
 	line "battle!"
-	cont "Hoo-hah!"
+	cont "HOO-HAH!"
 	done
 
 .BeatenText:
-	text "Hiiyaaah!"
+	text "HIIYAAAH!"
 	done
 
 GenericTrainerEngineerSmith:
 	generictrainer ENGINEER, SMITH, EVENT_BEAT_ENGINEER_SMITH, .SeenText, .BeatenText
 
-	text "Those DIGLETT are"
+	text "Those Diglett are"
 	line "just natural"
 	cont "engineers."
 	done
 
 .SeenText:
-	text "How did DIGLETT"
+	text "How did Diglett"
 	line "create such a long"
 	cont "tunnel?"
 	done
@@ -185,39 +187,20 @@ GenericTrainerEngineerSmith:
 
 DiglettsCaveCooltrainerfText:
 	text "Look at all these"
-	line "cute DIGLETT!"
+	line "cute Diglett!"
 
 	para "I swear I saw one"
 	line "with a blue nose!"
 	done
 
 DiglettsCavePokefanMText:
-if DEF(FAITHFUL)
-	text "A bunch of DIGLETT"
+	text "A bunch of Diglett"
 	line "popped out of the"
 
 	para "ground! That was"
 	line "shocking."
-else
-	text "When the volcano"
-	line "on CINNABAR ISLAND"
-	cont "erupted, it radic-"
 
-	para "ally affected some"
-	line "#MON species."
-
-	para "DIGLETT and DUG-"
-	line "TRIO burrowing"
-	cont "underground got"
-
-	para "covered in strands"
-	line "of cooled lava,"
-
-	para "blown here all the"
-	line "way from CINNABAR."
-
-	para "It's made them even"
-	line "tougher. Good luck"
-	cont "in the caves!"
-endc
+	para "I heard Diglett"
+	line "on Cinnabar Island"
+	cont "look different."
 	done

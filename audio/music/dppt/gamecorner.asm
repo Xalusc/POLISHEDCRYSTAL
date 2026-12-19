@@ -3,376 +3,78 @@
 ; https://github.com/froggestspirit/CrystalComplete/blob/master/audio/music/DPPt/gamecorner.asm
 
 Music_GameCornerDPPt:
-	dbw $C0, Music_GameCornerDPPt_Ch1
-	dbw $01, Music_GameCornerDPPt_Ch2
-	dbw $02, Music_GameCornerDPPt_Ch3
-	dbw $03, Music_GameCornerDPPt_Ch4
+	channel_count 4
+	channel 1, Music_GameCornerDPPt_Ch1
+	channel 2, Music_GameCornerDPPt_Ch2
+	channel 3, Music_GameCornerDPPt_Ch3
+	channel 4, Music_GameCornerDPPt_Ch4
 
 Music_GameCornerDPPt_Ch1:
-	tempo $7C
-	volume $77
-	notetype $C, $A2
-	dutycycle 2
-	tone $0001
-	stereopanning $f
+	tempo 124
+	volume 7, 7
+	note_type 12, 10, 2
+	duty_cycle 2
+	pitch_offset 1
+	stereo_panning FALSE, TRUE
 	octave 4
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note C_, 1
-	note C_, 1
-	note C_, 2
-	note C_, 1
-	note C_, 1
-	note C_, 2
-	octave 3
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note G_, 1
-	note G_, 1
-	note G_, 2
-	note G_, 1
-	note G_, 1
-	note G_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note B_, 1
-	note B_, 1
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	sound_call Music_GameCornerDPPt_Ch1_ditty5
+	sound_call Music_GameCornerDPPt_Ch1_ditty3
 	note B_, 1
 	note B_, 1
 	octave 4
-	note C_, 1
-	note C_, 1
-	note C_, 2
-	note C_, 1
-	note C_, 1
-	note C_, 2
-	octave 3
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
+	sound_call Music_GameCornerDPPt_Ch1_ditty5
 Music_GameCornerDPPt_Ch1_loop:
-	note B_, 1
-	note B_, 1
+	sound_call Music_GameCornerDPPt_Ch1_ditty3
 	note B_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note G_, 1
-	note G_, 1
-	note G_, 2
-	note G_, 1
-	note G_, 1
-	note G_, 2
+	volume_envelope 5, -1
 	note A_, 1
+	volume_envelope 10, 2
 	note A_, 1
 	note A_, 2
+	volume_envelope 5, -1
 	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
+	volume_envelope 10, 2
 	note A_, 1
 	note A_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	note B_, 1
-	note B_, 1
-	note B_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note A_, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note A_, 1
 	note A_, 2
-	intensity $59
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $59
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $59
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note G#, 2
-	intensity $39
+	volume_envelope 5, -1
+	sound_call Music_GameCornerDPPt_Ch1_ditty1
 	note F#, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note F#, 1
 	note F#, 2
-	intensity $39
+	volume_envelope 3, -1
 	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note E_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note D_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note D_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note D_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note E_, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note F#, 1
 	note G#, 2
-	intensity $39
+	volume_envelope 3, -1
+	sound_call Music_GameCornerDPPt_Ch1_ditty4
 	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note A_, 1
 	note A_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note G#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note E_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note D_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note D_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note D_, 2
-	intensity $39
-	note D_, 1
-	intensity $A2
-	note D_, 1
-	note E_, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
-	note F#, 1
-	intensity $A2
-	note F#, 1
-	note F#, 2
-	intensity $39
+	volume_envelope 3, -1
+	sound_call Music_GameCornerDPPt_Ch1_ditty1
 	note E_, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note E_, 1
 	note E_, 2
-	intensity $39
+	volume_envelope 3, -1
 	note F#, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note F#, 1
 	note G#, 2
-	note B_, 2
-	note B_, 2
-	note B_, 2
-	note B_, 2
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 1
-	note G#, 1
-	note G#, 1
-	note A#, 2
-	note A#, 2
-	note A#, 2
-	note A#, 2
-	note F#, 1
-	note F#, 2
-	note F#, 1
-	note F#, 1
-	note F#, 1
-	note F#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 1
-	note A#, 1
-	note B_, 2
-	note B_, 2
-	note B_, 2
-	note B_, 2
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 1
-	note G#, 1
-	note G#, 1
-	note A#, 2
-	note A#, 2
-	note A#, 2
-	note A#, 2
-	note F#, 1
-	note F#, 2
-	note F#, 1
-	note F#, 1
-	note F#, 1
-	note F#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note G#, 1
-	note G#, 1
-	note G#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 2
-	note A#, 1
-	note A#, 1
-	note A#, 1
-	note A#, 1
+	sound_call Music_GameCornerDPPt_Ch1_ditty2
+	sound_call Music_GameCornerDPPt_Ch1_ditty2
 	note A#, 1
 	note A#, 1
 	note A#, 2
@@ -482,460 +184,253 @@ Music_GameCornerDPPt_Ch1_loop:
 	note A#, 2
 	note G#, 1
 
-	dutycycle 0
-	intensity $C4
-	octave 1
-	note D#, 2
-	note A#, 2
-	octave 2
-	note D#, 2
-	octave 1
-	note A#, 2
-	note F_, 2
-	octave 2
-	note D_, 2
-	note F_, 2
-	note D_, 2
+	duty_cycle 0
+	volume_envelope 12, 4
+	sound_call Music_GameCornerDPPt_Ch1_ditty7
 
-	octave 1
-	note D#, 2
-	note A#, 2
-	octave 2
-	note D#, 2
-	octave 1
-	note A#, 2
-	note F_, 2
-	octave 2
-	note D_, 2
-	note F_, 2
-	note D_, 2
+	sound_call Music_GameCornerDPPt_Ch1_ditty7
 
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	dutycycle 2
-	intensity $39
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	duty_cycle 2
+	volume_envelope 3, -1
 	octave 4
 	note C_, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note C_, 1
 	note C_, 2
-	intensity $39
+	volume_envelope 3, -1
 	note C_, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note C_, 1
 	note C_, 2
-	intensity $39
+	volume_envelope 3, -1
 	octave 3
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note B_, 1
-	intensity $A2
-	note B_, 1
+	sound_call Music_GameCornerDPPt_Ch1_ditty4
+	sound_call Music_GameCornerDPPt_Ch1_ditty6
 	note B_, 2
-	intensity $39
-	note B_, 1
-	intensity $A2
-	note B_, 1
-	note B_, 2
-	intensity $39
+	volume_envelope 3, -1
 	note G_, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note G_, 1
 	note G_, 2
-	intensity $39
+	volume_envelope 3, -1
 	note G_, 1
-	intensity $A2
+	volume_envelope 10, 2
 	note G_, 1
 	note G_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note A_, 1
-	intensity $A2
-	note A_, 1
-	note A_, 2
-	intensity $39
-	note B_, 1
-	intensity $A2
-	note B_, 1
+	volume_envelope 3, -1
+	sound_call Music_GameCornerDPPt_Ch1_ditty4
+	sound_call Music_GameCornerDPPt_Ch1_ditty4
+	sound_call Music_GameCornerDPPt_Ch1_ditty6
 	note B_, 2
-	intensity $39
-	note B_, 1
-	intensity $A2
-	note B_, 1
-	note B_, 2
-	intensity $39
-	note B_, 1
-	intensity $A2
-	note B_, 1
-	note B_, 2
-	intensity $39
-	note B_, 1
-	intensity $A2
-	note B_, 1
+	volume_envelope 3, -1
+	sound_call Music_GameCornerDPPt_Ch1_ditty6
 	note B_, 1
 	note B_, 1
 	octave 4
-	note C_, 1
-	note C_, 1
-	note C_, 2
-	note C_, 1
-	note C_, 1
-	note C_, 2
-	octave 3
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	note A_, 1
-	note A_, 1
-	note A_, 2
-	loopchannel 0, Music_GameCornerDPPt_Ch1_loop
+	sound_call Music_GameCornerDPPt_Ch1_ditty5
+	sound_jump Music_GameCornerDPPt_Ch1_loop
 
 Music_GameCornerDPPt_Ch2:
-	notetype $C, $C7
-	dutycycle 0
-	tone $0002
-	stereopanning $ff
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	note A_, 2
-	note E_, 2
-	octave 1
-	note F_, 2
-	octave 2
-	note C_, 2
-	note F_, 2
-	note C_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note D_, 2
-	note G_, 2
-	note D_, 2
-	octave 1
-	note E_, 2
-	note B_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note B_, 2
-	note F_, 2
-	octave 2
-	note C_, 2
-	note F_, 2
+	note_type 12, 12, 7
+	duty_cycle 0
+	pitch_offset 2
+	stereo_panning TRUE, TRUE
+	sound_call Music_GameCornerDPPt_Ch2_ditty1
 	note C_, 2
 	octave 1
 	note D_, 2
-	note A_, 2
-	octave 2
-	note D_, 2
-	octave 1
-	note A_, 2
-	note G_, 2
-	octave 2
-	note D_, 2
-	note G_, 2
-	note D_, 2
-	octave 1
-	note G#, 2
-	octave 2
-	note E_, 2
-	note G#, 2
-	note E_, 2
-	octave 1
-	note A_, 2
-	octave 2
-	note E_, 2
-	note A_, 2
-	note E_, 2
-	octave 1
-	note F_, 2
-	octave 2
+	sound_call Music_GameCornerDPPt_Ch2_ditty2
+	sound_call Music_GameCornerDPPt_Ch2_ditty1
+	note_type 15, 12, 7
 	note C_, 2
-	note F_, 2
-	note C_, 2
-	octave 1
-	note G_, 2
-	octave 2
-	note D_, 2
-	note G_, 2
-	note D_, 2
-	octave 1
-	note E_, 2
-	note B_, 2
-	octave 2
-	note E_, 2
-	octave 1
-	note B_, 2
-	note F_, 2
-	octave 2
-	note C_, 2
-	note F_, 2
-	notetype $F, $C7
-	note C_, 2
-	notetype $9, $C7
+	note_type 9, 12, 7
 	octave 1
 	note D_, 2
-	notetype $C, $C7
-	note A_, 2
-	octave 2
-	note D_, 2
-	octave 1
-	note A_, 2
-	note G_, 2
-	octave 2
-	note D_, 2
-	note G_, 2
-	note D_, 2
-	octave 1
-	note G#, 2
-	octave 2
-	note E_, 2
-	note G#, 2
-	note E_, 2
-	intensity $00
+	note_type 12, 12, 7
+	sound_call Music_GameCornerDPPt_Ch2_ditty2
+	volume_envelope 0, 0
 	octave 4
 	note A_, 8
 Music_GameCornerDPPt_Ch2_loop:
-	notetype $8, $C8
-	dutycycle 2
+	note_type 8, 12, 8
+	duty_cycle 2
 	octave 1
-	note E_, 1
-	note F_, 1
-	note F#, 1
-	note G_, 1
-	note G#, 1
-	note A_, 1
-	note A#, 1
-	note B_, 1
+	sound_call Music_GameCornerDPPt_Ch2_ditty5
 	octave 2
 	note C_, 1
 	note C#, 1
 	note D_, 1
 	note D#, 1
-	notetype $C, $C8
+	note_type 12, 12, 8
 	octave 2
 	note E_, 8
-	notetype $8, $C8
+	note_type 8, 12, 8
 	octave 3
-	note E_, 1
-	note F_, 1
-	note F#, 1
-	note G_, 1
-	note G#, 1
-	note A_, 1
-	note A#, 1
-	note B_, 1
+	sound_call Music_GameCornerDPPt_Ch2_ditty5
 	octave 4
 	note C_, 1
 	note C#, 1
 	note D_, 1
 	note D#, 1
-	notetype $C, $C8
+	note_type 12, 12, 8
 	note E_, 8
-	notetype $8, $C8
+	note_type 8, 12, 8
 	octave 5
-	note E_, 1
-	note F_, 1
-	note F#, 1
-	note G_, 1
-	note G#, 1
-	note A_, 1
-	note A#, 1
-	note B_, 1
+	sound_call Music_GameCornerDPPt_Ch2_ditty5
 	octave 6
 	note C_, 1
 	note C#, 1
 	note D_, 1
 	note D#, 1
-	notetype $C, $C8
+	note_type 12, 12, 8
 	octave 6
 	note E_, 12
-	dutycycle 0
+	duty_cycle 0
 	octave 2
 	note E_, 2
 	octave 1
 	note G#, 2
 
-	intensity $59
+	volume_envelope 5, -1
 	octave 2
 	note F#, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note F#, 2
-	intensity $59
+	volume_envelope 5, -1
 	octave 3
 	note C#, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 2
 	note F#, 2
-	intensity $59
+	volume_envelope 5, -1
 	note F#, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 3
 	note C#, 2
-	intensity $59
+	volume_envelope 5, -1
 	note D_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note E_, 2
 
-	intensity $59
+	volume_envelope 5, -1
 	note E_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note D_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note D_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note C#, 2
-	intensity $59
+	volume_envelope 5, -1
 	note C#, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 2
 	note B_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note B_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note A_, 2
 
-	intensity $59
+	volume_envelope 5, -1
 	note D_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note D_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note B_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note D_, 2
-	intensity $59
-	note B_, 1
-	intensity $C4
-	note E_, 1
-	note A#, 1
-	note B_, 1
-	intensity $59
-	note A_, 1
-	intensity $C4
-	note F#, 1
+	sound_call Music_GameCornerDPPt_Ch2_ditty4
 	note B_, 2
 
-	intensity $59
+	volume_envelope 5, -1
 	note B_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note A_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note A_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note B_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note B_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 3
 	note D_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note D_, 2
 
 	note C#, 4
-	intensity $C4
+	volume_envelope 12, 4
 	octave 2
 	note F#, 2
-	intensity $59
+	volume_envelope 5, -1
 	octave 3
 	note C#, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 2
 	note F#, 2
-	intensity $59
+	volume_envelope 5, -1
 	octave 3
 	note C#, 1
-	intensity $C4
+	volume_envelope 12, 4
 	octave 2
 	note F#, 2
 	note F#, 1
-	intensity $59
+	volume_envelope 5, -1
 	note B_, 1
-	intensity $C4
+	volume_envelope 12, 4
 	octave 3
 	note C_, 1
 	note D_, 2
 
-	intensity $59
+	volume_envelope 5, -1
 	note E_, 3
-	intensity $C4
+	volume_envelope 12, 4
 	note D_, 1
-	intensity $59
+	volume_envelope 5, -1
 	note D_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note C#, 2
-	intensity $59
+	volume_envelope 5, -1
 	octave 2
 	note B_, 3
-	intensity $C4
+	volume_envelope 12, 4
 	note A_, 1
-	intensity $59
+	volume_envelope 5, -1
 	note A_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 3
 	note C#, 2
-	intensity $59
+	volume_envelope 5, -1
 	note C#, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 2
 	note F#, 2
 
-	intensity $59
+	volume_envelope 5, -1
 	note B_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note F#, 2
-	intensity $59
-	note B_, 1
-	intensity $C4
-	note E_, 1
-	note A#, 1
-	note B_, 1
-	intensity $59
-	note A_, 1
-	intensity $C4
-	note F#, 1
+	sound_call Music_GameCornerDPPt_Ch2_ditty4
 	octave 3
 	note C#, 2
-	intensity $59
+	volume_envelope 5, -1
 	note D_, 3
-	intensity $C4
+	volume_envelope 12, 4
 	octave 2
 	note A_, 1
 
-	intensity $59
+	volume_envelope 5, -1
 	note A_, 2
 	octave 3
 	note D_, 4
-	intensity $C4
+	volume_envelope 12, 4
 	note E_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note F#, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note F#, 4
 	note D#, 2
 
@@ -949,11 +444,11 @@ Music_GameCornerDPPt_Ch2_loop:
 	octave 2
 	note A#, 2
 
-	stereopanning $f0
+	stereo_panning TRUE, FALSE
 	octave 1
 	note D#, 2
 	note D#, 2
-	notetype $6, $C4
+	note_type 6, 12, 4
 	octave 2
 	note D_, 1
 	note D#, 3
@@ -961,10 +456,10 @@ Music_GameCornerDPPt_Ch2_loop:
 	note B_, 1
 	note A#, 7
 	note D#, 4
-	stereopanning $f
+	stereo_panning FALSE, TRUE
 	octave 5
 	note D#, 12
-	stereopanning $ff
+	stereo_panning TRUE, TRUE
 	octave 2
 	note E_, 4
 	note F#, 4
@@ -975,7 +470,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	octave 3
 	note D#, 4
 	note C#, 8
-	notetype $C, $C4
+	note_type 12, 12, 4
 	octave 2
 	note A#, 12
 	octave 3
@@ -989,9 +484,9 @@ Music_GameCornerDPPt_Ch2_loop:
 	note E_, 2
 	note F#, 2
 
-	notetype $6, $94
-	dutycycle 2
-	stereopanning $f0
+	note_type 6, 9, 4
+	duty_cycle 2
+	stereo_panning TRUE, FALSE
 	octave 5
 	note C#, 1
 	octave 6
@@ -1000,7 +495,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	note A#, 1
 	octave 5
 	note A#, 1
-	stereopanning $f
+	stereo_panning FALSE, TRUE
 	note A#, 1
 	octave 6
 	note A#, 1
@@ -1008,7 +503,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	note F#, 1
 	octave 6
 	note F#, 1
-	stereopanning $f0
+	stereo_panning TRUE, FALSE
 	octave 4
 	note A#, 1
 	octave 5
@@ -1016,7 +511,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	note A#, 1
 	octave 6
 	note A#, 1
-	stereopanning $f
+	stereo_panning FALSE, TRUE
 	octave 5
 	note F#, 1
 	octave 6
@@ -1025,7 +520,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	note C#, 1
 	octave 6
 	note C#, 1
-	stereopanning $f0
+	stereo_panning TRUE, FALSE
 	octave 4
 	note A#, 1
 	octave 5
@@ -1034,7 +529,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	note F#, 1
 	octave 5
 	note F#, 1
-	stereopanning $f
+	stereo_panning FALSE, TRUE
 	octave 4
 	note C#, 1
 	octave 5
@@ -1043,7 +538,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	note A#, 1
 	octave 4
 	note A#, 1
-	stereopanning $f0
+	stereo_panning TRUE, FALSE
 	octave 3
 	note G#, 1
 	note F#, 1
@@ -1054,10 +549,10 @@ Music_GameCornerDPPt_Ch2_loop:
 	note B_, 1
 	note A#, 1
 	note G#, 1
-	dutycycle 0
-	notetype $6, $C4
-	stereopanning $ff
-	note __, 4
+	duty_cycle 0
+	note_type 6, 12, 4
+	stereo_panning TRUE, TRUE
+	rest 4
 	note G#, 4
 	note A#, 4
 	note B_, 8
@@ -1090,7 +585,7 @@ Music_GameCornerDPPt_Ch2_loop:
 	note D#, 2
 	note D_, 2
 	note D_, 1
-	dutycycle 1
+	duty_cycle 1
 	note D#, 7
 	octave 2
 	note A#, 8
@@ -1100,10 +595,10 @@ Music_GameCornerDPPt_Ch2_loop:
 	note D#, 8
 	octave 4
 	note C_, 4
-	notetype $E, $C4
+	note_type 14, 12, 4
 	octave 3
 	note A#, 12
-	notetype $C, $C4
+	note_type 12, 12, 4
 	octave 4
 	note D#, 6
 	note D_, 2
@@ -1123,27 +618,27 @@ Music_GameCornerDPPt_Ch2_loop:
 	note F_, 4
 	octave 4
 	note C_, 2
-	notetype $6, $C4
+	note_type 6, 12, 4
 	note C#, 1
 	note D_, 7
-	notetype $F, $C4
+	note_type 15, 12, 4
 	octave 3
 	note A#, 8
-	notetype $C, $C4
+	note_type 12, 12, 4
 	note G#, 2
 	note A#, 2
 	note G_, 2
 	note D#, 2
 	note E_, 2
 	note F_, 2
-	notetype $6, $C4
+	note_type 6, 12, 4
 	note A_, 1
 	note A#, 7
 	note D#, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	dutycycle 0
+	rest 16
+	rest 16
+	rest 16
+	duty_cycle 0
 	octave 1
 	note A_, 4
 	octave 2
@@ -1194,1271 +689,1020 @@ Music_GameCornerDPPt_Ch2_loop:
 	octave 4
 	note C_, 2
 	note D_, 2
-	intensity $59
-	note E_, 2
-	intensity $C4
-	note E_, 2
-	note D_, 2
-	octave 3
-	note A_, 2
-	intensity $59
-	octave 4
-	note C_, 2
-	intensity $C4
+	sound_call Music_GameCornerDPPt_Ch2_ditty3
 	octave 3
 	note A_, 2
 	octave 4
 	note E_, 2
 	note G_, 2
-	intensity $59
-	note E_, 2
-	intensity $C4
-	note E_, 2
-	note D_, 2
-	octave 3
-	note A_, 2
-	intensity $59
-	octave 4
-	note C_, 2
-	intensity $C4
+	sound_call Music_GameCornerDPPt_Ch2_ditty3
 	note E_, 2
 	note A_, 2
 	note D_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note D#, 1
-	intensity $C4
+	volume_envelope 12, 4
 	note E_, 7
-	intensity $59
+	volume_envelope 5, -1
 	note E_, 8
 	note D_, 8
 	note D_, 8
 	note C_, 2
 	note C_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 3
 	note B_, 2
 	octave 4
 	note G_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note C_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 3
 	note B_, 2
 	note A_, 2
 	octave 4
 	note G_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note E_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note C_, 2
 	note D_, 2
 	octave 3
 	note A_, 2
-	intensity $59
+	volume_envelope 5, -1
 	octave 4
 	note C_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	octave 3
 	note B_, 2
 	octave 4
 	note C_, 2
 	note D_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note E_, 6
-	intensity $C4
+	volume_envelope 12, 4
 	note G_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note G_, 4
-	intensity $C4
+	volume_envelope 12, 4
 	note E_, 4
-	intensity $59
+	volume_envelope 5, -1
 	note D_, 2
-	intensity $C4
+	volume_envelope 12, 4
 	note E_, 2
 	note G_, 2
 	note D_, 2
-	intensity $59
+	volume_envelope 5, -1
 	note E_, 4
-	intensity $C7
+	volume_envelope 12, 7
 	note D_, 16
-	note __, 4
-	loopchannel 0, Music_GameCornerDPPt_Ch2_loop
+	rest 4
+	sound_jump Music_GameCornerDPPt_Ch2_loop
 
 Music_GameCornerDPPt_Ch3:
-	stereopanning $f0
-	notetype $C, $15
+	stereo_panning TRUE, FALSE
+	note_type 12, 1, 5
 	octave 4
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	notetype $6, $15
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	octave 3
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	octave 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	note_type 6, 1, 5
+	sound_call Music_GameCornerDPPt_Ch3_ditty4
+	sound_call Music_GameCornerDPPt_Ch3_ditty1
 	note D_, 2
 	note D_, 2
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
+	sound_call Music_GameCornerDPPt_Ch3_ditty4
 Music_GameCornerDPPt_Ch3_loop:
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
+	sound_call Music_GameCornerDPPt_Ch3_ditty1
 	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	octave 3
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	octave 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note F#, 1
-	note __, 3
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note F#, 1
-	note __, 3
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note F#, 1
-	note __, 3
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note E_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note C#, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 3
-	note B_, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 3
-	note B_, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 3
-	note B_, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 4
-	note C#, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note E_, 1
-	note __, 3
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note F#, 1
-	note __, 3
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note F#, 1
-	note __, 3
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note F#, 1
-	note __, 3
-	octave 3
-	note F#, 2
-	note __, 2
-	octave 4
-	note E_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note C#, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 3
-	note B_, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 3
-	note B_, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 3
-	note B_, 1
-	note __, 3
-	octave 2
-	note B_, 2
-	note __, 2
-	octave 4
-	note C#, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note D_, 1
-	note __, 3
-	octave 3
-	note D_, 2
-	note __, 2
-	octave 4
-	note E_, 1
-	note __, 3
-	note D#, 1
-	note __, 3
-	note D#, 1
-	note __, 3
-	note D#, 1
-	note __, 3
-	note D#, 1
-	note __, 3
-	octave 3
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 3
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	octave 4
-	note C#, 1
-	note __, 3
-	note C#, 1
-	note __, 3
-	note C#, 1
-	note __, 3
-	note C#, 1
-	note __, 3
-	octave 3
-	note A#, 1
-	note __, 1
-	note A#, 1
-	note __, 3
-	note A#, 1
-	note __, 1
-	note A#, 1
-	note __, 1
-	note A#, 1
-	note __, 1
-	note A#, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	octave 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
-	note C#, 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
-	note C#, 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
-	note C#, 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
+	sound_call Music_GameCornerDPPt_Ch3_ditty2
+	sound_call Music_GameCornerDPPt_Ch3_ditty2
+	sound_call Music_GameCornerDPPt_Ch3_ditty3
 	note C#, 2
 	note C#, 2
-	note D#, 1
-	note __, 3
-	note D#, 1
-	note __, 3
-	note D#, 1
-	note __, 3
-	note D#, 1
-	note __, 3
-	octave 3
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 3
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	octave 4
-	note C#, 1
-	note __, 3
-	note C#, 1
-	note __, 3
-	note C#, 1
-	note __, 3
-	note C#, 1
-	note __, 3
-	octave 3
-	note A#, 1
-	note __, 1
-	note A#, 1
-	note __, 3
-	note A#, 1
-	note __, 1
-	note A#, 1
-	note __, 1
-	note A#, 1
-	note __, 1
-	note A#, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	octave 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
-	note C#, 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
-	note C#, 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
-	note C#, 4
-	note C#, 1
-	note __, 1
-	note C#, 1
-	note __, 1
+	sound_call Music_GameCornerDPPt_Ch3_ditty3
 	note D#, 4
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
-	octave 3
-	note D#, 2
-	note __, 2
-	octave 4
-	note D#, 1
-	note __, 3
+Music_GameCornerDPPt_Ch3_loop_opt1:
+	sound_call Music_GameCornerDPPt_Ch3_ditty5
+	sound_loop 4, Music_GameCornerDPPt_Ch3_loop_opt1
 	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
-	note G_, 2
-	note __, 2
-	octave 3
-	note G_, 1
-	note __, 3
-	octave 2
-	note G_, 2
-	note __, 2
-	octave 3
-	note G_, 1
-	note __, 3
+	sound_call Music_GameCornerDPPt_Ch3_ditty6
+	sound_call Music_GameCornerDPPt_Ch3_ditty6
+	sound_call Music_GameCornerDPPt_Ch3_ditty8
+	rest 3
 	note C_, 2
-	note __, 2
+	rest 2
 	note A#, 1
-	note __, 3
+	rest 3
 	note C_, 2
-	note __, 2
+	rest 2
 	note A#, 1
-	note __, 3
+	rest 3
 	octave 2
 	note F_, 2
-	note __, 2
+	rest 2
 	octave 3
 	note D#, 1
-	note __, 3
+	rest 3
 	octave 2
 	note F_, 2
-	note __, 2
+	rest 2
 	octave 3
 	note D#, 1
-	note __, 3
+	rest 3
 	octave 2
 	note F_, 2
-	note __, 2
+	sound_call Music_GameCornerDPPt_Ch3_ditty7
+	note E_, 2
+	rest 2
 	octave 3
-	note G_, 1
-	note __, 3
-	octave 2
-	note F_, 2
-	note __, 2
-	octave 3
-	note F_, 1
-	note __, 3
-	octave 2
-	note D#, 2
-	note __, 2
-	octave 3
-	note D#, 1
-	note __, 3
-	octave 2
-	note D#, 2
-	note __, 2
-	octave 3
-	note D#, 1
-	note __, 3
+	note E_, 1
+	rest 3
 	octave 2
 	note E_, 2
-	note __, 2
+	rest 2
 	octave 3
 	note E_, 1
-	note __, 3
+	rest 3
 	octave 2
-	note E_, 2
-	note __, 2
-	octave 3
-	note E_, 1
-	note __, 3
-	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
+	sound_call Music_GameCornerDPPt_Ch3_ditty6
 	note D_, 2
-	note __, 2
+	rest 2
 	octave 3
 	note D_, 1
-	note __, 3
+	rest 3
 	octave 2
 	note D_, 2
-	note __, 2
+	rest 2
 	octave 3
 	note D_, 1
-	note __, 3
+	rest 3
 	octave 2
-	note G_, 2
-	note __, 2
-	octave 3
-	note G_, 1
-	note __, 3
-	octave 2
-	note G_, 2
-	note __, 2
-	octave 3
-	note G_, 1
-	note __, 3
+	sound_call Music_GameCornerDPPt_Ch3_ditty8
+	rest 3
 	octave 2
 	note C_, 2
-	note __, 2
+	rest 2
 	note A#, 1
-	note __, 3
+	rest 3
 	note C_, 2
-	note __, 2
+	rest 2
 	note A#, 1
-	note __, 3
+	rest 3
 	note A#, 2
-	note __, 2
+	rest 2
 	octave 3
 	note A#, 1
-	note __, 3
+	rest 3
 	octave 2
 	note A#, 2
-	note __, 2
+	rest 2
 	octave 3
 	note G#, 1
-	note __, 3
+	rest 3
 	octave 2
 	note A#, 2
-	note __, 2
-	octave 3
-	note G_, 1
-	note __, 3
-	octave 2
-	note F_, 2
-	note __, 2
-	octave 3
-	note F_, 1
-	note __, 3
-	octave 2
+	sound_call Music_GameCornerDPPt_Ch3_ditty7
+	sound_call Music_GameCornerDPPt_Ch3_ditty6
 	note D#, 2
-	note __, 2
+	rest 2
 	octave 3
 	note D#, 1
-	note __, 3
+	rest 3
 	octave 2
 	note D#, 2
-	note __, 2
+	rest 2
 	octave 3
 	note D#, 1
-	note __, 3
+	rest 3
 	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
-	note G#, 2
-	note __, 2
-	octave 3
-	note G#, 1
-	note __, 3
-	octave 2
-	note D#, 2
-	note __, 2
-	octave 3
-	note D#, 1
-	note __, 3
-	octave 2
-	note D#, 2
-	note __, 2
-	octave 3
-	note D#, 1
-	note __, 3
-	octave 2
-	note G_, 2
-	note __, 2
-	octave 3
-	note G_, 1
-	note __, 3
-	octave 2
-	note G_, 2
-	note __, 2
-	octave 3
-	note G_, 1
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note __, 3
+	sound_call Music_GameCornerDPPt_Ch3_ditty8
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	rest 16
+	rest 3
 	octave 4
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	octave 3
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	note B_, 1
-	note __, 1
-	note B_, 1
-	note __, 1
-	note B_, 4
-	octave 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
-	note D_, 4
-	note D_, 1
-	note __, 1
-	note D_, 1
-	note __, 1
+	sound_call Music_GameCornerDPPt_Ch3_ditty4
+	sound_call Music_GameCornerDPPt_Ch3_ditty1
 	note D_, 2
 	note D_, 2
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note E_, 1
-	note __, 1
-	note E_, 1
-	note __, 1
-	note E_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	note C_, 1
-	note __, 1
-	note C_, 1
-	note __, 1
-	note C_, 4
-	loopchannel 0, Music_GameCornerDPPt_Ch3_loop
+	sound_call Music_GameCornerDPPt_Ch3_ditty4
+	sound_jump Music_GameCornerDPPt_Ch3_loop
 
 Music_GameCornerDPPt_Ch4:
-	togglenoise 3
-	notetype $C
-	stereopanning $f0
-	note __, 16
-	note __, 16
-	note C_, 8
-	stereopanning $f
-	note C_, 8
-	stereopanning $f0
-	note C_, 4
-	stereopanning $f
-	note C_, 4
-	stereopanning $ff
-	note C_, 1
-	note C_, 2
-	note C_, 1
-	note C_, 2
-	note C_, 2
-	stereopanning $ff
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 2
-	note C#, 2
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	note C#, 4
-	stereopanning $f
-	note B_, 2
-	stereopanning $f0
-	note B_, 16
-	note __, 2
+	toggle_noise 3
+	drum_speed 12
+	stereo_panning TRUE, FALSE
+	rest 16
+	rest 16
+	drum_note 1, 8
+	stereo_panning FALSE, TRUE
+	drum_note 1, 8
+	stereo_panning TRUE, FALSE
+	drum_note 1, 4
+	stereo_panning FALSE, TRUE
+	drum_note 1, 4
+	stereo_panning TRUE, TRUE
+	drum_note 1, 1
+	drum_note 1, 2
+	drum_note 1, 1
+	drum_note 1, 2
+	drum_note 1, 2
+	stereo_panning TRUE, TRUE
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 2
+	drum_note 2, 2
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	drum_note 2, 4
+	stereo_panning FALSE, TRUE
+	drum_note 12, 2
+	stereo_panning TRUE, FALSE
+	drum_note 12, 16
+	rest 2
 Music_GameCornerDPPt_Ch4_loop:
-	notetype $C
-	stereopanning $f
-	note B_, 14
-	stereopanning $f0
+	drum_speed 12
+	stereo_panning FALSE, TRUE
+	drum_note 12, 14
+	stereo_panning TRUE, FALSE
+	drum_note 12, 2
+	drum_note 12, 8
+	stereo_panning FALSE, TRUE
+	drum_note 12, 8
+	stereo_panning TRUE, TRUE
+	sound_call Music_GameCornerDPPt_Ch4_ditty3
+	sound_call Music_GameCornerDPPt_Ch4_ditty3
+	sound_call Music_GameCornerDPPt_Ch4_ditty3
+	drum_speed 6
+	sound_call Music_GameCornerDPPt_Ch4_ditty3
+	sound_call Music_GameCornerDPPt_Ch4_ditty3
+Music_GameCornerDPPt_Ch4_loop_opt1:
+	sound_call Music_GameCornerDPPt_Ch4_ditty1
+	sound_loop 4, Music_GameCornerDPPt_Ch4_loop_opt1
+	sound_call Music_GameCornerDPPt_Ch4_ditty4
+	drum_note 2, 2
+	drum_note 2, 2
+	drum_note 2, 2
+	drum_note 2, 2
+	drum_note 2, 2
+	drum_note 2, 2
+	sound_call Music_GameCornerDPPt_Ch4_ditty3
+	sound_call Music_GameCornerDPPt_Ch4_ditty4
+	rest 12
+	drum_note 11, 2
+	drum_note 11, 2
+	drum_note 12, 12
+	drum_note 11, 2
+	drum_note 11, 2
+	drum_note 12, 16
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 2, 2
+	drum_note 2, 4
+	drum_note 2, 2
+	drum_note 2, 2
+	drum_note 2, 2
+	sound_call Music_GameCornerDPPt_Ch4_ditty3
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	sound_call Music_GameCornerDPPt_Ch4_ditty2
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	sound_call Music_GameCornerDPPt_Ch4_ditty2
+	drum_note 11, 4
+	drum_note 11, 4
+	stereo_panning TRUE, FALSE
+	drum_note 12, 16
+	rest 16
+	rest 16
+	rest 16
+	drum_note 11, 16
+	stereo_panning FALSE, TRUE
+	drum_note 11, 16
+	stereo_panning TRUE, FALSE
+	drum_note 11, 8
+	stereo_panning FALSE, TRUE
+	drum_note 11, 8
+	stereo_panning TRUE, TRUE
+	sound_call Music_GameCornerDPPt_Ch4_ditty2
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 4
+	drum_note 11, 16
+	rest 16
+	rest 4
+	sound_jump Music_GameCornerDPPt_Ch4_loop
+
+Music_GameCornerDPPt_Ch1_ditty1:
+	note A_, 1
+	volume_envelope 10, 2
+	note A_, 1
+	note G#, 2
+	volume_envelope 3, -1
+	note F#, 1
+	volume_envelope 10, 2
+	note F#, 1
+	note F#, 2
+	volume_envelope 3, -1
+	note F#, 1
+	volume_envelope 10, 2
+	note F#, 1
+	note F#, 2
+	volume_envelope 3, -1
+	note F#, 1
+	volume_envelope 10, 2
+	note F#, 1
+	note F#, 2
+	volume_envelope 3, -1
+	note F#, 1
+	volume_envelope 10, 2
+	note F#, 1
+	note E_, 2
+	volume_envelope 3, -1
+	note D_, 1
+	volume_envelope 10, 2
+	note D_, 1
+	note D_, 2
+	volume_envelope 3, -1
+	note D_, 1
+	volume_envelope 10, 2
+	note D_, 1
+	note D_, 2
+	volume_envelope 3, -1
+	note D_, 1
+	volume_envelope 10, 2
+	note D_, 1
+	note D_, 2
+	volume_envelope 3, -1
+	note D_, 1
+	volume_envelope 10, 2
+	note D_, 1
+	note E_, 2
+	volume_envelope 3, -1
+	note F#, 1
+	volume_envelope 10, 2
+	note F#, 1
+	note F#, 2
+	volume_envelope 3, -1
+	note F#, 1
+	volume_envelope 10, 2
+	note F#, 1
+	note F#, 2
+	volume_envelope 3, -1
+	sound_ret
+
+Music_GameCornerDPPt_Ch1_ditty2:
 	note B_, 2
-	note B_, 8
-	stereopanning $f
-	note B_, 8
-	stereopanning $ff
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	notetype $6
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note A#, 4
-	note F#, 4
-	note B_, 16
-	note __, 16
-	note __, 16
-	note A#, 2
-	note A#, 4
-	note A#, 2
-	note A#, 4
-	note F#, 4
-	note B_, 16
-	note __, 16
-	note __, 16
-	note C#, 2
-	note C#, 2
-	note C#, 2
-	note C#, 2
-	note C#, 2
-	note C#, 2
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note C#, 1
-	note B_, 16
-	note __, 16
-	note __, 16
-	note A#, 2
-	note A#, 4
-	note A#, 2
-	note A#, 4
-	note F#, 4
-	note B_, 16
-	note __, 16
-	note __, 16
-	note __, 12
+	note B_, 2
+	note B_, 2
+	note B_, 2
+	note G#, 1
+	note G#, 2
+	note G#, 1
+	note G#, 1
+	note G#, 1
+	note G#, 1
+	note G#, 1
 	note A#, 2
 	note A#, 2
-	note B_, 12
 	note A#, 2
 	note A#, 2
-	note B_, 16
-	note A#, 8
-	note A#, 8
-	note C#, 2
+	note F#, 1
+	note F#, 2
+	note F#, 1
+	note F#, 1
+	note F#, 1
+	note F#, 2
+	note G#, 1
+	note G#, 1
+	note G#, 2
+	note G#, 1
+	note G#, 1
+	note G#, 2
+	note G#, 1
+	note G#, 1
+	note G#, 2
+	note G#, 1
+	note G#, 1
+	note G#, 2
+	note A#, 1
+	note A#, 1
+	note A#, 2
+	note A#, 1
+	note A#, 1
+	note A#, 2
+	note A#, 1
+	note A#, 1
+	note A#, 2
+	note A#, 1
+	note A#, 1
+	note A#, 1
+	note A#, 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch1_ditty3:
+	note B_, 1
+	note B_, 1
+	note B_, 2
+	note B_, 1
+	note B_, 1
+	note B_, 2
+	note G_, 1
+	note G_, 1
+	note G_, 2
+	note G_, 1
+	note G_, 1
+	note G_, 2
+	note A_, 1
+	note A_, 1
+	note A_, 2
+	note A_, 1
+	note A_, 1
+	note A_, 2
+	note A_, 1
+	note A_, 1
+	note A_, 2
+	note A_, 1
+	note A_, 1
+	note A_, 2
+	note B_, 1
+	note B_, 1
+	note B_, 2
+	note B_, 1
+	note B_, 1
+	note B_, 2
+	note B_, 1
+	note B_, 1
+	note B_, 2
+	note B_, 1
+	note B_, 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch1_ditty4:
+	note A_, 1
+	volume_envelope 10, 2
+	note A_, 1
+	note A_, 2
+	volume_envelope 3, -1
+	note A_, 1
+	volume_envelope 10, 2
+	note A_, 1
+	note A_, 2
+	volume_envelope 3, -1
+	sound_ret
+
+Music_GameCornerDPPt_Ch1_ditty5:
+	note C_, 1
+	note C_, 1
+	note C_, 2
+	note C_, 1
+	note C_, 1
+	note C_, 2
+	octave 3
+	note A_, 1
+	note A_, 1
+	note A_, 2
+	note A_, 1
+	note A_, 1
+	note A_, 2
+	sound_ret
+
+Music_GameCornerDPPt_Ch1_ditty6:
+	note B_, 1
+	volume_envelope 10, 2
+	note B_, 1
+	note B_, 2
+	volume_envelope 3, -1
+	note B_, 1
+	volume_envelope 10, 2
+	note B_, 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch1_ditty7:
+	octave 1
+	note D#, 2
+	note A#, 2
+	octave 2
+	note D#, 2
+	octave 1
+	note A#, 2
+	note F_, 2
+	octave 2
+	note D_, 2
+	note F_, 2
+	note D_, 2
+	sound_ret
+
+Music_GameCornerDPPt_Ch2_ditty1:
+	octave 1
+	note A_, 2
+	octave 2
+	note E_, 2
+	note A_, 2
+	note E_, 2
+	octave 1
+	note F_, 2
+	octave 2
+	note C_, 2
+	note F_, 2
+	note C_, 2
+	octave 1
+	note G_, 2
+	octave 2
+	note D_, 2
+	note G_, 2
+	note D_, 2
+	octave 1
+	note E_, 2
+	note B_, 2
+	octave 2
+	note E_, 2
+	octave 1
+	note B_, 2
+	note F_, 2
+	octave 2
+	note C_, 2
+	note F_, 2
+	sound_ret
+
+Music_GameCornerDPPt_Ch2_ditty2:
+	note A_, 2
+	octave 2
+	note D_, 2
+	octave 1
+	note A_, 2
+	note G_, 2
+	octave 2
+	note D_, 2
+	note G_, 2
+	note D_, 2
+	octave 1
+	note G#, 2
+	octave 2
+	note E_, 2
+	note G#, 2
+	note E_, 2
+	sound_ret
+
+Music_GameCornerDPPt_Ch2_ditty3:
+	volume_envelope 5, -1
+	note E_, 2
+	volume_envelope 12, 4
+	note E_, 2
+	note D_, 2
+	octave 3
+	note A_, 2
+	volume_envelope 5, -1
+	octave 4
+	note C_, 2
+	volume_envelope 12, 4
+	sound_ret
+
+Music_GameCornerDPPt_Ch2_ditty4:
+	volume_envelope 5, -1
+	note B_, 1
+	volume_envelope 12, 4
+	note E_, 1
+	note A#, 1
+	note B_, 1
+	volume_envelope 5, -1
+	note A_, 1
+	volume_envelope 12, 4
+	note F#, 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch2_ditty5:
+	note E_, 1
+	note F_, 1
+	note F#, 1
+	note G_, 1
+	note G#, 1
+	note A_, 1
+	note A#, 1
+	note B_, 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty1:
+	note D_, 1
+	rest 1
+	note D_, 1
+	rest 1
+	note D_, 4
+	note D_, 1
+	rest 1
+	note D_, 1
+	rest 1
+	note D_, 4
+	octave 3
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 4
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 4
+	octave 4
+	note C_, 1
+	rest 1
+	note C_, 1
+	rest 1
+	note C_, 4
+	note C_, 1
+	rest 1
+	note C_, 1
+	rest 1
+	note C_, 4
+	note C_, 1
+	rest 1
+	note C_, 1
+	rest 1
+	note C_, 4
+	note C_, 1
+	rest 1
+	note C_, 1
+	rest 1
+	note C_, 4
+	note D_, 1
+	rest 1
+	note D_, 1
+	rest 1
+	note D_, 4
+	note D_, 1
+	rest 1
+	note D_, 1
+	rest 1
+	note D_, 4
+	note D_, 1
+	rest 1
+	note D_, 1
+	rest 1
+	note D_, 4
+	note D_, 1
+	rest 1
+	note D_, 1
+	rest 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty2:
+	octave 3
+	note F#, 2
+	rest 2
+	octave 4
+	note F#, 1
+	rest 3
+	octave 3
+	note F#, 2
+	rest 2
+	octave 4
+	note F#, 1
+	rest 3
+	octave 3
+	note F#, 2
+	rest 2
+	octave 4
+	note F#, 1
+	rest 3
+	octave 3
+	note F#, 2
+	rest 2
+	octave 4
+	note E_, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note D_, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note D_, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note D_, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note C#, 1
+	rest 3
+	octave 2
+	note B_, 2
+	rest 2
+	octave 3
+	note B_, 1
+	rest 3
+	octave 2
+	note B_, 2
+	rest 2
+	octave 3
+	note B_, 1
+	rest 3
+	octave 2
+	note B_, 2
+	rest 2
+	octave 3
+	note B_, 1
+	rest 3
+	octave 2
+	note B_, 2
+	rest 2
+	octave 4
+	note C#, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note D_, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note D_, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note D_, 1
+	rest 3
+	octave 3
+	note D_, 2
+	rest 2
+	octave 4
+	note E_, 1
+	rest 3
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty3:
+	note D#, 1
+	rest 3
+	note D#, 1
+	rest 3
+	note D#, 1
+	rest 3
+	note D#, 1
+	rest 3
+	octave 3
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 3
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	octave 4
+	note C#, 1
+	rest 3
+	note C#, 1
+	rest 3
+	note C#, 1
+	rest 3
+	note C#, 1
+	rest 3
+	octave 3
+	note A#, 1
+	rest 1
+	note A#, 1
+	rest 3
+	note A#, 1
+	rest 1
+	note A#, 1
+	rest 1
+	note A#, 1
+	rest 1
+	note A#, 4
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 4
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 4
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 4
+	note B_, 1
+	rest 1
+	note B_, 1
+	rest 1
+	note B_, 4
+	octave 4
+	note C#, 1
+	rest 1
+	note C#, 1
+	rest 1
 	note C#, 4
-	note C#, 2
-	note C#, 2
-	note C#, 2
 	note C#, 1
+	rest 1
 	note C#, 1
+	rest 1
+	note C#, 4
 	note C#, 1
+	rest 1
 	note C#, 1
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 2
-	note A#, 4
-	note A#, 2
-	note A#, 4
-	note A#, 4
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 4
-	note A#, 4
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 2
-	note A#, 4
-	note A#, 2
-	note A#, 4
-	note A#, 4
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 4
-	note A#, 4
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 4
-	note A#, 4
-	stereopanning $f0
-	note B_, 16
-	note __, 16
-	note __, 16
-	note __, 16
-	note A#, 16
-	stereopanning $f
-	note A#, 16
-	stereopanning $f0
-	note A#, 8
-	stereopanning $f
-	note A#, 8
-	stereopanning $ff
-	note A#, 2
-	note A#, 4
-	note A#, 2
-	note A#, 4
-	note A#, 4
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 4
-	note A#, 4
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 8
-	note A#, 4
-	note A#, 16
-	note __, 16
-	note __, 4
-	loopchannel 0, Music_GameCornerDPPt_Ch4_loop
+	rest 1
+	note C#, 4
+	note C#, 1
+	rest 1
+	note C#, 1
+	rest 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty4:
+	note E_, 1
+	rest 1
+	note E_, 1
+	rest 1
+	note E_, 4
+	note E_, 1
+	rest 1
+	note E_, 1
+	rest 1
+	note E_, 4
+	note C_, 1
+	rest 1
+	note C_, 1
+	rest 1
+	note C_, 4
+	note C_, 1
+	rest 1
+	note C_, 1
+	rest 1
+	note C_, 4
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty5:
+	octave 3
+	note D#, 2
+	rest 2
+	octave 4
+	note D#, 1
+	rest 3
+	octave 3
+	note D#, 2
+	rest 2
+	octave 4
+	note D#, 1
+	rest 3
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty6:
+	note G#, 2
+	rest 2
+	octave 3
+	note G#, 1
+	rest 3
+	octave 2
+	note G#, 2
+	rest 2
+	octave 3
+	note G#, 1
+	rest 3
+	octave 2
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty7:
+	rest 2
+	octave 3
+	note G_, 1
+	rest 3
+	octave 2
+	note F_, 2
+	rest 2
+	octave 3
+	note F_, 1
+	rest 3
+	octave 2
+	note D#, 2
+	rest 2
+	octave 3
+	note D#, 1
+	rest 3
+	octave 2
+	note D#, 2
+	rest 2
+	octave 3
+	note D#, 1
+	rest 3
+	octave 2
+	sound_ret
+
+Music_GameCornerDPPt_Ch3_ditty8:
+	note G_, 2
+	rest 2
+	octave 3
+	note G_, 1
+	rest 3
+	octave 2
+	note G_, 2
+	rest 2
+	octave 3
+	note G_, 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch4_ditty1:
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 11, 4
+	drum_note 7, 4
+	sound_ret
+
+Music_GameCornerDPPt_Ch4_ditty2:
+	drum_note 11, 2
+	drum_note 11, 4
+	drum_note 11, 2
+	drum_note 11, 4
+	drum_note 11, 4
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 4
+	drum_note 11, 4
+	drum_note 11, 8
+	drum_note 11, 8
+	drum_note 11, 8
+	sound_ret
+
+Music_GameCornerDPPt_Ch4_ditty3:
+	drum_note 2, 1
+	drum_note 2, 1
+	drum_note 2, 1
+	drum_note 2, 1
+	sound_ret
+
+Music_GameCornerDPPt_Ch4_ditty4:
+	drum_note 12, 16
+	rest 16
+	rest 16
+	drum_note 11, 2
+	drum_note 11, 4
+	drum_note 11, 2
+	drum_note 11, 4
+	drum_note 7, 4
+	drum_note 12, 16
+	rest 16
+	rest 16
+	sound_ret

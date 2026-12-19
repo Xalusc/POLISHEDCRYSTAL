@@ -1,5 +1,7 @@
 SproutTower3F_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_SPROUTTOWER3F_RIVAL_ENCOUNTER
+	scene_const SCENE_SPROUTTOWER3F_NOOP
 
 	def_callbacks
 
@@ -7,7 +9,7 @@ SproutTower3F_MapScriptHeader:
 	warp_event  8, 14, SPROUT_TOWER_2F, 4
 
 	def_coord_events
-	coord_event  9,  9, 0, SproutTower3FRivalScene
+	coord_event  9,  9, SCENE_SPROUTTOWER3F_RIVAL_ENCOUNTER, SproutTower3FRivalScene
 
 	def_bg_events
 	bg_event  6,  1, BGEVENT_JUMPTEXT, SproutTower3FStatueText
@@ -18,16 +20,16 @@ SproutTower3F_MapScriptHeader:
 	bg_event 12, 15, BGEVENT_JUMPTEXT, SproutTower3FStatueText
 
 	def_object_events
-	object_event  8,  4, SPRITE_SILVER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_SPROUT_TOWER
-	object_event  6, 13, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSageJin, -1
-	object_event  6,  8, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSageTroy, -1
-	object_event  9, 11, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSageNeal, -1
-	object_event  8,  2, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ElderLiScript, -1
+	object_event  8,  4, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_SPROUT_TOWER
+	object_event  6, 13, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSageJin, -1
+	object_event  6,  8, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerSageTroy, -1
+	object_event  9, 11, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSageNeal, -1
+	object_event  8,  2, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ElderLiScript, -1
 	itemball_event  4, 14, POTION, 1, EVENT_SPROUT_TOWER_3F_POTION
 	itemball_event 12,  1, ESCAPE_ROPE, 1, EVENT_SPROUT_TOWER_3F_ESCAPE_ROPE
 
 	object_const_def
-	const SPROUTTOWER3F_SILVER
+	const SPROUTTOWER3F_RIVAL
 
 SproutTower3FRivalScene:
 	turnobject PLAYER, UP
@@ -39,15 +41,15 @@ SproutTower3FRivalScene:
 	playsound SFX_TACKLE
 	earthquake 79
 	applymovement PLAYER, SproutTower3FPlayerApproachesRivalMovement
-	applyonemovement SPROUTTOWER3F_SILVER, step_up
+	applyonemovement SPROUTTOWER3F_RIVAL, step_up
 	showtext SproutTowerElderLecturesRivalText
-	showemote EMOTE_SHOCK, SPROUTTOWER3F_SILVER, 15
-	turnobject SPROUTTOWER3F_SILVER, DOWN
+	showemote EMOTE_SHOCK, SPROUTTOWER3F_RIVAL, 15
+	turnobject SPROUTTOWER3F_RIVAL, DOWN
 	pause 15
-	applymovement SPROUTTOWER3F_SILVER, SproutTower3FRivalLeavesElderMovement
+	applymovement SPROUTTOWER3F_RIVAL, SproutTower3FRivalLeavesElderMovement
 	playmusic MUSIC_RIVAL_ENCOUNTER
 	showtext SproutTowerRivalOnlyCareAboutStrongText
-	turnobject SPROUTTOWER3F_SILVER, UP
+	turnobject SPROUTTOWER3F_RIVAL, UP
 	opentext
 	writetext SproutTowerRivalUsedEscapeRopeText
 	pause 15
@@ -55,10 +57,10 @@ SproutTower3FRivalScene:
 	playsound SFX_WARP_TO
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
-	disappear SPROUTTOWER3F_SILVER
+	disappear SPROUTTOWER3F_RIVAL
 	waitsfx
 	special Special_FadeInQuickly
-	setscene $1
+	setscene SCENE_SPROUTTOWER3F_NOOP
 	special RestartMapMusic
 	end
 
@@ -82,6 +84,20 @@ ElderLiScript:
 	text "FLASH illuminates"
 	line "even the darkest"
 	cont "of all places."
+
+	para "You need not teach"
+	line "it to your #mon"
+
+	para "unless you wish"
+	line "to use Flash in"
+	cont "battle."
+
+	para "Simply press A in"
+	line "the darkness, and"
+
+	para "if any of your"
+	line "#mon can use"
+	cont "Flash, they will."
 	done
 
 GenericTrainerSageJin:

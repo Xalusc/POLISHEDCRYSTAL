@@ -1,30 +1,46 @@
 DragonShrine_MapScriptHeader:
 	def_scene_scripts
-	scene_script DragonShrineTrigger0
+	scene_script DragonShrineTakeTestScene, SCENE_DRAGONSHRINE_TAKE_TEST
+	scene_const SCENE_DRAGONSHRINE_NOOP
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  4,  9, DRAGONS_DEN_B1F, 2
-	warp_event  5,  9, DRAGONS_DEN_B1F, 2
+	warp_event  4, 13, DRAGONS_DEN_B1F, 2
+	warp_event  5, 13, DRAGONS_DEN_B1F, 2
+	warp_event  4,  1, DRAGONS_DEN_B1F, 3
+	warp_event  5,  1, DRAGONS_DEN_B1F, 4
 
 	def_coord_events
 
 	def_bg_events
 
 	def_object_events
-	object_event  5,  1, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, DragonShrineElder1Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	object_event  4,  8, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGON_SHRINE_CLAIR
-	object_event  2,  4, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, DragonShrineElder2Text, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	object_event  7,  4, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, DragonShrineElder3Text, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event  4,  5, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, DragonShrineElder1Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event  5, 12, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGON_SHRINE_CLAIR
+	object_event  3,  2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, KimonoGirlMinaScript, -1
+	object_event  2,  8, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, DragonShrineElder2Text, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event  7,  8, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, DragonShrineElder3Text, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 
 	object_const_def
 	const DRAGONSHRINE_ELDER1
 	const DRAGONSHRINE_CLAIR
+	const DRAGONSHRINE_KIMONO_GIRL
 
-DragonShrineTrigger0:
+DragonShrineTakeTestScene:
+	callasm .CheckUsedBackDoor
+	iftruefwd .NoCutscene
 	sdefer DragonShrineTestScript
+.NoCutscene
 	end
+
+.CheckUsedBackDoor:
+	ld hl, wPrevWarp
+	ld a, [hl]
+	dec a
+	dec a ; warp 2? (all warps to here are from DragonsDenB1F)
+	ldh [hScriptVar], a ; 0/false if used main door (warp 2), nonzero/true if used back door
+	ret
 
 DragonShrineTestScript:
 	applymovement PLAYER, DragonShrinePlayerWalkInMovement
@@ -39,9 +55,9 @@ DragonShrineTestScript:
 	loadmenu DragonShrineQuestion1_MenuHeader
 	verticalmenu
 	closewindow
-	ifequal $1, .RightAnswer
-	ifequal $2, .WrongAnswer
-	ifequal $3, .RightAnswer
+	ifequalfwd $1, .RightAnswer
+	ifequalfwd $2, .WrongAnswer
+	ifequalfwd $3, .RightAnswer
 	end
 
 .Question2:
@@ -51,9 +67,9 @@ DragonShrineTestScript:
 	loadmenu DragonShrineQuestion2_MenuHeader
 	verticalmenu
 	closewindow
-	ifequal $1, .RightAnswer
-	ifequal $2, .RightAnswer
-	ifequal $3, .WrongAnswer
+	ifequalfwd $1, .RightAnswer
+	ifequalfwd $2, .RightAnswer
+	ifequalfwd $3, .WrongAnswer
 .Question3:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
 	writetext DragonShrineQuestion3Text
@@ -61,9 +77,9 @@ DragonShrineTestScript:
 	loadmenu DragonShrineQuestion3_MenuHeader
 	verticalmenu
 	closewindow
-	ifequal $1, .WrongAnswer
-	ifequal $2, .RightAnswer
-	ifequal $3, .RightAnswer
+	ifequalfwd $1, .WrongAnswer
+	ifequalfwd $2, .RightAnswer
+	ifequalfwd $3, .RightAnswer
 .Question4:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
 	writetext DragonShrineQuestion4Text
@@ -71,9 +87,9 @@ DragonShrineTestScript:
 	loadmenu DragonShrineQuestion4_MenuHeader
 	verticalmenu
 	closewindow
-	ifequal $1, .RightAnswer
-	ifequal $2, .WrongAnswer
-	ifequal $3, .RightAnswer
+	ifequalfwd $1, .RightAnswer
+	ifequalfwd $2, .WrongAnswer
+	ifequalfwd $3, .RightAnswer
 .Question5:
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6
 	writetext DragonShrineQuestion5Text
@@ -81,12 +97,12 @@ DragonShrineTestScript:
 	loadmenu DragonShrineQuestion5_MenuHeader
 	verticalmenu
 	closewindow
-	ifequal $1, .WrongAnswer
-	ifequal $2, .WrongAnswer
-	ifequal $3, .RightAnswer
+	ifequalfwd $1, .WrongAnswer
+	ifequalfwd $2, .WrongAnswer
+	ifequalfwd $3, .RightAnswer
 .RightAnswer:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6
-	iftrue .PassedTheTest
+	iftruefwd .PassedTheTest
 	writetext DragonShrineRightAnswerText
 	promptbutton
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
@@ -99,7 +115,7 @@ DragonShrineTestScript:
 	iftrue .Question2
 .WrongAnswer:
 	closetext
-	turnobject DRAGONSHRINE_ELDER1, LEFT
+	turnobject DRAGONSHRINE_ELDER1, RIGHT
 	showtext DragonShrineWrongAnswerText1
 	turnobject DRAGONSHRINE_ELDER1, DOWN
 	showtext DragonShrineWrongAnswerText2
@@ -127,33 +143,29 @@ DragonShrineTestScript:
 	turnobject PLAYER, DOWN
 	pause 30
 	applymovement DRAGONSHRINE_CLAIR, DragonShrineClairWalkInMovement
-	turnobject DRAGONSHRINE_CLAIR, RIGHT
-	turnobject PLAYER, LEFT
-	turnobject DRAGONSHRINE_ELDER1, LEFT
+	turnobject DRAGONSHRINE_CLAIR, LEFT
+	turnobject PLAYER, RIGHT
+	turnobject DRAGONSHRINE_ELDER1, RIGHT
 	showtext DragonShrineClairYouPassedText
 	special Special_FadeOutMusic
-	applymovement DRAGONSHRINE_CLAIR, DragonShrineClairBigStepLeftMovement
+	applymovement DRAGONSHRINE_CLAIR, DragonShrineClairBigStepAwayMovement
 	showtext DragonShrineClairThatCantBeText
-	applymovement DRAGONSHRINE_CLAIR, DragonShrineClairSlowStepLeftMovement
+	applymovement DRAGONSHRINE_CLAIR, DragonShrineClairSlowStepAwayMovement
 	showtext DragonShrineClairYoureLyingText
 	applymovement DRAGONSHRINE_ELDER1, DragonShrineElderWalkToClairMovement
 	turnobject DRAGONSHRINE_CLAIR, UP
 	showtext DragonShrineMustIInformLanceText
 	showemote EMOTE_SHOCK, DRAGONSHRINE_CLAIR, 15
 	showtext DragonShrineIUnderstandText
-	applymovement DRAGONSHRINE_CLAIR, DragonShrineClairTwoSlowStepsRightMovement
+	applymovement DRAGONSHRINE_CLAIR, DragonShrineClairTwoSlowStepsCloserMovement
 	opentext
 	writetext DragonShrineHereRisingBadgeText
 	waitbutton
-	setflag ENGINE_RISINGBADGE
-	playsound SFX_GET_BADGE
-	waitsfx
+	givebadge RISINGBADGE, JOHTO_REGION
 	special RestartMapMusic
 	specialphonecall SPECIALCALL_MASTERBALL
-	setscene $1
-	setmapscene DRAGONS_DEN_B1F, $1
-	writetext DragonShrinePlayerReceivedRisingBadgeText
-	promptbutton
+	setscene SCENE_DRAGONSHRINE_NOOP
+	setmapscene DRAGONS_DEN_B1F, SCENE_DRAGONSDENB1F_CLAIR_GIVES_TM
 	writetext DragonShrineRisingBadgeExplanationText
 	waitbutton
 	closetext
@@ -176,10 +188,20 @@ DragonShrineElder1Script:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_7
 	iftrue_jumptextfaceplayer DragonShrineSymbolicDragonText
 	checkevent EVENT_GOT_DRATINI
-	iffalse .GiveDratini
+	iffalsefwd .GiveDratini
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON
 	iftrue_jumptextfaceplayer DragonShrineSilverIsInTrainingText
-	jumptextfaceplayer DragonShrineClairsGrandfatherText
+	jumpthistextfaceplayer
+
+	text "Clair appears to"
+	line "have learned an"
+
+	para "invaluable lesson"
+	line "from you."
+
+	para "I thank you as her"
+	line "grandfather."
+	done
 
 .GiveDratini:
 	faceplayer
@@ -187,11 +209,11 @@ DragonShrineElder1Script:
 	writetext DragonShrineTakeThisDratiniText
 	waitbutton
 	checkevent EVENT_ANSWERED_DRAGON_MASTER_QUIZ_WRONG
-	iftrue .NoExtremeSpeed
-	givepoke DRATINI, NO_FORM, 15, SITRUS_BERRY, ULTRA_BALL, EXTREMESPEED
-	sjump .FinishElderScript
+	iftruefwd .NoExtremeSpeed
+	givepoke DRATINI, PLAIN_FORM, 15, SITRUS_BERRY, ULTRA_BALL, EXTREMESPEED
+	sjumpfwd .FinishElderScript
 .NoExtremeSpeed
-	givepoke DRATINI, NO_FORM, 15, SITRUS_BERRY, ULTRA_BALL
+	givepoke DRATINI, PLAIN_FORM, 15, SITRUS_BERRY, ULTRA_BALL
 .FinishElderScript
 	iffalse_jumpopenedtext DragonShrinePartyAndBoxFullText
 	setevent EVENT_GOT_DRATINI
@@ -199,9 +221,8 @@ DragonShrineElder1Script:
 	jumpopenedtext DragonShrineSymbolicDragonText
 
 DragonShrineQuestion1_MenuHeader:
-	db $40 ; flags
-	db 04, 08 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 8, 4, 19, 11
 	dw .MenuData
 	db 1 ; default option
 
@@ -213,9 +234,8 @@ DragonShrineQuestion1_MenuHeader:
 	db "Friend@"
 
 DragonShrineQuestion2_MenuHeader:
-	db $40 ; flags
-	db 04, 09 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 9, 4, 19, 11
 	dw .MenuData
 	db 1 ; default option
 
@@ -227,9 +247,8 @@ DragonShrineQuestion2_MenuHeader:
 	db "Cheating@"
 
 DragonShrineQuestion3_MenuHeader:
-	db $40 ; flags
-	db 04, 05 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 5, 4, 19, 11
 	dw .MenuData
 	db 1 ; default option
 
@@ -241,9 +260,8 @@ DragonShrineQuestion3_MenuHeader:
 	db "Anybody@"
 
 DragonShrineQuestion4_MenuHeader:
-	db $40 ; flags
-	db 04, 08 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 8, 4, 19, 11
 	dw .MenuData
 	db 1 ; default option
 
@@ -255,9 +273,8 @@ DragonShrineQuestion4_MenuHeader:
 	db "Knowledge@"
 
 DragonShrineQuestion5_MenuHeader:
-	db $40 ; flags
-	db 04, 11 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 11, 4, 19, 11
 	dw .MenuData
 	db 1 ; default option
 
@@ -272,26 +289,25 @@ DragonShrinePlayerWalkInMovement:
 	slow_step_up
 	slow_step_up
 	slow_step_up
-	slow_step_right
 	slow_step_up
 	slow_step_up
 	slow_step_up
 	step_end
 
 DragonShrineElderWalkToClairMovement:
-	slow_step_left
-	slow_step_left
-	slow_step_left
+	slow_step_right
+	slow_step_right
+	slow_step_right
 	turn_head_down
 	step_end
 
 DragonShrineElderWalkAway1Movement:
-	slow_step_right
-	slow_step_right
+	slow_step_left
+	slow_step_left
 	step_end
 
 DragonShrineElderWalkAway2Movement:
-	slow_step_right
+	slow_step_left
 	turn_head_down
 	step_end
 
@@ -303,19 +319,19 @@ DragonShrineClairWalkInMovement:
 	slow_step_up
 	step_end
 
-DragonShrineClairBigStepLeftMovement:
+DragonShrineClairBigStepAwayMovement:
 	fix_facing
-	run_step_left
+	run_step_right
 	step_end
 
-DragonShrineClairSlowStepLeftMovement:
-	slow_step_left
+DragonShrineClairSlowStepAwayMovement:
+	slow_step_right
 	remove_fixed_facing
 	step_end
 
-DragonShrineClairTwoSlowStepsRightMovement:
-	slow_step_right
-	slow_step_right
+DragonShrineClairTwoSlowStepsCloserMovement:
+	slow_step_left
+	slow_step_left
 	step_end
 
 DragonShrineClairWalkOutMovement:
@@ -334,7 +350,7 @@ DragonShrineElderGreetingText:
 	para "No need to explain"
 	line "why you came."
 
-	para "CLAIR sent you"
+	para "Clair sent you"
 	line "here, didn't she?"
 
 	para "That girl is a"
@@ -351,7 +367,7 @@ DragonShrineElderGreetingText:
 	done
 
 DragonShrineQuestion1Text:
-	text "What are #MON"
+	text "What are #mon"
 	line "to you?"
 	done
 
@@ -369,12 +385,12 @@ DragonShrineQuestion3Text:
 DragonShrineQuestion4Text:
 	text "What is most"
 	line "important for"
-	cont "raising #MON?"
+	cont "raising #mon?"
 	done
 
 DragonShrineQuestion5Text:
-	text "Strong #MON."
-	line "Weak #MON."
+	text "Strong #mon."
+	line "Weak #mon."
 
 	para "Which is more"
 	line "important?"
@@ -384,7 +400,7 @@ DragonShrinePassedTestText:
 	text "Hm… I see…"
 
 	para "You care deeply"
-	line "for #MON."
+	line "for #mon."
 
 	para "Very commendable."
 
@@ -396,26 +412,26 @@ DragonShrinePassedTestText:
 
 	para "It will see you"
 	line "through at the"
-	cont "#MON LEAGUE."
+	cont "#mon League."
 	done
 
 DragonShrineMustIInformLanceText:
-	text "CLAIR!"
+	text "Clair!"
 
 	para "This child is"
 	line "impeccable, in"
 	cont "skill and spirit!"
 
 	para "Admit defeat and"
-	line "confer the RISING"
-	cont "BADGE!"
+	line "confer the Rising"
+	cont "Badge!"
 
 	para "…Or must I inform"
-	line "LANCE of this?"
+	line "Lance of this?"
 	done
 
 DragonShrineElderScoldsClairText:
-	text "CLAIR…"
+	text "Clair…"
 
 	para "Reflect upon what"
 	line "it is that you"
@@ -439,7 +455,7 @@ DragonShrineTakeThisDratiniText:
 	para "I have something"
 	line "for you."
 
-	para "Take this DRATINI"
+	para "Take this Dratini"
 	line "as proof that I"
 
 	para "have recognized"
@@ -448,11 +464,11 @@ DragonShrineTakeThisDratiniText:
 
 DragonShrinePartyAndBoxFullText:
 	text "Hm? Your party and"
-	line "BOX are both full."
+	line "Box are both full."
 	done
 
 DragonShrineSymbolicDragonText:
-	text "Dragon #MON are"
+	text "Dragon #mon are"
 	line "symbolic of our"
 	cont "clan."
 
@@ -463,16 +479,6 @@ DragonShrineSymbolicDragonText:
 	line "one."
 	done
 
-DragonShrineClairsGrandfatherText:
-	text "CLAIR appears to"
-	line "have learned an"
-
-	para "invaluable lesson"
-	line "from you."
-
-	para "I thank you as her"
-	line "grandfather."
-	done
 
 DragonShrineSilverIsInTrainingText:
 	text "A boy close to"
@@ -480,7 +486,7 @@ DragonShrineSilverIsInTrainingText:
 	cont "training here."
 
 	para "He is much like"
-	line "CLAIR when she was"
+	line "Clair when she was"
 
 	para "younger. It is a"
 	line "little worrisome…"
@@ -505,19 +511,19 @@ DragonShrineElder2Text:
 	line "some time since a"
 
 	para "trainer has gained"
-	line "our MASTER's rare"
+	line "our Master's rare"
 	cont "approval."
 
 	para "In fact, not since"
-	line "Master LANCE."
+	line "Master Lance."
 	done
 
 DragonShrineElder3Text:
 	text "You know young"
-	line "Master LANCE?"
+	line "Master Lance?"
 
 	para "He looks so much"
-	line "like our MASTER"
+	line "like our Master"
 	cont "did in his youth."
 
 	para "It's in their"
@@ -554,25 +560,20 @@ DragonShrineIUnderstandText:
 
 DragonShrineHereRisingBadgeText:
 	text "Here, this is the"
-	line "RISING BADGE…"
+	line "Rising Badge…"
 
 	para "Hurry up! Take it!"
 	done
 
-DragonShrinePlayerReceivedRisingBadgeText:
-	text "<PLAYER> received"
-	line "the RISING BADGE."
-	done
-
 DragonShrineRisingBadgeExplanationText:
-	text "The RISING BADGE"
+	text "The Rising Badge"
 	line "will enable your"
 
-	para "#MON to use the"
+	para "#mon to use the"
 	line "move for climbing"
 	cont "waterfalls."
 
-	para "Also, all #MON"
+	para "Also, all #mon"
 	line "will recognize you"
 
 	para "as a trainer and"
@@ -584,4 +585,88 @@ DragonShrineRisingBadgeExplanationText:
 
 DragonShrineSpeechlessText:
 	text "………………………………"
+	done
+
+KimonoGirlMinaScript:
+	checkevent EVENT_GOT_ABILITYPATCH_FROM_KIMONO_GIRL_MINA
+	iftrue_jumptextfaceplayer .OutroText
+	faceplayer
+	checkevent EVENT_BEAT_KIMONO_GIRL_MINA
+	iftruefwd .Beaten
+	checkevent EVENT_BEAT_KIMONO_GIRL_NAOKO
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_SAYO
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_ZUKI
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_KUNI
+	iffalse_jumptext .IntroText
+	checkevent EVENT_BEAT_KIMONO_GIRL_MIKI
+	iffalse_jumptext .IntroText
+	showtext .SeenText
+	winlosstext .BeatenText, 0
+	setlasttalked DRAGONSHRINE_KIMONO_GIRL
+	loadtrainerwithpal KIMONO_GIRL, MINA, TRAINERPAL_MINA
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_BEAT_KIMONO_GIRL_MINA
+.Beaten:
+	opentext
+	writetext .AfterText
+	promptbutton
+	verbosegiveitem ABILITYPATCH, iffalse_jumpopenedtext .BagFullText
+	setevent EVENT_GOT_ABILITYPATCH_FROM_KIMONO_GIRL_MINA
+	jumpthisopenedtext
+
+.OutroText:
+	text "Coming here from"
+	line "Ecruteak City"
+
+	para "was worth the"
+	line "trouble."
+
+	para "Dragon's Den is an"
+	line "ideal place for me"
+	cont "to train."
+	done
+
+.BagFullText:
+	text "…That is, once you"
+	line "have freed up some"
+	cont "space in your Bag."
+	done
+
+.IntroText:
+	text "I am a Kimono"
+	line "Girl."
+
+	para "Haven't you met my"
+	line "five dancing cou-"
+	cont "sins in Ecruteak?"
+
+	para "Let me know if"
+	line "you do."
+	done
+
+.SeenText:
+	text "She who knows the"
+	line "most speaks the"
+	cont "least!"
+
+	para "Allow me to cha-"
+	line "llenge you and"
+	cont "your #mon!"
+	done
+
+.BeatenText:
+	text "Oh, you are"
+	line "wonderful…"
+	done
+
+.AfterText:
+	text "You are quite the"
+	line "Trainer."
+
+	para "You are worthy of"
+	line "this item!"
 	done

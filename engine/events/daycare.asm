@@ -161,7 +161,10 @@ DayCare_DepositPokemonText:
 	ld a, DAYCARETEXT_DEPOSIT
 	call PrintDayCareText
 	ld a, [wCurPartySpecies]
-	call PlayCry
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	call PlayMonCry
 	ld a, DAYCARETEXT_COME_BACK_LATER
 	jr PrintDayCareText
 
@@ -218,7 +221,10 @@ DayCare_TakeMoney_PlayCry:
 	ld a, DAYCARETEXT_WITHDRAW
 	call PrintDayCareText
 	ld a, [wCurPartySpecies]
-	call PlayCry
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	call PlayMonCry
 	ld a, DAYCARETEXT_TOO_SOON
 	; fallthrough
 
@@ -279,104 +285,64 @@ DayCareTextTable:
 
 .DayCareManIntro:
 	; I'm the DAY-CARE MAN. Want me to raise a #MON?
-	text_far _DayCareManIntroText
-	text_end
-
+	text_farend _DayCareManIntroText
 .DayCareManOddEgg:
 	; I'm the DAY-CARE MAN. Do you know about EGGS? I was raising #MON with my wife, you see. We were shocked to find an EGG! How incredible is that? So, want me to raise a #MON?
-	text_far _DayCareManIntroEggText
-	text_end
-
+	text_farend _DayCareManIntroEggText
 .DayCareLadyIntro:
 	; I'm the DAY-CARE LADY. Should I raise a #MON for you?
-	text_far _DayCareLadyIntroText
-	text_end
-
+	text_farend _DayCareLadyIntroText
 .DayCareLadyOddEgg:
 	; I'm the DAY-CARE LADY. Do you know about EGGS? My husband and I were raising some #MON, you see. We were shocked to find an EGG! How incredible could that be? Should I raise a #MON for you?
-	text_far _DayCareLadyIntroEggText
-	text_end
-
+	text_farend _DayCareLadyIntroEggText
 .WhichOne:
 	; What should I raise for you?
-	text_far _WhatShouldIRaiseText
-	text_end
-
+	text_farend _WhatShouldIRaiseText
 .JustOneMon:
 	; Oh? But you have just one #MON.
-	text_far _OnlyOneMonText
-	text_end
-
+	text_farend _OnlyOneMonText
 .CantAcceptEgg:
 	; Sorry, but I can't accept an EGG.
-	text_far _CantAcceptEggText
-	text_end
-
+	text_farend _CantAcceptEggText
 .RemoveMail:
 	; Remove MAIL before you come see me.
-	text_far _RemoveMailText
-	text_end
-
+	text_farend _RemoveMailText
 .LastHealthyMon:
 	; If you give me that, what will you battle with?
-	text_far _LastHealthyMonText
-	text_end
-
+	text_farend _LastHealthyMonText
 .OkayIllRaiseYourMon:
 	; OK. I'll raise your @ .
-	text_far _IllRaiseYourMonText
-	text_end
-
+	text_farend _IllRaiseYourMonText
 .ComeBackForItLater:
 	; Come back for it later.
-	text_far _ComeBackLaterText
-	text_end
-
+	text_farend _ComeBackLaterText
 .AreWeGeniusesOrWhat:
 	; Are we geniuses or what? Want to see your @ ?
-	text_far _AreWeGeniusesText
-	text_end
-
+	text_farend _AreWeGeniusesText
 .AskRetrieveMon:
 	; Your @ has grown a lot. By level, it's grown by @ . If you want your #MON back, it will cost ¥@ .
-	text_far _YourMonHasGrownText
-	text_end
-
+	text_farend _YourMonHasGrownText
 .PerfectHeresYourMon:
 	; Perfect! Here's your #MON.
-	text_far _PerfectHeresYourMonText
-	text_end
-
+	text_farend _PerfectHeresYourMonText
 .GotBackMon:
 	; got back @ .
-	text_far _GotBackMonText
-	text_end
-
+	text_farend _GotBackMonText
 .ImmediatelyWithdrawMon:
 	; Huh? Back already? Your @ needs a little more time with us. If you want your #MON back, it will cost ¥100.
-	text_far _BackAlreadyText
-	text_end
-
+	text_farend _BackAlreadyText
 .PartyFull:
 	; You have no room for it.
-	text_far _HaveNoRoomText
-	text_end
-
+	text_farend _HaveNoRoomText
 .NotEnoughMoney:
 	; You don't have enough money.
-	text_far _NotEnoughMoneyText
-	text_end
-
+	text_farend _NotEnoughMoneyText
 .OhFineThen:
 	; Oh, fine then.
-	text_far _OhFineThenText
-	text_end
-
+	text_farend _OhFineThenText
 .ComeAgain:
 	; Come again.
-	text_far _ComeAgainText
-	text_end
-
+	text_farend _ComeAgainText
 Special_DayCareManOutside:
 	ld hl, wDayCareMan
 	bit DAYCAREMAN_HAS_EGG_F, [hl]
@@ -386,11 +352,14 @@ Special_DayCareManOutside:
 
 .NotYet:
 	; Not yet…
-	text_far _NotYetText
-	text_end
-
+	text_farend _NotYetText
 .AskGiveEgg:
+	; if user already bred an egg, use shorter monologue.
+	eventflagcheck EVENT_BRED_AN_EGG
+	ld hl, .IntroAgainText
+	jr nz, .show_question
 	ld hl, .IntroText
+.show_question
 	call PrintText
 	call YesNoBox
 	jr c, .Declined
@@ -409,11 +378,9 @@ Special_DayCareManOutside:
 	farcall CurBoxFullCheck
 	jr z, .box_not_full
 	ld hl, .CurBoxFullText
-	push bc
 	call PrintText
-	pop bc
 .box_not_full
-	farcall GetBoxName
+	farcall GetCurBoxName
 	ld hl, .SentToPCText
 	call PrintText
 .done
@@ -438,42 +405,31 @@ Special_DayCareManOutside:
 
 .IntroText:
 	; Ah, it's you! We were raising your #MON, and my goodness, were we surprised! Your #MON had an EGG! We don't know how it got there, but your #MON had it. You want it?
-	text_far _FoundAnEggText
-	text_end
-
+	text_farend _FoundAnEggText
+.IntroAgainText:
+	; Text you get after you already received your first egg.
+	text_farend _FoundAnEggAgainText
 .GotEggText:
 	; received the EGG!
-	text_far _ReceivedEggText
-	text_end
-
+	text_farend _ReceivedEggText
 .CurBoxFullText:
 	; @ was full.
-	text_far _CurBoxFullText
-	text_end
-
+	text_farend _CurBoxFullText
 .SentToPCText:
 	; The Egg was sent to @.
-	text_far _EggSentToPCText
-	text_end
-
+	text_farend _EggSentToPCText
 .TakeGoodCareOfItText:
 	; Take good care of it.
-	text_far _TakeGoodCareOfEggText
-	text_end
-
+	text_farend _TakeGoodCareOfEggText
 .IllKeepItThanksText:
 	; Well then, I'll keep it. Thanks!
-	text_far _IllKeepItThanksText
-	text_end
-
+	text_farend _IllKeepItThanksText
 .PartyAndBoxFullText:
 	; You have no room in your party or your box. Come back later.
-	text_far _NoRoomForEggText
-	text_end
-
+	text_farend _NoRoomForEggText
 DayCare_GiveEgg:
 ; returns z if mon sent to party, nz if sent to box
-; returns c if no room in party or box 
+; returns c if no room in party or box
 	call DayCare_GenerateEgg
 	ld a, [wTempMonLevel]
 	ld [wCurPartyLevel], a
@@ -481,22 +437,10 @@ DayCare_GiveEgg:
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
 
-	; Red Gyarados' Eggs should be plain
-	cp MAGIKARP
-	jr nz, .not_red_magikarp
-	ld a, [wTempMonForm]
-	and SPECIESFORM_MASK
-	cp GYARADOS_RED_FORM
-	jr c, .not_red_magikarp
-	ld a, [wTempMonForm]
-	and $ff - SPECIESFORM_MASK
-	or PLAIN_FORM
-	ld [wTempMonForm], a
-.not_red_magikarp
 	; Recalculates stats and sets other partymon stuff.
 	farcall SetTempPartyMonData
 	farcall AddTempMonToParty
-	ld a, 0
+	ld a, 0 ; no-optimize a = 0
 	jr nc, .done
 	farcall NewStorageBoxPointer
 	jr c, .PartyAndBoxFull
@@ -686,45 +630,81 @@ DayCare_InitBreeding:
 DayCare_GenerateEgg:
 	ld a, [wBreedMon1Species]
 	ld [wCurPartySpecies], a
-	ld a, [wBreedMon1Gender]
-	ld [wTempMonGender], a
 	ld a, $3
 	ld [wMonType], a
+
+	assert !HIGH(DITTO)
+	ld a, [wBreedMon1Form]
+	ld [wTempMonForm], a
+	and EXTSPECIES_MASK
+	jr nz, .first_dittocheck_done
 	ld a, [wBreedMon1Species]
 	cp DITTO
 	ld a, 1
 	jr z, .LoadWhichBreedmonIsTheMother
+.first_dittocheck_done
+	ld a, [wBreedMon2Form]
+	and EXTSPECIES_MASK
+	jr nz, .second_dittocheck_done
 	ld a, [wBreedMon2Species]
-	cp DITTO
-	ld a, 0
+	sub DITTO
 	jr z, .LoadWhichBreedmonIsTheMother
-	farcall GetGender
-	ld a, 0
-	jr z, .LoadWhichBreedmonIsTheMother
-	inc a
-
+.second_dittocheck_done
+	farcall GetGender ; checks wBreedMon1Form, returns 0 for female, 1 for male
 .LoadWhichBreedmonIsTheMother:
 	; load wCurForm for base data check later
 	ld [wBreedMotherOrNonDitto], a
 	and a
-	ld a, [wBreedMon1Form]
-	ld [wCurForm], a
 	ld a, [wBreedMon1Species]
 	jr z, .GotMother
-	ld a, [wBreedMon2Form]
-	ld [wCurForm], a
 	ld a, [wBreedMon2Species]
 
 .GotMother:
-	ld [wCurPartySpecies], a
-	farcall GetBaseEvolution
+	ld c, a
+	ld hl, wBreedMon1Form
+	call .inherit_mother_unless_samespecies ; this should preserve c!
+	and SPECIESFORM_MASK
+	ld d, a
+	push bc
+	farcall CheckInvalidVariants ; conveniently, forms we don't want to pass on are here
+	pop bc
+	ld a, d
+	jr nc, .parent_form_ok
+	assert PLAIN_FORM == 1
+	and EXTSPECIES_MASK
+	inc a ; or PLAIN_FORM
+.parent_form_ok
+	ld b, a
+	push bc
+	call GetSpeciesAndFormIndex
+	ld hl, EggSpeciesMovesPointers
+	add hl, bc
+	add hl, bc
+	pop bc
+	ld a, BANK(EggSpeciesMovesPointers)
+	call GetFarWord
+	ld a, BANK(EggSpeciesMoves)
+	call GetFarWord
+	ld a, l
+	inc a
+	jr nz, .found_preevo
+	ld h, b
+	ld l, c
+.found_preevo
 	ld a, EGG_LEVEL
 	ld [wCurPartyLevel], a
 
-	ld a, [wCurPartySpecies]
+	ld a, h
+	ld [wCurForm], a
+	assert !HIGH(NIDORAN_F) && !HIGH(NIDORAN_M)
+	and EXTSPECIES_MASK
+	ld a, l
+	jr nz, .nidoran_check_done
 	cp NIDORAN_F
-	jr nz, .GotEggSpecies
-
+	jr z, .random_nidoran
+	cp NIDORAN_M
+	jr nz, .nidoran_check_done
+.random_nidoran
 	; random Nidoran offspring
 	call Random
 	cp 1 + 50 percent
@@ -732,7 +712,7 @@ DayCare_GenerateEgg:
 	sbc a
 	and NIDORAN_F - NIDORAN_M
 	add NIDORAN_M
-.GotEggSpecies:
+.nidoran_check_done
 	ld [wCurPartySpecies], a
 	ld [wCurSpecies], a
 
@@ -745,15 +725,15 @@ DayCare_GenerateEgg:
 	ld a, [wCurPartySpecies]
 	ld [wTempMonSpecies], a
 
-	; Form inheritance: from the mother or non-Ditto. If both
-	; parents share species, pick at random.
-	; Must assign [wCurForm] before GetBaseData.
-	ld hl, wBreedMon1Form
-	call .inherit_mother_unless_samespecies
-	ld a, [hl]
-	and SPECIESFORM_MASK
+	ld a, [wCurForm]
+	ld b, a
+	and FORM_MASK
+	jr nz, .form_ok
+	ld a, d
+	and FORM_MASK
+	or b
 	ld [wCurForm], a
-
+.form_ok
 	call GetBaseData
 
 	; Set name and item
@@ -766,9 +746,6 @@ DayCare_GenerateEgg:
 	rst CopyBytes
 	xor a
 	ld [wTempMonItem], a
-
-	; Set moves for the egg
-	call InitEggMoves
 
 	; Set OTID to the player
 	ld hl, wTempMonID
@@ -840,19 +817,25 @@ DayCare_GenerateEgg:
 	; hold it)
 	ld b, 3
 	ld a, [wBreedMon1Item]
+	cp ABILITYPATCH
+	jr z, .parent1_abilitypatch
 	cp ABILITY_CAP
 	jr nz, .no_parent1_abilitycap
+.parent1_abilitypatch
 	dec b
 .no_parent1_abilitycap
 	ld a, [wBreedMon2Item]
+	cp ABILITYPATCH
+	jr z, .parent2_abilitypatch
 	cp ABILITY_CAP
 	jr nz, .no_parent2_abilitycap
+.parent2_abilitypatch
 	dec b
 .no_parent2_abilitycap
 	ld a, b
 	cp 3
 	jr z, .no_ha_boost
-	sla a
+	add a
 	call BattleRandomRange
 	and a
 	jr nz, .no_ha_boost
@@ -997,6 +980,9 @@ DayCare_GenerateEgg:
 	; Mark as an egg (same byte as form)
 	set MON_IS_EGG_F, [hl]
 
+	; Set moves for the egg
+	call InitEggMoves
+
 	; Ball inheritance: from the mother or non-Ditto. If both
 	; parents share species, pick at random.
 	ld hl, wBreedMon1CaughtBall
@@ -1011,7 +997,7 @@ DayCare_GenerateEgg:
 	rst CopyBytes
 	ld hl, wTempMonMoves
 	ld de, wTempMonPP
-	predef FillPP
+	farcall FillPP
 	ld hl, wMonOrItemNameBuffer
 	ld de, wStringBuffer1
 	ld bc, NAME_LENGTH
@@ -1025,9 +1011,9 @@ DayCare_GenerateEgg:
 	add b
 	ld hl, wTempMonHappiness
 	ld [hli], a
+
+	; Clear pokérus status
 	xor a
-	ld [hli], a
-	ld [hli], a
 	ld [hl], a
 	ld a, [wCurPartyLevel]
 	ld [wTempMonLevel], a
@@ -1037,6 +1023,14 @@ DayCare_GenerateEgg:
 	ld a, [wBreedMon1Species]
 	ld b, a
 	ld a, [wBreedMon2Species]
+	cp b
+	ld a, [wBreedMotherOrNonDitto]
+	jr nz, .use_mother
+	ld a, [wBreedMon1ExtSpecies]
+	and EXTSPECIES_MASK
+	ld b, a
+	ld a, [wBreedMon2ExtSpecies]
+	and EXTSPECIES_MASK
 	cp b
 	ld a, [wBreedMotherOrNonDitto]
 	jr nz, .use_mother

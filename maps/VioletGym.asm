@@ -1,50 +1,49 @@
 VioletGym_MapScriptHeader:
 	def_scene_scripts
-	scene_script VioletGymTrigger0
+	scene_script VioletGymFalknerAwayScene, SCENE_VIOLETGYM_FALKNER_AWAY
+	scene_const SCENE_VIOLETGYM_NOOP
 
 	def_callbacks
 
 	def_warp_events
-	warp_event  4, 15, VIOLET_CITY, 2
-	warp_event  5, 15, VIOLET_CITY, 2
+	warp_event  4, 17, VIOLET_CITY, 2
+	warp_event  5, 17, VIOLET_CITY, 2
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  3, 13, BGEVENT_READ, VioletGymStatue
-	bg_event  6, 13, BGEVENT_READ, VioletGymStatue
+	bg_event  3, 15, BGEVENT_READ, VioletGymStatue
+	bg_event  6, 15, BGEVENT_READ, VioletGymStatue
 
 	def_object_events
-	object_event  4, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_FALKNER
-	object_event  5,  1, SPRITE_FALKNER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletGymFalknerScript, EVENT_VIOLET_GYM_FALKNER
-	object_event  7,  6, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 2, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperRod, EVENT_VIOLET_GYM_FALKNER
-	object_event  2, 10, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 2, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperAbe, EVENT_VIOLET_GYM_FALKNER
-	object_event  7, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletGymGuyScript, EVENT_VIOLET_GYM_FALKNER
+	object_event  4, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DARK_CAVE_FALKNER
+	object_event  5,  2, SPRITE_FALKNER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, VioletGymFalknerScript, EVENT_VIOLET_GYM_FALKNER
+	object_event  7,  7, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_LEFT, 0, 2, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperRod, EVENT_VIOLET_GYM_FALKNER
+	object_event  2, 11, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 2, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBird_keeperAbe, EVENT_VIOLET_GYM_FALKNER
+	object_event  7, 15, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, VioletGymGuyScript, EVENT_VIOLET_GYM_FALKNER
 
 	object_const_def
 	const VIOLETGYM_GYM_GUY2
 
-VioletGymTrigger0:
-	sdefer VioletGymFalknerAwayScript
+VioletGymFalknerAwayScene:
+	sdefer .Script
 	end
 
-VioletGymFalknerAwayScript:
+.Script:
 	showemote EMOTE_SHOCK, VIOLETGYM_GYM_GUY2, 15
 	applyonemovement VIOLETGYM_GYM_GUY2, step_down
 	showtext VioletGymGuyFalknerAwayText
 	turnobject PLAYER, DOWN
-	pause 10
-	special FadeOutPalettes
-	playsound SFX_ENTER_DOOR
-	waitsfx
-	warp VIOLET_CITY, 18, 22
+	warpcheck
+	warpsound
+	newloadmap MAPSETUP_DOOR
 	end
 
 VioletGymFalknerScript:
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_FALKNER
-	iftrue .FightDone
+	iftruefwd .FightDone
 	writetext FalknerIntroText
 	waitbutton
 	closetext
@@ -54,27 +53,42 @@ VioletGymFalknerScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_FALKNER
 	opentext
-	writetext ReceivedZephyrBadgeText
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_ZEPHYRBADGE
+	givebadge ZEPHYRBADGE, JOHTO_REGION
 .FightDone:
 	checkevent EVENT_GOT_TM31_ROOST
 	iftrue_jumpopenedtext FalknerFightDoneText
 	setevent EVENT_BEAT_BIRD_KEEPER_ROD
 	setevent EVENT_BEAT_BIRD_KEEPER_ABE
-	setmapscene ELMS_LAB, $2
+	setmapscene ELMS_LAB, SCENE_ELMSLAB_NOOP
 	specialphonecall SPECIALCALL_ASSISTANT
 	writetext FalknerZephyrBadgeText
 	promptbutton
 	verbosegivetmhm TM_ROOST
 	setevent EVENT_GOT_TM31_ROOST
-	jumpopenedtext FalknerTMMudSlapText
+	jumpthisopenedtext
+
+	text "By using a TM, a"
+	line "#mon will"
+
+	para "instantly learn a"
+	line "new move."
+
+	para "A TM can be used"
+	line "as many times as"
+	cont "you want."
+
+	para "TM51 contains"
+	line "Roost."
+
+	para "It lands on the"
+	line "ground to restore"
+	cont "half the max HP."
+	done
 
 GenericTrainerBird_keeperRod:
 	generictrainer BIRD_KEEPER, ROD, EVENT_BEAT_BIRD_KEEPER_ROD, Bird_keeperRodSeenText, Bird_keeperRodBeatenText
 
-	text "FALKNER's skills"
+	text "Falkner's skills"
 	line "are for real!"
 
 	para "Don't get cocky"
@@ -93,12 +107,32 @@ GenericTrainerBird_keeperAbe:
 VioletGymGuyScript:
 	checkevent EVENT_BEAT_FALKNER
 	iftrue_jumptextfaceplayer VioletGymGuyWinText
-	jumptextfaceplayer VioletGymGuyText
+	jumpthistextfaceplayer
+
+	text "Hey! I'm no train-"
+	line "er but I can give"
+	cont "some advice!"
+
+	para "Believe me!"
+	line "If you believe, a"
+
+	para "championship dream"
+	line "can come true."
+
+	para "You believe?"
+	line "Then listen."
+
+	para "The Grass-type is"
+	line "weak against the"
+
+	para "Flying-type. Keep"
+	line "this in mind."
+	done
 
 VioletGymStatue:
-	gettrainername FALKNER, 1, $1
+	gettrainername FALKNER, 1, STRING_BUFFER_4
 	checkflag ENGINE_ZEPHYRBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	readvar VAR_BADGES
@@ -108,51 +142,46 @@ VioletGymStatue:
 	jumpstd gymstatue3
 
 FalknerIntroText:
-	text "I'm FALKNER, the"
-	line "VIOLET #MON GYM"
-	cont "LEADER!"
+	text "I'm Falkner, the"
+	line "Violet #mon Gym"
+	cont "Leader!"
 
 	para "People say you can"
-	line "clip flying-type"
+	line "clip Flying-type"
 
-	para "#MON's wings"
+	para "#mon's wings"
 	line "with a jolt of"
 	cont "electricity…"
 
 	para "I won't allow such"
 	line "insults to bird"
-	cont "#MON!"
+	cont "#mon!"
 
 	para "I'll show you the"
 	line "real power of the"
 
 	para "magnificent bird"
-	line "#MON!"
+	line "#mon!"
 	done
 
 FalknerWinLossText:
 	text "…Darn! My dad's"
 	line "cherished bird"
-	cont "#MON…"
+	cont "#mon…"
 
 	para "All right."
 	line "Take this."
 
 	para "It's the official"
-	line "#MON LEAGUE"
-	cont "ZEPHYR BADGE."
-	done
-
-ReceivedZephyrBadgeText:
-	text "<PLAYER> received"
-	line "the ZEPHYR BADGE."
+	line "#mon League"
+	cont "Zephyr Badge."
 	done
 
 FalknerZephyrBadgeText:
-	text "The ZEPHYR BADGE"
+	text "The Zephyr Badge"
 	line "enables you to"
 
-	para "command #MON,"
+	para "command #mon,"
 	line "even traded ones,"
 	cont "up to <LV>20."
 
@@ -160,33 +189,15 @@ FalknerZephyrBadgeText:
 	line "too."
 	done
 
-FalknerTMMudSlapText:
-	text "By using a TM, a"
-	line "#MON will"
-
-	para "instantly learn a"
-	line "new move."
-
-	para "A TM can be used"
-	line "as many times as"
-	cont "you want."
-
-	para "TM51 contains"
-	line "ROOST."
-
-	para "It lands on the"
-	line "ground to restore"
-	cont "half the max HP."
-	done
 
 FalknerFightDoneText:
-	text "There are #MON"
-	line "GYMS in cities and"
+	text "There are #mon"
+	line "Gyms in cities and"
 	cont "towns ahead."
 
 	para "You should test"
 	line "your skills at"
-	cont "these GYMS."
+	cont "these Gyms."
 
 	para "I'm going to train"
 	line "harder to become"
@@ -203,7 +214,7 @@ Bird_keeperRodSeenText:
 	line "training night and"
 
 	para "day to become bird"
-	line "#MON masters."
+	line "#mon masters."
 
 	para "Come on!"
 	done
@@ -215,7 +226,7 @@ Bird_keeperRodBeatenText:
 Bird_keeperAbeSeenText:
 	text "Let me see if you"
 	line "are good enough to"
-	cont "face FALKNER!"
+	cont "face Falkner!"
 	done
 
 Bird_keeperAbeBeatenText:
@@ -223,44 +234,24 @@ Bird_keeperAbeBeatenText:
 	line "true!"
 	done
 
-VioletGymGuyText:
-	text "Hey! I'm no train-"
-	line "er but I can give"
-	cont "some advice!"
-
-	para "Believe me!"
-	line "If you believe, a"
-
-	para "championship dream"
-	line "can come true."
-
-	para "You believe?"
-	line "Then listen."
-
-	para "The grass-type is"
-	line "weak against the"
-
-	para "flying-type. Keep"
-	line "this in mind."
-	done
 
 VioletGymGuyWinText:
 	text "Nice battle! Keep"
 	line "it up, and you'll"
 
-	para "be the CHAMP in no"
+	para "be the Champ in no"
 	line "time at all!"
 	done
 
 VioletGymGuyFalknerAwayText:
 	text "Hey! You can't"
-	line "challenge FALKNER"
+	line "challenge Falkner"
 	cont "right now."
 
-	para "He's in DARK CAVE"
-	line "taming an URSA-"
+	para "He's in Dark Cave"
+	line "taming an Ursa-"
 
-	para "RING that attacked"
+	para "ring that attacked"
 	line "a young trainer."
 
 	para "Come back later."

@@ -17,15 +17,15 @@ CeladonUniversityClassroom2_MapScriptHeader:
 	bg_event  7,  1, BGEVENT_JUMPTEXT, CeladonUniversityClassroom2Bookshelf2Text
 
 	def_object_events
-	object_event  2,  1, SPRITE_BLANCHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2BlancheText, EVENT_CELADON_UNIVERSITY_BLANCHE
-	object_event  2,  1, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2TeacherText, EVENT_SHAMOUTI_COAST_BLANCHE
-	object_event  4,  5, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2YoungsterText, -1
-	object_event  2,  7, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2ChildText, -1
-	object_event  5,  7, SPRITE_LADY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2LadyText, -1
-	object_event  3,  9, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonUniversityClassroom2CooltrainermScript, -1
+	object_event  2,  1, SPRITE_BLANCHE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, (1 << MORN) | (1 << DAY), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2BlancheText, -1
+	object_event  2,  1, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, (1 << EVE) | (1 << NITE), PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2TeacherText, -1
+	object_event  4,  5, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2YoungsterText, -1
+	object_event  2,  7, SPRITE_CHILD, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2ChildText, -1
+	object_event  5,  7, SPRITE_LADY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, CeladonUniversityClassroom2LadyText, -1
+	object_event  3,  9, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeladonUniversityClassroom2CooltrainermScript, -1
 
 CeladonUniversityClassroom2BlancheText:
-	text "I am BLANCHE."
+	text "I am Blanche."
 	line "I teach History"
 	cont "here."
 
@@ -37,14 +37,11 @@ CeladonUniversityClassroom2BlancheText:
 	done
 
 CeladonUniversityClassroom2TeacherText:
-	text "I'm afraid BLANCHE"
+	text "I'm afraid Blanche"
 	line "isn't available."
 
-	para "I'm the substitute"
-	line "until they return"
-
-	para "from an errand on"
-	line "SHAMOUTI ISLAND."
+	para "They only teach"
+	line "during the day."
 	done
 
 CeladonUniversityClassroom2YoungsterText:
@@ -56,11 +53,11 @@ CeladonUniversityClassroom2YoungsterText:
 
 CeladonUniversityClassroom2ChildText:
 	text "We just had a"
-	line "lecture on PROF."
+	line "lecture on Prof."
 
-	para "WESTWOOD's contri-"
+	para "Westwood's contri-"
 	line "butions to the"
-	cont "#DEX."
+	cont "#dex."
 
 	para "I heard that"
 	line "towards the end"
@@ -71,7 +68,7 @@ CeladonUniversityClassroom2ChildText:
 	done
 
 CeladonUniversityClassroom2LadyText:
-	text "You're from JOHTO?"
+	text "You're from Johto?"
 	line "That region has"
 
 	para "such fascinating"
@@ -84,7 +81,7 @@ CeladonUniversityClassroom2CooltrainermScript:
 	turnobject LAST_TALKED, UP
 	end
 
-.Text1:
+.Text1: ; text > text
 	text "…Zzz…"
 	line "Aah!"
 	done
@@ -107,11 +104,11 @@ CeladonUniversityClassroom2BlackboardText:
 	line "of recent history."
 
 	para "400 years ago:"
-	line "TOXIC move invent-"
+	line "Toxic move invent-"
 	cont "ed."
 
 	para "71 years ago:"
-	line "modern # BALL"
+	line "modern # Ball"
 	cont "developed."
 
 	para "27 years ago:"
@@ -120,7 +117,7 @@ CeladonUniversityClassroom2BlackboardText:
 
 	para "Three years ago:"
 	line "first virtual"
-	cont "#MON created."
+	cont "#mon created."
 
 	para "“Hypothesis: tech-"
 	line "nology grows expo-"
@@ -130,14 +127,14 @@ CeladonUniversityClassroom2BlackboardText:
 CeladonUniversityClassroom2Bookshelf1Text:
 	text "It's a book about"
 if DEF(FAITHFUL)
-	line "how the BRASS"
-	cont "TOWER in ECRUTEAK"
+	line "how the Brass"
+	cont "Tower in Ecruteak"
 
-	para "CITY burned down"
+	para "City burned down"
 	line "150 years ago."
 else
-	line "how the GONG TOWER"
-	cont "in ECRUTEAK CITY"
+	line "how the Gong Tower"
+	cont "in Ecruteak City"
 
 	para "burned down 150"
 	line "years ago."
@@ -148,5 +145,5 @@ CeladonUniversityClassroom2Bookshelf2Text:
 	text "It's a book of"
 	line "slang terms from"
 	cont "the 1980s."
-	cont "Groovy!"
+	cont "Heavy!"
 	done

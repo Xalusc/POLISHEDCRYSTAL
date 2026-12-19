@@ -12,9 +12,9 @@ GoldenrodBillsHouse_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 2, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BillsGrandpa, -1
-	object_event  5,  3, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BillsMom, -1
-	object_event  5,  4, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BillsSister, -1
+	object_event  2,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_UP, 2, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BillsGrandpa, -1
+	object_event  5,  3, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, BillsMom, -1
+	object_event  5,  4, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, BillsSister, -1
 
 BillsGrandpa:
 	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
@@ -24,7 +24,7 @@ BillsGrandpa:
 	faceplayer
 	opentext
 	checkevent EVENT_MET_BILLS_GRANDPA
-	iftrue .MetGrandpa
+	iftruefwd .MetGrandpa
 	writetext BillsGrandpaIntroText
 	promptbutton
 	setevent EVENT_MET_BILLS_GRANDPA
@@ -58,7 +58,7 @@ BillsGrandpa:
 	ifnotequal SNUBBULL, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_SNUBBULL_TO_BILLS_GRANDPA
-	sjump .ShowedSnubbull
+	sjumpfwd .ShowedSnubbull
 
 .GotEverstone:
 	writetext BillsGrandpaBellsproutText
@@ -72,7 +72,7 @@ BillsGrandpa:
 	ifnotequal BELLSPROUT, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_BELLSPROUT_TO_BILLS_GRANDPA
-	sjump .ShowedBellsprout
+	sjumpfwd .ShowedBellsprout
 
 .GotLeafStone:
 	writetext BillsGrandpaStaryuText
@@ -86,7 +86,7 @@ BillsGrandpa:
 	ifnotequal STARYU, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_STARYU_TO_BILLS_GRANDPA
-	sjump .ShowedStaryu
+	sjumpfwd .ShowedStaryu
 
 .GotWaterStone:
 	writetext BillsGrandpaGrowlitheText
@@ -100,7 +100,7 @@ BillsGrandpa:
 	ifnotequal GROWLITHE, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_GROWLITHE_TO_BILLS_GRANDPA
-	sjump .ShowedGrowlithe
+	sjumpfwd .ShowedGrowlithe
 
 .GotFireStone:
 	writetext BillsGrandpaPichuText
@@ -114,7 +114,7 @@ BillsGrandpa:
 	ifnotequal PICHU, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_PICHU_TO_BILLS_GRANDPA
-	sjump .ShowedPichu
+	sjumpfwd .ShowedPichu
 
 .GotThunderstone:
 	writetext BillsGrandpaJigglypuffText
@@ -128,7 +128,7 @@ BillsGrandpa:
 	ifnotequal JIGGLYPUFF, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_JIGGLYPUFF_TO_BILLS_GRANDPA
-	sjump .ShowedJigglypuff
+	sjumpfwd .ShowedJigglypuff
 
 .GotMoonStone:
 	writetext BillsGrandpaOddishText
@@ -142,7 +142,7 @@ BillsGrandpa:
 	ifnotequal ODDISH, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_ODDISH_TO_BILLS_GRANDPA
-	sjump .ShowedOddish
+	sjumpfwd .ShowedOddish
 
 .GotSunStone:
 	writetext BillsGrandpaMurkrowText
@@ -156,7 +156,7 @@ BillsGrandpa:
 	ifnotequal MURKROW, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_MURKROW_TO_BILLS_GRANDPA
-	sjump .ShowedMurkrow
+	sjumpfwd .ShowedMurkrow
 
 .GotDuskStone:
 	writetext BillsGrandpaTogepiText
@@ -170,14 +170,13 @@ BillsGrandpa:
 	ifnotequal TOGEPI, .WrongPokemon
 	scall .CorrectPokemon
 	setevent EVENT_SHOWED_TOGEPI_TO_BILLS_GRANDPA
-	sjump .ShowedTogepi
+	sjumpfwd .ShowedTogepi
 
 .ShowedSnubbull:
 	checkevent EVENT_GOT_EVERSTONE_FROM_BILLS_GRANDPA
 	iftrue .GotEverstone
 	scall .ReceiveItem
-	verbosegiveitem EVERSTONE
-	iffalse_endtext
+	verbosegiveitem EVERSTONE, iffalse_endtext
 	setevent EVENT_GOT_EVERSTONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
@@ -186,8 +185,7 @@ BillsGrandpa:
 	checkevent EVENT_GOT_LEAF_STONE_FROM_BILLS_GRANDPA
 	iftrue .GotLeafStone
 	scall .ReceiveItem
-	verbosegiveitem LEAF_STONE
-	iffalse_endtext
+	verbosegiveitem LEAF_STONE, iffalse_endtext
 	setevent EVENT_GOT_LEAF_STONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
@@ -196,8 +194,7 @@ BillsGrandpa:
 	checkevent EVENT_GOT_WATER_STONE_FROM_BILLS_GRANDPA
 	iftrue .GotWaterStone
 	scall .ReceiveItem
-	verbosegiveitem WATER_STONE
-	iffalse_endtext
+	verbosegiveitem WATER_STONE, iffalse_endtext
 	setevent EVENT_GOT_WATER_STONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
@@ -206,8 +203,7 @@ BillsGrandpa:
 	checkevent EVENT_GOT_FIRE_STONE_FROM_BILLS_GRANDPA
 	iftrue .GotFireStone
 	scall .ReceiveItem
-	verbosegiveitem FIRE_STONE
-	iffalse_endtext
+	verbosegiveitem FIRE_STONE, iffalse_endtext
 	setevent EVENT_GOT_FIRE_STONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
@@ -216,8 +212,7 @@ BillsGrandpa:
 	checkevent EVENT_GOT_THUNDERSTONE_FROM_BILLS_GRANDPA
 	iftrue .GotThunderstone
 	scall .ReceiveItem
-	verbosegiveitem THUNDERSTONE
-	iffalse_endtext
+	verbosegiveitem THUNDERSTONE, iffalse_endtext
 	setevent EVENT_GOT_THUNDERSTONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
@@ -226,8 +221,7 @@ BillsGrandpa:
 	checkevent EVENT_GOT_MOON_STONE_FROM_BILLS_GRANDPA
 	iftrue .GotMoonStone
 	scall .ReceiveItem
-	verbosegiveitem MOON_STONE
-	iffalse_endtext
+	verbosegiveitem MOON_STONE, iffalse_endtext
 	setevent EVENT_GOT_MOON_STONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
@@ -236,8 +230,7 @@ BillsGrandpa:
 	checkevent EVENT_GOT_SUN_STONE_FROM_BILLS_GRANDPA
 	iftrue .GotSunStone
 	scall .ReceiveItem
-	verbosegiveitem SUN_STONE
-	iffalse_endtext
+	verbosegiveitem SUN_STONE, iffalse_endtext
 	setevent EVENT_GOT_SUN_STONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
@@ -246,16 +239,14 @@ BillsGrandpa:
 	checkevent EVENT_GOT_DUSK_STONE_FROM_BILLS_GRANDPA
 	iftrue .GotDuskStone
 	scall .ReceiveItem
-	verbosegiveitem DUSK_STONE
-	iffalse_endtext
+	verbosegiveitem DUSK_STONE, iffalse_endtext
 	setevent EVENT_GOT_DUSK_STONE_FROM_BILLS_GRANDPA
 	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	endtext
 
 .ShowedTogepi:
 	scall .ReceiveItem
-	verbosegiveitem SHINY_STONE
-	iffalse_endtext
+	verbosegiveitem SHINY_STONE, iffalse_endtext
 	setevent EVENT_GOT_SHINY_STONE_FROM_BILLS_GRANDPA
 	endtext
 
@@ -280,24 +271,41 @@ BillsGrandpa:
 	text "Hm?"
 
 	para "That's not the"
-	line "#MON that I was"
+	line "#mon that I was"
 	cont "told about."
 	done
 
 BillsMom:
 	checkevent EVENT_NEVER_MET_BILL
 	iffalse_jumptextfaceplayer BillsMomText_AfterEcruteak
-	jumptextfaceplayer BillsMomText_BeforeEcruteak
+	jumpthistextfaceplayer
+
+	text "Oh, you collect"
+	line "#mon? My son"
+	cont "Bill is an expert."
+
+	para "He just got called"
+	line "to the #mon"
+
+	para "Center in Ecruteak"
+	line "City."
+
+	para "My husband went"
+	line "off to the Game"
+
+	para "Corner without"
+	line "being called…"
+	done
 
 BillsSister:
 	faceplayer
 	opentext
 	checkcellnum PHONE_BILL
-	iftrue .GotBillsNumber
+	iftruefwd .GotBillsNumber
 	writetext BillsSisterUsefulNumberText
 	askforphonenumber PHONE_BILL
-	ifequal $1, .NoRoom
-	ifequal $2, .Refused
+	ifequalfwd $1, .NoRoom
+	ifequalfwd $2, .Refused
 	waitsfx
 	addcellnum PHONE_BILL
 	writetext RecordedBillsNumberText
@@ -305,7 +313,14 @@ BillsSister:
 	waitsfx
 	promptbutton
 .GotBillsNumber:
-	jumpopenedtext BillsSisterStorageSystemText
+	jumpthisopenedtext
+
+	text "My big brother"
+	line "Bill made the PC"
+
+	para "#mon storage"
+	line "system."
+	done
 
 .NoRoom:
 	writetext BillsSisterPhoneFullText
@@ -314,19 +329,19 @@ BillsSister:
 	jumpthisopenedtext
 
 	text "My brother made"
-	line "the PC #MON"
+	line "the PC #mon"
 	cont "storage system."
 
 	para "I was going to"
-	line "give you BILL's"
+	line "give you Bill's"
 	cont "number…"
 	done
 
 BillsGrandpaIntroText:
-	text "Hm? You know BILL?"
+	text "Hm? You know Bill?"
 	line "He's my grandson."
 
-	para "He's in KANTO. He"
+	para "He's in Kanto. He"
 	line "does something"
 
 	para "with PCs, so I'm"
@@ -335,7 +350,7 @@ BillsGrandpaIntroText:
 
 BillsGrandpaAskToSeeMonText:
 	text "If you have that"
-	line "#MON, may I see"
+	line "#mon, may I see"
 	cont "it, please?"
 	done
 
@@ -375,7 +390,7 @@ BillsGrandpaComeAgainText:
 BillsGrandpaShownAllThePokemonText:
 	text "Thanks for showing"
 	line "me so many cute"
-	cont "#MON."
+	cont "#mon."
 
 	para "I really enjoyed"
 	line "myself. I'm glad"
@@ -385,17 +400,17 @@ BillsGrandpaShownAllThePokemonText:
 	done
 
 BillsGrandpaSnubbullText:
-	text "My grandson BILL"
+	text "My grandson Bill"
 	line "told me about a"
 
 	para "short, pink canine"
-	line "#MON with blue"
+	line "#mon with blue"
 	cont "polka dots."
 	done
 
 BillsGrandpaTogepiText:
 	text "Do you know of a"
-	line "#MON that has a"
+	line "#mon that has a"
 
 	para "shell covered in"
 	line "red and blue"
@@ -408,7 +423,7 @@ BillsGrandpaTogepiText:
 
 BillsGrandpaMurkrowText:
 	text "Do you know of a"
-	line "bird #MON that"
+	line "bird #mon that"
 
 	para "has a crooked"
 	line "yellow beak and"
@@ -425,30 +440,30 @@ BillsGrandpaOddishText:
 	text "Ah, my grandson"
 	line "mentioned a round,"
 
-	para "blue #MON that"
+	para "blue #mon that"
 	line "has leaves growing"
 	cont "on its head."
 	done
 
 BillsGrandpaJigglypuffText:
-	text "BILL told me about"
-	line "a pink #MON"
+	text "Bill told me about"
+	line "a pink #mon"
 
 	para "with a hypnotic"
 	line "singing voice."
 	done
 
 BillsGrandpaBellsproutText:
-	text "My grandson BILL"
+	text "My grandson Bill"
 	line "mentioned a green"
 
-	para "#MON that walks"
+	para "#mon that walks"
 	line "on its roots."
 	done
 
 BillsGrandpaStaryuText:
 	text "Do you know of a"
-	line "sea #MON that"
+	line "sea #mon that"
 
 	para "has a red sphere"
 	line "in its body?"
@@ -465,8 +480,8 @@ BillsGrandpaStaryuText:
 	done
 
 BillsGrandpaGrowlitheText:
-	text "BILL told me about"
-	line "a #MON that is"
+	text "Bill told me about"
+	line "a #mon that is"
 
 	para "very loyal to its"
 	line "trainer."
@@ -478,9 +493,9 @@ BillsGrandpaGrowlitheText:
 BillsGrandpaPichuText:
 	text "Do you know that"
 	line "hugely popular"
-	cont "#MON?"
+	cont "#mon?"
 
-	para "The #MON that"
+	para "The #mon that"
 	line "has a yellow body"
 	cont "and red cheeks."
 
@@ -491,30 +506,13 @@ BillsGrandpaPichuText:
 	line "evolves."
 	done
 
-BillsMomText_BeforeEcruteak:
-	text "Oh, you collect"
-	line "#MON? My son"
-	cont "BILL is an expert."
-
-	para "He just got called"
-	line "to the #MON"
-
-	para "CENTER in ECRUTEAK"
-	line "CITY."
-
-	para "My husband went"
-	line "off to the GAME"
-
-	para "CORNER without"
-	line "being called…"
-	done
 
 BillsMomText_AfterEcruteak:
 	text "My husband was"
 	line "once known as a"
 
-	para "#MANIAC."
-	line "BILL must have"
+	para "#Maniac."
+	line "Bill must have"
 
 	para "taken after his"
 	line "father."
@@ -536,18 +534,10 @@ BillsSisterUsefulNumberText:
 
 RecordedBillsNumberText:
 	text "<PLAYER> recorded"
-	line "BILL's number."
+	line "Bill's number."
 	done
 
 BillsSisterPhoneFullText:
 	text "You can't record"
 	line "any more numbers."
-	done
-
-BillsSisterStorageSystemText:
-	text "My big brother"
-	line "BILL made the PC"
-
-	para "#MON storage"
-	line "system."
 	done

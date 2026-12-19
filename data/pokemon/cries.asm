@@ -1,11 +1,12 @@
 MACRO mon_cry
 ; index, pitch, length
-	dw \1, \2, \3
+	db \1
+	dw \2, \3
 ENDM
 
 PokemonCries::
 ; entries correspond to constants/pokemon_constants.asm
-	table_width MON_CRY_LENGTH, PokemonCries
+	table_width MON_CRY_LENGTH
 	mon_cry CRY_BULBASAUR,   $080,  $081 ; Bulbasaur
 	mon_cry CRY_BULBASAUR,   $020,  $100 ; Ivysaur
 	mon_cry CRY_BULBASAUR,   $000,  $140 ; Venusaur
@@ -26,8 +27,8 @@ PokemonCries::
 	mon_cry CRY_PIDGEOTTO,   $011,  $17f ; Pidgeot
 	mon_cry CRY_RATTATA,     $000,  $100 ; Rattata
 	mon_cry CRY_RATTATA,     $020,  $17f ; Raticate
-	mon_cry CRY_MARILL,      $11b,  $120 ; Marill
-	mon_cry CRY_MARILL,      $0b6,  $180 ; Azumarill
+	mon_cry CRY_FARFETCH_D,  $000,  $100 ; Spearow
+	mon_cry CRY_SHELLDER,    $040,  $120 ; Fearow
 	mon_cry CRY_EKANS,       $012,  $0c0 ; Ekans
 	mon_cry CRY_EKANS,       $0e0,  $090 ; Arbok
 	mon_cry CRY_BULBASAUR,   $0ee,  $081 ; Pikachu
@@ -113,6 +114,7 @@ PokemonCries::
 	mon_cry CRY_ODDISH,      $04f,  $0e0 ; Marowak
 	mon_cry CRY_GOLEM,       $080,  $140 ; Hitmonlee
 	mon_cry CRY_SEEL,        $0ee,  $140 ; Hitmonchan
+	mon_cry CRY_SEEL,        $000,  $100 ; Lickitung
 	mon_cry CRY_GOLEM,       $0e6,  $15d ; Koffing
 	mon_cry CRY_GOLEM,       $0ff,  $17f ; Weezing
 	mon_cry CRY_CHARMANDER,  $000,  $100 ; Rhyhorn
@@ -122,12 +124,11 @@ PokemonCries::
 	mon_cry CRY_KANGASKHAN,  $000,  $100 ; Kangaskhan
 	mon_cry CRY_CLEFAIRY,    $099,  $090 ; Horsea
 	mon_cry CRY_CLEFAIRY,    $03c,  $081 ; Seadra
-	mon_cry CRY_TOGEPI,      $010,  $100 ; Togepi
-	mon_cry CRY_TOGETIC,     $03b,  $038 ; Togetic
-	mon_cry CRY_TOGETIC,     $03b,  $038 ; Togekiss
+	mon_cry CRY_CATERPIE,    $080,  $0c0 ; Goldeen
+	mon_cry CRY_CATERPIE,    $010,  $17f ; Seaking
 	mon_cry CRY_PARAS,       $002,  $0a0 ; Staryu
 	mon_cry CRY_PARAS,       $000,  $100 ; Starmie
-	mon_cry CRY_KRABBY,      $008,  $0c0 ; MrMime
+	mon_cry CRY_KRABBY,      $008,  $0c0 ; Mr.Mime
 	mon_cry CRY_CATERPIE,    $000,  $100 ; Scyther
 	mon_cry CRY_DROWZEE,     $0ff,  $17f ; Jynx
 	mon_cry CRY_VOLTORB,     $08f,  $17f ; Electabuzz
@@ -178,31 +179,34 @@ PokemonCries::
 	mon_cry CRY_CYNDAQUIL,   $3c9,  $140 ; Chinchou
 	mon_cry CRY_CYNDAQUIL,   $2d0,  $110 ; Lanturn
 	mon_cry CRY_PICHU,       $000,  $140 ; Pichu
-	mon_cry CRY_GRIMER,      $055,  $081 ; Munchlax
-	mon_cry CRY_METAPOD,     $020,  $140 ; Magnezone
-	mon_cry CRY_RHYDON,      $000,  $100 ; Rhyperior
-	mon_cry CRY_GOLEM,       $000,  $100 ; Tangrowth
+	mon_cry CRY_BELLOSSOM,   $061,  $091 ; Cleffa
+	mon_cry CRY_CHIKORITA,   $0e8,  $0e8 ; Igglybuff
+	mon_cry CRY_TOGEPI,      $010,  $100 ; Togepi
+	mon_cry CRY_TOGETIC,     $03b,  $038 ; Togetic
 	mon_cry CRY_NATU,       -$067,  $100 ; Natu
 	mon_cry CRY_NATU,       -$0a7,  $168 ; Xatu
 	mon_cry CRY_MAREEP,      $022,  $0d8 ; Mareep
 	mon_cry CRY_MAREEP,     -$007,  $180 ; Flaaffy
 	mon_cry CRY_AMPHAROS,   -$07c,  $0e8 ; Ampharos
 	mon_cry CRY_BELLOSSOM,   $084,  $150 ; Bellossom
+	mon_cry CRY_MARILL,      $11b,  $120 ; Marill
+	mon_cry CRY_MARILL,      $0b6,  $180 ; Azumarill
 	mon_cry CRY_BELLOSSOM,   $f40,  $180 ; Sudowoodo
 	mon_cry CRY_BELLOSSOM,  -$2a3,  $1c8 ; Politoed
+	mon_cry CRY_BELLOSSOM,   $03b,  $0c8 ; Hoppip
+	mon_cry CRY_BELLOSSOM,   $027,  $138 ; Skiploom
+	mon_cry CRY_BELLOSSOM,   $000,  $180 ; Jumpluff
+	mon_cry CRY_TYROGUE,    -$051,  $0e8 ; Aipom
 	mon_cry CRY_MARILL,      $12b,  $0b8 ; Sunkern
 	mon_cry CRY_REMORAID,   -$020,  $180 ; Sunflora
 	mon_cry CRY_TOTODILE,    $031,  $0c8 ; Yanma
-	mon_cry CRY_TOTODILE,    $031,  $0c8 ; Yanmega
 	mon_cry CRY_WOOPER,      $093,  $0af ; Wooper
 	mon_cry CRY_WOOPER,     -$0c6,  $140 ; Quagsire
 	mon_cry CRY_TYROGUE,     $0a2,  $140 ; Espeon
 	mon_cry CRY_VENONAT,    -$0e9,  $0f0 ; Umbreon
 	mon_cry CRY_MARILL,     -$01f,  $180 ; Murkrow
-	mon_cry CRY_MARILL,     -$01f,  $180 ; Honchkrow
 	mon_cry CRY_SLOWKING,    $104,  $200 ; Slowking
 	mon_cry CRY_HOOTHOOT,    $130,  $0e8 ; Misdreavus
-	mon_cry CRY_HOOTHOOT,    $130,  $0e8 ; Mismagius
 	mon_cry CRY_HOOTHOOT,    $162,  $100 ; Unown
 	mon_cry CRY_AMPHAROS,    $27b,  $144 ; Wobbuffet
 	mon_cry CRY_GIRAFARIG,   $041,  $200 ; Girafarig
@@ -210,7 +214,6 @@ PokemonCries::
 	mon_cry CRY_SLOWKING,    $000,  $180 ; Forretress
 	mon_cry CRY_DUNSPARCE,   $1c4,  $100 ; Dunsparce
 	mon_cry CRY_GLIGAR,     -$102,  $100 ; Gligar
-	mon_cry CRY_GLIGAR,     -$102,  $100 ; Gliscor
 	mon_cry CRY_TYPHLOSION,  $0ef,  $0f7 ; Steelix
 	mon_cry CRY_DUNSPARCE,   $112,  $0e8 ; Snubbull
 	mon_cry CRY_DUNSPARCE,   $000,  $180 ; Granbull
@@ -219,17 +222,16 @@ PokemonCries::
 	mon_cry CRY_DUNSPARCE,   $290,  $0a8 ; Shuckle
 	mon_cry CRY_AMPHAROS,    $035,  $0e0 ; Heracross
 	mon_cry CRY_WOOPER,      $053,  $0af ; Sneasel
-	mon_cry CRY_WOOPER,      $053,  $0af ; Weavile
 	mon_cry CRY_TEDDIURSA,   $7a2,  $06e ; Teddiursa
 	mon_cry CRY_TEDDIURSA,   $640,  $0d8 ; Ursaring
 	mon_cry CRY_SLUGMA,     -$1d8,  $140 ; Slugma
 	mon_cry CRY_MAGCARGO,   -$20d,  $1c0 ; Magcargo
 	mon_cry CRY_CYNDAQUIL,   $1fe,  $140 ; Swinub
 	mon_cry CRY_MAGCARGO,   -$109,  $100 ; Piloswine
-	mon_cry CRY_MAGCARGO,   -$109,  $100 ; Mamoswine
 	mon_cry CRY_MAGCARGO,    $0a1,  $0e8 ; Corsola
 	mon_cry CRY_REMORAID,    $00d,  $100 ; Remoraid
 	mon_cry CRY_TOTODILE,    $000,  $180 ; Octillery
+	mon_cry CRY_TEDDIURSA,   $002,  $06a ; Delibird
 	mon_cry CRY_MANTINE,    -$0be,  $0f0 ; Mantine
 	mon_cry CRY_AMPHAROS,    $8a9,  $180 ; Skarmory
 	mon_cry CRY_CYNDAQUIL,   $039,  $140 ; Houndour
@@ -238,14 +240,13 @@ PokemonCries::
 	mon_cry CRY_SENTRET,     $048,  $230 ; Phanpy
 	mon_cry CRY_DONPHAN,     $000,  $1a0 ; Donphan
 	mon_cry CRY_GIRAFARIG,   $073,  $240 ; Porygon2
-	mon_cry CRY_GIRAFARIG,   $073,  $240 ; PorygonZ
+	mon_cry CRY_TYROGUE,    -$160,  $180 ; Stantler
 	mon_cry CRY_PICHU,      -$21a,  $1f0 ; Smeargle
 	mon_cry CRY_TYROGUE,     $02c,  $108 ; Tyrogue
 	mon_cry CRY_SLUGMA,      $000,  $100 ; Hitmontop
+	mon_cry CRY_MARILL,      $068,  $100 ; Smoochum
 	mon_cry CRY_REMORAID,   -$2d8,  $0b4 ; Elekid
-	mon_cry CRY_VOLTORB,     $08f,  $17f ; Electivire
 	mon_cry CRY_TEDDIURSA,   $176,  $03a ; Magby
-	mon_cry CRY_CHARMANDER,  $0ff,  $0b0 ; Magmortar
 	mon_cry CRY_GLIGAR,     -$1cd,  $1a0 ; Miltank
 	mon_cry CRY_SLOWKING,    $293,  $140 ; Blissey
 	mon_cry CRY_RAIKOU,      $22e,  $120 ; Raikou
@@ -257,9 +258,44 @@ PokemonCries::
 	mon_cry CRY_TYPHLOSION,  $000,  $100 ; Lugia
 	mon_cry CRY_TYROGUE,     $000,  $180 ; HoOh
 	mon_cry CRY_ENTEI,       $14a,  $111 ; Celebi
-	mon_cry CRY_VENONAT,     $03d,  $160 ; Leafeon
-	mon_cry CRY_VENONAT,     $0b0,  $16f ; Glaceon
-	mon_cry CRY_VENONAT,     $0b0,  $16f ; Sylveon
-	assert_table_length NUM_POKEMON
+	mon_cry CRY_AZURILL,        0,   256 ; Azurill
+	mon_cry CRY_WYNAUT,         0,   228 ; Wynaut
+	mon_cry CRY_AMBIPOM,        8,   256 ; Ambipom
 	mon_cry CRY_NIDORAN_M,      0,     0 ; Egg
+	mon_cry CRY_NIDORAN_M,      0,     0 ; $100
+	mon_cry CRY_MISMAGIUS,      0,   256 ; Mismagius
+	mon_cry CRY_HONCHKROW,      0,   256 ; Honchkrow
+	mon_cry CRY_BONSLY,        -8,   256 ; Bonsly
+	mon_cry CRY_MIME_JR_,       4,   256 ; Mime Jr.
+	mon_cry CRY_HAPPINY,      -16,   256 ; Happiny
+	mon_cry CRY_MUNCHLAX,       0,   256 ; Munchlax
+	mon_cry CRY_MANTYKE,        0,   256 ; Mantyke (needs improvement)
+	mon_cry CRY_WEAVILE,        2,   256 ; Weavile
+	mon_cry CRY_MAGNEZONE,    -16,   256 ; Magnezone
+	mon_cry CRY_LICKILICKY,     0,   256 ; Lickilicky
+	mon_cry CRY_RHYPERIOR,      0,   256 ; Rhyperior
+	mon_cry CRY_TANGROWTH,      0,   256 ; Tangrowth
+	mon_cry CRY_ELECTIVIRE,     0,   256 ; Electivire
+	mon_cry CRY_MAGMORTAR,      0,   256 ; Magmortar
+	mon_cry CRY_TOGEKISS,       0,   256 ; Togekiss
+	mon_cry CRY_YANMEGA,        0,   256 ; Yanmega
+	mon_cry CRY_LEAFEON,       56,   524 ; Leafeon
+	mon_cry CRY_GLACEON,       56,   588 ; Glaceon
+	mon_cry CRY_GLISCOR,        0,   256 ; Gliscor
+	mon_cry CRY_MAMOSWINE,      0,   256 ; Mamoswine
+	mon_cry CRY_PORYGON_Z,      0,   384 ; PorygonZ
+	mon_cry CRY_SYLVEON,        0,   664 ; Sylveon
+	mon_cry CRY_PERRSERKER,     0,   256 ; Perrserker (really needs improvement)
+	mon_cry CRY_CURSOLA,        0,   256 ; Cursola (needs improvement)
+	mon_cry CRY_SIRFETCH_D,     0,   256 ; Sirfetch'd
+	mon_cry CRY_MR__RIME,       0,   256 ; Mr.Rime
+	mon_cry CRY_WYRDEER,        0,   284 ; Wyrdeer (needs improvement)
+	mon_cry CRY_KLEAVOR,        0,   256 ; Kleavor (needs improvement)
+	mon_cry CRY_URSALUNA,       0,   256 ; Ursaluna (needs improvement)
+	mon_cry CRY_SNEASLER,       0,   256 ; Sneasler (needs improvement)
+	mon_cry CRY_OVERQWIL,       0,   256 ; Overqwil (needs improvement)
+	mon_cry CRY_DUDUNSPARCE,  -16,   256 ; Dudunsparce
+	mon_cry CRY_FARIGIRAF,      0,   256 ; Farigiraf (needs improvement)
+	mon_cry CRY_CLODSIRE,      16,   256 ; Clodsire (needs improvement)
+	mon_cry CRY_ANNIHILAPE,     0,   256 ; Annihilape (needs improvement)
 	assert_table_length NUM_SPECIES

@@ -12,24 +12,36 @@ GoldenrodFlowerShop_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  2,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FlowerShopTeacherScript, -1
-	object_event  5,  6, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FlowerShopFloriaScript, EVENT_FLORIA_AT_FLOWER_SHOP
-	object_event  6,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FlowerShopGentlemanText, EVENT_FLORIA_AT_SUDOWOODO
+	object_event  2,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FlowerShopTeacherScript, -1
+	object_event  5,  6, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FlowerShopFloriaScript, EVENT_FLORIA_AT_FLOWER_SHOP
+	object_event  6,  3, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, FlowerShopGentlemanText, EVENT_FLORIA_AT_SUDOWOODO
 
 	object_const_def
 	const GOLDENRODFLOWERSHOP_TEACHER
 
 FlowerShopTeacherScript:
 	checkevent EVENT_FOUGHT_SUDOWOODO
-	iftrue .SellMulch
-	checkevent EVENT_GOT_SQUIRTBOTTLE
-	iftrue_jumptextfaceplayer GoldenrodFlowerShopTeacherDontDoAnythingDangerousText
-	checkevent EVENT_MET_FLORIA
+	iftruefwd .SellMulch
+	checkevent EVENT_FLORIA_AT_SUDOWOODO
+	iftruefwd .MetFloria
+	checkflag ENGINE_PLAINBADGE
 	iffalse_jumptextfaceplayer GoldenrodFlowerShopTeacherMySisterWentToSeeWigglyTreeRoute36Text
-	checkevent EVENT_TALKED_TO_FLORIA_AT_FLOWER_SHOP
-	iffalse .Lalala
+	checkevent EVENT_GOT_SQUIRTBOTTLE
+	iftrue_jumptextfaceplayer GoldenrodFlowerShopTeacherStopMySisterText
+	faceplayer
+	opentext
+	writetext GoldenrodFlowerShopTeacherBetterThanWhitneyText
+	promptbutton
+	verbosegivekeyitem SQUIRTBOTTLE
+	setevent EVENT_GOT_SQUIRTBOTTLE
+	closetext
+	end
+
+.MetFloria:
 	checkflag ENGINE_PLAINBADGE
 	iffalse_jumptextfaceplayer GoldenrodFlowerShopTeacherAskWantToBorrowWaterBottleText
+	checkevent EVENT_GOT_SQUIRTBOTTLE
+	iftrue_jumptextfaceplayer GoldenrodFlowerShopTeacherDontDoAnythingDangerousText
 	faceplayer
 	opentext
 	writetext GoldenrodFlowerShopTeacherHeresTheSquirtbottleText
@@ -37,13 +49,7 @@ FlowerShopTeacherScript:
 	verbosegivekeyitem SQUIRTBOTTLE
 	setevent EVENT_GOT_SQUIRTBOTTLE
 	closetext
-	setevent EVENT_FLORIA_AT_SUDOWOODO
-	clearevent EVENT_FLORIA_AT_FLOWER_SHOP
 	end
-
-.Lalala:
-	turnobject GOLDENRODFLOWERSHOP_TEACHER, LEFT
-	jumptext GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText
 
 .SellMulch:
 	faceplayer
@@ -53,39 +59,48 @@ FlowerShopTeacherScript:
 	loadmenu .MenuDataHeader
 	verticalmenu
 	closewindow
-	ifequal $1, .Buy1
-	ifequal $2, .Buy10
-	jumpopenedtext DontBuyMulchText
+	ifequalfwd $1, .Buy1
+	ifequalfwd $2, .Buy10
+	jumpthisopenedtext
+
+	text "Please come again!"
+	done
 
 .Buy1:
-	checkmoney $0, 200
-	ifequal $2, .NotEnoughMoney
-	giveitem MULCH
-	iffalse_jumpopenedtext NoRoomForMulchText
-	takemoney $0, 200
-	sjump .Done
+	checkmoney YOUR_MONEY, 200
+	ifequalfwd HAVE_LESS, .NotEnoughMoney
+	giveitem MULCH, iffalse_jumpopenedtext NoRoomForMulchText
+	takemoney YOUR_MONEY, 200
+	sjumpfwd .Done
 
 .Buy10:
-	checkmoney $0, 2000
-	ifequal $2, .NotEnoughMoney
-	giveitem MULCH, 10
-	iffalse_jumpopenedtext NoRoomForMulchText
-	takemoney $0, 2000
+	checkmoney YOUR_MONEY, 2000
+	ifequalfwd HAVE_LESS, .NotEnoughMoney
+	giveitems MULCH, 10, iffalse_jumpopenedtext NoRoomForMulchText
+	takemoney YOUR_MONEY, 2000
 
 .Done:
 	special PlaceMoneyTopRight
 	waitsfx
 	playsound SFX_TRANSACTION
 	itemnotify
-	jumpopenedtext BoughtMulchText
+	jumpthisopenedtext
+
+	text "Thank you!"
+	line "Please come again!"
+	done
 
 .NotEnoughMoney:
-	jumpopenedtext NotEnoughMulchMoneyText
+	jumpthisopenedtext
+
+	text "Well… Excuse me,"
+	line "but you're short"
+	cont "of money."
+	done
 
 .MenuDataHeader:
-	db $40 ; flags
-	db 04, 00 ; start coords
-	db 11, 14 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 4, 14, 11
 	dw .MenuData2
 	db 1 ; default option
 
@@ -97,30 +112,24 @@ FlowerShopTeacherScript:
 	db "Cancel@"
 
 FlowerShopFloriaScript:
-	faceplayer
-	opentext
+	checkflag ENGINE_PLAINBADGE
+	iffalse_jumptextfaceplayer GoldenrodFlowerShopFloriaWonderIfSisWillLendWaterBottleText
 	checkevent EVENT_FOUGHT_SUDOWOODO
-	iftrue .FoughtSudowoodo
-	checkevent EVENT_GOT_SQUIRTBOTTLE
-	iftrue_jumpopenedtext GoldenrodFlowerShopFloriaYouBeatWhitneyText
-	writetext GoldenrodFlowerShopFloriaWonderIfSisWillLendWaterBottleText
-	waitbutton
-	closetext
-	setevent EVENT_TALKED_TO_FLORIA_AT_FLOWER_SHOP
-	setevent EVENT_FLORIA_AT_FLOWER_SHOP
-	clearevent EVENT_FLORIA_AT_SUDOWOODO
-	end
-
-.FoughtSudowoodo:
+	iffalse_jumptextfaceplayer GoldenrodFlowerShopFloriaYouBeatWhitneyText
 	checkitem MULCH
-	iftrue_jumpopenedtext DescribeMulchText
-	jumpopenedtext GoldenrodFlowerShopFloriaItReallyWasAMonText
+	iftrue_jumptextfaceplayer DescribeMulchText
+	jumpthistextfaceplayer
+
+	text "So that jiggly"
+	line "tree really was a"
+	cont "#mon!"
+	done
 
 GoldenrodFlowerShopTeacherMySisterWentToSeeWigglyTreeRoute36Text:
 	text "Have you seen that"
 	line "wiggly tree that's"
 
-	para "growing on ROUTE"
+	para "growing on Route"
 	line "36?"
 
 	para "My little sister"
@@ -131,6 +140,20 @@ GoldenrodFlowerShopTeacherMySisterWentToSeeWigglyTreeRoute36Text:
 
 	para "I'm worried… Isn't"
 	line "it dangerous?"
+	done
+
+GoldenrodFlowerShopTeacherStopMySisterText:
+	text "My little sister"
+	line "got all excited"
+
+	para "and went to see"
+	line "the wiggly tree…"
+
+	para "I'm worried… Can"
+	line "you please stop"
+
+	para "her from getting"
+	line "hurt by it?"
 	done
 
 GoldenrodFlowerShopTeacherAskWantToBorrowWaterBottleText:
@@ -144,24 +167,34 @@ GoldenrodFlowerShopTeacherAskWantToBorrowWaterBottleText:
 	line "dangerous with it."
 	done
 
+GoldenrodFlowerShopTeacherBetterThanWhitneyText:
+	text "Oh, you're better"
+	line "than Whitney."
+
+	para "Do you know about"
+	line "that wiggly tree?"
+
+	para "If you wet it with"
+	line "a water bottle, it"
+	cont "attacks."
+
+	para "But since you"
+	line "have some Badges,"
+	cont "you should be OK."
+	done
+
 GoldenrodFlowerShopTeacherHeresTheSquirtbottleText:
 	text "Oh, you're better"
-	line "than WHITNEY…"
+	line "than Whitney…"
 
 	para "You'll be OK,"
-	line "then. Here's the"
-	cont "SQUIRTBOTTLE!"
+	line "then. Here's my"
+	cont "water bottle!"
 	done
 
 GoldenrodFlowerShopTeacherDontDoAnythingDangerousText:
 	text "Don't do anything"
 	line "too dangerous!"
-	done
-
-GoldenrodFlowerShopTeacherLalalaHavePlentyOfWaterText:
-	text "Lalala lalalala."
-	line "Have plenty of"
-	cont "water, my lovely!"
 	done
 
 GoldenrodFlowerShopFloriaWonderIfSisWillLendWaterBottleText:
@@ -180,44 +213,35 @@ GoldenrodFlowerShopFloriaWonderIfSisWillLendWaterBottleText:
 
 GoldenrodFlowerShopFloriaYouBeatWhitneyText:
 	text "Wow, you beat"
-	line "WHITNEY? Cool!"
-	done
+	line "Whitney? Cool!"
 
-GoldenrodFlowerShopFloriaItReallyWasAMonText:
-	text "So it really was a"
-	line "#MON!"
+	para "Maybe you can take"
+	line "care of the jiggly"
+	cont "tree."
+
+	para "You'll just need a"
+	line "water bottle like"
+	cont "my sis has."
 	done
 
 WoukdYouLikeMulchText:
 	text "Care to buy some"
-	line "MULCH?"
+	line "Mulch?"
 
-	para "It makes BERRIES"
+	para "It makes Berries"
 	line "grow faster!"
 	done
 
-BoughtMulchText:
-	text "Thank you!"
-	line "Please come again!"
-	done
 
-DontBuyMulchText:
-	text "Please come again!"
-	done
 
-NotEnoughMulchMoneyText:
-	text "Well… Excuse me,"
-	line "but you're short"
-	cont "of money."
-	done
 
 NoRoomForMulchText:
-	text "Oh no, your PACK"
+	text "Oh no, your Bag"
 	line "is full!"
 	done
 
 DescribeMulchText:
-	text "Our MULCH is a"
+	text "Our Mulch is a"
 	line "mix of high-qual-"
 
 	para "ity soil and #-"

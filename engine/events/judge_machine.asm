@@ -1,13 +1,6 @@
-JUDGE_UP_DOWN_TILE    EQU $00
-JUDGE_UNDERLINE_TILE  EQU $01
-JUDGE_LINE_END_TILE   EQU $02
-JUDGE_MALE_TILE       EQU $07
-JUDGE_FEMALE_TILE     EQU $08
-JUDGE_STAR_TILE       EQU $09
-JUDGE_LEFT_RIGHT_TILE EQU $0a
-JUDGE_BORDER_TILE     EQU $13
-JUDGE_BLANK_TILE      EQU $64
-JUDGE_WHITE_TILE      EQU $6d
+DEF JUDGE_MALE_TILE   EQU $75
+DEF JUDGE_FEMALE_TILE EQU $76
+DEF JUDGE_SHINY_TILE  EQU $77
 
 JudgeMachine:
 ; Check that the machine is activated
@@ -24,12 +17,14 @@ JudgeMachine:
 ; Choose a party Pokémon
 	ld hl, NewsMachineWhichMonText
 	call PrintText
+	call BackupSprites
+	call ClearSprites
 	farcall SelectMonFromParty
 	jr c, .cancel
 ; Can't judge an Egg
 	ld a, MON_IS_EGG
-	call GetPartyParamLocation
-	bit MON_IS_EGG_F, [hl]
+	call GetPartyParamLocationAndValue
+	bit MON_IS_EGG_F, a
 	ld hl, NewsMachineEggText
 	jr nz, .done
 ; Show the EV and IV charts
@@ -38,13 +33,6 @@ JudgeMachine:
 	call FadeToMenu
 	call JudgeSystem
 	call ExitAllMenus
-; hLCDInterruptFunction gets overridden for drawing the radar chart.
-; (It is not called as such because the LCD interrupt is disabled.)
-; This restores it to the LCDGeneric function.
-	ld a, LOW(LCDGeneric)
-	ldh [hFunctionTargetLo], a
-	ld a, HIGH(LCDGeneric)
-	ldh [hFunctionTargetHi], a
 	ld hl, NewsMachineContinueText
 	jr .continue
 
@@ -107,6 +95,7 @@ JudgeSystem::
 	call ClearTileMap
 	call DisableLCD
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 
 ; Load the party struct into wTempMon
@@ -117,156 +106,133 @@ JudgeSystem::
 	farcall CopyBetweenPartyAndTemp
 
 ; Load the frontpic graphics
-	ld hl, wTempMonForm
-	predef GetVariant
+	ld a, [wTempMonForm]
+	ld [wCurForm], a
 	call GetBaseData
 	ld de, vTiles2
-	predef GetFrontpic
+	farcall GetFrontpic
 
-; Load the blank chart graphics
+; Load the stat name graphics
+; TODO: use runtime VWF rendering
+	ld hl, JudgeSystemStatGFX
+	ld de, vTiles2 tile $40
+	lb bc, BANK(JudgeSystemStatGFX), 21
+	call DecompressRequest2bpp
+
+; Prepare the gender symbols and shiny star while in VRAM bank 0
+	assert JUDGE_MALE_TILE + 1 == JUDGE_FEMALE_TILE && JUDGE_FEMALE_TILE + 1 == JUDGE_SHINY_TILE
+	ld de, wStringBuffer1
+	farcall CopyColoredMaleFemaleShinyTiles
+
 	ld a, $1
 	ldh [rVBK], a
+
+; Load the blank chart graphics
 	ld hl, JudgeSystemGFX
 	ld de, vTiles5
-	lb bc, BANK(JudgeSystemGFX), 10 * 12
+	lb bc, BANK(JudgeSystemGFX), 117
 	call DecompressRequest2bpp
-	xor a
-	ldh [rVBK], a
+
+; Load the gender symbols and shiny star
+	ld hl, wStringBuffer1
+	ld de, vTiles5 tile JUDGE_MALE_TILE
+	ld bc, 3 tiles
+	rst CopyBytes
 
 ; Load the max stat sparkle and hyper trained bottle cap graphics
-	ld hl, MaxStatSparkleGFX
-	ld de, vTiles0
+	ld hl, vTiles5 tile $64
+	ld de, vTiles3
 	ld bc, 2 tiles
 	rst CopyBytes
 
-; Place the up/down arrows and nickname
+	xor a
+	ldh [rVBK], a
+
+; Decompress the tilemap and attrmap
+	ld hl, JudgeSystemTilemap
+	ld de, wTilemap
+	call Decompress
+
+; Place the nickname
 	ld hl, wPartyMonNicknames
 	ld a, [wCurPartyMon]
 	call SkipNames
 	ld d, h
 	ld e, l
-	hlcoord 0, 0
-	ld a, JUDGE_UP_DOWN_TILE
-	ld [hli], a
+	hlcoord 1, 0
 	rst PlaceString
 
+; Place the frontpic graphics
+	hlcoord 0, 6
+	call PlaceFrontpicAtHL
+
+; Place the Pokédex number
+	ld a, [wCurPartySpecies]
+	ld c, a
+	ld a, [wCurForm]
+	ld b, a
+	call GetPokedexNumber
+	ld de, wTextDecimalByte+1
+	ld a, c
+	ld [de], a
+	dec de
+	ld a, b
+	ld [de], a
+	hlcoord 3, 14
+	lb bc, PRINTNUM_LEADINGZEROS | 2, 3
+	call PrintNum
+
 ; Place the level
-	hlcoord 14, 0
+	hlcoord 1, 16
 	call PrintLevel
 
 ; Place the gender icon
 	farcall GetGender
-	ld a, JUDGE_WHITE_TILE
+	ld a, ' '
 	jr c, .got_gender
 	ld a, JUDGE_MALE_TILE
 	jr nz, .got_gender
-	ld a, JUDGE_FEMALE_TILE
+	assert JUDGE_MALE_TILE + 1 == JUDGE_FEMALE_TILE
+	inc a
 .got_gender
-	hlcoord 18, 0
+	hlcoord 5, 16
 	ld [hli], a
 
 ; Place the shiny icon
 	ld bc, wTempMonShiny
 	farcall CheckShininess
-	; a = carry ? JUDGE_STAR_TILE : JUDGE_WHITE_TILE
+	; a = carry ? JUDGE_SHINY_TILE : ' '
 	sbc a
-	and JUDGE_STAR_TILE - JUDGE_WHITE_TILE
-	add JUDGE_WHITE_TILE
+	and JUDGE_SHINY_TILE - ' '
+	add ' '
 	ld [hli], a
-
-; Place the top border
-	ld bc, SCREEN_WIDTH
-	ld a, JUDGE_BORDER_TILE
-	rst ByteFill
-
-; Place the heading underline
-	hlcoord 0, 2
-	ld [hl], JUDGE_LEFT_RIGHT_TILE
-	hlcoord 0, 3
-	ld bc, 10
-	ld a, JUDGE_UNDERLINE_TILE
-	rst ByteFill
-	ld [hl], JUDGE_LINE_END_TILE
-
-; Place the frontpic graphics
-	hlcoord 0, 6
-	farcall PlaceFrontpicAtHL
-
-; Place the Pokédex number
-	ld a, [wCurPartySpecies]
-	ld [wTextDecimalByte], a
-	hlcoord 1, 13
-	ld a, "№"
-	ld [hli], a
-	ld a, "."
-	ld [hli], a
-	lb bc, PRINTNUM_LEADINGZEROS | 1, 3
-	ld de, wTextDecimalByte
-	call PrintNum
-
-; Place the chart
-	hlcoord 8, 4
-	ld de, SCREEN_WIDTH
-	xor a
-	ld b, 12
-.chart_row
-	ld c, 10
-	push hl
-.chart_col
-	ld [hli], a
-	inc a
-	dec c
-	jr nz, .chart_col
-	pop hl
-	add hl, de
-	dec b
-	jr nz, .chart_row
-
-; Clear some non-chart tiles
-	ld a, JUDGE_BLANK_TILE
-	hlcoord 9, 4
-	ld [hli], a
-	ld [hl], a
-	hlcoord 15, 4
-	ld [hli], a
-	ld [hl], a
-	hlcoord 9, 15
-	ld [hli], a
-	ld [hl], a
-	hlcoord 15, 15
-	ld [hli], a
-	ld [hl], a
 
 ; Place the stat names and values
-	hlcoord 12, 2
-	ld de, .HP
-	ld bc, wTempMonMaxHP
-	call .PrintTopStat
-	hlcoord 17, 4
-	ld de, .Atk
-	ld bc, wTempMonAttack
-	call .PrintTopStat
-	hlcoord 17, 15
-	ld de, .Def
-	ld bc, wTempMonDefense
-	call .PrintBottomStat
-	hlcoord 12, 17
-	ld de, .Spd
-	ld bc, wTempMonSpeed
-	call .PrintBottomStat
-	hlcoord 6, 15
-	ld de, .SDf
-	ld bc, wTempMonSpclDef
-	call .PrintBottomStat
-	hlcoord 6, 4
-	ld de, .SAt
-	ld bc, wTempMonSpclAtk
-	call .PrintTopStat
+	hlcoord 12, 3
+	ld de, wTempMonMaxHP
+	call .PrintStat
+	hlcoord 17, 5
+	ld de, wTempMonAttack
+	call .PrintStat
+	hlcoord 17, 14
+	ld de, wTempMonDefense
+	call .PrintStat
+	hlcoord 12, 16
+	ld de, wTempMonSpeed
+	call .PrintStat
+	hlcoord 8, 14
+	ld de, wTempMonSpDef
+	call .PrintStat
+	hlcoord 8, 5
+	ld de, wTempMonSpAtk
+	call .PrintStat
+
+; Apply the palettes
+	ld a, CGB_JUDGE_SYSTEM
+	call GetCGBLayout
 
 ; Show the screen
 	call EnableLCD
-	ld a, CGB_JUDGE_SYSTEM
-	call GetCGBLayout
 
 .render
 	call ClearSpriteAnims
@@ -291,7 +257,7 @@ JudgeSystem::
 	ldh [rVBK], a
 	ld hl, vTiles5
 	ld de, wDecompressScratch
-	lb bc, BANK(wDecompressScratch), 10 * 12
+	ld c, 117 ; # tiles
 	call Request2bppInWRA6
 	xor a
 	ldh [rVBK], a
@@ -303,15 +269,15 @@ JudgeSystem::
 	call JoyTextDelay
 	ldh a, [hJoyLast]
 	; B button quits
-	bit B_BUTTON_F, a
+	bit B_PAD_B, a
 	ret nz
 	; Up or down switches between party members
-	bit D_UP_F, a
+	bit B_PAD_UP, a
 	jr nz, .prev_mon
-	bit D_DOWN_F, a
+	bit B_PAD_DOWN, a
 	jr nz, .next_mon
 	; Left or right toggles between EVs and IVs
-	and D_LEFT | D_RIGHT
+	and PAD_LEFT | PAD_RIGHT
 	jr z, .input_loop
 	ldh a, [hChartScreen]
 	cpl
@@ -348,12 +314,10 @@ JudgeSystem::
 	jr nz, .more_next
 .switch_mon
 	ld [wCurPartyMon], a
-	ld c, a
-	ld b, 0
-	ld hl, wPartySpecies
-	add hl, bc
 	inc a
 	ld [wPartyMenuCursor], a
+	ld bc, MON_SPECIES - MON_IS_EGG
+	add hl, bc
 	ld a, [hl]
 	ld [wCurPartySpecies], a
 	call ClearSpriteAnims
@@ -365,31 +329,10 @@ JudgeSystem::
 .IVHeading:
 	db "Potential@"
 
-
-.PrintTopStat:
-; hl = coords, de = string, bc = stat
-	push bc
-	rst PlaceString
-	ld de, SCREEN_WIDTH
-	jr ._FinishPrintStat
-
-.PrintBottomStat:
-; hl = coords, de = string, bc = stat
-	push bc
-	rst PlaceString
-	ld de, -SCREEN_WIDTH
-._FinishPrintStat:
-	add hl, de
-	pop de
+.PrintStat:
+; hl = coords, de = stat
 	lb bc, 2, 3
 	jmp PrintNum
-
-.HP:  db "HP@"
-.Atk: db "Atk@"
-.Def: db "Def@"
-.Spd: db "Spd@"
-.SDf: db "SDf@"
-.SAt: db "SAt@"
 
 .PrepareChart:
 ; hl = palettes, de = title string, bc = chart function
@@ -397,15 +340,41 @@ JudgeSystem::
 	push de
 ; Load the palettes
 	ld de, wBGPals1
-	ld bc, 6 palettes
+	ld bc, 7 palettes
 	call FarCopyColorWRAM
 ; Place the title
 	pop de
 	hlcoord 1, 2
 	rst PlaceString
+; Place the page indicators
+	hlcoord 16, 0
+	ldh a, [hChartScreen] ; $00 for EVs, $ff for IVs
+	inc a ; $01 (selected) for EVs, $00 for IVs
+	ld [hli], a
+	inc hl
+	xor 1 ; $00 for EVs, $01 (selected) for IVs
+	ld [hl], a
 ; Render the chart when this returns (bc is on the stack)
-	ld b, 2
+	ld b, MAPS_COPY_SET_DEFAULT_PALS
 	jmp SafeCopyTilemapAtOnce
+
+SparkleMaxEVs:
+; Show a still sparkle sprite next to the "Effort" heading if modern EVs are maxed out.
+	ld a, [wInitialOptions2]
+	and EV_OPTMASK
+	cp EVS_OPT_MODERN
+	ret nz
+	push hl
+	farcall GetEVTotal ; hl == $ffff if EV total is maxed out
+	ld d, h
+	inc l
+	pop hl
+	ret nz
+	inc d
+	ret nz
+	depixel 2, 7
+	ld a, SPRITE_ANIM_INDEX_MAX_EVS
+	jr InitSpriteAnimStruct_PreserveHL
 
 SparkleMaxStat:
 ; Show a sparkle sprite at (d, e) if a is 255
@@ -413,7 +382,7 @@ SparkleMaxStat:
 	inc a
 	ret nz
 	ld a, SPRITE_ANIM_INDEX_MAX_STAT_SPARKLE
-	jr _InitSpriteAnimStruct_PreserveHL
+	jr InitSpriteAnimStruct_PreserveHL
 
 SparkleMaxStatOrShowBottleCap:
 ; Show a sparkle sprite at (d, e) if a is 255,
@@ -422,13 +391,13 @@ SparkleMaxStatOrShowBottleCap:
 	rlc [hl] ; sets carry if hyper trained
 	inc a ; sets z if if max stat; does not affect carry
 	ld a, SPRITE_ANIM_INDEX_MAX_STAT_SPARKLE
-	jr z, _InitSpriteAnimStruct_PreserveHL
+	jr z, InitSpriteAnimStruct_PreserveHL
 	assert SPRITE_ANIM_INDEX_MAX_STAT_SPARKLE + 1 == SPRITE_ANIM_INDEX_HYPER_TRAINED_STAT
 	inc a ; does not affect carry
 	ret nc
-_InitSpriteAnimStruct_PreserveHL:
+InitSpriteAnimStruct_PreserveHL:
 	push hl
-	call _InitSpriteAnimStruct
+	call InitSpriteAnimStruct
 	pop hl
 	scf
 	ret
@@ -453,29 +422,31 @@ RenderEVChart:
 	ldh [hChartDef], a
 	depixel 15, 17
 	call SparkleMaxStat
-; Spd
-	ld a, [wTempMonSpdEV]
+; Spe
+	ld a, [wTempMonSpeEV]
 	or %11
-	ldh [hChartSpd], a
+	ldh [hChartSpe], a
 	depixel 17, 12
 	call SparkleMaxStat
 ; SAt
 	ld a, [wTempMonSatEV]
 	or %11
 	ldh [hChartSat], a
-	depixel 4, 6
+	depixel 4, 8
 	call SparkleMaxStat
 ; SDf
 	ld a, [wTempMonSdfEV]
 	or %11
 	ldh [hChartSdf], a
-	depixel 15, 6
+	depixel 15, 8
 	call SparkleMaxStat
+; Max
+	call SparkleMaxEVs
 	jr RenderChart
 
 RenderIVChart:
 ; Read the IVs and scale them to 255 instead of 31
-	ld hl, wBuffer1
+	ld hl, wJudgeHyperTrainFlags
 	ld a, [wTempMonHyperTraining]
 	ld [hl], a
 ; HP
@@ -497,7 +468,7 @@ RenderIVChart:
 	depixel 4, 17
 	call SparkleMaxStatOrShowBottleCap
 ; Def
-	ld a, [wTempMonDefSpdDV]
+	ld a, [wTempMonDefSpeDV]
 	and $f0
 	ld b, a
 	swap a
@@ -505,13 +476,13 @@ RenderIVChart:
 	ldh [hChartDef], a
 	depixel 15, 17
 	call SparkleMaxStatOrShowBottleCap
-; Spd
-	ld a, [wTempMonDefSpdDV]
+; Spe
+	ld a, [wTempMonDefSpeDV]
 	and $0f
 	ld b, a
 	swap a
 	or b
-	ldh [hChartSpd], a
+	ldh [hChartSpe], a
 	depixel 17, 12
 	call SparkleMaxStatOrShowBottleCap
 ; SAt
@@ -521,7 +492,7 @@ RenderIVChart:
 	swap a
 	or b
 	ldh [hChartSat], a
-	depixel 4, 6
+	depixel 4, 8
 	call SparkleMaxStatOrShowBottleCap
 ; SDf
 	ld a, [wTempMonSatSdfDV]
@@ -530,7 +501,7 @@ RenderIVChart:
 	swap a
 	or b
 	ldh [hChartSdf], a
-	depixel 15, 6
+	depixel 15, 8
 	call SparkleMaxStatOrShowBottleCap
 	; fallthrough
 
@@ -541,38 +512,51 @@ RenderChart:
 	call FarDecompressWRA6InB
 ; Render the radar chart onto the graphics
 	ld a, BANK(wDecompressScratch)
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	call OutlineRadarChart
 	ld a, $1
-	ldh [rSVBK], a
+	ldh [rWBK], a
 	ret
 
-CalcBTimesCOver256:
-; a = b * c / 256
+CalcLTimesCOver256:
+; a = l * c / 256 (simplified copy of Multiply, assumes c != 0)
+; hl is the multiplicand, c is the multiplier, de is the product, b is backup
 	xor a
-	ldh [hMultiplicand + 0], a
-	ldh [hMultiplicand + 1], a
-	ld a, b
-	ldh [hMultiplicand + 2], a
+	ld h, a
+	ld d, a
+	ld e, a
 	ld a, c
-	ldh [hMultiplier], a
-	call Multiply
-	ldh a, [hProduct + 2]
+.loop
+	rra
+	jr nc, .next
+	ld b, a
+	; de += hl
+	ld a, e
+	add l
+	ld e, a
+	ld a, d
+	adc h
+	ld d, a
+	ld a, b
+.next
+	add hl, hl
+	and a
+	jr nz, .loop
+	ld a, d
 	ret
 
 OutlineRadarChart:
 ; de = point for HP axis
 	ldh a, [hChartHP]
-	ld b, a
-	; x = 39
-	ld a, 39
-	ld d, a
-	; y = 46 - v * 47 / 256
-	ld c, 47
-	call CalcBTimesCOver256
+	ld l, a
+	; y = 47 - v * 46 / 256
+	ld c, 46
+	call CalcLTimesCOver256
 	cpl
-	add 46 + 1 ; a = 46 - a
+	add 47 + 1 ; a = 47 - a
 	ld e, a
+	; x = 39
+	ld d, 39
 
 ; Store the HP point to close the polygon
 	push de
@@ -580,13 +564,13 @@ OutlineRadarChart:
 
 ; de = Atk point
 	ldh a, [hChartAtk]
-	ld b, a
-	; x = 41 + v * 39 / 256
+	ld l, a
+	; x = 40 + v * 39 / 256
 	ld c, 39
-	call CalcBTimesCOver256
-	add 41
+	call CalcLTimesCOver256
+	add 40
 	ld d, a
-	; y = ForwardSlashAxisYCoords[x] (~= 46 - v * 23 / 256)
+	; y = ForwardSlashAxisYCoords[x] (~= 47 - v * 23 / 256)
 	add LOW(ForwardSlashAxisYCoords)
 	ld c, a
 	adc HIGH(ForwardSlashAxisYCoords)
@@ -599,20 +583,20 @@ OutlineRadarChart:
 	pop bc
 	push de
 	ld a, LOW(FillRadarDown)
-	ldh [hFunctionTargetLo], a
+	ldh [hJumpFunctionTargetLo], a
 	ld a, HIGH(FillRadarDown)
-	ldh [hFunctionTargetHi], a
+	ldh [hJumpFunctionTargetHi], a
 	call DrawAndFillRadarEdge
 
 ; de = Def point
 	ldh a, [hChartDef]
-	ld b, a
-	; x = 41 + v * 39 / 256
+	ld l, a
+	; x = 40 + v * 39 / 256
 	ld c, 39
-	call CalcBTimesCOver256
-	add 41
+	call CalcLTimesCOver256
+	add 40
 	ld d, a
-	; y = BackslashAxisYCoords[x] (~= 49 + v * 23 / 256)
+	; y = BackslashAxisYCoords[x] (~= 48 + v * 23 / 256)
 	add LOW(BackslashAxisYCoords)
 	ld c, a
 	adc HIGH(BackslashAxisYCoords)
@@ -625,42 +609,41 @@ OutlineRadarChart:
 	pop bc
 	push de
 	ld a, LOW(FillRadarLeft)
-	ldh [hFunctionTargetLo], a
+	ldh [hJumpFunctionTargetLo], a
 	ld a, HIGH(FillRadarLeft)
-	ldh [hFunctionTargetHi], a
+	ldh [hJumpFunctionTargetHi], a
 	call DrawAndFillRadarEdge
 
-; de = Spd point
-	ldh a, [hChartSpd]
-	ld b, a
-	; x = 40
-	ld a, 40
-	ld d, a
-	; y = 49 + v * 47 / 256
-	ld c, 47
-	call CalcBTimesCOver256
-	add 49
+; de = Spe point
+	ldh a, [hChartSpe]
+	ld l, a
+	; y = 48 + v * 46 / 256
+	ld c, 46
+	call CalcLTimesCOver256
+	add 48
 	ld e, a
+	; x = 39
+	ld d, 39
 
-; Draw a line from Def to Spd
+; Draw a line from Def to Spe
 	pop bc
 	push de
 	ld a, LOW(FillRadarUp)
-	ldh [hFunctionTargetLo], a
+	ldh [hJumpFunctionTargetLo], a
 	ld a, HIGH(FillRadarUp)
-	ldh [hFunctionTargetHi], a
+	ldh [hJumpFunctionTargetHi], a
 	call DrawAndFillRadarEdge
 
 ; de = SDf point
 	ldh a, [hChartSdf]
-	ld b, a
+	ld l, a
 	; x = 38 - v * 39 / 256
 	ld c, 39
-	call CalcBTimesCOver256
+	call CalcLTimesCOver256
 	cpl
 	add 38 + 1 ; a = 38 - a
 	ld d, a
-	; y = ForwardSlashAxisYCoords[x] (~= 49 + v * 23 / 256)
+	; y = ForwardSlashAxisYCoords[x] (~= 48 + v * 23 / 256)
 	add LOW(ForwardSlashAxisYCoords)
 	ld c, a
 	adc HIGH(ForwardSlashAxisYCoords)
@@ -669,22 +652,22 @@ OutlineRadarChart:
 	ld a, [bc]
 	ld e, a
 
-; Draw a line from Spd to SDf
+; Draw a line from Spe to SDf
 	pop bc
 	push de
-	; hFunctionTarget is already FillRadarUp
+	; hJumpFunctionTarget is already FillRadarUp
 	call DrawAndFillRadarEdge
 
 ; de = SAt point
 	ldh a, [hChartSat]
-	ld b, a
+	ld l, a
 	; x = 38 - v * 39 / 256
 	ld c, 39
-	call CalcBTimesCOver256
+	call CalcLTimesCOver256
 	cpl
 	add 38 + 1 ; a = 38 - a
 	ld d, a
-	; y = BackslashAxisYCoords[x] (~= 46 - v * 23 / 256)
+	; y = BackslashAxisYCoords[x] (~= 47 - v * 23 / 256)
 	add LOW(BackslashAxisYCoords)
 	ld c, a
 	adc HIGH(BackslashAxisYCoords)
@@ -697,22 +680,22 @@ OutlineRadarChart:
 	pop bc
 	push de
 	ld a, LOW(FillRadarRight)
-	ldh [hFunctionTargetLo], a
+	ldh [hJumpFunctionTargetLo], a
 	ld a, HIGH(FillRadarRight)
-	ldh [hFunctionTargetHi], a
+	ldh [hJumpFunctionTargetHi], a
 	call DrawAndFillRadarEdge
 
 ; Draw a line from SAt to HP, closing the polygon
 	pop bc
 	pop de
 	ld a, LOW(FillRadarDown)
-	ldh [hFunctionTargetLo], a
+	ldh [hJumpFunctionTargetLo], a
 	ld a, HIGH(FillRadarDown)
-	ldh [hFunctionTargetHi], a
+	ldh [hJumpFunctionTargetHi], a
 	; fallthrough
 
 DrawAndFillRadarEdge:
-; Draw a line from (b, c) to (d, e) and fill it in with hFunction
+; Draw a line from (b, c) to (d, e) and fill it in by calling hJumpFunction
 
 ; Calculate |x1 - x0|
 	ld a, d
@@ -762,7 +745,7 @@ DrawLowRadarLine:
 	jr z, DrawHorizontalRadarLine ; c == e, so y is constant
 	inc a ; $0d ; dec c
 .y_sorted
-	ldh [hSingleOpcode], a
+	ldh [hSingleFunctionOpcode], a
 
 ; D = 2 * dy - dx
 	ldh a, [hDX]
@@ -776,13 +759,13 @@ DrawLowRadarLine:
 	ld a, d
 	ldh [hChartLineCoord], a
 .loop
-	call hLCDInterruptFunction ; FillRadarUp/Down/Left/Right
+	call hJumpFunction ; FillRadarUp/Down/Left/Right
 
 ; Update D and y
 	ldh a, [hErr]
 	cp $80 ; high bit means negative
 	jr nc, .not_positive
-	call hSingleOperation
+	call hSingleFunction
 	ldh a, [hDX]
 	ld l, a
 	ldh a, [hErr]
@@ -825,7 +808,7 @@ DrawHighRadarLine:
 	jr z, DrawVerticalRadarLine ; b == d, so x is constant
 	inc a ; $05 ; dec b
 .x_sorted
-	ldh [hSingleOpcode], a
+	ldh [hSingleFunctionOpcode], a
 
 ; D = 2 * dx - dy
 	ldh a, [hDY]
@@ -839,13 +822,13 @@ DrawHighRadarLine:
 	ld a, e
 	ldh [hChartLineCoord], a
 .loop
-	call hLCDInterruptFunction ; FillRadarUp/Down/Left/Right
+	call hJumpFunction ; FillRadarUp/Down/Left/Right
 
 ; Update D and x
 	ldh a, [hErr]
 	cp $80
 	jr nc, .not_positive
-	call hSingleOperation
+	call hSingleFunction
 	ldh a, [hDY]
 	ld l, a
 	ldh a, [hErr]
@@ -879,7 +862,7 @@ DrawHorizontalRadarLine:
 	ld a, d
 	ldh [hChartLineCoord], a
 .loop
-	call hLCDInterruptFunction ; FillRadarUp/Down/Left/Right
+	call hJumpFunction ; FillRadarUp/Down/Left/Right
 	inc b
 	ldh a, [hChartLineCoord]
 	cp b
@@ -901,7 +884,7 @@ DrawVerticalRadarLine:
 	ld a, e
 	ldh [hChartLineCoord], a
 .loop
-	call hLCDInterruptFunction ; FillRadarUp/Down/Left/Right
+	call hJumpFunction ; FillRadarUp/Down/Left/Right
 	inc c
 	ldh a, [hChartLineCoord]
 	cp c
@@ -969,7 +952,7 @@ _FillRadarHorizontal:
 
 ; de = point on the diagonal axes
 	ld a, c
-	sub 24
+	sub 25 ; BackslashAxisYCoords[0] == ForwardSlashAxisYCoords[-1]
 	ld e, a
 	ld d, 0
 	add hl, de
@@ -1035,137 +1018,56 @@ DrawRadarPointBC:
 	add a
 	and $7 << 3
 	xor $c6 ^ ($7 << 3) ; this is 'xor $fe', so 'cpl / dec a' would also work
-	ldh [hBitwiseOpcode], a
-	jmp hBitwiseOperation
-
-MACRO atk_y_coords
-	db 47, 46, 46, 45, 45, 44, 43, 43, 42, 42, 41, 40, 40, 39, 39, 38, 37, 37, 36, 36
-	db 35, 34, 34, 33, 33, 32, 31, 31, 30, 30, 29, 29, 28, 27, 27, 26, 26, 25, 25, 24
-ENDM
-
-MACRO def_y_coords
-	db 48, 48, 49, 49, 50, 51, 51, 52, 52, 53, 53, 54, 55, 55, 56, 56, 57, 58, 58, 59
-	db 59, 60, 61, 61, 62, 62, 63, 64, 64, 65, 65, 66, 67, 67, 68, 68, 69, 70, 70, 71
-ENDM
-
-MACRO spcl_atk_y_coords
-	db 24, 25, 25, 26, 26, 27, 27, 28, 29, 29, 30, 30, 31, 31, 32, 33, 33, 34, 34, 35
-	db 36, 36, 37, 37, 38, 39, 39, 40, 40, 41, 42, 42, 43, 43, 44, 45, 45, 46, 46, 47
-ENDM
-
-MACRO spcl_def_y_coords
-	db 71, 70, 70, 69, 68, 68, 67, 67, 66, 65, 65, 64, 64, 63, 62, 62, 61, 61, 60, 59
-	db 59, 58, 58, 57, 56, 56, 55, 55, 54, 53, 53, 52, 52, 51, 51, 50, 49, 49, 48, 48
-ENDM
+	ldh [hBitwiseFunctionOpcode], a
+	jmp hBitwiseFunction
 
 ForwardSlashAxisYCoords:
-	spcl_def_y_coords
-	atk_y_coords
+	db 70, 69, 68, 68, 67, 67, 66, 66, 65, 64, 64, 63, 63, 62, 62, 61, 60, 60, 59, 59
+	db 58, 58, 57, 57, 56, 55, 55, 54, 54, 53, 53, 52, 51, 51, 50, 50, 49, 49, 48
+	db 47
+	db 47, 46, 46, 45, 45, 44, 44, 43, 42, 42, 41, 41, 40, 40, 39, 38, 38, 37, 37
+	db 36, 36, 35, 35, 34, 33, 33, 32, 32, 31, 31, 30, 29, 29, 28, 28, 27, 27, 26, 25
 
 BackslashAxisYCoords:
-	spcl_atk_y_coords
-	def_y_coords
+	db 25, 26, 27, 27, 28, 28, 29, 29, 30, 31, 31, 32, 32, 33, 33, 34, 35, 35, 36, 36
+	db 37, 37, 38, 38, 39, 40, 40, 41, 41, 42, 42, 43, 44, 44, 45, 45, 46, 46, 47
+	db 48
+	db 48, 49, 49, 50, 50, 51, 51, 52, 53, 53, 54, 54, 55, 55, 56, 57, 57, 58, 58
+	db 59, 59, 60, 60, 61, 62, 62, 63, 63, 64, 64, 65, 66, 66, 67, 67, 68, 68, 69, 70
 
 UpperSlashAxesYCoords:
-	spcl_atk_y_coords
-	atk_y_coords
+	db 25, 26, 27, 27, 28, 28, 29, 29, 30, 31, 31, 32, 32, 33, 33, 34, 35, 35, 36, 36
+	db 37, 37, 38, 38, 39, 40, 40, 41, 41, 42, 42, 43, 44, 44, 45, 45, 46, 46, 47
+	db 48
+	db 47, 46, 46, 45, 45, 44, 44, 43, 42, 42, 41, 41, 40, 40, 39, 38, 38, 37, 37
+	db 36, 36, 35, 35, 34, 33, 33, 32, 32, 31, 31, 30, 29, 29, 28, 28, 27, 27, 26, 25
 
 LowerSlashAxesYCoords:
-	spcl_def_y_coords
-	def_y_coords
+	db 70, 69, 68, 68, 67, 67, 66, 66, 65, 64, 64, 63, 63, 62, 62, 61, 60, 60, 59, 59
+	db 58, 58, 57, 57, 56, 55, 55, 54, 54, 53, 53, 52, 51, 51, 50, 50, 49, 49, 48
+	db 47
+	db 48, 49, 49, 50, 50, 51, 51, 52, 53, 53, 54, 54, 55, 55, 56, 57, 57, 58, 58
+	db 59, 59, 60, 60, 61, 62, 62, 63, 63, 64, 64, 65, 66, 66, 67, 67, 68, 68, 69, 70
 
 LeftSlashAxesXCoords:
-	db  0,  2,  4,  6,  7,  9, 11, 13, 14, 16, 18, 19, 21, 23, 24, 26, 28, 29, 31, 33, 34, 36, 38, 39
-	db 38, 37, 35, 34, 32, 30, 28, 27, 25, 23, 22, 20, 18, 17, 15, 13, 12, 10,  8,  7,  5,  3,  2,  0
+	db  0,  1,  3,  5,  7,  8, 10, 12, 14, 15, 17, 19, 21, 23, 24, 26, 28, 30, 31, 33, 35, 37, 39
+	db 39, 37, 35, 33, 31, 30, 28, 26, 24, 23, 21, 19, 17, 15, 14, 12, 10,  8,  7,  5,  3,  1,  0
 
 RightSlashAxesXCoords:
-	db 79, 77, 75, 73, 72, 70, 68, 66, 65, 63, 61, 60, 58, 56, 55, 53, 51, 50, 48, 46, 45, 43, 41, 40
-	db 41, 42, 44, 45, 47, 49, 51, 52, 54, 56, 57, 59, 61, 62, 64, 66, 67, 69, 71, 72, 74, 76, 77, 79
+	db 78, 77, 75, 73, 71, 70, 68, 66, 64, 63, 61, 59, 57, 55, 54, 52, 50, 48, 47, 45, 43, 41, 39
+	db 39, 41, 43, 45, 47, 48, 50, 52, 54, 55, 57, 59, 61, 63, 64, 66, 68, 70, 71, 73, 75, 77, 78
 
 JudgeSystemGFX:
-INCBIN "gfx/stats/judge.2bpp.lz"
+INCBIN "gfx/stats/judge.2bpp.lzp"
 
-MaxStatSparkleGFX:
-INCBIN "gfx/stats/sparkle.2bpp"
+JudgeSystemStatGFX:
+INCBIN "gfx/stats/judge_stats.2bpp.lzp"
+
+JudgeSystemTilemap:
+INCBIN "gfx/stats/judge.bin.lzp"
 
 EVChartPals:
-if !DEF(MONOCHROME)
-	RGB 23,28,21, 22,26,20, 10,17,16, 00,00,00 ; main bg
-	RGB 31,31,31, 23,28,21, 31,25,02, 00,00,00 ; top text (incl. shiny)
-	RGB 23,28,21, 31,31,31, 00,00,00, 02,06,13 ; stat values and B button
-	RGB 23,28,21, 31,00,31, 31,00,31, 03,15,29 ; lowered stat
-	RGB 23,28,21, 31,00,31, 31,00,31, 23,07,03 ; raised stat
-	RGB 18,27,29, 23,28,21, 02,10,20, 10,17,16 ; chart
-else
-; main bg
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_DARK
-	RGB_MONOCHROME_BLACK
-; top text
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_BLACK
-; stat values and B button
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_BLACK
-	RGB_MONOCHROME_BLACK
-; lowered stat
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_BLACK
-; raised stat
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_BLACK
-; chart
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_BLACK
-	RGB_MONOCHROME_DARK
-endc
+INCLUDE "gfx/stats/ev_chart.pal"
 
 IVChartPals:
-if !DEF(MONOCHROME)
-	RGB 28,21,14, 26,20,13, 27,14,13, 00,00,00 ; main bg
-	RGB 31,31,31, 28,21,14, 31,25,02, 00,00,00 ; top text (incl. shiny)
-	RGB 28,21,14, 31,31,31, 00,00,00, 02,06,13 ; stat values and B button
-	RGB 28,21,14, 31,00,31, 31,00,31, 03,15,29 ; lowered stat
-	RGB 28,21,14, 31,00,31, 31,00,31, 23,07,03 ; raised stat
-	RGB 18,27,29, 28,21,14, 02,10,20, 27,14,13 ; chart
-else
-; main bg
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_DARK
-	RGB_MONOCHROME_BLACK
-; top text
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_BLACK
-; stat values and B button
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_BLACK
-	RGB_MONOCHROME_BLACK
-; lowered stat
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_BLACK
-; raised stat
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_BLACK
-; chart
-	RGB_MONOCHROME_WHITE
-	RGB_MONOCHROME_LIGHT
-	RGB_MONOCHROME_BLACK
-	RGB_MONOCHROME_DARK
-endc
+INCLUDE "gfx/stats/iv_chart.pal"

@@ -15,13 +15,13 @@ RadioTower1F_MapScriptHeader:
 	bg_event 13,  0, BGEVENT_JUMPTEXT, RadioTower1FLuckyChannelSignText
 
 	def_object_events
-	object_event  8,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FLuckyNumberManScript, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 14,  6, SPRITE_WHITNEY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower1FWhitneyScript, EVENT_GOLDENROD_GYM_WHITNEY
-	object_event  5,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FReceptionistScript, -1
-	object_event 17,  5, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, RadioTower1FLassText, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 17,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, RadioTower1FYoungsterText, EVENT_GOLDENROD_CITY_CIVILIANS
-	object_event 14,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerGruntM3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
-	object_event 12,  6, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower1FRadioCardWomanScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event  8,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RadioTower1FLuckyNumberManScript, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 14,  6, SPRITE_WHITNEY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RadioTower1FWhitneyScript, EVENT_GOLDENROD_GYM_WHITNEY
+	object_event  5,  6, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RadioTower1FReceptionistScript, -1
+	object_event 17,  5, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, RadioTower1FLassText, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 17,  3, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, RadioTower1FYoungsterText, EVENT_GOLDENROD_CITY_CIVILIANS
+	object_event 14,  1, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerGruntM3, EVENT_RADIO_TOWER_ROCKET_TAKEOVER
+	object_event 12,  6, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, RadioTower1FRadioCardWomanScript, EVENT_GOLDENROD_CITY_CIVILIANS
 
 	object_const_def
 	const RADIOTOWER1F_FELICITY
@@ -30,7 +30,10 @@ RadioTower1F_MapScriptHeader:
 RadioTower1FReceptionistScript:
 	checkflag ENGINE_ROCKETS_IN_RADIO_TOWER
 	iftrue_jumptextfaceplayer RadioTower1FReceptionistNoToursText
-	jumptextfaceplayer RadioTower1FReceptionistWelcomeText
+	jumpthistextfaceplayer
+
+	text "Welcome!"
+	done
 
 RadioTower1FLuckyNumberManScript:
 	faceplayer
@@ -38,21 +41,21 @@ RadioTower1FLuckyNumberManScript:
 	writetext RadioTower1FLuckyNumberManAskToPlayText
 	waitbutton
 	checkevent EVENT_INTRODUCED_FELICITY
-	iftrue .introduced
+	iftruefwd .introduced
 	writetext IntroduceFelicityText
 	waitbutton
 	setevent EVENT_INTRODUCED_FELICITY
 .introduced
 	writetext ExplainLuckyNumberShowText
 	promptbutton
-	special Special_CheckLuckyNumberShowFlag
-	iffalse .skip
+	checkflag ENGINE_LUCKY_NUMBER_SHOW
+	iftruefwd .skip
 	special Special_ResetLuckyNumberShowFlag
 .skip
 	special Special_PrintTodaysLuckyNumber
 	checkflag ENGINE_LUCKY_NUMBER_SHOW
 	iftrue_jumpopenedtext RadioTower1FLuckyNumberManComeAgainText
-	writetext RadioTower1FLuckyNumberManThisWeeksIdIsText
+	writetext RadioTower1FLuckyNumberManTodayIdIsText
 	promptbutton
 	closetext
 	applymovement RADIOTOWER1F_FELICITY, RadioTower1FLuckyNumberManGoToPCMovement
@@ -62,78 +65,71 @@ RadioTower1FLuckyNumberManScript:
 	waitsfx
 	writetext RadioTower1FLuckyNumberManDotDotDotText
 	playsound SFX_DEX_FANFARE_20_49
-	waitsfx
-	promptbutton
 	special Special_CheckForLuckyNumberWinners
 	closetext
 	applymovement RADIOTOWER1F_FELICITY, RadioTower1FLuckyNumberManReturnToPlayerMovement
 	opentext
-	ifequal 5, .FirstPlace
-	ifequal 4, .SecondPlace
-	ifequal 3, .ThirdPlace
-	ifequal 2, .FourthPlace
-	ifequal 1, .FifthPlace
-	jumpopenedtext RadioTower1FLuckyNumberManNoneOfYourIDNumbersMatchText
+	ifequalfwd 5, .FirstPlace
+	ifequalfwd 4, .SecondPlace
+	ifequalfwd 3, .ThirdPlace
+	ifequalfwd 2, .FourthPlace
+	ifequalfwd 1, .FifthPlace
+	jumpthisopenedtext
+
+	text "Nope, none of your"
+	line "ID numbers match."
+	done
 
 .FirstPlace:
+	; The shared .Finish script checks for room after the prize fanfare.
+	giveitem_unsafe MASTER_BALL
 	writetext WonFirstPlaceText
+	special ShowItemIcon
 	playsound SFX_1ST_PLACE
-	waitsfx
-	promptbutton
-	giveitem MASTER_BALL
-	iffalse_jumpopenedtext RadioTower1FLuckyNumberManNoRoomForYourPrizeText
-	itemnotify
-	setflag ENGINE_LUCKY_NUMBER_SHOW
-	jumpopenedtext RadioTower1FLuckyNumberManComeAgainText
+	sjumpfwd .Finish
 
 .SecondPlace:
+	; The shared .Finish script checks for room after the prize fanfare.
+	giveitem_unsafe BOTTLE_CAP
 	writetext WonSecondPlaceText
+	special ShowItemIcon
 	playsound SFX_2ND_PLACE
-	waitsfx
-	promptbutton
-	giveitem BOTTLE_CAP
-	iffalse_jumpopenedtext RadioTower1FLuckyNumberManNoRoomForYourPrizeText
-	itemnotify
-	setflag ENGINE_LUCKY_NUMBER_SHOW
-	jumpopenedtext RadioTower1FLuckyNumberManComeAgainText
+	sjumpfwd .Finish
 
 .ThirdPlace:
+	; The shared .Finish script checks for room after the prize fanfare.
+	giveitem_unsafe PP_MAX
 	writetext WonThirdPlaceText
+	special ShowItemIcon
 	playsound SFX_2ND_PLACE
-	waitsfx
-	promptbutton
-	giveitem PP_MAX
-	iffalse_jumpopenedtext RadioTower1FLuckyNumberManNoRoomForYourPrizeText
-	itemnotify
-	setflag ENGINE_LUCKY_NUMBER_SHOW
-	jumpopenedtext RadioTower1FLuckyNumberManComeAgainText
+	sjumpfwd .Finish
 
 .FourthPlace:
+	; The shared .Finish script checks for room after the prize fanfare.
+	giveitem_unsafe PP_UP
 	writetext WonFourthPlaceText
+	special ShowItemIcon
 	playsound SFX_3RD_PLACE
-	waitsfx
-	promptbutton
-	giveitem PP_UP
-	iffalse_jumpopenedtext RadioTower1FLuckyNumberManNoRoomForYourPrizeText
-	itemnotify
-	setflag ENGINE_LUCKY_NUMBER_SHOW
-	jumpopenedtext RadioTower1FLuckyNumberManComeAgainText
+	sjumpfwd .Finish
 
 .FifthPlace:
+	; The shared .Finish script checks for room after the prize fanfare.
+	giveitem_unsafe RARE_CANDY
 	writetext WonFifthPlaceText
+	special ShowItemIcon
 	playsound SFX_3RD_PLACE
+.Finish:
 	waitsfx
 	promptbutton
-	giveitem RARE_CANDY
-	iffalse_jumpopenedtext RadioTower1FLuckyNumberManComeAgainText
+	iffalse_jumpopenedtext RadioTower1FLuckyNumberManNoRoomForYourPrizeText
 	itemnotify
 	setflag ENGINE_LUCKY_NUMBER_SHOW
 	jumpthisopenedtext
 
 RadioTower1FLuckyNumberManComeAgainText:
 	text "Please come back"
-	line "next week for the"
-	cont "next LUCKY NUMBER."
+	line "tomorrow for the"
+	cont "next Lucky Number."
 	done
 
 RadioTower1FRadioCardWomanScript:
@@ -146,33 +142,32 @@ RadioTower1FRadioCardWomanScript:
 	iffalse_jumpopenedtext RadioTower1FRadioCardWomanNotTakingQuizText
 	writetext RadioTower1FRadioCardWomanQuestion1Text
 	yesorno
-	iffalse .WrongAnswer
+	iffalsefwd .WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion2Text
 	yesorno
-	iffalse .WrongAnswer
+	iffalsefwd .WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion3Text
 	yesorno
-	iftrue .WrongAnswer
+	iftruefwd .WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion4Text
 	yesorno
-	iftrue .WrongAnswer
+	iftruefwd .WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanQuestion5Text
 	yesorno
-	iftrue .WrongAnswer
+	iftruefwd .WrongAnswer
 	playsound SFX_ELEVATOR_END
 	waitsfx
 	writetext RadioTower1FRadioCardWomanYouWinText
 	promptbutton
-	getstring .RadioCardText, $1
-	callstd receiveitem
+	givespecialitem RADIO_CARD
 	writetext RadioTower1FPokegearIsARadioText
 	promptbutton
 	setflag ENGINE_RADIO_CARD
@@ -188,9 +183,6 @@ RadioTower1FRadioCardWomanScript:
 	applymovement RADIOTOWER1F_WHITNEY, RadioTower1FWhitneyLeaves2MovementData
 	disappear RADIOTOWER1F_WHITNEY
 	end
-
-.RadioCardText:
-	db "RADIO CARD@"
 
 .WrongAnswer:
 	playsound SFX_WRONG
@@ -247,9 +239,6 @@ RadioTower1FWhitneyLeaves2MovementData:
 	step_left
 	step_end
 
-RadioTower1FReceptionistWelcomeText:
-	text "Welcome!"
-	done
 
 RadioTower1FReceptionistNoToursText:
 	text "Hello. I'm sorry,"
@@ -260,12 +249,12 @@ RadioTower1FReceptionistNoToursText:
 
 RadioTower1FLuckyNumberManAskToPlayText:
 	text "Hi, are you here"
-	line "for the LUCKY NUM-"
-	cont "BER SHOW?"
+	line "for the Lucky Num-"
+	cont "ber Show?"
 	done
 
 IntroduceFelicityText:
-	text "I'm FELICITY,"
+	text "I'm Felicity,"
 	line "your attendant"
 	cont "today."
 	done
@@ -273,14 +262,14 @@ IntroduceFelicityText:
 ExplainLuckyNumberShowText:
 	text "Want me to check"
 	line "the ID numbers of"
-	cont "your #MON?"
+	cont "your #mon?"
 
 	para "If you get lucky,"
 	line "you win a prize."
 	done
 
-RadioTower1FLuckyNumberManThisWeeksIdIsText:
-	text "This week's ID"
+RadioTower1FLuckyNumberManTodayIdIsText:
+	text "Today's lucky ID"
 	line "number is "
 	text_ram wStringBuffer3
 	text "."
@@ -291,7 +280,7 @@ RadioTower1FLuckyNumberManCheckIfMatchText:
 	line "have a match."
 	done
 
-RadioTower1FLuckyNumberManDotDotDotText:
+RadioTower1FLuckyNumberManDotDotDotText: ; text > text
 	text "……"
 	line "……"
 	done
@@ -305,7 +294,7 @@ WonFirstPlaceText:
 	line "prize winner!"
 
 	para "You have won a"
-	line "MASTER BALL!"
+	line "Master Ball!"
 	done
 
 WonSecondPlaceText:
@@ -315,7 +304,7 @@ WonSecondPlaceText:
 
 	para "You've won second"
 	line "prize, a rare"
-	cont "BOTTLE CAP!"
+	cont "Bottle Cap!"
 	done
 
 WonThirdPlaceText:
@@ -324,7 +313,7 @@ WonThirdPlaceText:
 	cont "three numbers!"
 
 	para "You've won third"
-	line "prize, a PP MAX!"
+	line "prize, a PP Max!"
 	done
 
 WonFourthPlaceText:
@@ -332,8 +321,9 @@ WonFourthPlaceText:
 	line "matched the last"
 	cont "two numbers."
 
-	para "You've won fourth"
-	line "prize, a PP UP."
+	para "You've won"
+	line "fourth prize,"
+	cont "a PP Up."
 	done
 
 WonFifthPlaceText:
@@ -343,13 +333,9 @@ WonFifthPlaceText:
 
 	para "You've won fifth"
 	line "prize, a"
-	cont "RARE CANDY."
+	cont "Rare Candy."
 	done
 
-RadioTower1FLuckyNumberManNoneOfYourIDNumbersMatchText:
-	text "Nope, none of your"
-	line "ID numbers match."
-	done
 
 RadioTower1FLuckyNumberManNoRoomForYourPrizeText:
 	text "You've got no room"
@@ -366,7 +352,7 @@ RadioTower1FRadioCardWomanOfferQuizText:
 
 	para "Answer five ques-"
 	line "tions correctly to"
-	cont "win a RADIO CARD."
+	cont "win a Radio Card."
 
 	para "Slide it into your"
 	line "#gear to play"
@@ -381,7 +367,7 @@ RadioTower1FRadioCardWomanOfferQuizText:
 RadioTower1FRadioCardWomanQuestion1Text:
 	text "Question 1:"
 
-	para "Is there a #MON"
+	para "Is there a #mon"
 	line "that appears only"
 	cont "in the morning?"
 	done
@@ -390,7 +376,7 @@ RadioTower1FRadioCardWomanQuestion2Text:
 	text "Correct!"
 	line "Question 2:"
 
-	para "NIDORINA can only"
+	para "Nidorina can only"
 	line "be female. True?"
 	done
 
@@ -398,7 +384,7 @@ RadioTower1FRadioCardWomanQuestion3Text:
 	text "Bull's-eye!"
 	line "Question 3:"
 
-	para "Can MAGIKARP learn"
+	para "Can Magikarp learn"
 	line "any moves via TM?"
 	done
 
@@ -406,10 +392,10 @@ RadioTower1FRadioCardWomanQuestion4Text:
 	text "So far so good!"
 	line "Question 4:"
 
-	para "Does KURT, the"
-	line "# BALL creator,"
+	para "Does Kurt, the"
+	line "# Ball creator,"
 
-	para "use APRICOTS as"
+	para "use apricots as"
 	line "ingredients?"
 	done
 
@@ -418,10 +404,10 @@ RadioTower1FRadioCardWomanQuestion5Text:
 	line "Here's the final"
 	cont "question:"
 
-	para "Do GOLDENROD GAME"
-	line "CORNER's slots"
+	para "Do Goldenrod Game"
+	line "Corner's slots"
 
-	para "have CHARMANDER"
+	para "have Charmander"
 	line "on their reels?"
 	done
 
@@ -430,11 +416,11 @@ RadioTower1FRadioCardWomanYouWinText:
 	line "Congratulations!"
 
 	para "Here's your prize,"
-	line "a RADIO CARD!"
+	line "a Radio Card!"
 	done
 
 RadioTower1FPokegearIsARadioText:
-	text "<PLAYER>'s #GEAR"
+	text "<PLAYER>'s #gear"
 	line "can now double as"
 	cont "a radio!"
 	done
@@ -451,7 +437,7 @@ RadioTower1FRadioCardWomanNotTakingQuizText:
 	done
 
 RadioTower1FLassText:
-	text "BEN is a fabulous"
+	text "Ben is a fabulous"
 	line "DJ."
 
 	para "His sweet voice"
@@ -459,8 +445,8 @@ RadioTower1FLassText:
 	done
 
 RadioTower1FYoungsterText:
-	text "I love MARY, from"
-	line "#MON TALK."
+	text "I love Mary, from"
+	line "#mon Talk."
 
 	para "I only know what"
 	line "she sounds like,"
@@ -470,13 +456,13 @@ RadioTower1FYoungsterText:
 GruntM3SeenText:
 	text "We've finally"
 	line "taken over the"
-	cont "RADIO TOWER!"
+	cont "Radio Tower!"
 
 	para "Now everyone will"
 	line "get to experience"
 
 	para "the true terror of"
-	line "TEAM ROCKET!"
+	line "Team Rocket!"
 
 	para "We'll show you"
 	line "how scary we are!"
@@ -488,11 +474,11 @@ GruntM3BeatenText:
 	done
 
 RadioTower1FWhitney1Text:
-	text "Hi! I'm WHITNEY!"
+	text "Hi! I'm Whitney!"
 
 	para "I heard about the"
 	line "quiz to win a"
-	cont "RADIO CARD,"
+	cont "Radio Card,"
 
 	para "so I came here"
 	line "to get one…"
@@ -502,35 +488,35 @@ RadioTower1FWhitney1Text:
 	done
 
 RadioTower1FWhitney2Text:
-	text "WHITNEY: Wow, you"
+	text "Whitney: Wow, you"
 	line "did it!"
 
 	para "I thought the"
 	line "fourth answer"
-	cont "was APRICOTS…"
+	cont "was apricots…"
 
 	para "Oops! I should get"
-	line "back to the GYM!"
+	line "back to the Gym!"
 	done
 
 RadioTower1FDirectoryText:
-	text "1F RECEPTION"
-	line "2F SALES"
+	text "1F Reception"
+	line "2F Sales"
 
-	para "3F PERSONNEL"
-	line "4F PRODUCTION"
+	para "3F Personnel"
+	line "4F Production"
 
-	para "5F DIRECTOR'S"
-	line "   OFFICE"
+	para "5F Director's"
+	line "   Office"
 	done
 
 RadioTower1FLuckyChannelSignText:
-	text "LUCKY CHANNEL!"
+	text "Lucky Channel!"
 
-	para "Win with #MON"
+	para "Win with #mon"
 	line "ID numbers!"
 
-	para "Trade your #MON"
+	para "Trade your #mon"
 	line "to collect differ-"
 	cont "ent ID numbers!"
 	done

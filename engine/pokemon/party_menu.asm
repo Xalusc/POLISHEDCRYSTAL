@@ -1,5 +1,5 @@
 SelectMonFromParty:
-	xor a
+	xor a ; PARTYMENUACTION_CHOOSE_POKEMON
 	ld b, a
 	; fallthrough
 SelectTradeOrDayCareMon:
@@ -11,7 +11,7 @@ SelectTradeOrDayCareMon:
 	call ApplyTilemapInVBlank
 	ld a, CGB_PARTY_MENU
 	call GetCGBLayout
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
 	jmp ReturnToMapWithSpeechTextbox
@@ -34,11 +34,11 @@ BT_SwapRentals:
 	call InitPartyMenuLayout
 	hlcoord 1, 16
 	ld de, .TradeWhichPKMN
-	call PlaceString
+	rst PlaceString
 	call ApplyTilemapInVBlank
 	ld a, CGB_PARTY_MENU
 	call GetCGBLayout
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
 	jmp c, .return
@@ -47,9 +47,9 @@ BT_SwapRentals:
 	call InitPartySwap
 	hlcoord 1, 16
 	ld de, .TradeWhichPKMN
-	call PlaceString
+	rst PlaceString
 	call ApplyTilemapInVBlank
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
 	jr c, .loop
@@ -120,6 +120,8 @@ BT_SwapRentals:
 .reset_switch
 	xor a
 	ld [wSwitchMon], a
+	call LoadPartyMenuGFX
+	call SetDefaultBGPAndOBP
 	jmp .loop
 
 .improper_swap
@@ -187,7 +189,7 @@ BT_PartySelect:
 	call ApplyTilemapInVBlank
 	ld a, CGB_PARTY_MENU
 	call GetCGBLayout
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 	call DelayFrame
 	call PartyMenuSelect
 	jr c, .return
@@ -209,13 +211,11 @@ BT_PartySelect:
 	call BT_CheckEnterState
 	ld a, [wMenuCursorY]
 	adc 0
-	dec a ; Enter
+	dec a
 	jr z, .Enter
-	dec a ; Stats
-	jmp z, .Stats
-	dec a ; Moves
-	jmp z, .Moves
-	jr .loop ; Cancel
+	dec a
+	jr z, .Stats
+	jr .loop
 
 .return
 	jmp ReturnToMapWithSpeechTextbox
@@ -224,9 +224,9 @@ BT_PartySelect:
 	; 3 menu headers; eggs (implicitly banned), banned, regular
 	; Check if mon is an Egg
 	ld a, MON_IS_EGG
-	call GetPartyParamLocation
-	bit MON_IS_EGG_F, [hl]
-	ld hl, .EggMenuHeader
+	call GetPartyParamLocationAndValue
+	bit MON_IS_EGG_F, a
+	ld hl, .BannedMenuHeader
 	jmp nz, BT_DisplayMenu
 
 	; Check if mon is banned
@@ -277,86 +277,63 @@ BT_PartySelect:
 
 .too_many_mons_text
 	text "You may only enter"
-	line "with 3 #MON!"
+	line "with 3 #mon!"
 	prompt
 
 .Stats:
-	farcall OpenPartyStats
+	farcall OpenPartySummary
 	jmp .loop
-
-.Moves:
-	; For Eggs, "Moves" is actually the "Cancel" option
-	ld a, MON_IS_EGG
-	call GetPartyParamLocation
-	bit MON_IS_EGG_F, [hl]
-	jr nz, .Cancel
-	farcall ManagePokemonMoves
 
 .Cancel:
 	jmp .loop
 
-.EggMenuHeader:
-	db $00 ; flags
-	db 13, 11 ; start coords
-	db 17, 19 ; end coords
-	dw .EggMenuData
-	db 1 ; default option
-
-.EggMenuData:
-	db $c0 ; flags
-	db 2 ; items
-	db "STATS@"
-	db "CANCEL@"
-
 .MenuHeader:
 	db $00 ; flags
-	db 9, 11 ; start coords
-	db 17, 19 ; end coords
+	menu_coords 10, 11, 19, 17
 	dw .MenuData
 	db 1 ; default option
 
 .MenuData:
 	db $c0 ; flags
-	db 4 ; items
-	db "ENTER@"
-	db "STATS@"
-	db "MOVES@"
-	db "CANCEL@"
+	db 3 ; items
+	db "Enter@"
+	db "Summary@"
+	db "Cancel@"
 
 .BannedMenuHeader:
 	db $00 ; flags
-	db 11, 11 ; start coords
-	db 17, 19 ; end coords
+	menu_coords 10, 13, 19, 17
 	dw .BannedMenuData
 	db 1 ; default option
 
 .BannedMenuData:
 	db $c0 ; flags
-	db 3 ; items
-	db "STATS@"
-	db "MOVES@"
-	db "CANCEL@"
+	db 2 ; items
+	db "Summary@"
+	db "Cancel@"
 
 BTText_EnterBattle:
 	db "Enter battle?@"
 
 BTText_SameSpecies:
-	text "The #MON must"
+	text "The #mon must"
 	line "be of different"
 	cont "species!"
 	prompt
 
 BTText_SameItem:
-	text "The #MON's held"
+	text "The #mon's held"
 	line "items must differ!"
 	prompt
 
 BT_ConfirmPartySelection:
+	call LoadPartyMenuGFX
+	call SetDefaultBGPAndOBP
 	call InitPartyMenuLayout
 	farcall FreezeMonIcons
 	hlcoord 1, 16
 	ld de, BTText_EnterBattle
-	call PlaceString
+	rst PlaceString
 	ld hl, .YesNoMenuHeader
 	call BT_DisplayMenu
 	ld a, [wMenuCursorY]
@@ -365,20 +342,20 @@ BT_ConfirmPartySelection:
 .YesNoMenuHeader:
 ; the regular yes/no prompt position is unsuitable, so make our own here
 	db $00 ; flags
-	db 13, 14 ; start coords
-	db 17, 19 ; end coords
+	menu_coords 14, 13, 19, 17
 	dw .YesNoMenuData
 	db 1 ; default option
 
 .YesNoMenuData:
 	db $c0 ; flags
 	db 2 ; items
-	db "YES@"
-	db "NO@"
+	db "Yes@"
+	db "No@"
 
 BT_DisplayMenu:
 	call CopyMenuHeader
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	call MenuBox
 	call UpdateSprites
@@ -397,7 +374,7 @@ BT_DisplayMenu:
 	call PlaySFX
 	ldh a, [hJoyPressed]
 	and a ; clear carry
-	bit B_BUTTON_F, a
+	bit B_PAD_B, a
 	ret z
 	scf
 	ret
@@ -415,15 +392,16 @@ BT_CheckEnterState:
 	push af
 	ld hl, wPartyMon1IsEgg
 	call GetPartyLocation
-	bit MON_IS_EGG_F, [hl]
+	ld b, [hl]
+	bit MON_IS_EGG_F, b
 	jr nz, .banned
 	pop af
 	push af
 	ld hl, wPartyMon1Species
 	call GetPartyLocation
-	ld a, [hl]
+	ld c, [hl]
 	ld hl, UberMons
-	call IsInByteArray
+	call GetSpeciesAndFormIndexFromHL
 	jr c, .banned
 	pop af
 
@@ -532,50 +510,69 @@ InitPartyMenuLayout:
 	call InitPartyMenuWithCancel
 	call InitPartyMenuGFX
 	call WritePartyMenuTilemap
-	jmp PrintPartyMenuText
+	jmp PlacePartyMenuText
 
 LoadPartyMenuGFX:
 	call LoadFontsBattleExtra
-	farcall InitPartyMenuPalettes ; engine/color.asm
+	ld hl, GFX_StatusIcons
+	ld de, vTiles2 tile $00
+	lb bc, BANK(GFX_StatusIcons), 8 * 2
+	call DecompressRequest2bpp
+	farcall InitPartyMenuPalettes
 	jmp ClearSpriteAnims2
 
 WritePartyMenuTilemap:
 	ld hl, wOptions1
 	ld a, [hl]
 	push af
-	set NO_TEXT_SCROLL, [hl] ; Disable text delay
+	set NO_TEXT_SCROLL, [hl]
+
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
+
 	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
-	ld a, " "
-	rst ByteFill ; blank the tilemap
-	call GetPartyMenuTilemapPointers ; This reads from a pointer table???
-.loop
-	ld a, [hli]
-	cp $ff
-	jr z, .end ; 0x5007a $8
-	push hl
-	ld hl, .Jumptable
-	call JumpTable
-	pop hl
-	jr .loop ; 0x50082 $f3
-.end
+	ld bc, SCREEN_AREA
+	ld a, ' '
+	rst ByteFill
+
+	call PlacePartyNicknames
+	call PlacePartyMonStatus
+
+	ld a, [wPartyMenuActionText]
+	and $f0
+	ld hl, PartyMenuActionQualities
+	jr nz, .default
+	ld a, [wPartyMenuActionText]
+	and $f
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+.default
+	call IndirectHL
+
+	call PlacePartyMonLevel
+	call PlacePartyMonGender
+
 	pop af
 	ld [wOptions1], a
 	ret
 
-.Jumptable:
-	dw PlacePartyNicknames
-	dw PlacePartyHPBar
-	dw PlacePartyMenuHPDigits
-	dw PlacePartyMonLevel
-	dw PlacePartyMonStatus
-	dw PlacePartyMonTMHMCompatibility
-	dw PlacePartyMonEvoStoneCompatibility
-	dw PlacePartyMonGender
-	dw PlacePartyMonRemindable
-	dw PlacePartyMonBattleTower
+PartyMenuActionQualities:
+; entries correspond to PARTYMENUACTION_* constants
+	table_width 2
+	dw PlacePartyHPBar                    ; PARTYMENUACTION_CHOOSE_POKEMON
+	dw PlacePartyHPBar                    ; PARTYMENUACTION_HEALING_ITEM
+	dw PlacePartyHPBar                    ; PARTYMENUACTION_SWITCH
+	dw PlacePartyMonTMHMCompatibility     ; PARTYMENUACTION_TEACH_TMHM
+	dw PlacePartyHPBar                    ; PARTYMENUACTION_MOVE
+	dw PlacePartyMonEvoStoneCompatibility ; PARTYMENUACTION_EVO_STONE
+	dw PlacePartyHPBar                    ; PARTYMENUACTION_GIVE_MON
+	dw PlacePartyHPBar                    ; PARTYMENUACTION_GIVE_ITEM
+	dw PlacePartyMonRemindable            ; PARTYMENUACTION_MOVE_RELEARNER
+	dw PlacePartyMonBattleTower           ; PARTYMENUACTION_BATTLE_TOWER
+	assert_table_length NUM_PARTYMENUACTIONS
 
 PlacePartyNicknames:
 	hlcoord 3, 1
@@ -583,7 +580,7 @@ PlacePartyNicknames:
 	and a
 	jr z, .end
 	ld c, a
-	ld b, $0
+	ld b, 0
 .loop
 	push bc
 	push hl
@@ -609,17 +606,18 @@ PlacePartyNicknames:
 	ret
 
 .Cancel:
-	db "CANCEL@"
+	db "Cancel@"
 
 PlacePartyHPBar:
-	xor a
-	ld [wHPPalIndex], a
 	ld a, [wPartyCount]
 	and a
 	ret z
 	ld c, a
-	ld b, $0
+	ld b, 0
+	push bc
 	hlcoord 11, 2
+	xor a
+	ld [wHPPalIndex], a
 .loop
 	push bc
 	push hl
@@ -628,16 +626,20 @@ PlacePartyHPBar:
 	push hl
 	call PlacePartymonHPBar
 	pop hl
-	ld d, $6
+	ld d, 6
 	call DrawBattleHPBar
-	ld hl, wHPPals
 	ld a, [wHPPalIndex]
-	ld c, a
-	ld b, $0
-	add hl, bc
-	call SetHPPal
-	ld a, CGB_PARTY_MENU_HP_PALS
-	call GetCGBLayout
+	ld hl, wPartyMon1HP
+	call GetPartyLocation
+	call GetHPPal
+	ld a, [wHPPalIndex]
+	add LOW(wHPPals)
+	ld l, a
+	adc HIGH(wHPPals)
+	sub l
+	ld h, a
+	ld [hl], d
+	farcall ApplyPartyMenuHPPals ; updates wHPPalIndex
 .skip
 	ld hl, wHPPalIndex
 	inc [hl]
@@ -648,6 +650,41 @@ PlacePartyHPBar:
 	inc b
 	dec c
 	jr nz, .loop
+
+; print digits
+	pop bc
+	hlcoord 13, 1
+.loop2
+	push bc
+	push hl
+	call PartyMenuCheckEgg
+	jr nz, .skip2
+	push hl
+	ld a, b
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld hl, wPartyMon1HP
+	rst AddNTimes
+	ld e, l
+	ld d, h
+	pop hl
+	push de
+	lb bc, 2, 3
+	call PrintNum
+	pop de
+	ld a, '/'
+	ld [hli], a
+	inc de
+	inc de
+	lb bc, 2, 3
+	call PrintNum
+.skip2
+	pop hl
+	ld de, 2 * SCREEN_WIDTH
+	add hl, de
+	pop bc
+	inc b
+	dec c
+	jr nz, .loop2
 	ret
 
 PlacePartymonHPBar:
@@ -673,48 +710,7 @@ PlacePartymonHPBar:
 	ld d, a
 	ld a, [hli]
 	ld e, a
-	predef_jump ComputeHPBarPixels
-
-PlacePartyMenuHPDigits:
-	ld a, [wPartyCount]
-	and a
-	ret z
-	ld c, a
-	ld b, $0
-	hlcoord 13, 1
-.loop
-	push bc
-	push hl
-	call PartyMenuCheckEgg
-	jr nz, .next
-	push hl
-	ld a, b
-	ld bc, PARTYMON_STRUCT_LENGTH
-	ld hl, wPartyMon1HP
-	rst AddNTimes
-	ld e, l
-	ld d, h
-	pop hl
-	push de
-	lb bc, 2, 3
-	call PrintNum
-	pop de
-	ld a, "/"
-	ld [hli], a
-	inc de
-	inc de
-	lb bc, 2, 3
-	call PrintNum
-
-.next
-	pop hl
-	ld de, 2 * SCREEN_WIDTH
-	add hl, de
-	pop bc
-	inc b
-	dec c
-	jr nz, .loop
-	ret
+	farjp ComputeHPBarPixels
 
 PlacePartyMonLevel:
 	ld a, [wPartyCount]
@@ -739,7 +735,7 @@ PlacePartyMonLevel:
 	ld a, [de]
 	cp 100 ; This is distinct from MAX_LEVEL.
 	jr nc, .ThreeDigits
-	ld a, "<LV>"
+	ld a, '<LV>'
 	ld [hli], a
 	lb bc, PRINTNUM_LEFTALIGN | 1, 2
 	; jr .okay
@@ -770,6 +766,7 @@ PlacePartyMonStatus:
 	push hl
 	call PartyMenuCheckEgg
 	jr nz, .next
+
 	push hl
 	ld a, b
 	ld bc, PARTYMON_STRUCT_LENGTH
@@ -777,8 +774,22 @@ PlacePartyMonStatus:
 	rst AddNTimes
 	ld e, l
 	ld d, h
+	call GetStatusConditionOrFaintIndex
 	pop hl
-	call PlaceStatusString
+
+	push af
+	add a
+	ld [hli], a
+	inc a
+	ld [hl], a
+	pop af
+
+	srl a
+	add 4
+	ld de, wAttrmap - wTilemap
+	add hl, de
+	ld [hld], a
+	ld [hl], a
 
 .next
 	pop hl
@@ -796,6 +807,8 @@ PlacePartyMonTMHMCompatibility:
 	ret z
 	ld c, a
 	ld b, 0
+	xor a
+	ld [wCurPartyMon], a
 	hlcoord 12, 2
 .loop
 	push bc
@@ -803,25 +816,41 @@ PlacePartyMonTMHMCompatibility:
 	call PartyMenuCheckEgg
 	jr nz, .next
 	push hl
-	ld hl, wPartySpecies
-	ld e, b
-	ld d, 0
-	add hl, de
+	ld hl, wPartyMon1Species
+	ld a, b
+	call GetPartyLocation
+
+	; check if move is already known
+	push hl
+	ld a, MON_MOVES
+	call GetPartyParamLocationAndValue
+	ld a, [wPutativeTMHMMove]
+	ld b, a
+	ld c, NUM_MOVES
+.knows_move_loop
+	ld a, [hli]
+	cp b
+	jr z, .already_known
+	dec c
+	jr nz, .knows_move_loop
+	pop hl
+
+	; check if move is learnable if not already known
 	ld a, [hl]
 	ld [wCurPartySpecies], a
-	ld a, b
-	ld hl, wPartyMon1Form
-	ld bc, PARTYMON_STRUCT_LENGTH
-	rst AddNTimes
+	ld bc, MON_FORM - MON_SPECIES
+	add hl, bc
 	ld a, [hl]
 	and SPECIESFORM_MASK
 	ld [wCurForm], a
-	predef CanLearnTMHMMove
+	farcall CanLearnTMHMMove
 	pop hl
 	call .PlaceAbleNotAble
 	rst PlaceString
 
 .next
+	ld hl, wCurPartyMon
+	inc [hl]
 	pop hl
 	ld de, SCREEN_WIDTH * 2
 	add hl, de
@@ -831,10 +860,20 @@ PlacePartyMonTMHMCompatibility:
 	jr nz, .loop
 	ret
 
+.already_known:
+	pop hl
+	pop hl
+
+	ld de, .string_learned
+	rst PlaceString
+	jr .next
+
 .PlaceAbleNotAble:
 	ld a, c
 	and a
 	jr nz, .able
+
+.not_able
 	ld de, .string_not_able
 	ret
 
@@ -843,10 +882,13 @@ PlacePartyMonTMHMCompatibility:
 	ret
 
 .string_able
-	db "ABLE@"
+	db "Able@"
 
 .string_not_able
-	db "NOT ABLE@"
+	db "Not able@"
+
+.string_learned
+	db "Learned@"
 
 PlacePartyMonEvoStoneCompatibility:
 	ld a, [wPartyCount]
@@ -880,12 +922,36 @@ PlacePartyMonEvoStoneCompatibility:
 	; c = species
 	ld c, e
 	; bc = index
-	call GetSpeciesAndFormIndex
-	dec bc
-	ld hl, EvosAttacksPointers
-	add hl, bc
-	add hl, bc
-	call .DetermineCompatibility
+	farcall GetEvosAttacksPointer
+; Reads up to 10 EVOLVE_ITEM entries
+	ld de, wStringBuffer3
+	ld a, BANK(EvosAttacks)
+	ld bc, 10 * 4 + 1
+	push de
+	call FarCopyBytes
+	pop hl
+	ld a, [wCurItem]
+	ld b, a
+	ld de, .string_not_able
+.loop2
+	ld a, b
+	cp LINKING_CORD
+	ld c, EVOLVE_TRADE + 1 ; due to "inc a"
+	jr z, .got_evolve_type
+	ld c, EVOLVE_ITEM + 1
+.got_evolve_type
+	ld a, [hli]
+	inc a
+	jr z, .done
+	cp c
+	ld a, [hli]
+	inc hl
+	inc hl
+	jr nz, .loop2
+	cp b
+	jr nz, .loop2
+	ld de, .string_able
+.done
 	pop hl
 	rst PlaceString
 
@@ -899,47 +965,10 @@ PlacePartyMonEvoStoneCompatibility:
 	jr nz, .loop
 	ret
 
-.DetermineCompatibility:
-	ld de, wStringBuffer1
-	ld a, BANK(EvosAttacksPointers)
-	ld bc, 2
-	call FarCopyBytes
-	ld hl, wStringBuffer1
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ld de, wStringBuffer1
-; Reads up to six evolution entries
-	ld a, BANK(EvosAttacks)
-	ld bc, wStringBuffer2 - wStringBuffer1
-	call FarCopyBytes
-	ld hl, wStringBuffer1
-.loop2
-	ld a, [hli]
-	and a
-	jr z, .nope
-	inc hl
-	inc hl
-	cp EVOLVE_ITEM
-	jr nz, .loop2
-	dec hl
-	dec hl
-	ld a, [wCurItem]
-	cp [hl]
-	inc hl
-	inc hl
-	jr nz, .loop2
-	ld de, .string_able
-	ret
-
-.nope
-	ld de, .string_not_able
-	ret
-
 .string_able
-	db "ABLE@"
+	db "Able@"
 .string_not_able
-	db "NOT ABLE@"
+	db "Not able@"
 
 PlacePartyMonGender:
 	ld a, [wPartyCount]
@@ -953,25 +982,20 @@ PlacePartyMonGender:
 	push hl
 	call PartyMenuCheckEgg
 	jr nz, .next
-	push hl
-	ld hl, wPartySpecies
-	ld e, b
-	ld d, 0
-	add hl, de
-	ld a, [hl]
-	ld [wCurPartySpecies], a
-	pop hl
 	ld a, [wCurPartyMon]
 	push af
 	ld a, b
 	ld [wCurPartyMon], a
 	push hl
+	ld a, MON_SPECIES
+	call GetPartyParamLocationAndValue
+	ld [wCurPartySpecies], a
 	xor a
 	ld [wMonType], a
 	call GetGender
-	ld a, " "
+	ld a, ' '
 	jr c, .got_gender
-	ld a, "<MALE>"
+	ld a, '<MALE>'
 	jr nz, .got_gender
 	inc a ; "<FEMALE>"
 
@@ -1006,12 +1030,8 @@ PlacePartyMonRemindable:
 	call PartyMenuCheckEgg
 	jr nz, .next
 	push hl
-	ld hl, wPartySpecies
-	ld e, b
-	ld d, 0
-	add hl, de
-	ld a, [hl]
-	ld [wCurPartySpecies], a
+	ld a, b
+	ld [wCurPartyMon], a
 	farcall GetForgottenMoves
 	pop hl
 	call .PlaceAbleNotAble
@@ -1039,10 +1059,10 @@ PlacePartyMonRemindable:
 	ret
 
 .string_able
-	db "ABLE@"
+	db "Able@"
 
 .string_not_able
-	db "NOT ABLE@"
+	db "Not able@"
 
 PlacePartyMonBattleTower:
 	ld bc, 0
@@ -1081,19 +1101,19 @@ PlacePartyMonBattleTower:
 	jr .loop
 
 .Banned
-	db "BANNED@"
+	db "Banned@"
 
 .Able
-	db "ABLE@"
+	db "Able@"
 
 .First
-	db "FIRST@"
+	db "First@"
 
 .Second
-	db "SECOND@"
+	db "Second@"
 
 .Third
-	db "THIRD@"
+	db "Third@"
 
 .LastFoe
 	db "Last foe@"
@@ -1107,31 +1127,8 @@ PartyMenuCheckEgg:
 	pop hl
 	ret
 
-GetPartyMenuTilemapPointers:
-	ld a, [wPartyMenuActionText]
-	and $f0
-	jr nz, .skip
-	ld a, [wPartyMenuActionText]
-	and $f
-	ld e, a
-	ld d, 0
-	ld hl, PartyMenuQualityPointers
-	add hl, de
-	add hl, de
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ret
-
-.skip
-	ld hl, PartyMenuQualityPointers.Default
-	ret
-
-INCLUDE "data/party_menu_qualities.asm"
-
 InitPartyMenuGFX:
-	ld hl, wPartyCount
-	ld a, [hli]
+	ld a, [wPartyCount]
 	and a
 	ret z
 	ld c, a
@@ -1139,12 +1136,10 @@ InitPartyMenuGFX:
 	ldh [hObjectStructIndexBuffer], a
 .loop
 	push bc
-	push hl
-	farcall LoadPartyMenuMonIcon
+	farcall LoadPartyMenuMonMini
 	ldh a, [hObjectStructIndexBuffer]
 	inc a
 	ldh [hObjectStructIndexBuffer], a
-	pop hl
 	pop bc
 	dec c
 	jr nz, .loop
@@ -1154,11 +1149,10 @@ InitPartyMenuWithCancel:
 ; with cancel
 	xor a
 	ld [wSwitchMon], a
-	ld de, PartyMenuAttributes
-	call SetMenuAttributes
+	call SetPartyMenuAttributes
 	ld a, [wPartyCount]
 	inc a
-	ld [w2DMenuNumRows], a ; list length
+	ld [w2DMenuNumRows], a
 	dec a
 	ld b, a
 	ld a, [wPartyMenuCursor]
@@ -1173,7 +1167,7 @@ InitPartyMenuWithCancel:
 
 .done
 	ld [wMenuCursorY], a
-	ld a, A_BUTTON | B_BUTTON
+	ld a, PAD_A | PAD_B
 	ld [wMenuJoypadFilter], a
 	ret
 
@@ -1186,22 +1180,21 @@ InitPartySwap:
 
 	call InitPartyMenuNoCancel
 	call WritePartyMenuTilemap
-	call PrintPartyMenuText
+	call PlacePartyMenuText
 
 	hlcoord 0, 1
 	ld bc, 20 * 2
 	ld a, [wSwitchMon]
 	dec a
 	rst AddNTimes
-	ld [hl], "▷"
+	ld [hl], '▷'
 	ret
 
 InitPartyMenuNoCancel:
 ; no cancel
-	ld de, PartyMenuAttributes
-	call SetMenuAttributes
+	call SetPartyMenuAttributes
 	ld a, [wPartyCount]
-	ld [w2DMenuNumRows], a ; list length
+	ld [w2DMenuNumRows], a
 	ld b, a
 	ld a, [wPartyMenuCursor]
 	and a
@@ -1213,68 +1206,75 @@ InitPartyMenuNoCancel:
 	ld a, 1
 .done
 	ld [wMenuCursorY], a
-	ld a, A_BUTTON | B_BUTTON
+	ld a, PAD_A | PAD_B
 	ld [wMenuJoypadFilter], a
 	ret
 
+SetPartyMenuAttributes:
+	push hl
+	ld de, PartyMenuAttributes
+	ld hl, w2DMenuData
+	call CopyName2
+	pop hl
+	ret
+
 PartyMenuAttributes:
-; cursor y
-; cursor x
-; num rows
-; num cols
-; bit 6: animate sprites  bit 5: wrap around
-; ?
-; distance between items (hi: y, lo: x)
-; allowed buttons (mask)
-	db 1, 0
-	db 0, 1
-	db $60, $00
-	dn 2, 0
-	db 0
+	db 1, 0 ; w2DMenuCursorInitY and w2DMenuCursorInitX
+	db 0, 1 ; w2DMenuNumRows and w2DMenuNumCols
+	db (1 << 6) | (1 << 5) ; w2DMenuFlags1 (animate sprites, wrap around)
+	db 0    ; w2DMenuFlags2
+	dn 2, 0 ; w2DMenuCursorOffsets (y, x)
+	db 0    ; wMenuJoypadFilter
+	db 1, 1 ; wMenuCursorY and wMenuCursorX
+	db 0    ; wCursorOffCharacter
+	dw 0    ; wCursorCurrentTile
+	db '@'  ; end for CopyName2
 
 PartyMenuSelect:
-; sets carry if exitted menu.
+; sets carry if exited menu.
 	call DoMenuJoypadLoop
 	call PlaceHollowCursor
 	ld a, [wPartyCount]
 	inc a
 	ld b, a
-	ld a, [wMenuCursorY] ; menu selection?
+	ld a, [wMenuCursorY]
 	cp b
-	jr z, .exitmenu ; CANCEL
+	jr z, .exitmenu
 	ld [wPartyMenuCursor], a
 	ldh a, [hJoyLast]
 	ld b, a
-	bit B_BUTTON_F, b
-	jr nz, .exitmenu ; B button
+	bit B_PAD_B, b
+	jr nz, .exitmenu
 	ld a, [wMenuCursorY]
 	dec a
 	ld [wCurPartyMon], a
-	ld c, a
-	ld b, $0
-	ld hl, wPartySpecies
-	add hl, bc
+	ld bc, PARTYMON_STRUCT_LENGTH
+	ld hl, wPartyMon1Species
+	rst AddNTimes
 	ld a, [hl]
 	ld [wCurPartySpecies], a
-
-	ld de, SFX_READ_TEXT_2
-	call PlaySFX
-	push bc
-	call SFXDelay2
-	pop bc
+	ld bc, MON_FORM - MON_SPECIES
+	add hl, bc
+	ld a, [hl]
+	ld [wCurForm], a
+	call .sfx_delay_2
 	and a
 	ret
 
 .exitmenu
+	call .sfx_delay_2
+	scf
+	ret
+
+.sfx_delay_2
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
 	push bc
 	call SFXDelay2
 	pop bc
-	scf
 	ret
 
-PrintPartyMenuText:
+PlacePartyMenuText:
 	hlcoord 0, 14
 	lb bc, 2, 18
 	call Textbox
@@ -1285,10 +1285,10 @@ PrintPartyMenuText:
 	jr .gotstring
 .haspokemon
 	ld a, [wPartyMenuActionText]
-	and $f ; drop high nibble
+	and $f
 	ld hl, PartyMenuStrings
 	ld e, a
-	ld d, $0
+	ld d, 0
 	add hl, de
 	add hl, de
 	ld a, [hli]
@@ -1297,30 +1297,30 @@ PrintPartyMenuText:
 .gotstring
 	ld a, [wOptions1]
 	push af
-	set NO_TEXT_SCROLL, a ; disable text delay
+	set NO_TEXT_SCROLL, a
 	ld [wOptions1], a
-	hlcoord 1, 16 ; Coord
+	hlcoord 1, 16
 	rst PlaceString
 	pop af
 	ld [wOptions1], a
 	ret
 
 PartyMenuStrings:
-; needs to match PartyMenuQualityPointers
-	dw ChooseAMonString
-	dw UseOnWhichPKMNString
-	dw WhichPKMNString
-	dw TeachWhichPKMNString
-	dw MoveToWhereString
-	dw UseOnWhichPKMNString
-	dw ChooseAMonString ; Probably used to be ChooseAFemalePKMNString
-	dw ChooseAMonString ; Probably used to be ChooseAMalePKMNString
-	dw ToWhichPKMNString
-	dw TutorWhichPKMNString
-	dw Choose3MonString
+	table_width 2
+	dw ChooseAMonString     ; PARTYMENUACTION_CHOOSE_POKEMON
+	dw UseOnWhichPKMNString ; PARTYMENUACTION_HEALING_ITEM
+	dw WhichPKMNString      ; PARTYMENUACTION_SWITCH
+	dw TeachWhichPKMNString ; PARTYMENUACTION_TEACH_TMHM
+	dw MoveToWhereString    ; PARTYMENUACTION_MOVE
+	dw UseOnWhichPKMNString ; PARTYMENUACTION_EVO_STONE
+	dw ChooseAMonString     ; PARTYMENUACTION_GIVE_MON
+	dw ToWhichPKMNString    ; PARTYMENUACTION_GIVE_ITEM
+	dw TutorWhichPKMNString ; PARTYMENUACTION_MOVE_RELEARNER
+	dw Choose3MonString     ; PARTYMENUACTION_BATTLE_TOWER
+	assert_table_length NUM_PARTYMENUACTIONS
 
 ChooseAMonString:
-	db "Choose a #MON.@"
+	db "Choose a #mon.@"
 UseOnWhichPKMNString:
 	db "Use on which <PK><MN>?@"
 WhichPKMNString:
@@ -1364,63 +1364,46 @@ PrintPartyMenuActionText:
 	ret
 
 .MenuActionTexts:
-	dw .Text_CuredOfPoison
-	dw .Text_BurnWasHealed
-	dw .Text_Defrosted
-	dw .Text_WokeUp
-	dw .Text_RidOfParalysis
-	dw .Text_RecoveredSomeHP
-	dw .Text_HealthReturned
-	dw .Text_Revitalized
-	dw .Text_GrewToLevel
-	dw .Text_CameToItsSenses
+	table_width 2
+	dw .Text_CuredOfPoison   ; PARTYMENUTEXT_HEAL_PSN
+	dw .Text_BurnWasHealed   ; PARTYMENUTEXT_HEAL_BRN
+	dw .Text_Defrosted       ; PARTYMENUTEXT_HEAL_FRZ
+	dw .Text_WokeUp          ; PARTYMENUTEXT_HEAL_SLP
+	dw .Text_RidOfParalysis  ; PARTYMENUTEXT_HEAL_PAR
+	dw .Text_RecoveredSomeHP ; PARTYMENUTEXT_HEAL_HP
+	dw .Text_HealthReturned  ; PARTYMENUTEXT_HEAL_ALL
+	dw .Text_Revitalized     ; PARTYMENUTEXT_REVIVE
+	dw .Text_GrewToLevel     ; PARTYMENUTEXT_LEVEL_UP
+	dw .Text_CameToItsSenses ; PARTYMENUTEXT_HEAL_CONFUSION
+	assert_table_length NUM_PARTYMENUTEXTS
 
 .Text_RecoveredSomeHP:
 	; recovered @ HP!
-	text_far _RecoveredSomeHPText
-	text_end
-
+	text_farend _RecoveredSomeHPText
 .Text_CuredOfPoison:
 	; 's cured of poison.
-	text_far _CuredOfPoisonText
-	text_end
-
+	text_farend _CuredOfPoisonText
 .Text_RidOfParalysis:
 	; 's rid of paralysis.
-	text_far _RidOfParalysisText
-	text_end
-
+	text_farend _RidOfParalysisText
 .Text_BurnWasHealed:
 	; 's burn was healed.
-	text_far _BurnWasHealedText
-	text_end
-
+	text_farend _BurnWasHealedText
 .Text_Defrosted:
 	; was defrosted.
-	text_far _WasDefrostedText
-	text_end
-
+	text_farend _WasDefrostedText
 .Text_WokeUp:
 	; woke up.
-	text_far _WokeUpText
-	text_end
-
+	text_farend _WokeUpText
 .Text_HealthReturned:
 	; 's health returned.
-	text_far _HealthReturnedText
-	text_end
-
+	text_farend _HealthReturnedText
 .Text_Revitalized:
 	; is revitalized.
-	text_far _RevitalizedText
-	text_end
-
+	text_farend _RevitalizedText
 .Text_GrewToLevel:
 	; grew to level @ !@ @
-	text_far _GrewToLevelText
-	text_end
-
+	text_farend _GrewToLevelText
 .Text_CameToItsSenses:
 	; came to its senses.
-	text_far _CameToItsSensesText
-	text_end
+	text_farend _CameToItsSensesText

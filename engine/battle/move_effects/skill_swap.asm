@@ -4,43 +4,45 @@ BattleCommand_skillswap:
 	jr nz, .failed
 
 	ld a, [wPlayerAbility]
-	push af
-	ld hl, SkillSwapExcepts
-	push hl
-	call IsInByteArray
-	pop hl
-	pop bc
-	jr c, .failed
+	ld b, a
+	call AbilityCanBeSwapped
+	jr nz, .failed
 	ld a, [wEnemyAbility]
+	ld c, a
+	call AbilityCanBeSwapped
+	jr nz, .failed
+
 	push bc
-	push af
-	call IsInByteArray
-	pop de
-	pop bc
-	jr c, .failed
-
-	ld a, b
-	ld [wEnemyAbility], a
-	ld a, d
-	ld [wPlayerAbility], a
-
 	call AnimateCurrentMove
 
-	ld hl, SwappedAbilitiesText
-	call StdBattleTextbox
+	; Show the abilities being swapped.
+	farcall DisplayAbilitySwap
 
-	; Don't use RunBothActivationAbilities, because
+	; Perform the actual ability swap.
+	pop bc
+	ld a, b
+	ld [wEnemyAbility], a
+	ld a, c
+	ld [wPlayerAbility], a
+
+	; Reset variables related to abilities
+	ld hl, wPlayerSubStatus1
+	res SUBSTATUS_UNBURDEN, [hl]
+	res SUBSTATUS_FLASH_FIRE, [hl]
+	ld hl, wEnemySubStatus1
+	res SUBSTATUS_UNBURDEN, [hl]
+	res SUBSTATUS_FLASH_FIRE, [hl]
+	xor a
+	ld [wPlayerCudChewBerry], a
+	ld [wEnemyCudChewBerry], a
+
+	; Don't use RunBothEntryAbilities, because
 	; Skill Swap always runs the user first
-	farcall RunActivationAbilitiesInner
+	farcall RunEntryAbilitiesInner_SkillSwap
 	call SwitchTurn
-	farcall RunActivationAbilitiesInner
+	farcall RunEntryAbilitiesInner_SkillSwap
 	jmp SwitchTurn
 
 .failed
 	call AnimateFailedMove
 	jmp PrintButItFailed
-
-SkillSwapExcepts:
-	db NO_ABILITY
-	db NEUTRALIZING_GAS
-	db -1

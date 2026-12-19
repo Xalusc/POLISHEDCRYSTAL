@@ -11,7 +11,7 @@ SpecialsPointers::
 	add_special Special_WaitForLinkedFriend
 	add_special Special_CheckLinkTimeout
 	add_special Special_TryQuickSave
-	add_special Special_CheckBothSelectedSameRoom
+	add_special PerformLinkChecks
 	add_special Special_FailedLinkToPast
 	add_special Special_CloseLink
 	add_special WaitForOtherPlayerToExit
@@ -45,7 +45,6 @@ SpecialsPointers::
 	add_special Special_UnownPuzzle
 	add_special Special_SlotMachine
 	add_special Special_CardFlip
-;	add_special Special_UnusedMemoryGame
 	add_special FadeOutPalettes
 	add_special Special_FadeBlackQuickly
 	add_special FadeInPalettes
@@ -86,10 +85,11 @@ SpecialsPointers::
 	add_special Special_DisplayLinkRecord
 	add_special GetFirstPokemonHappiness
 	add_special CheckFirstMonIsEgg
+	add_special GetSelectedPokemonHappiness
 	add_special RandomPhoneRareWildMon
 	add_special RandomPhoneWildMon
 	add_special RandomPhoneMon
-	add_special MapCallbackSprites_LoadUsedSpritesGFX
+	add_special RefreshSprites
 	add_special PlaySlowCry
 	add_special SpecialSnorlaxAwake
 	add_special Special_OlderHaircutBrother
@@ -111,19 +111,19 @@ SpecialsPointers::
 	add_special Special_DisplayUnownWords
 	add_special SpecialHoOhChamber
 	add_special Special_CelebiShrineEvent
-	add_special CheckCaughtCelebi
+	add_special CheckBattleCaughtResult
 	add_special JudgeMachine
 	add_special SpecialBuenasPassword
 	add_special Special_SampleKenjiBreakCountdown
 	add_special SpecialBeastsCheck
+	add_special UpdateEusineVisibility
 	add_special SpecialBirdsCheck
 	add_special SpecialDuoCheck
-	add_special SpecialMonCheck
-	add_special Special_SetPlayerPalette
 	add_special AskRememberPassword
 	add_special LoadMapPalettes
 	add_special Special_InitialSetDSTFlag
 	add_special Special_InitialClearDSTFlag
+	add_special LoadFonts_NoOAMUpdate
 
 ; Battle Tower
 	add_special Special_BattleTower_Battle
@@ -147,7 +147,6 @@ SpecialsPointers::
 	add_special GiveMystriEgg
 	add_special Special_ReiBlessing
 	add_special BillBoxSwitchCheck
-	add_special HealPartyEvenForNuzlocke
 	add_special SaveMusic
 	add_special RestoreMusic
 	add_special DeleteSavedMusic
@@ -162,7 +161,21 @@ SpecialsPointers::
 	add_special GetHiddenGrottoContents
 	add_special EmptiedHiddenGrotto
 	add_special Special_HiddenPowerGuru
+	add_special Special_MintTeaPickMon
+	add_special Special_MintTeaChangeNature
 	add_special Special_GetOvercastIndex
-	add_special Special_SetCopycatPalette
 	add_special Special_CurBoxFullCheck
 	add_special GetCurBoxName
+	add_special CountCaught
+	add_special CountSeen
+	add_special PickPsychicInverParty
+	add_special ShowItemIcon
+	add_special ShowKeyItemIcon
+	add_special ShowTMHMIcon
+	add_special FixPlayerEVsAndStats
+	add_special FadeInPalettes_EnableDynNoApply
+	add_special PrintDiploma
+	add_special ItemManiac_SelectQuantity
+	add_special MultiplyMoneyByQuantity
+	add_special TakeItemFromMemWithQuantity
+	add_special Special_CableCar

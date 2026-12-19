@@ -1,7 +1,7 @@
 CeruleanGym_MapScriptHeader:
 	def_scene_scripts
-	scene_script CeruleanGymTrigger0
-	scene_script CeruleanGymTrigger1
+	scene_script DoNothingScript, SCENE_CERULEANGYM_NOOP
+	scene_script CeruleanGymGruntRunsOutScene, SCENE_CERULEANGYM_GRUNT_RUNS_OUT
 
 	def_callbacks
 
@@ -17,24 +17,23 @@ CeruleanGym_MapScriptHeader:
 	bg_event  6, 13, BGEVENT_READ, CeruleanGymStatue2
 
 	def_object_events
-	object_event  4, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CERULEAN_GYM_ROCKET
-	object_event  5,  3, SPRITE_MISTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanGymMistyScript, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  4,  6, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfDiana, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  1,  9, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSwimmerfBriana, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  8,  9, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfViola, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  0,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSailorParker, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  9,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSailorEddie, EVENT_TRAINERS_IN_CERULEAN_GYM
-	object_event  3, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanGymGuyScript, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  4, 10, SPRITE_ROCKET, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_CERULEAN_GYM_ROCKET
+	object_event  5,  3, SPRITE_MISTY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CeruleanGymMistyScript, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  4,  6, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfDiana, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  1,  9, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerSwimmerfBriana, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  8,  9, SPRITE_SWIMMER_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSwimmerfViola, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  0,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSailorParker, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  9,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerSailorEddie, EVENT_TRAINERS_IN_CERULEAN_GYM
+	object_event  3, 13, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CeruleanGymGuyScript, EVENT_TRAINERS_IN_CERULEAN_GYM
 
 	object_const_def
 	const CERULEANGYM_ROCKET
 
-CeruleanGymTrigger1:
-	sdefer UnknownScript_0x1883de
-CeruleanGymTrigger0:
+CeruleanGymGruntRunsOutScene:
+	sdefer .Script
 	end
 
-UnknownScript_0x1883de:
+.Script:
 	applymovement CERULEANGYM_ROCKET, CeruleanGymGruntRunsDownMovement
 	playsound SFX_TACKLE
 	applymovement CERULEANGYM_ROCKET, CeruleanGymGruntRunsIntoYouMovement
@@ -51,8 +50,8 @@ UnknownScript_0x1883de:
 	setevent EVENT_MET_ROCKET_GRUNT_AT_CERULEAN_GYM
 	clearevent EVENT_FOUND_MACHINE_PART_IN_CERULEAN_GYM
 	clearevent EVENT_ROUTE_24_ROCKET
-	setscene $0
-	setmapscene POWER_PLANT, $0
+	setscene SCENE_CERULEANGYM_NOOP
+	setmapscene POWER_PLANT, SCENE_POWERPLANT_NOOP
 	waitsfx
 	special RestartMapMusic
 	pause 15
@@ -64,7 +63,7 @@ CeruleanGymMistyScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_CASCADEBADGE
-	iftrue .FightDone
+	iftruefwd .FightDone
 	writetext MistyIntroText
 	waitbutton
 	closetext
@@ -79,25 +78,8 @@ CeruleanGymMistyScript:
 	setevent EVENT_BEAT_SAILOR_PARKER
 	setevent EVENT_BEAT_SAILOR_EDDIE
 	opentext
-	writetext ReceivedCascadeBadgeText
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_CASCADEBADGE
-	readvar VAR_BADGES
-	ifequal 9, .FirstBadge
-	ifequal 10, .SecondBadge
-	ifequal 12, .LyrasEgg
-	sjump .FightDone
-.FirstBadge:
-	specialphonecall SPECIALCALL_FIRSTBADGE
-	sjump .FightDone
-.SecondBadge:
-	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
-	iftrue .FightDone
-	specialphonecall SPECIALCALL_SECONDBADGE
-	sjump .FightDone
-.LyrasEgg:
-	specialphonecall SPECIALCALL_LYRASEGG
+	givebadge CASCADEBADGE, KANTO_REGION
+	callstd kantopostgymevents
 .FightDone:
 	checkevent EVENT_GOT_TM63_WATER_PULSE
 	iftrue_jumpopenedtext MistyFightDoneText
@@ -105,7 +87,14 @@ CeruleanGymMistyScript:
 	promptbutton
 	verbosegivetmhm TM_WATER_PULSE
 	setevent EVENT_GOT_TM63_WATER_PULSE
-	jumpopenedtext MistyOutroText
+	jumpthisopenedtext
+
+	text "It contains the"
+	line "move Water Pulse."
+
+	para "It can sometimes"
+	line "confuse your foe."
+	done
 
 GenericTrainerSwimmerfDiana:
 	generictrainer SWIMMERF, DIANA, EVENT_BEAT_SWIMMERF_DIANA, SwimmerfDianaSeenText, SwimmerfDianaBeatenText
@@ -122,7 +111,7 @@ GenericTrainerSwimmerfViola:
 	cont "and health!"
 
 	para "Just look at"
-	line "MISTY, you'll see."
+	line "Misty, you'll see."
 	done
 
 GenericTrainerSwimmerfBriana:
@@ -131,7 +120,7 @@ GenericTrainerSwimmerfBriana:
 	text "Don't be too smug"
 	line "about beating me."
 
-	para "MISTY will destroy"
+	para "Misty will destroy"
 	line "you if you get"
 	cont "complacent."
 	done
@@ -139,7 +128,7 @@ GenericTrainerSwimmerfBriana:
 GenericTrainerSailorParker:
 	generictrainer SAILOR, PARKER, EVENT_BEAT_SAILOR_PARKER, SailorParkerSeenText, SailorParkerBeatenText
 
-	text "MISTY has gotten"
+	text "Misty has gotten"
 	line "much better in the"
 	cont "past few years."
 
@@ -161,7 +150,17 @@ GenericTrainerSailorEddie:
 CeruleanGymGuyScript:
 	checkevent EVENT_BEAT_MISTY
 	iftrue_jumptextfaceplayer CeruleanGymGuyWinText
-	jumptextfaceplayer CeruleanGymGuyText
+	jumpthistextfaceplayer
+
+	text "Yo! Champ in"
+	line "making!"
+
+	para "Since Misty was"
+	line "away, I went out"
+
+	para "for some fun too."
+	line "He-he-he."
+	done
 
 CeruleanGymHiddenMachinePart:
 	dw EVENT_FOUND_MACHINE_PART_IN_CERULEAN_GYM
@@ -170,6 +169,7 @@ CeruleanGymHiddenMachinePart:
 	givekeyitem MACHINE_PART
 	opentext
 	writetext CeruleanGymFoundMachinePartText
+	special ShowKeyItemIcon
 	playsound SFX_ITEM
 	waitsfx
 	keyitemnotify
@@ -179,18 +179,28 @@ CeruleanGymHiddenMachinePart:
 
 CeruleanGymStatue1:
 	checkevent EVENT_TRAINERS_IN_CERULEAN_GYM
-	iffalse CeruleanGymStatue
-	jumptext CeruleanGymNote1
+	iffalsefwd CeruleanGymStatue
+	jumpthistext
+
+	text "Sorry, I'll be out"
+	line "for a while."
+	cont "Misty, Gym Leader"
+	done
 
 CeruleanGymStatue2:
 	checkevent EVENT_TRAINERS_IN_CERULEAN_GYM
-	iffalse CeruleanGymStatue
-	jumptext CeruleanGymNote2
+	iffalsefwd CeruleanGymStatue
+	jumpthistext
+
+	text "Since Misty's out,"
+	line "we'll be away too."
+	cont "Gym Trainers"
+	done
 
 CeruleanGymStatue:
-	gettrainername MISTY, 1, $1
+	gettrainername MISTY, 1, STRING_BUFFER_4
 	checkflag ENGINE_CASCADEBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	jumpstd gymstatue2
@@ -256,70 +266,48 @@ CeruleanGymGruntByeText:
 	para "Bye-bye a go-go!"
 	done
 
-CeruleanGymNote1:
-	text "Sorry, I'll be out"
-	line "for a while."
-	cont "MISTY, GYM LEADER"
-	done
 
-CeruleanGymNote2:
-	text "Since MISTY's out,"
-	line "we'll be away too."
-	cont "GYM trainers"
-	done
 
 MistyIntroText:
-	text "MISTY: I was ex-"
+	text "Misty: I was ex-"
 	line "pecting you, you"
 	cont "pest!"
 
 	para "You may have a"
-	line "lot of JOHTO GYM"
+	line "lot of Johto Gym"
 
-	para "BADGES, but you'd"
+	para "Badges, but you'd"
 	line "better not take me"
 	cont "too lightly."
 
-	para "My water-type"
-	line "#MON are tough!"
+	para "My Water-type"
+	line "#mon are tough!"
 	done
 
 MistyWinLossText:
-	text "MISTY: You really"
+	text "Misty: You really"
 	line "are good…"
 
 	para "I'll admit that"
 	line "you are skilled…"
 
 	para "Here you go. It's"
-	line "the CASCADE BADGE."
-	done
-
-ReceivedCascadeBadgeText:
-	text "<PLAYER> received"
-	line "the CASCADE BADGE."
+	line "the Cascade Badge."
 	done
 
 MistyGiveTMText:
-	text "MISTY: Here's"
+	text "Misty: Here's"
 	line "another memento"
 
 	para "from this battle."
 	line "Take it!"
 	done
 
-MistyOutroText:
-	text "It contains the"
-	line "move WATER PULSE."
-
-	para "It can sometimes"
-	line "confuse your foe."
-	done
 
 MistyFightDoneText:
-	text "MISTY: Are there"
+	text "Misty: Are there"
 	line "many strong train-"
-	cont "ers in JOHTO? Like"
+	cont "ers in Johto? Like"
 	cont "you, I mean."
 
 	para "I'm going to"
@@ -385,16 +373,6 @@ SailorEddieBeatenText:
 	line "strength alone."
 	done
 
-CeruleanGymGuyText:
-	text "Yo! CHAMP in"
-	line "making!"
-
-	para "Since MISTY was"
-	line "away, I went out"
-
-	para "for some fun too."
-	line "He-he-he."
-	done
 
 CeruleanGymGuyWinText:
 	text "Hoo, you showed me"
@@ -407,11 +385,16 @@ CeruleanGymGuyWinText:
 
 CeruleanGymFoundMachinePartText:
 	text "<PLAYER> found"
-	line "MACHINE PART!"
+	line "Machine Part!"
 	done
 
 CeruleanGymSomethingUnderwaterText:
 	text "There's something"
 	line "under the water…"
-	cont "Wonder what it is?"
+
+	para "Maybe that Rocket"
+	line "Grunt will talk?"
+
+	para "Where did he run"
+	line "off to?"
 	done

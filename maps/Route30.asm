@@ -2,39 +2,50 @@ Route30_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_CMDQUEUE, Route30SetUpPaletteSwap
 
 	def_warp_events
-	warp_event  7, 39, ROUTE_30_BERRY_SPEECH_HOUSE, 1
-	warp_event 17,  5, MR_POKEMONS_HOUSE, 1
+	warp_event  9, 39, ROUTE_30_BERRY_SPEECH_HOUSE, 1
+	warp_event 19,  5, MR_POKEMONS_HOUSE, 1
 
 	def_coord_events
 
 	def_bg_events
-	bg_event  9, 43, BGEVENT_JUMPTEXT, Route30SignText
-	bg_event 13, 29, BGEVENT_JUMPTEXT, MrPokemonsHouseDirectionsSignText
-	bg_event 15,  5, BGEVENT_JUMPTEXT, MrPokemonsHouseSignText
-	bg_event  3, 21, BGEVENT_JUMPTEXT, Route30TrainerTipsText
-	bg_event 14,  9, BGEVENT_ITEM + POTION, EVENT_ROUTE_30_HIDDEN_POTION
-	bg_event  5, 39, BGEVENT_JUMPTEXT, BerryMastersHouseSignText
+	bg_event 11, 43, BGEVENT_JUMPTEXT, Route30SignText
+	bg_event 15, 27, BGEVENT_JUMPTEXT, MrPokemonsHouseDirectionsSignText
+	bg_event 17,  5, BGEVENT_JUMPTEXT, MrPokemonsHouseSignText
+	bg_event  5, 21, BGEVENT_JUMPTEXT, Route30TrainerTipsText
+	bg_event 13,  8, BGEVENT_JUMPTEXT, Route30AdvancedTipsText
+	bg_event 16,  9, BGEVENT_ITEM + POTION, EVENT_ROUTE_30_HIDDEN_POTION
+	bg_event  7, 39, BGEVENT_JUMPTEXT, BerryMastersHouseSignText
 
 	def_object_events
-	object_event  5, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, YoungsterJoey_ImportantBattleScript, EVENT_ROUTE_30_BATTLE
-	object_event  5, 24, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, PIDGEY, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_30_BATTLE
-	object_event  5, 25, SPRITE_RATTATA_BACK, SPRITEMOVEDATA_POKEMON, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_30_BATTLE
-	object_event  2, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerYoungsterJoey, EVENT_ROUTE_30_YOUNGSTER_JOEY
-	object_event  5, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerYoungsterMikey, -1
-	object_event  1,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBug_catcherDon, -1
-	object_event  7, 30, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route30YoungsterScript, -1
-	object_event  2, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route30CooltrainerFText, -1
-	cuttree_event  8,  6, EVENT_ROUTE_30_CUT_TREE
-	fruittree_event 10, 39, FRUITTREE_ROUTE_30_1, ORAN_BERRY, PAL_NPC_BLUE
-	fruittree_event 11,  5, FRUITTREE_ROUTE_30_2, PECHA_BERRY, PAL_NPC_RED
-	itemball_event  8, 35, ANTIDOTE, 1, EVENT_ROUTE_30_ANTIDOTE
+	object_event  7, 26, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, YoungsterJoey_ImportantBattleScript, EVENT_ROUTE_30_BATTLE
+	pokemon_event  7, 24, PIDGEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, ClearText, EVENT_ROUTE_30_BATTLE
+	object_event  7, 25, SPRITE_RATTATA_BACK, SPRITEMOVEDATA_RATTATA_BACK, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_30_BATTLE
+	object_event  4, 28, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 3, TrainerYoungsterJoey, EVENT_ROUTE_30_YOUNGSTER_JOEY
+	object_event  7, 23, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerYoungsterMikey, -1
+	object_event  3,  7, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerBug_catcherDon, -1
+	object_event 10, 31, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, PAL_NPC_ORANGE, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route30YoungsterText, -1
+	object_event  4, 13, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route30CooltrainerFText, -1
+	cuttree_event 10,  6, EVENT_ROUTE_30_CUT_TREE_1
+	cuttree_event  3, 29, EVENT_ROUTE_30_CUT_TREE_2
+	fruittree_event 12, 39, FRUITTREE_ROUTE_30_1, ORAN_BERRY, PAL_NPC_BLUE
+	fruittree_event 13,  5, FRUITTREE_ROUTE_30_2, PECHA_BERRY, PAL_NPC_PINK
+	itemball_event 10, 35, ANTIDOTE, 1, EVENT_ROUTE_30_ANTIDOTE
 
 	object_const_def
 	const ROUTE30_YOUNGSTER1
 	const ROUTE30_PIDGEY
 	const ROUTE30_RATTATA
+
+Route30SetUpPaletteSwap:
+	usepaletteswap .PaletteSwap
+	endcallback
+
+.PaletteSwap:
+	paletteswap 11, 255, 0, 27, PAL_BG_WATER, PAL_BG_WATER, MrPokemonsHouseRoofPalettes
+	db -1 ; end
 
 YoungsterJoey_ImportantBattleScript:
 	waitsfx
@@ -64,24 +75,24 @@ TrainerYoungsterJoey:
 	loadvar VAR_CALLERID, PHONE_YOUNGSTER_JOEY
 	opentext
 	checkflag ENGINE_JOEY_READY_FOR_REMATCH
-	iftrue .Rematch
+	iftruefwd .Rematch
 	checkcellnum PHONE_YOUNGSTER_JOEY
-	iftrue .NumberAccepted
+	iftruefwd .NumberAccepted
 	checkevent EVENT_JOEY_ASKED_FOR_PHONE_NUMBER
-	iftrue .AskAgain
+	iftruefwd .AskAgain
 	writetext YoungsterJoey1AfterText
 	promptbutton
 	setevent EVENT_JOEY_ASKED_FOR_PHONE_NUMBER
 	callstd asknumber1m
-	sjump .RequestNumber
+	sjumpfwd .RequestNumber
 
 .AskAgain:
 	callstd asknumber2m
 .RequestNumber:
 	askforphonenumber PHONE_YOUNGSTER_JOEY
-	ifequal $1, .PhoneFull
-	ifequal $2, .NumberDeclined
-	gettrainername YOUNGSTER, JOEY1, $0
+	ifequalfwd $1, .PhoneFull
+	ifequalfwd $2, .NumberDeclined
+	gettrainername YOUNGSTER, JOEY1, STRING_BUFFER_3
 	callstd registerednumberm
 	jumpstd numberacceptedm
 
@@ -89,23 +100,23 @@ TrainerYoungsterJoey:
 	callstd rematchm
 	winlosstext YoungsterJoey1BeatenText, 0
 	readmem wJoeyFightCount
-	ifequal 4, .Fight4
-	ifequal 3, .Fight3
-	ifequal 2, .Fight2
-	ifequal 1, .Fight1
-	ifequal 0, .LoadFight0
+	ifequalfwd 4, .Fight4
+	ifequalfwd 3, .Fight3
+	ifequalfwd 2, .Fight2
+	ifequalfwd 1, .Fight1
+	ifequalfwd 0, .LoadFight0
 .Fight4:
 	checkevent EVENT_BEAT_ELITE_FOUR
-	iftrue .LoadFight4
+	iftruefwd .LoadFight4
 .Fight3:
 	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .LoadFight3
+	iftruefwd .LoadFight3
 .Fight2:
 	checkflag ENGINE_FLYPOINT_OLIVINE
-	iftrue .LoadFight2
+	iftruefwd .LoadFight2
 .Fight1:
 	checkflag ENGINE_FLYPOINT_GOLDENROD
-	iftrue .LoadFight1
+	iftruefwd .LoadFight1
 .LoadFight0:
 	loadtrainer YOUNGSTER, JOEY1
 	startbattle
@@ -144,12 +155,11 @@ TrainerYoungsterJoey:
 	reloadmapafterbattle
 	clearflag ENGINE_JOEY_READY_FOR_REMATCH
 	checkevent EVENT_JOEY_HP_UP
-	iftrue .GiveHPUp
+	iftruefwd .GiveHPUp
 	checkevent EVENT_GOT_HP_UP_FROM_JOEY
-	iftrue .done
+	iftruefwd .done
 	callstd rematchgiftm
-	verbosegiveitem HP_UP
-	iffalse .PackFull
+	verbosegiveitem HP_UP, iffalsefwd .PackFull
 	setevent EVENT_GOT_HP_UP_FROM_JOEY
 	jumpstd numberacceptedm
 
@@ -160,8 +170,7 @@ TrainerYoungsterJoey:
 	opentext
 	writetext YoungsterJoeyText_GiveHPUpAfterBattle
 	waitbutton
-	verbosegiveitem HP_UP
-	iffalse .PackFull
+	verbosegiveitem HP_UP, iffalsefwd .PackFull
 	clearevent EVENT_JOEY_HP_UP
 	setevent EVENT_GOT_HP_UP_FROM_JOEY
 	jumpstd numberacceptedm
@@ -195,17 +204,12 @@ GenericTrainerBug_catcherDon:
 	generictrainer BUG_CATCHER, DON, EVENT_BEAT_BUG_CATCHER_DON, Bug_catcherDonSeenText, Bug_catcherDonBeatenText
 
 	text "I ran out of #"
-	line "BALLS while I was"
-	cont "catching #MON."
+	line "Balls while I was"
+	cont "catching #mon."
 
 	para "I should've bought"
 	line "some more…"
 	done
-
-Route30YoungsterScript:
-	checkevent EVENT_GAVE_MYSTERY_EGG_TO_ELM
-	iftrue_jumptextfaceplayer Route30YoungsterText_EveryoneIsBattling
-	jumptextfaceplayer Route30YoungsterText_DirectionsToMrPokemonsHouse
 
 Route30_JoeysRattataAttacksMovement:
 	run_step_up
@@ -218,9 +222,9 @@ Route30_MikeysPidgeyAttacksMovement:
 	step_end
 
 Text_UseTackle:
-	text "Go, RATTATA!"
+	text "Go, Rattata!"
 
-	para "TACKLE!"
+	para "Tackle!"
 	done
 
 Text_ThisIsABigBattle:
@@ -232,7 +236,7 @@ Text_ThisIsABigBattle:
 YoungsterJoey1SeenText:
 	text "I just lost, so"
 	line "I'm trying to find"
-	cont "more #MON."
+	cont "more #mon."
 
 	para "Wait! You look"
 	line "weak! Come on,"
@@ -246,7 +250,7 @@ YoungsterJoey1BeatenText:
 
 YoungsterJoey1AfterText:
 	text "Do I have to have"
-	line "more #MON in"
+	line "more #mon in"
 
 	para "order to battle"
 	line "better?"
@@ -257,7 +261,7 @@ YoungsterJoey1AfterText:
 	done
 
 YoungsterMikeySeenText:
-	text "You're a #MON"
+	text "You're a #mon"
 	line "trainer, right?"
 
 	para "Then you have to"
@@ -271,7 +275,7 @@ YoungsterMikeyBeatenText:
 
 Bug_catcherDonSeenText:
 	text "Instead of a bug"
-	line "#MON, I found"
+	line "#mon, I found"
 	cont "a trainer!"
 	done
 
@@ -280,16 +284,13 @@ Bug_catcherDonBeatenText:
 	line "strong!"
 	done
 
-Route30YoungsterText_DirectionsToMrPokemonsHouse:
-	text "MR.#MON's"
-	line "house? It's a bit"
-	cont "farther ahead."
-	done
+Route30YoungsterText:
+	text "These train tracks"
+	line "lead all the way"
+	cont "to Goldenrod City!"
 
-Route30YoungsterText_EveryoneIsBattling:
-	text "Everyone's having"
-	line "fun battling!"
-	cont "You should too!"
+	para "I'm having fun"
+	line "balancing on them."
 	done
 
 Route30CooltrainerFText:
@@ -301,35 +302,60 @@ Route30CooltrainerFText:
 	done
 
 Route30SignText:
-	text "ROUTE 30"
+	text "Route 30"
 
-	para "CHERRYGROVE CITY -"
-	line "VIOLET CITY"
+	para "Cherrygrove City -"
+	line "Violet City"
 	done
 
 MrPokemonsHouseDirectionsSignText:
-	text "MR.#MON'S HOUSE"
+	text "Mr.#mon's House"
 	line "Straight Ahead!"
 	done
 
 MrPokemonsHouseSignText:
-	text "MR.#MON'S HOUSE"
+	text "Mr.#mon's House"
 	done
 
 BerryMastersHouseSignText:
-	text "BERRY MASTER'S"
-	line "HOUSE"
+	text "Berry Master's"
+	line "House"
 	done
 
 Route30TrainerTipsText:
-	text "TRAINER TIPS"
+	text "Trainer Tips"
 
 	para "No stealing other"
-	line "people's #MON!"
+	line "people's #mon!"
 
-	para "# BALLS are to"
+	para "# Balls are to"
 	line "be thrown only at"
-	cont "wild #MON!"
+	cont "wild #mon!"
+	done
+
+Route30AdvancedTipsText:
+	text "Advanced Tips!"
+
+	para "During a battle,"
+	line "press Select to"
+	cont "switch #mon!"
+
+	para "Press Start to"
+	line "reuse an item!"
+
+	para "Or press B to"
+	line "run away or"
+	cont "forfeit!"
+
+	para "When you're choos-"
+	line "ing a move to use,"
+
+	para "press Select to"
+	line "swap it with an-"
+	cont "other one, or"
+
+	para "press Start to see"
+	line "its description!"
 	done
 
 YoungsterJoeyText_GiveHPUpAfterBattle:

@@ -2,7 +2,6 @@ ShamoutiPokeCenter1F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_TILES, ShamoutiPokeCenter1FFixStairScript
 
 	def_warp_events
 	warp_event  5,  7, SHAMOUTI_ISLAND, 1
@@ -15,37 +14,33 @@ ShamoutiPokeCenter1F_MapScriptHeader:
 	bg_event 10,  1, BGEVENT_READ, PokemonJournalLoreleiScript
 
 	def_object_events
-	object_event  6,  3, SPRITE_IVY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ShamoutiPokeCenter1FIvyScript, EVENT_SHAMOUTI_POKE_CENTER_IVY
+	object_event  6,  3, SPRITE_IVY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ShamoutiPokeCenter1FIvyScript, EVENT_SHAMOUTI_POKE_CENTER_IVY
 	pc_nurse_event  5, 1
 
 	object_const_def
 	const SHAMOUTIPOKECENTER1F_IVY
 
-ShamoutiPokeCenter1FFixStairScript:
-	changeblock 0, 6, $39
-	endcallback
-
 PokemonJournalLoreleiScript:
 	setflag ENGINE_READ_LORELEI_JOURNAL
 	jumpthistext
 
-	text "#MON JOURNAL"
+	text "#mon Journal"
 
-	para "SPECIAL FEATURE:"
-	line "EX-ELITE LORELEI!"
+	para "Special Feature:"
+	line "Ex-Elite Lorelei!"
 
-	para "LORELEI is said to"
+	para "Lorelei is said to"
 	line "have a complete"
 
 	para "collection of"
-	line "#MON dolls."
+	line "#mon dolls."
 	done
 
 ShamoutiPokeCenter1FIvyScript:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_IVY_INTRO
-	iftrue .HeardIntro
+	iftruefwd .HeardIntro
 	writetext .GreetingText
 	waitbutton
 	setevent EVENT_LISTENED_TO_IVY_INTRO
@@ -54,43 +49,43 @@ ShamoutiPokeCenter1FIvyScript:
 	loadmenu .KantoStarterMenuData
 	verticalmenu
 	closewindow
-	ifequal $1, .Bulbasaur
-	ifequal $2, .Charmander
-	ifequal $3, .Squirtle
+	ifequalfwd $1, .Bulbasaur
+	ifequalfwd $2, .Charmander
+	ifequalfwd $3, .Squirtle
 	jumpthisopenedtext
 
-	text "IVY: Hm, I thought"
+	text "Ivy: Hm, I thought"
 	line "you'd be happy to"
 
 	para "raise a rare"
-	line "#MON…"
+	line "#mon…"
 	done
 
 .Bulbasaur:
 	writetext .ChoseKantoStarterText
 	promptbutton
 	waitsfx
-	givepoke BULBASAUR, NO_FORM, 10, SITRUS_BERRY
+	givepoke BULBASAUR, PLAIN_FORM, 10, SITRUS_BERRY
 	iffalse_jumpopenedtext .NoRoomText
 	getmonname BULBASAUR, STRING_BUFFER_3
 	setevent EVENT_GOT_BULBASAUR_FROM_IVY
-	sjump .Finish
+	sjumpfwd .Finish
 
 .Charmander:
 	writetext .ChoseKantoStarterText
 	promptbutton
 	waitsfx
-	givepoke CHARMANDER, NO_FORM, 10, SITRUS_BERRY
+	givepoke CHARMANDER, PLAIN_FORM, 10, SITRUS_BERRY
 	iffalse_jumpopenedtext .NoRoomText
 	getmonname CHARMANDER, STRING_BUFFER_3
 	setevent EVENT_GOT_CHARMANDER_FROM_IVY
-	sjump .Finish
+	sjumpfwd .Finish
 
 .Squirtle:
 	writetext .ChoseKantoStarterText
 	promptbutton
 	waitsfx
-	givepoke SQUIRTLE, NO_FORM, 10, SITRUS_BERRY
+	givepoke SQUIRTLE, PLAIN_FORM, 10, SITRUS_BERRY
 	iffalse_jumpopenedtext .NoRoomText
 	getmonname SQUIRTLE, STRING_BUFFER_3
 	setevent EVENT_GOT_SQUIRTLE_FROM_IVY
@@ -108,7 +103,7 @@ ShamoutiPokeCenter1FIvyScript:
 	disappear SHAMOUTIPOKECENTER1F_IVY
 	setevent EVENT_GOT_A_POKEMON_FROM_IVY
 	checkevent EVENT_BEAT_YELLOW
-	iffalse .skip
+	iffalsefwd .skip
 	clearevent EVENT_INDIGO_PLATEAU_POKECENTER_YELLOW
 .skip
 	waitsfx
@@ -118,32 +113,32 @@ ShamoutiPokeCenter1FIvyScript:
 	text "Alas, it seems"
 	line "there's no room in"
 	cont "either your party"
-	cont "or your BOX…"
+	cont "or your Box…"
 	done
 
 .GreetingText:
-	text "IVY: Oh! You're"
+	text "Ivy: Oh! You're"
 	line "<PLAYER>, the new"
-	cont "CHAMPION!"
+	cont "Champion!"
 
 	para "Pleased to meet"
 	line "you!"
 
-	para "I'm IVY, a #MON"
+	para "I'm Ivy, a #mon"
 	line "professor."
 
 	para "I'm studying local"
 	line "variation in #-"
-	cont "MON phenotypes."
+	cont "mon phenotypes."
 
 	para "Did you know that"
-	line "some wild #MON"
+	line "some wild #mon"
 
 	para "know moves unique"
 	line "to their habitat?"
 
 	para "And even two of"
-	line "the same #MON"
+	line "the same #mon"
 
 	para "in one area can"
 	line "have different"
@@ -155,33 +150,33 @@ ShamoutiPokeCenter1FIvyScript:
 	done
 
 .OfferText:
-	text "IVY: So you're"
+	text "Ivy: So you're"
 	line "taking a whole new"
 
-	para "GYM challenge in"
+	para "Gym challenge in"
 	line "a new region…"
 
 	para "Aha! Why don't I"
 	line "give you a new"
-	cont "#MON too?"
+	cont "#mon too?"
 
 	para "Which one do you"
 	line "want?"
 	done
 
 .ChoseKantoStarterText:
-	text "IVY: I think"
+	text "Ivy: I think"
 	line "that's a great"
-	cont "#MON too!"
+	cont "#mon too!"
 	done
 
 .GoodbyeText:
-	text "IVY: PROF.ELM"
+	text "Ivy: Prof.Elm"
 	line "trusted you with"
-	cont "a #MON, and"
+	cont "a #mon, and"
 
-	para "PROF.OAK gave you"
-	line "a #DEX, so I"
+	para "Prof.Oak gave you"
+	line "a #dex, so I"
 
 	para "know you'll take"
 	line "good care of that"
@@ -193,9 +188,9 @@ ShamoutiPokeCenter1FIvyScript:
 	line "take a ferry back"
 
 	para "to my lab on"
-	line "VALENCIA ISLAND."
+	line "Valencia Island."
 
-	para "Say hi to PROF.OAK"
+	para "Say hi to Prof.Oak"
 	line "for me!"
 	done
 
@@ -207,16 +202,15 @@ ShamoutiPokeCenter1FIvyScript:
 	step_end
 
 .KantoStarterMenuData:
-	db $40 ; flags
-	db 02, 00 ; start coords
-	db 11, 13 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 13, 11
 	dw .MenuData2
 	db 1 ; default option
 
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "BULBASAUR@"
-	db "CHARMANDER@"
-	db "SQUIRTLE@"
-	db "CANCEL@"
+	db "Bulbasaur@"
+	db "Charmander@"
+	db "Squirtle@"
+	db "Cancel@"

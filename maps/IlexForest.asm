@@ -1,7 +1,8 @@
 IlexForest_MapScriptHeader:
 	def_scene_scripts
-	scene_script IlexForestTrigger0
-	scene_script IlexForestTrigger1
+	scene_script IlexForestFarfetchdQuestScene, SCENE_ILEXFOREST_FARFETCHD_QUEST
+	scene_script IlexForestCutSceneScene, SCENE_ILEXFOREST_CUT_SCENE
+	scene_const SCENE_ILEXFOREST_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, IlexForestFarfetchdCallback
@@ -13,30 +14,32 @@ IlexForest_MapScriptHeader:
 	warp_event 25, 24, HIDDEN_TREE_GROTTO, 1
 
 	def_coord_events
-	coord_event  9, 31, 2, IlexForestApprenticeTrigger
+	coord_event  9, 31, SCENE_ILEXFOREST_NOOP, IlexForestApprenticeTrigger
 
 	def_bg_events
-	bg_event  5, 19, BGEVENT_JUMPTEXT, Text_IlexForestSignpost0
+	bg_event  5, 19, BGEVENT_JUMPTEXT, IlexForestSignpost
+	bg_event 17, 33, BGEVENT_JUMPTEXT, IlexForestTrainerTips
 	bg_event 13,  9, BGEVENT_ITEM + ETHER, EVENT_ILEX_FOREST_HIDDEN_ETHER
 	bg_event 24, 16, BGEVENT_ITEM + SUPER_POTION, EVENT_ILEX_FOREST_HIDDEN_SUPER_POTION
 	bg_event  3, 19, BGEVENT_ITEM + FULL_HEAL, EVENT_ILEX_FOREST_HIDDEN_FULL_HEAL
 	bg_event 20,  9, BGEVENT_JUMPTEXT, Text_IlexForestMossRock
-	bg_event 10, 24, BGEVENT_UP, MapIlexForestSignpost4Script
+	bg_event 10, 24, BGEVENT_UP, IlexForestShrineScript
 	bg_event 25, 24, BGEVENT_ITEM + SILVER_LEAF, EVENT_ILEX_FOREST_HIDDEN_SILVER_LEAF_1
 	bg_event 19,  8, BGEVENT_ITEM + SILVER_LEAF, EVENT_ILEX_FOREST_HIDDEN_SILVER_LEAF_2
 	bg_event 25, 23, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_ILEX_FOREST
 	bg_event 26, 23, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_ILEX_FOREST
 
 	def_object_events
-	object_event 16, 33, SPRITE_FARFETCH_D, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestFarfetchdScript, EVENT_ILEX_FOREST_FARFETCHD
-	object_event  7, 30, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalMasterScript, EVENT_ILEX_FOREST_CHARCOAL_MASTER
-	object_event 10, 31, SPRITE_KURT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_KURT
-	object_event  5, 26, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Text_IlexForestLass, EVENT_ILEX_FOREST_LASS
-	object_event 10, 26, SPRITE_CELEBI, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_CELEBI
-	object_event  9, 25, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestLyraScript, EVENT_ILEX_FOREST_LYRA
-	object_event  9, 30, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalApprenticeScript, EVENT_ILEX_FOREST_APPRENTICE
-	object_event 17, 16, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, IlexForestHeadbuttGuyScript, -1
-	object_event 14,  3, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerBug_catcherWayne, -1
+	object_event 16, 33, SPRITE_FARFETCH_D, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestFarfetchdScript, EVENT_ILEX_FOREST_FARFETCHD
+	object_event  7, 30, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalMasterScript, EVENT_ILEX_FOREST_CHARCOAL_MASTER
+	object_event 10, 31, SPRITE_KURT, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_KURT
+	object_event  5, 26, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Text_IlexForestLass, EVENT_ILEX_FOREST_LASS
+	object_event 10, 26, SPRITE_CELEBI, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ILEX_FOREST_CELEBI
+	object_event  9, 25, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestLyraScript, EVENT_ILEX_FOREST_LYRA
+	object_event  9, 30, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, IlexForestCharcoalApprenticeScript, EVENT_ILEX_FOREST_APPRENTICE
+	object_event 17, 16, SPRITE_ROCKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, IlexForestHeadbuttGuyScript, -1
+	object_event 14,  3, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerBugCatcherWayne, -1
+	object_event  4, 16, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, IlexForestHoneyBoyText, EVENT_ROUTE_34_ILEX_FOREST_GATE_LASS
 	cuttree_event 10, 27, EVENT_ILEX_FOREST_CUT_TREE
 	itemball_event 22, 34, REVIVE, 1, EVENT_ILEX_FOREST_REVIVE
 	itemball_event 11, 19, X_ATTACK, 1, EVENT_ILEX_FOREST_X_ATTACK
@@ -52,25 +55,25 @@ IlexForest_MapScriptHeader:
 	const ILEXFOREST_LYRA
 	const ILEXFOREST_YOUNGSTER
 
-IlexForestTrigger1:
+IlexForestCutSceneScene:
 	sdefer IlexForestFinishCelebiEventScript
-IlexForestTrigger0:
+IlexForestFarfetchdQuestScene:
 	end
 
 IlexForestFarfetchdCallback:
 	checkevent EVENT_GOT_HM01_CUT
-	iftrue .Static
+	iftruefwd .Static
 	readmem wFarfetchdPosition
-	ifequal  1, .PositionOne
-	ifequal  2, .PositionTwo
-	ifequal  3, .PositionThree
-	ifequal  4, .PositionFour
-	ifequal  5, .PositionFive
-	ifequal  6, .PositionSix
-	ifequal  7, .PositionSeven
-	ifequal  8, .PositionEight
-	ifequal  9, .PositionNine
-	ifequal 10, .PositionTen
+	ifequalfwd  1, .PositionOne
+	ifequalfwd  2, .PositionTwo
+	ifequalfwd  3, .PositionThree
+	ifequalfwd  4, .PositionFour
+	ifequalfwd  5, .PositionFive
+	ifequalfwd  6, .PositionSix
+	ifequalfwd  7, .PositionSeven
+	ifequalfwd  8, .PositionEight
+	ifequalfwd  9, .PositionNine
+	ifequalfwd 10, .PositionTen
 .Static:
 	endcallback
 
@@ -127,23 +130,41 @@ IlexForestFarfetchdCallback:
 IlexForestCharcoalApprenticeScript:
 	checkevent EVENT_HERDED_FARFETCHD
 	iftrue_jumptextfaceplayer IlexForestApprenticeAfterText
-	setscene $0
-	jumptextfaceplayer IlexForestApprenticeIntroText
+	setscene SCENE_ILEXFOREST_FARFETCHD_QUEST
+	jumpthistextfaceplayer
+
+	text "Oh, man… My boss"
+	line "is going to be"
+	cont "steaming…"
+
+	para "The Farfetch'd"
+	line "that Cuts trees"
+
+	para "for charcoal took"
+	line "off on me."
+
+	para "I can't go looking"
+	line "for it here in the"
+	cont "Ilex Forest."
+
+	para "It's too big, dark"
+	line "and scary for me…"
+	done
 
 IlexForestFarfetchdScript:
 	faceplayer
 	readmem wFarfetchdPosition
-	ifequal  0, .Position1
+	ifequalfwd  0, .Position1
 	showcrytext Text_Kwaaaa, FARFETCH_D
 	readmem wFarfetchdPosition
-	ifequal  2, .Position2
-	ifequal  3, .Position3
-	ifequal  4, .Position4
-	ifequal  5, .Position5
-	ifequal  6, .Position6
-	ifequal  7, .Position7
-	ifequal  8, .Position8
-	ifequal  9, .Position9
+	ifequalfwd  2, .Position2
+	ifequalfwd  3, .Position3
+	ifequalfwd  4, .Position4
+	ifequalfwd  5, .Position5
+	ifequalfwd  6, .Position6
+	ifequalfwd  7, .Position7
+	ifequalfwd  8, .Position8
+	ifequalfwd  9, .Position9
 	ifequal 10, DoNothingScript
 
 .Position1:
@@ -167,7 +188,7 @@ IlexForestFarfetchdScript:
 
 .Position2:
 	readvar VAR_FACING
-	ifequal DOWN, .Position2_Down
+	ifequalfwd DOWN, .Position2_Down
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetchd_Pos2_Pos3
 .NewPosition3:
 	moveobject ILEXFOREST_FARFETCHD, 22, 26
@@ -183,7 +204,7 @@ IlexForestFarfetchdScript:
 
 .Position3:
 	readvar VAR_FACING
-	ifequal LEFT, .Position3_Left
+	ifequalfwd LEFT, .Position3_Left
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetchd_Pos3_Pos4
 .NewPosition4:
 	moveobject ILEXFOREST_FARFETCHD, 31, 24
@@ -196,7 +217,7 @@ IlexForestFarfetchdScript:
 
 .Position4:
 	readvar VAR_FACING
-	ifequal UP, .Position4_Up
+	ifequalfwd UP, .Position4_Up
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetchd_Pos4_Pos5
 .NewPosition5:
 	moveobject ILEXFOREST_FARFETCHD, 30, 33
@@ -209,9 +230,9 @@ IlexForestFarfetchdScript:
 
 .Position5:
 	readvar VAR_FACING
-	ifequal UP, .Position5_Up
-	ifequal LEFT, .Position5_Left
-	ifequal RIGHT, .Position5_Right
+	ifequalfwd UP, .Position5_Up
+	ifequalfwd LEFT, .Position5_Left
+	ifequalfwd RIGHT, .Position5_Right
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetchd_Pos5_Pos6
 .NewPosition6:
 	moveobject ILEXFOREST_FARFETCHD, 26, 37
@@ -235,7 +256,7 @@ IlexForestFarfetchdScript:
 
 .Position6:
 	readvar VAR_FACING
-	ifequal RIGHT, .Position6_Right
+	ifequalfwd RIGHT, .Position6_Right
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetched_Pos6_Pos7
 	sjump .NewPosition7
 
@@ -245,8 +266,8 @@ IlexForestFarfetchdScript:
 
 .Position7:
 	readvar VAR_FACING
-	ifequal DOWN, .Position7_Down
-	ifequal LEFT, .Position7_Left
+	ifequalfwd DOWN, .Position7_Down
+	ifequalfwd LEFT, .Position7_Left
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetched_Pos7_Pos8
 	sjump .NewPosition8
 
@@ -260,9 +281,9 @@ IlexForestFarfetchdScript:
 
 .Position8:
 	readvar VAR_FACING
-	ifequal UP, .Position8_Up
-	ifequal LEFT, .Position8_Left
-	ifequal RIGHT, .Position8_Right
+	ifequalfwd UP, .Position8_Up
+	ifequalfwd LEFT, .Position8_Left
+	ifequalfwd RIGHT, .Position8_Right
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetched_Pos8_Pos9
 	moveobject ILEXFOREST_FARFETCHD, 12, 37
 	setval 9
@@ -279,8 +300,8 @@ IlexForestFarfetchdScript:
 
 .Position9:
 	readvar VAR_FACING
-	ifequal DOWN, .Position9_Down
-	ifequal RIGHT, .Position9_Right
+	ifequalfwd DOWN, .Position9_Down
+	ifequalfwd RIGHT, .Position9_Right
 	applymovement ILEXFOREST_FARFETCHD, MovementData_Farfetched_Pos9_Pos10
 	appear ILEXFOREST_BLACK_BELT
 	setevent EVENT_CHARCOAL_KILN_BOSS
@@ -300,7 +321,7 @@ IlexForestFarfetchdScript:
 IlexForestFinishCelebiEventScript:
 	setevent EVENT_TIME_TRAVEL_FINISHED
 	clearevent EVENT_TIME_TRAVELING
-	setscene $0
+	setscene SCENE_ILEXFOREST_FARFETCHD_QUEST
 	pause 30
 	showemote EMOTE_SHOCK, ILEXFOREST_LYRA, 15
 	applyonemovement ILEXFOREST_LYRA, slow_step_down
@@ -319,7 +340,7 @@ IlexForestFinishCelebiEventScript:
 	turnobject ILEXFOREST_LYRA, DOWN
 	setlasttalked ILEXFOREST_LYRA
 	opentext
-	sjump IlexForestLyraContinueScript
+	sjumpfwd IlexForestLyraContinueScript
 
 IlexForestLyraScript:
 	faceplayer
@@ -327,14 +348,13 @@ IlexForestLyraScript:
 	writetext Text_IlexForestLyraArmorSuit
 	promptbutton
 IlexForestLyraContinueScript:
-	verbosegiveitem ARMOR_SUIT
-	iffalse_endtext
+	verbosegiveitem ARMOR_SUIT, iffalse_endtext
 	setevent EVENT_GOT_ARMOR_SUIT
 	writetext Text_IlexForestLyraGoodbye
 	waitbutton
 	closetext
 	readvar VAR_FACING
-	ifequal LEFT, .NotBlockingPath
+	ifequalfwd LEFT, .NotBlockingPath
 	applymovement PLAYER, MovementData_PlayerStepAside
 .NotBlockingPath
 	applymovement ILEXFOREST_LYRA, MovementData_IlexForestLyraLeaves
@@ -369,58 +389,81 @@ IlexForestCharcoalMasterScript:
 IlexForestHeadbuttGuyScript:
 	faceplayer
 	opentext
-	checkevent EVENT_LISTENED_TO_HEADBUTT_INTRO
-	iftrue IlexForestTutorHeadbuttScript
+	checkkeyitem WING_CASE
+	iftruefwd IlexForestTutorHeadbuttScript
 	writetext Text_HeadbuttIntro
+	promptbutton
+	verbosegivekeyitem WING_CASE
+	writetext Text_HeadbuttIntro2
 	waitbutton
 	setevent EVENT_LISTENED_TO_HEADBUTT_INTRO
 IlexForestTutorHeadbuttScript:
 	writetext Text_IlexForestTutorHeadbutt
 	waitbutton
 	checkitem SILVER_LEAF
-	iffalse .NoSilverLeaf
+	iffalsefwd .NoSilverLeaf
 	writetext Text_IlexForestTutorQuestion
 	yesorno
-	iffalse .TutorRefused
+	iffalsefwd .TutorRefused
 	setval HEADBUTT
 	writetext ClearText
 	special Special_MoveTutor
-	ifequal $0, .TeachMove
+	ifequalfwd $0, .TeachMove
 .TutorRefused
-	jumpopenedtext Text_IlexForestTutorRefused
+	jumpthisopenedtext
+
+	text "Alright then."
+	done
 
 .NoSilverLeaf
-	jumpopenedtext Text_IlexForestTutorNoSilverLeaf
+	jumpthisopenedtext
+
+	text "Oh, but you don't"
+	line "have any Silver"
+	cont "Leaves."
+
+	para "Sometimes you can"
+	line "find them on wild"
+
+	para "Oddish, or lying"
+	line "on the ground."
+	done
 
 .TeachMove
 	takeitem SILVER_LEAF
-	jumpopenedtext Text_IlexForestTutorTaught
+	jumpthisopenedtext
 
-GenericTrainerBug_catcherWayne:
-	generictrainer BUG_CATCHER, WAYNE, EVENT_BEAT_BUG_CATCHER_WAYNE, Bug_catcherWayneSeenText, Bug_catcherWayneBeatenText
+	text "Rattle trees with"
+	line "Headbutt. Some-"
+	cont "times, sleeping"
+	cont "#mon fall out."
+	done
 
-	text "A #MON I've"
+GenericTrainerBugCatcherWayne:
+	generictrainer BUG_CATCHER, WAYNE, EVENT_BEAT_BUG_CATCHER_WAYNE, BugCatcherWayneSeenText, BugCatcherWayneBeatenText
+
+	text "A #mon I've"
 	line "never seen before"
 
 	para "fell out of the"
 	line "tree when I used"
-	cont "HEADBUTT."
+	cont "Headbutt."
 
 	para "I ought to use"
-	line "HEADBUTT in other"
+	line "Headbutt in other"
 	cont "places too."
 	done
 
-MapIlexForestSignpost4Script:
+IlexForestShrineScript:
 	checkevent EVENT_FOREST_IS_RESTLESS
-	iffalse .DontDoCelebiEvent
+	iffalsefwd .DontDoCelebiEvent
 	checkkeyitem GS_BALL
-	iftrue .AskCelebiEvent
+	iftruefwd .AskCelebiEvent
 .DontDoCelebiEvent:
 	checkevent EVENT_TIME_TRAVEL_FINISHED
-	iftrue .DontDoGiovanniEvent
+	iftruefwd .DontDoGiovanniEvent
 	checkpoke CELEBI
-	iftrue .StartGiovanniEvent
+	iftruefwd .StartGiovanniEvent
 .DontDoGiovanniEvent
 	jumptext Text_IlexForestShrine
 
@@ -428,7 +471,7 @@ MapIlexForestSignpost4Script:
 	opentext
 	writetext Text_ShrineCelebiEvent
 	yesorno
-	iftrue .CelebiEvent
+	iftruefwd .CelebiEvent
 	endtext
 
 .CelebiEvent:
@@ -453,8 +496,9 @@ MapIlexForestSignpost4Script:
 	startbattle
 	reloadmapafterbattle
 	pause 20
-	special CheckCaughtCelebi
+	special CheckBattleCaughtResult
 	iffalse DoNothingScript
+	setflag ENGINE_PLAYER_CAUGHT_CELEBI
 	appear ILEXFOREST_KURT
 	applymovement ILEXFOREST_KURT, IlexForestKurtStepsUpMovement
 	showtext Text_KurtCaughtCelebi
@@ -494,7 +538,7 @@ MapIlexForestSignpost4Script:
 	special LoadMapPalettes
 	turnobject ILEXFOREST_CELEBI, DOWN
 	pause 30
-	special FadeInPalettes
+	special FadeInPalettes_EnableDynNoApply
 	waitsfx
 	showemote EMOTE_SHOCK, PLAYER, 15
 	turnobject PLAYER, UP
@@ -809,46 +853,28 @@ MovementData_IlexForestLyraLeaves:
 	slow_step_left
 	step_end
 
-IlexForestApprenticeIntroText:
-	text "Oh, man… My boss"
-	line "is going to be"
-	cont "steaming…"
-
-	para "The FARFETCH'D"
-	line "that CUTs trees"
-
-	para "for charcoal took"
-	line "off on me."
-
-	para "I can't go looking"
-	line "for it here in the"
-	cont "ILEX FOREST."
-
-	para "It's too big, dark"
-	line "and scary for me…"
-	done
 
 IlexForestApprenticeAfterText:
 	text "Wow! Thanks a"
 	line "whole bunch!"
 
-	para "My boss's #MON"
+	para "My boss's #mon"
 	line "won't obey me be-"
 	cont "cause I don't have"
-	cont "a BADGE."
+	cont "a Badge."
 	done
 
 Text_ItsTheMissingPokemon:
 	text "It's the missing"
-	line "#MON!"
+	line "#mon!"
 	done
 
 Text_Kwaaaa:
-	text "FARFETCH'D: Kwaa!"
+	text "Farfetch'd: Kwaa!"
 	done
 
 Text_CharcoalMasterIntro:
-	text "Ah! My FARFETCH'D!"
+	text "Ah! My Farfetch'd!"
 
 	para "You found it for"
 	line "us, kid?"
@@ -856,7 +882,7 @@ Text_CharcoalMasterIntro:
 	para "Without it, we"
 	line "wouldn't be able"
 
-	para "to CUT trees for"
+	para "to Cut trees for"
 	line "charcoal."
 
 	para "Thanks, kid!"
@@ -869,17 +895,28 @@ Text_CharcoalMasterIntro:
 	done
 
 Text_CharcoalMasterOutro:
-	text "That's the CUT HM."
-	line "Teach that to a"
+	text "That's the Cut HM."
+	line "Any #mon you"
 
-	para "#MON to clear"
+	para "have that's compat-"
+	line "ible with it can"
+
+	para "use Cut to clear"
 	line "small trees."
+
+	para "You don't have to"
+	line "teach it to them"
+
+	para "unless you want"
+	line "them to use Cut"
+	cont "in a battle."
 
 	para "Of course, you"
 	line "have to have the"
 
-	para "GYM BADGE from"
-	line "AZALEA to use it."
+	para "Gym Badge from"
+	line "Azalea to use it"
+	cont "outside of battle."
 	done
 
 Text_CharcoalMasterTalkAfter:
@@ -897,49 +934,54 @@ Text_HeadbuttIntro:
 	text "What am I doing?"
 
 	para "I'm shaking trees"
-	line "using HEADBUTT."
+	line "using Headbutt."
+
+	para "Sometimes I flush"
+	line "out a #mon,"
+
+	para "sometimes just"
+	line "their feathers."
+
+	para "But even those"
+	line "are useful!"
+
+	para "They seem to make"
+	line "my own #mon"
+	cont "a little stronger."
 
 	para "It's fun. Here,"
 	line "you try it too!"
+
+	para "You'll just need a"
+	line "Case to hold any"
+	cont "delicate Wings…"
+	done
+
+Text_HeadbuttIntro2:
+	text "Oh, and if none"
+	line "of your #mon"
+	cont "know Headbutt?"
+
+	para "No problem!"
 	done
 
 Text_IlexForestTutorHeadbutt:
 	text "I can teach your"
-	line "#MON to use"
+	line "#mon to use"
 
-	para "HEADBUTT in ex-"
+	para "Headbutt in ex-"
 	line "change for a"
-	cont "SILVER LEAF."
+	cont "Silver Leaf."
 	done
 
-Text_IlexForestTutorNoSilverLeaf:
-	text "Oh, but you don't"
-	line "have any SILVER"
-	cont "LEAVES."
-
-	para "Sometimes you can"
-	line "find them on wild"
-
-	para "ODDISH, or lying"
-	line "on the ground."
-	done
 
 Text_IlexForestTutorQuestion:
 	text "Should I teach"
-	line "your #MON"
-	cont "HEADBUTT?"
+	line "your #mon"
+	cont "Headbutt?"
 	done
 
-Text_IlexForestTutorRefused:
-	text "Alright then."
-	done
 
-Text_IlexForestTutorTaught:
-	text "Rattle trees with"
-	line "HEADBUTT. Some-"
-	cont "times, sleeping"
-	cont "#MON fall out."
-	done
 
 Text_IlexForestLass:
 	text "Did something"
@@ -955,8 +997,8 @@ Text_IlexForestMossRock:
 	line "ly cool."
 	done
 
-Text_IlexForestSignpost0:
-	text "ILEX FOREST is"
+IlexForestSignpost:
+	text "Ilex Forest is"
 	line "so overgrown with"
 
 	para "trees that you"
@@ -967,9 +1009,29 @@ Text_IlexForestSignpost0:
 	cont "have been dropped."
 	done
 
+IlexForestTrainerTips:
+	text "Trainer Tips"
+
+	para "As long as you"
+	line "have an HM in"
+	cont "your Bag,"
+
+	para "and a #mon in"
+	line "your party that's"
+
+	para "compatible with"
+	line "it, you can use"
+
+	para "the move outside"
+	line "of battle."
+
+	para "You don't even"
+	line "have to teach it!"
+	done
+
 Text_IlexForestShrine:
-	text "ILEX FOREST"
-	line "SHRINE…"
+	text "Ilex Forest"
+	line "Shrine…"
 
 	para "It's in honor of"
 	line "the forest's"
@@ -977,8 +1039,8 @@ Text_IlexForestShrine:
 	done
 
 Text_ShrineCelebiEvent:
-	text "ILEX FOREST"
-	line "SHRINE…"
+	text "Ilex Forest"
+	line "Shrine…"
 
 	para "It's in honor of"
 	line "the forest's"
@@ -989,16 +1051,16 @@ Text_ShrineCelebiEvent:
 	para "It's a hole."
 	line "It looks like the"
 
-	para "GS BALL would fit"
+	para "GS Ball would fit"
 	line "inside it."
 
 	para "Want to put the GS"
-	line "BALL here?"
+	line "Ball here?"
 	done
 
 Text_InsertGSBall:
 	text "<PLAYER> put in the"
-	line "GS BALL."
+	line "GS Ball."
 	done
 
 Text_KurtCaughtCelebi:
@@ -1009,7 +1071,7 @@ Text_KurtCaughtCelebi:
 	line "fantastic. Thanks!"
 
 	para "The legends about"
-	line "that SHRINE were"
+	line "that Shrine were"
 	cont "real after all."
 
 	para "Maybe the legend"
@@ -1023,18 +1085,18 @@ Text_KurtCaughtCelebi:
 	line "what I just saw."
 
 	para "It motivates me to"
-	line "make better BALLS!"
+	line "make better Balls!"
 
 	para "I'm going!"
 	done
 
 Text_CelebiDancedBeautifully:
-	text "CELEBI danced"
+	text "Celebi danced"
 	line "beautifully!"
 	done
 
 Text_IlexForestLyraHello:
-	text "LYRA: Hi, <PLAYER>."
+	text "Lyra: Hi, <PLAYER>."
 	line "Have you heard of"
 
 	para "the legend of the"
@@ -1048,16 +1110,16 @@ Text_IlexForestLyraHello:
 	done
 
 Text_IlexForestLyraWhatWasThat:
-	text "LYRA: …"
+	text "Lyra: …"
 	line "What was that?"
 	done
 
 Text_IlexForestLyraWorried:
-	text "LYRA: …<PLAYER>?"
+	text "Lyra: …<PLAYER>?"
 	line "You're really back?"
 
 	para "I missed you so"
-	line "much! CELEBI sent"
+	line "much! Celebi sent"
 
 	para "me here and you"
 	line "were missing…"
@@ -1074,17 +1136,17 @@ Text_IlexForestLyraWorried:
 	done
 
 Text_IlexForestLyraArmorSuit:
-	text "LYRA: What strange"
+	text "Lyra: What strange"
 	line "adventure did you"
 	cont "have by yourself?"
 
 	para "You dropped this…"
-	line "thing when CELEBI"
+	line "thing when Celebi"
 	cont "brought you back…"
 	done
 
 Text_IlexForestLyraGoodbye:
-	text "LYRA: This sure"
+	text "Lyra: This sure"
 	line "was a bizarre day."
 
 	para "I'm exhausted, I"
@@ -1097,16 +1159,36 @@ Text_IlexForestLyraGoodbye:
 	para "See you!"
 	done
 
-Bug_catcherWayneSeenText:
+BugCatcherWayneSeenText:
 	text "Don't sneak up on"
 	line "me like that!"
 
 	para "You frightened a"
-	line "#MON away!"
+	line "#mon away!"
 	done
 
-Bug_catcherWayneBeatenText:
+BugCatcherWayneBeatenText:
 	text "I hadn't seen that"
-	line "#MON before…"
+	line "#mon before…"
 	done
 
+IlexForestHoneyBoyText:
+	text "I'm slathering"
+if DEF(FAITHFUL)
+	line "Honey on the"
+	cont "ground."
+else
+	line "Sweet Honey"
+	cont "on the ground."
+endc
+
+	para "My sister's #-"
+	line "mon collects it."
+
+	para "It helps attract"
+	line "#mon at the"
+
+	para "same level as my"
+	line "own, so they're"
+	cont "a fair fight."
+	done

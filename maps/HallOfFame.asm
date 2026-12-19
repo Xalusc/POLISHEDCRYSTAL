@@ -1,6 +1,7 @@
 HallOfFame_MapScriptHeader:
 	def_scene_scripts
-	scene_script HallOfFameEntranceTrigger
+	scene_script HallOfFameEnterScene, SCENE_HALLOFFAME_ENTER
+	scene_const SCENE_HALLOFFAME_NOOP
 
 	def_callbacks
 
@@ -13,12 +14,12 @@ HallOfFame_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  4, 12, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event  4, 12, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
 
 	object_const_def
 	const HALLOFFAME_LANCE
 
-HallOfFameEntranceTrigger:
+HallOfFameEnterScene:
 	sdefer .Script
 	end
 
@@ -31,14 +32,14 @@ HallOfFameEntranceTrigger:
 	writetext .LanceText1
 	waitbutton
 	readvar VAR_BADGES
-	ifequal 16, .CheckGoldTrophy
+	ifequalfwd 16, .CheckGoldTrophy
 	checkevent EVENT_DECO_SILVER_TROPHY
-	iftrue .NoTrophy
-	sjump .SilverTrophy
+	iftruefwd .NoTrophy
+	sjumpfwd .SilverTrophy
 .CheckGoldTrophy
 	checkevent EVENT_DECO_GOLD_TROPHY
-	iftrue .NoTrophy
-	sjump .GoldTrophy
+	iftruefwd .NoTrophy
+	sjumpfwd .GoldTrophy
 .SilverTrophy
 	writetext .LanceTrophyText
 	waitbutton
@@ -49,7 +50,7 @@ HallOfFameEntranceTrigger:
 	waitbutton
 	writetext .SilverTrophySentText
 	waitbutton
-	sjump .NoTrophy
+	sjumpfwd .NoTrophy
 .GoldTrophy
 	writetext .LanceTrophyText
 	waitbutton
@@ -60,14 +61,13 @@ HallOfFameEntranceTrigger:
 	waitbutton
 	writetext .GoldTrophySentText
 	waitbutton
-	sjump .NoTrophy
 .NoTrophy
 	writetext .LanceText2
 	waitbutton
 	closetext
 	turnobject HALLOFFAME_LANCE, UP
 	applyonemovement PLAYER, slow_step_up
-	setscene $1
+	setscene SCENE_HALLOFFAME_NOOP
 	pause 15
 	setval 2 ; Machine is in the Hall of Fame
 	special HealMachineAnim
@@ -76,19 +76,19 @@ HallOfFameEntranceTrigger:
 	setevent EVENT_BEAT_ELITE_FOUR_AGAIN
 .NotATrueRematch
 	setevent EVENT_BEAT_ELITE_FOUR
-	setevent EVENT_TELEPORT_GUY
 	setevent EVENT_RIVAL_SPROUT_TOWER
 	setevent EVENT_OLIVINE_PORT_SPRITES_BEFORE_HALL_OF_FAME
 	clearevent EVENT_OLIVINE_PORT_SPRITES_AFTER_HALL_OF_FAME
 	special RespawnOneOffs
-	setmapscene SPROUT_TOWER_3F, $1
+	setmapscene SPROUT_TOWER_3F, SCENE_SPROUTTOWER3F_NOOP
 	special HealParty
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
-	iftrue .SkipPhoneCall
+	iftruefwd .SkipPhoneCall
 	specialphonecall SPECIALCALL_SSTICKET
 	setevent EVENT_BATTLE_TOWER_OPEN
 	clearevent EVENT_BATTLE_TOWER_CLOSED
 .SkipPhoneCall:
+	blackoutmod NEW_BARK_TOWN
 	halloffame
 	end
 

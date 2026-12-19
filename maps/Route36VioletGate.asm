@@ -14,20 +14,16 @@ Route36VioletGate_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route36VioletGateOfficerScript, -1
-	object_event  5,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route36VioletGateYoungsterText, -1
+	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route36VioletGateOfficerScript, -1
+	object_event  5,  5, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route36VioletGateYoungsterText, -1
 
 Route36VioletGateOfficerScript:
 	faceplayer
 	opentext
 	checkevent EVENT_FOUGHT_SUDOWOODO
-	iftrue .ClearedSudowoodo
-	jumpopenedtext Route36VioletGateOfficerText1
+	iftruefwd .ClearedSudowoodo
+	jumpthisopenedtext
 
-.ClearedSudowoodo
-	jumpopenedtext Route36VioletGateOfficerText2
-
-Route36VioletGateOfficerText1:
 	text "Lately, I don't"
 	line "see people coming"
 
@@ -35,7 +31,9 @@ Route36VioletGateOfficerText1:
 	line "CITY."
 	done
 
-Route36VioletGateOfficerText2:
+.ClearedSudowoodo
+	jumpthisopenedtext
+
 	text "Things are busy"
 	line "lately, because"
 
@@ -45,6 +43,8 @@ Route36VioletGateOfficerText2:
 	para "GOLDENROD and"
 	line "ECRUTEAK!"
 	done
+
+
 
 Route36VioletGateYoungsterText:
 	text "Plants are living"

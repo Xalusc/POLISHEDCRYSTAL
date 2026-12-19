@@ -1,5 +1,7 @@
 MahoganyTown_MapScriptHeader:
 	def_scene_scripts
+	scene_const SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR
+	scene_const SCENE_MAHOGANYTOWN_NOOP
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, MahoganyTownFlyPoint
@@ -12,19 +14,19 @@ MahoganyTown_MapScriptHeader:
 	warp_event  9,  1, ROUTE_43_MAHOGANY_GATE, 3
 
 	def_coord_events
-	coord_event 19,  8, 0, MahoganyTownTryARageCandyBarScript
-	coord_event 19,  9, 0, MahoganyTownTryARageCandyBarScript
+	coord_event 19,  8, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR, MahoganyTownTryARageCandyBarScript
+	coord_event 19,  9, SCENE_MAHOGANYTOWN_TRY_RAGECANDYBAR, MahoganyTownTryARageCandyBarScript
 
 	def_bg_events
 	bg_event  1,  5, BGEVENT_JUMPTEXT, MahoganyTownSignText
 	bg_event  9,  7, BGEVENT_READ, MahoganyTownSouvenirShopSign
-	bg_event  3, 13, BGEVENT_JUMPTEXT, MahoganyGymSignText
+	bg_event  7, 13, BGEVENT_JUMPTEXT, MahoganyGymSignText
 
 	def_object_events
-	object_event 19,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, MahoganyTownPokefanMScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST
-	object_event  6,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownGrampsScript, -1
-	object_event  6, 14, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MahoganyTownFisherText, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_GYM
-	object_event 12,  8, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, MahoganyTownLassText, EVENT_MAHOGANY_MART_OWNERS
+	object_event 19,  8, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, MahoganyTownPokefanMScript, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_EAST
+	object_event  6,  9, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyTownGrampsScript, -1
+	object_event  6, 14, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, MahoganyTownFisherText, EVENT_MAHOGANY_TOWN_POKEFAN_M_BLOCKS_GYM
+	object_event 12,  8, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, MahoganyTownLassText, EVENT_MAHOGANY_MART_OWNERS
 
 	object_const_def
 	const MAHOGANYTOWN_POKEFAN_M
@@ -54,20 +56,19 @@ RageCandyBarMerchantScript:
 	special PlaceMoneyTopRight
 	yesorno
 	iffalse_jumpopenedtext RageCandyBarMerchantRefusedText
-	checkmoney $0, 300
-	ifequal $2, UnknownScript_0x19006c
-	giveitem RAGECANDYBAR
-	iffalse_jumpopenedtext RageCandyBarMerchantNoRoomText
+	checkmoney YOUR_MONEY, 300
+	ifequalfwd HAVE_LESS, .NotEnoughMoney
+	giveitem RAGECANDYBAR, iffalse_jumpopenedtext RageCandyBarMerchantNoRoomText
 	waitsfx
 	playsound SFX_TRANSACTION
-	takemoney $0, 300
+	takemoney YOUR_MONEY, 300
 	special PlaceMoneyTopRight
 	jumpthisopenedtext
 
 	text "Good! Savor it!"
 	done
 
-UnknownScript_0x19006c:
+.NotEnoughMoney:
 	jumpthisopenedtext
 
 	text "You don't have"
@@ -77,15 +78,20 @@ UnknownScript_0x19006c:
 MahoganyTownGrampsScript:
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
 	iftrue_jumptextfaceplayer MahoganyTownGrampsText_ClearedRocketHideout
-	jumptextfaceplayer MahoganyTownGrampsText
+	jumpthistextfaceplayer
+
+	text "Are you off to see"
+	line "the Gyarados ram-"
+	cont "page at the lake?"
+	done
 
 MahoganyTownSouvenirShopSign:
 	checkevent EVENT_MAHOGANY_MART_OWNERS
 	iftrue_jumptext MahoganyTownSouvenirShopSignText1
 	jumpthistext
 
-	text "GRANDMA'S"
-	line "SOUVENIR SHOP"
+	text "Grandma's"
+	line "Souvenir Shop"
 	done
 
 MahoganyTownRageCandyBarMerchantBlocksYouMovement:
@@ -103,17 +109,17 @@ RageCandyBarMerchantTryOneText:
 	text "Hiya, kid!"
 
 	para "I see you're new"
-	line "in MAHOGANY TOWN."
+	line "in Mahogany Town."
 
 	para "Since you're new,"
 	line "you should try a"
 
 if DEF(FAITHFUL)
-	para "yummy RAGECANDY-"
-	line "BAR!"
+	para "yummy RageCandy-"
+	line "Bar!"
 else
-	para "yummy CAKE OF"
-	line "RAGE!"
+	para "yummy Cake of"
+	line "Rage!"
 endc
 
 	para "Right now, it can"
@@ -132,9 +138,9 @@ RageCandyBarMerchantNoRoomText:
 
 RageCandyBarMerchantSoldOutText:
 if DEF(FAITHFUL)
-	text "RAGECANDYBARS are"
+	text "RageCandyBars are"
 else
-	text "CAKES OF RAGE are"
+	text "Cakes of Rage are"
 endc
 	line "sold out."
 
@@ -143,16 +149,11 @@ endc
 	cont "kiddo."
 	done
 
-MahoganyTownGrampsText:
-	text "Are you off to see"
-	line "the GYARADOS ram-"
-	cont "page at the lake?"
-	done
 
 MahoganyTownGrampsText_ClearedRocketHideout:
-	text "MAGIKARP have"
-	line "returned to LAKE"
-	cont "OF RAGE."
+	text "Magikarp have"
+	line "returned to Lake"
+	cont "of Rage."
 
 	para "That should be"
 	line "good news for the"
@@ -169,7 +170,7 @@ MahoganyTownFisherText:
 	para "You should head"
 	line "north and check"
 
-	para "out LAKE OF RAGE"
+	para "out Lake of Rage"
 	line "right now."
 	done
 
@@ -182,7 +183,7 @@ MahoganyTownLassText:
 	done
 
 MahoganyTownSignText:
-	text "MAHOGANY TOWN"
+	text "Mahogany Town"
 
 	para "Welcome to the"
 	line "Home of the Ninja"
@@ -200,9 +201,9 @@ MahoganyTownSouvenirShopSignText1:
 	done
 
 MahoganyGymSignText:
-	text "MAHOGANY TOWN"
-	line "#MON GYM"
-	cont "LEADER: PRYCE"
+	text "Mahogany Town"
+	line "#mon Gym"
+	cont "Leader: Pryce"
 
 	para "The Teacher of"
 	line "Winter's Harshness"

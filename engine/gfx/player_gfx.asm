@@ -8,37 +8,54 @@ GetPlayerIcon:
 	ret
 
 _GetPlayerIcon:
-; Male
-	ld hl, ChrisSpriteGFX
-	ld b, BANK(ChrisSpriteGFX)
-
 	ld a, [wPlayerGender]
-	bit 0, a
-	ret z
-
-; Female
-	ld hl, KrisSpriteGFX
-	ld b, BANK(KrisSpriteGFX)
+	ld b, a
+	add a ; * 2
+	add b ; * 3
+	add LOW(PlayerSpritePointers)
+	ld l, a
+	adc HIGH(PlayerSpritePointers)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	ret
 
 GetCardPic:
-	ld hl, ChrisCardPic
 	ld a, [wPlayerGender]
-	bit 0, a
-	jr z, .ok
-	ld hl, KrisCardPic
-.ok
-	ld de, vTiles2 tile $00
-	lb bc, BANK("Trainer Card Pics"), 5 * 7
-	jmp DecompressRequest2bpp
+	ld b, a
+	add a ; * 2
+	add b ; * 3
+	add LOW(PlayerCardPicPointers)
+	ld l, a
+	adc HIGH(PlayerCardPicPointers)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call FarDecompressWRA6InB
+	ld hl, vTiles2 tile $00
+	ld de, wDecompressScratch tile $07
+	ld c, 5 * 7
+	jmp Request2bppInWRA6
 
 GetPlayerBackpic:
-	ld hl, ChrisBackpic
 	ld a, [wPlayerGender]
-	bit 0, a
-	jr z, .ok
-	ld hl, KrisBackpic
-.ok
+	add a
+	add LOW(PlayerBackpicPointers)
+	ld l, a
+	adc HIGH(PlayerBackpicPointers)
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 	ld de, vTiles2 tile $31
 	lb bc, BANK("Trainer Backpics"), 6 * 6
 	jmp DecompressRequest2bpp
@@ -46,17 +63,19 @@ GetPlayerBackpic:
 HOF_LoadTrainerFrontpic:
 	call ApplyTilemapInVBlank
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
-	ld e, CHRIS
 	ld a, [wPlayerGender]
-	bit 0, a
-	jr z, .ok
-	ld e, KRIS
-.ok
-	ld a, e
+	assert PLAYER_MALE + 1 == CHRIS
+	assert PLAYER_FEMALE + 1 == KRIS
+	assert PLAYER_ENBY + 1 == CRYS
+	assert PLAYER_BETA + 1 == BETA
+	inc a
 	ld [wTrainerClass], a
 	call GetCardPic
 	call ApplyTilemapInVBlank
-	ld a, $1
+	ld a, TRANSFER_TILEMAP
 	ldh [hBGMapMode], a
 	ret
+
+INCLUDE "data/player/graphics.asm"

@@ -23,16 +23,16 @@ OaksLab_MapScriptHeader:
 	bg_event  8,  7, BGEVENT_JUMPSTD, difficultbookshelf
 	bg_event  9,  7, BGEVENT_JUMPSTD, difficultbookshelf
 	bg_event  4,  0, BGEVENT_JUMPTEXT, OaksLabPoster1Text
-	bg_event  5,  0, BGEVENT_JUMPTEXT, OaksLabPoster2Text	
+	bg_event  5,  0, BGEVENT_JUMPTEXT, OaksLabPoster2Text
 	bg_event  0,  1, BGEVENT_JUMPTEXT, OaksLabPCText
 
 	def_object_events
-	object_event  4,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Oak, -1
-	object_event  7,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, EEVEE, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, EeveeDollScript, EVENT_DECO_EEVEE_DOLL
-	object_event  1,  8, SPRITE_AROMA_LADY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant1Text, -1
-	object_event  8,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant2Text, -1
-	object_event  1,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant3Text, -1
-	object_event  2,  1, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptext, OaksLabPokedexText, -1
+	object_event  4,  2, SPRITE_OAK, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Oak, -1
+	object_event  7,  3, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, EEVEE, -1, PAL_MON_BROWN, OBJECTTYPE_SCRIPT, NO_FORM, EeveeDollScript, EVENT_DECO_EEVEE_DOLL
+	object_event  1,  8, SPRITE_AROMA_LADY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant1Text, -1
+	object_event  8,  9, SPRITE_SCIENTIST, SPRITEMOVEDATA_WALK_UP_DOWN, 1, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant2Text, -1
+	object_event  1,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 1, 1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, OaksAssistant3Text, -1
+	object_event  2,  1, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptext, OaksLabPokedexText, -1
 
 	object_const_def
 	const OAKSLAB_OAK
@@ -42,93 +42,105 @@ Oak:
 	faceplayer
 	opentext
 	checkevent EVENT_OPENED_MT_SILVER
-	iftrue .GiveStarter
+	iftruefwd .GiveStarter
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
-	iftrue .GiveStarter
+	iftruefwd .GiveStarter
 	writetext OakWelcomeKantoText
 	promptbutton
 	setevent EVENT_TALKED_TO_OAK_IN_KANTO
 .GiveStarter:
 	checkevent EVENT_GOT_A_POKEMON_FROM_OAK
-	iftrue .CheckBadges
+	iftruefwd .CheckBadges
 	checkevent EVENT_GOT_A_POKEMON_FROM_IVY
-	iffalse .CheckBadges
+	iffalsefwd .CheckBadges
 	writetext OakLabGiveStarterText
 	promptbutton
 	waitsfx
 	checkevent EVENT_GOT_BULBASAUR_FROM_IVY
-	iftrue .Charmander
+	iftruefwd .Charmander
 	checkevent EVENT_GOT_CHARMANDER_FROM_IVY
-	iftrue .Squirtle
-	givepoke BULBASAUR, NO_FORM, 10, SITRUS_BERRY
-	iffalse .PartyAndBoxFull
+	iftruefwd .Squirtle
+	givepoke BULBASAUR, PLAIN_FORM, 10, SITRUS_BERRY
+	iffalsefwd .PartyAndBoxFull
 	setevent EVENT_GOT_A_POKEMON_FROM_OAK
-	sjump .CheckBadges
+	sjumpfwd .CheckBadges
 
 .Charmander:
-	givepoke CHARMANDER, NO_FORM, 10, SITRUS_BERRY
-	iffalse .PartyAndBoxFull
+	givepoke CHARMANDER, PLAIN_FORM, 10, SITRUS_BERRY
+	iffalsefwd .PartyAndBoxFull
 	setevent EVENT_GOT_A_POKEMON_FROM_OAK
-	sjump .CheckBadges
+	sjumpfwd .CheckBadges
 
 .Squirtle:
-	givepoke SQUIRTLE, NO_FORM, 10, SITRUS_BERRY
-	iffalse .PartyAndBoxFull
+	givepoke SQUIRTLE, PLAIN_FORM, 10, SITRUS_BERRY
+	iffalsefwd .PartyAndBoxFull
 	setevent EVENT_GOT_A_POKEMON_FROM_OAK
-	sjump .CheckBadges
+	sjumpfwd .CheckBadges
 
 .PartyAndBoxFull:
 	writetext OakLabPartyAndBoxFullText
 	waitbutton
 .CheckBadges:
 	checkevent EVENT_OPENED_MT_SILVER
-	iftrue .CheckPokedex
+	iftruefwd .CheckPokedex
 	checkevent EVENT_BEAT_ELITE_FOUR_AGAIN
-	iftrue .BattleOak
+	iftruefwd .BattleOak
 	readvar VAR_BADGES
-	ifequal 16, .Complain1
-	ifequal  8, .Complain2
+	ifequalfwd 16, .Complain1
+	ifequalfwd  8, .Complain2
 	writetext OakYesKantoBadgesText
 	promptbutton
 .CheckPokedex:
+	checkkeyitem CATCH_CHARM
+	iftruefwd .GotCatchCharm
+	writetext OakLabCatchMoreText
+	promptbutton
+	verbosegivekeyitem CATCH_CHARM
+	writetext OakLabCatchCharmText
+	waitbutton
+.GotCatchCharm
 	writetext OakLabDexCheckText
 	waitbutton
 	special ProfOaksPCBoot
-	checkevent EVENT_GOT_OVAL_CHARM_FROM_OAK
-	iftrue .NoOvalCharm
-	readvar VAR_DEXSEEN
-	ifless NUM_POKEMON, .NoOvalCharm
+	checkkeyitem OVAL_CHARM
+	iftruefwd .NoOvalCharm
+	setval16 NUM_POKEMON
+	special CountSeen
+	iffalsefwd .NoOvalCharm
 	writetext OakLabSeenAllText
 	promptbutton
 	verbosegivekeyitem OVAL_CHARM
-	setevent EVENT_GOT_OVAL_CHARM_FROM_OAK
 	writetext OakLabOvalCharmText
 	waitbutton
 .NoOvalCharm
-	checkevent EVENT_GOT_SHINY_CHARM_FROM_OAK
-	iftrue .NoShinyCharm
-	readvar VAR_DEXCAUGHT
-	ifless NUM_POKEMON, .NoShinyCharm
+	checkkeyitem SHINY_CHARM
+	iftruefwd .NoShinyCharm
+	setval16 NUM_POKEMON
+	special CountCaught
+	iffalsefwd .NoShinyCharm
 	writetext OakLabCaughtAllText
 	promptbutton
 	verbosegivekeyitem SHINY_CHARM
-	setflag ENGINE_HAVE_SHINY_CHARM
-	setevent EVENT_GOT_SHINY_CHARM_FROM_OAK
 	writetext OakLabShinyCharmText
 	waitbutton
 .NoShinyCharm
-	jumpopenedtext OakLabGoodbyeText
+	jumpthisopenedtext
+
+	text "If you're in the"
+	line "area, I hope you"
+	cont "come visit again."
+	done
 
 .BattleOak:
 	checkevent EVENT_LISTENED_TO_OAK_INTRO
-	iftrue .HeardIntro
+	iftruefwd .HeardIntro
 	writetext OakMightBeReadyText
 	waitbutton
 	setevent EVENT_LISTENED_TO_OAK_INTRO
 .HeardIntro:
 	writetext OakChallengeText
 	yesorno
-	iffalse .NotReady
+	iffalsefwd .NotReady
 	writetext OakSeenText
 	waitbutton
 	closetext
@@ -178,14 +190,19 @@ EeveeDollScript:
 	waitbutton
 	writetext EeveeDollSentText
 	waitbutton
-	jumpopenedtext ProfOakAfterTradeText
+	jumpthisopenedtext
+
+	text "Prof.Oak: Set it"
+	line "somewhere you can"
+	cont "appreciate it!"
+	done
 
 OakWelcomeKantoText:
-	text "OAK: Ah, <PLAYER>!"
+	text "Oak: Ah, <PLAYER>!"
 	line "It's good of you"
 
 	para "to come all this"
-	line "way to KANTO."
+	line "way to Kanto."
 
 	para "What do you think"
 	line "of the trainers"
@@ -195,8 +212,8 @@ OakWelcomeKantoText:
 	done
 
 OakLabGiveStarterText:
-	text "OAK: Oh, so PROF."
-	line "IVY says hello?"
+	text "Oak: Oh, so Prof."
+	line "Ivy says hello?"
 
 	para "Thanks for convey-"
 	line "ing her message,"
@@ -206,30 +223,58 @@ OakLabGiveStarterText:
 	line "of mine."
 
 	para "If she gave you a"
-	line "#MON, let me do"
+	line "#mon, let me do"
 	cont "the same!"
 
 	para "You don't see this"
-	line "#MON very often"
-	cont "in KANTO or JOHTO."
+	line "#mon very often"
+	cont "in Kanto or Johto."
 	done
 
 OakLabPartyAndBoxFullText:
 	text "Hm, you don't have"
 	line "room for it, and"
-	line "your BOX is full."
+	line "your Box is full."
 	done
 
 OakLabDexCheckText:
 	text "How is your #-"
-	line "DEX coming?"
+	line "dex coming?"
 
 	para "Let's see…"
 	done
 
+OakLabCatchMoreText:
+	text "I want to thank"
+	line "you for being of"
+
+	para "such help with"
+	line "filling out the"
+	cont "#dex."
+
+	para "Take this as a"
+	line "reward for your"
+	cont "hard work!"
+	done
+
+OakLabCatchCharmText:
+	text "Holding a Catch"
+	line "Charm will improve"
+
+	para "your chances of a"
+	line "critical capture."
+
+	para "That's when your"
+	line "# Ball is"
+
+	para "thrown just right"
+	line "and is more likely"
+	cont "to succeed!"
+	done
+
 OakLabSeenAllText:
 	text "You've been meeting"
-	line "new #MON at a"
+	line "new #mon at a"
 
 	para "good clip, haven't"
 	line "you?"
@@ -240,12 +285,12 @@ OakLabSeenAllText:
 	done
 
 OakLabOvalCharmText:
-	text "Holding an OVAL"
-	line "CHARM will improve"
+	text "Holding an Oval"
+	line "Charm will improve"
 
 	para "your chances of"
-	line "finding an EGG at"
-	cont "the DAY-CARE."
+	line "finding an Egg at"
+	cont "the Day-Care."
 	done
 
 OakLabCaughtAllText:
@@ -253,7 +298,7 @@ OakLabCaughtAllText:
 	line "justified in"
 
 	para "giving you that"
-	line "#DEX."
+	line "#dex."
 
 	para "It is a testament"
 	line "to your effort…"
@@ -264,7 +309,7 @@ OakLabCaughtAllText:
 
 	para "And to the bonds"
 	line "you have built"
-	cont "with your #MON!"
+	cont "with your #mon!"
 
 	para "Take this as a"
 	line "reward for your"
@@ -272,39 +317,34 @@ OakLabCaughtAllText:
 	done
 
 OakLabShinyCharmText:
-	text "Holding a SHINY"
-	line "CHARM will improve"
+	text "Holding a Shiny"
+	line "Charm will improve"
 
 	para "your chances of"
 	line "finding a shiny"
-	cont "#MON!"
+	cont "#mon!"
 	done
 
-OakLabGoodbyeText:
-	text "If you're in the"
-	line "area, I hope you"
-	cont "come visit again."
-	done
 
 OakMightBeReadyText:
-	text "OAK: Incredible,"
+	text "Oak: Incredible,"
 	line "<PLAYER>!"
 
 	para "You won against"
-	line "the ELITE FOUR"
+	line "the Elite Four"
 	cont "a second time!"
 
 	para "You just might be"
 	line "ready to ascend"
-	cont "MT.SILVER."
+	cont "Mt.Silver."
 	done
 
 OakChallengeText:
-	text "OAK: MT.SILVER is"
+	text "Oak: Mt.Silver is"
 	line "a tall mountain"
 
 	para "that is home to"
-	line "many wild #MON."
+	line "many wild #mon."
 
 	para "It's too dangerous"
 	line "for your average"
@@ -321,12 +361,12 @@ OakChallengeText:
 	done
 
 OakRefusedText:
-	text "OAK: Come back"
+	text "Oak: Come back"
 	line "when you're ready."
 	done
 
 OakSeenText:
-	text "OAK: Put every-"
+	text "Oak: Put every-"
 	line "thing you have"
 	cont "into this battle!"
 	done
@@ -337,14 +377,14 @@ OakWinText:
 	done
 
 OakOpenMtSilverText:
-	text "OAK: Spectacular,"
+	text "Oak: Spectacular,"
 	line "<PLAYER>!"
 
 	para "I'll make arrange-"
 	line "ments so that you"
 
-	para "can go to MT."
-	line "SILVER."
+	para "can go to Mt."
+	line "Silver."
 
 	para "It's unusual, but"
 	line "we can make an"
@@ -352,34 +392,34 @@ OakOpenMtSilverText:
 	para "exception in your"
 	line "case, <PLAYER>."
 
-	para "Go up to INDIGO"
-	line "PLATEAU. You can"
+	para "Go up to Indigo"
+	line "Plateau. You can"
 
-	para "reach MT.SILVER"
+	para "reach Mt.Silver"
 	line "from there."
 
 	para "…"
 
-	para "I let RED train on"
-	line "MT.SILVER after"
+	para "I let Red train on"
+	line "Mt.Silver after"
 
 	para "his first defeat"
-	line "as CHAMPION."
+	line "as Champion."
 
 	para "But he hasn't"
 	line "come back…"
 	done
 
 OakNoKantoBadgesText:
-	text "OAK: Hmm? You're"
+	text "Oak: Hmm? You're"
 	line "not collecting"
-	cont "KANTO GYM BADGES?"
+	cont "Kanto Gym Badges?"
 
-	para "The GYM LEADERS in"
-	line "KANTO are as tough"
+	para "The Gym Leaders in"
+	line "Kanto are as tough"
 
 	para "as any you battled"
-	line "in JOHTO."
+	line "in Johto."
 
 	para "I recommend that"
 	line "you challenge"
@@ -387,27 +427,27 @@ OakNoKantoBadgesText:
 	done
 
 OakNoEliteFourRematchText:
-	text "OAK: Wow! That's"
+	text "Oak: Wow! That's"
 	line "excellent!"
 
 	para "You collected the"
-	line "BADGES of GYMS in"
-	cont "KANTO. Well done!"
+	line "Badges of Gyms in"
+	cont "Kanto. Well done!"
 
 	para "Now you can cha-"
-	line "llenge the ELITE"
+	line "llenge the Elite"
 
-	para "FOUR with their"
-	line "best #MON."
+	para "Four with their"
+	line "best #mon."
 
 	para "Keep trying hard,"
 	line "<PLAYER>!"
 	done
 
 OakYesKantoBadgesText:
-	text "OAK: Ah, you're"
-	line "collecting KANTO"
-	cont "GYM BADGES."
+	text "Oak: Ah, you're"
+	line "collecting Kanto"
+	cont "Gym Badges."
 
 	para "I imagine that"
 	line "it's hard, but the"
@@ -419,7 +459,7 @@ OakYesKantoBadgesText:
 	line "eight, you can"
 	cont "challenge the"
 
-	para "ELITE FOUR at"
+	para "Elite Four at"
 	line "their best."
 
 	para "Keep trying hard,"
@@ -427,11 +467,11 @@ OakYesKantoBadgesText:
 	done
 
 OaksAssistant1Text:
-	text "The PROF's #MON"
-	line "TALK radio program"
+	text "The Prof's #mon"
+	line "Talk radio program"
 
 	para "isn't aired here"
-	line "in KANTO."
+	line "in Kanto."
 
 	para "It's a shame--I'd"
 	line "like to hear it."
@@ -440,7 +480,7 @@ OaksAssistant1Text:
 OaksAssistant2Text:
 	text "Thanks to your"
 	line "work on the #-"
-	cont "DEX, the PROF's"
+	cont "dex, the Prof's"
 
 	para "research is coming"
 	line "along great."
@@ -448,19 +488,19 @@ OaksAssistant2Text:
 
 OaksAssistant3Text:
 	text "Don't tell anyone,"
-	line "but PROF.OAK's"
+	line "but Prof.Oak's"
 
-	para "#MON TALK isn't"
+	para "#mon Talk isn't"
 	line "a live broadcast."
 	done
 
 OaksLabPoster1Text:
-	text "Press START to"
+	text "Press Start to"
 	line "open the Menu."
 	done
 
 OaksLabPoster2Text:
-	text "The SAVE option is"
+	text "The Save option is"
 	line "on the Menu."
 
 	para "Use it in a timely"
@@ -473,7 +513,7 @@ OaksLabPCText:
 
 	para "…"
 
-	para "PROF.OAK, how is"
+	para "Prof.Oak, how is"
 	line "your research"
 	cont "coming along?"
 
@@ -489,18 +529,18 @@ OaksLabPCText:
 	para "I'm delighted to"
 	line "hear that."
 
-	para "ELM in NEW BARK"
-	line "TOWN 8-)"
+	para "Elm in New Bark"
+	line "Town 8-)"
 	done
 
 ProfOakEeveeDollTradeText:
-	text "OAK: Oh, are you"
+	text "Oak: Oh, are you"
 	line "admiring my"
-	cont "EEVEE DOLL?"
+	cont "Eevee Doll?"
 
 	para "I'll trade it"
 	line "to you for an"
-	cont "EVERSTONE."
+	cont "Everstone."
 	done
 
 NoEverstoneText:
@@ -521,21 +561,16 @@ NoTradeText:
 
 EeveeDollText:
 	text "<PLAYER> received"
-	line "EEVEE DOLL."
+	line "Eevee Doll."
 	done
 
 EeveeDollSentText:
-	text "EEVEE DOLL"
+	text "Eevee Doll"
 	line "was sent home."
 	done
 
-ProfOakAfterTradeText:
-	text "PROF.OAK: Set it"
-	line "somewhere you can"
-	cont "appreciate it!"
-	done
 
 OaksLabPokedexText:
-	text "It's PROF.OAK's"
-	line "#DEX."
+	text "It's Prof.Oak's"
+	line "#dex."
 	done

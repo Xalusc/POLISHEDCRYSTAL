@@ -17,10 +17,10 @@ PlayersHouse2F_MapScriptHeader:
 	bg_event  6,  0, BGEVENT_IFSET, PlayersHousePoster
 
 	def_object_events
-	object_event  4,  2, SPRITE_CONSOLE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GameConsole, EVENT_PLAYERS_HOUSE_2F_CONSOLE
-	object_event  4,  4, SPRITE_DOLL_1, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Doll1, EVENT_PLAYERS_HOUSE_2F_DOLL_1
-	object_event  5,  4, SPRITE_DOLL_2, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Doll2, EVENT_PLAYERS_HOUSE_2F_DOLL_2
-	object_event  0,  1, SPRITE_BIG_DOLL, SPRITEMOVEDATA_BIGDOLL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, BigDoll, EVENT_PLAYERS_HOUSE_2F_BIG_DOLL
+	object_event  4,  2, SPRITE_CONSOLE, SPRITEMOVEDATA_STILL, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, GameConsole, EVENT_PLAYERS_HOUSE_2F_CONSOLE
+	object_event  4,  4, SPRITE_DOLL_1, SPRITEMOVEDATA_STILL, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Doll1, EVENT_PLAYERS_HOUSE_2F_DOLL_1
+	object_event  5,  4, SPRITE_DOLL_2, SPRITEMOVEDATA_STILL, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Doll2, EVENT_PLAYERS_HOUSE_2F_DOLL_2
+	object_event  0,  1, SPRITE_BIG_DOLL, SPRITEMOVEDATA_BIGDOLL, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, BigDoll, EVENT_PLAYERS_HOUSE_2F_BIG_DOLL
 
 PlayersHouse2FInitializeRoom:
 	special ToggleDecorationsVisibility
@@ -50,7 +50,6 @@ PlayersHousePoster:
 PlayersHouseRadio:
 
 if DEF(DEBUG)
-
 	opentext
 	; time
 	special Special_SetDayOfWeek
@@ -67,7 +66,7 @@ if DEF(DEBUG)
 	; judge machine
 	setflag ENGINE_JUDGE_MACHINE
 	; all key items
-for x, NUM_KEY_ITEMS
+for x, 1, NUM_KEY_ITEMS + 1
 if x != MACHINE_PART
 	givekeyitem x
 endc
@@ -76,67 +75,76 @@ endr
 for x, NUM_TMS + NUM_HMS
 	givetmhm x
 endr
-	; useful items
+	; useful items (debug: skip any items that do not fit in the Bag)
 for x, POKE_BALL, CHERISH_BALL + 1
 if x != PARK_BALL && x != SAFARI_BALL
-	giveitem x, 99
+	giveitems_unsafe x, 99
 endc
 endr
-	giveitem MAX_POTION, 99
-	giveitem FULL_RESTORE, 99
-	giveitem MAX_REVIVE, 99
-	giveitem MAX_ELIXIR, 99
-	giveitem HP_UP, 99
-	giveitem PROTEIN, 99
-	giveitem IRON, 99
-	giveitem CARBOS, 99
-	giveitem CALCIUM, 99
-	giveitem ZINC, 99
-	giveitem RARE_CANDY, 99
-	giveitem PP_UP, 99
-	giveitem PP_MAX, 99
-	giveitem SACRED_ASH, 99
-	giveitem MAX_REPEL, 99
-	giveitem MAX_REPEL, 99
-	giveitem ESCAPE_ROPE, 99
-	giveitem ABILITY_CAP, 99
-	giveitem LEAF_STONE, 99
-	giveitem FIRE_STONE, 99
-	giveitem WATER_STONE, 99
-	giveitem THUNDERSTONE, 99
-	giveitem MOON_STONE, 99
-	giveitem SUN_STONE, 99
-	giveitem DUSK_STONE, 99
-	giveitem DAWN_STONE, 99
-	giveitem SHINY_STONE, 99
-	giveitem EXP_SHARE, 99
-	giveitem LEFTOVERS, 99
-	giveitem BIG_NUGGET, 99
-	giveitem SILVER_LEAF, 99
-	giveitem GOLD_LEAF, 99
-	giveitem BOTTLE_CAP, 99
-	giveitem MULCH, 99
-	giveitem MINT_LEAF, 99
-	giveitem ODD_SOUVENIR, 10
-	giveitem ARMOR_SUIT, 1
+	giveitems_unsafe MAX_POTION, 99
+	giveitems_unsafe FULL_RESTORE, 99
+	giveitems_unsafe MAX_REVIVE, 99
+	giveitems_unsafe MAX_ELIXIR, 99
+	giveitems_unsafe HP_UP, 99
+	giveitems_unsafe PROTEIN, 99
+	giveitems_unsafe IRON, 99
+	giveitems_unsafe CARBOS, 99
+	giveitems_unsafe CALCIUM, 99
+	giveitems_unsafe ZINC, 99
+	giveitems_unsafe RARE_CANDY, 99
+	giveitems_unsafe PP_UP, 99
+	giveitems_unsafe PP_MAX, 99
+	giveitems_unsafe SACRED_ASH, 99
+	giveitems_unsafe MAX_REPEL, 99
+	giveitems_unsafe MAX_REPEL, 99
+	giveitems_unsafe ESCAPE_ROPE, 99
+	giveitems_unsafe ABILITY_CAP, 99
+	giveitems_unsafe LEAF_STONE, 99
+	giveitems_unsafe FIRE_STONE, 99
+	giveitems_unsafe WATER_STONE, 99
+	giveitems_unsafe THUNDERSTONE, 99
+	giveitems_unsafe ICE_STONE, 99
+	giveitems_unsafe MOON_STONE, 99
+	giveitems_unsafe SUN_STONE, 99
+	giveitems_unsafe DUSK_STONE, 99
+	giveitems_unsafe SHINY_STONE, 99
+	giveitems_unsafe ODD_SOUVENIR, 99
+	giveitems_unsafe EXP_SHARE, 99
+	giveitems_unsafe LEFTOVERS, 99
+	giveitems_unsafe MULCH, 99
+	giveitems_unsafe SWEET_HONEY, 99
+	giveitems_unsafe SILVER_LEAF, 99
+	giveitems_unsafe GOLD_LEAF, 99
+	giveitems_unsafe MINT_LEAF, 99
+	giveitems_unsafe BOTTLE_CAP, 99
+	giveitems_unsafe BIG_NUGGET, 99
+	giveitems_unsafe PORTRAITMAIL, 99
+	giveitems_unsafe ARMOR_SUIT, 1
+for x, FIRST_BERRY, FIRST_BERRY + NUM_BERRIES
+	giveitems_unsafe x, 99
+endr
 	; all decorations except Diploma
 for x, EVENT_DECO_BED_1, EVENT_DECO_BIG_LAPRAS_DOLL + 1
 	setevent x
 endr
 	; max money
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 1000000
-	givemoney $0, 999999
+	loadmem wMoney+0, 9_999_999 >> 16
+	loadmem wMoney+1, HIGH(9_999_999)
+	loadmem wMoney+2, LOW(9_999_999)
 	givecoins 50000
+	loadmem wBlueCardBalance, 99
 	loadmem wBattlePoints+0, 0
 	loadmem wBattlePoints+1, 250
+for x, NUM_CANDIES
+	loadmem wCandyAmounts + x, 99
+endr
+for x, NUM_WINGS
+	loadmem wWingAmounts + x * 2 + 0, HIGH(999)
+	loadmem wWingAmounts + x * 2 + 1, LOW(999)
+endr
+for x, NUM_APRICORNS
+	loadmem wApricorns + x, 99
+endr
 	; all badges
 	setflag ENGINE_ZEPHYRBADGE
 	setflag ENGINE_HIVEBADGE
@@ -174,6 +182,8 @@ endr
 	setevent EVENT_BEAT_ELITE_FOUR_AGAIN
 	setevent EVENT_BATTLE_TOWER_OPEN
 	clearevent EVENT_BATTLE_TOWER_CLOSED
+	setevent EVENT_ENABLE_DIPLOMA_PRINTING
+;	clearevent EVENT_AZALEA_TOWN_SLOWPOKES ; enables random overcast weather
 	; fly anywhere
 	setflag ENGINE_FLYPOINT_NEW_BARK
 	setflag ENGINE_FLYPOINT_CHERRYGROVE
@@ -182,6 +192,7 @@ endr
 	setflag ENGINE_FLYPOINT_AZALEA
 	setflag ENGINE_FLYPOINT_GOLDENROD
 	setflag ENGINE_FLYPOINT_ECRUTEAK
+	setflag ENGINE_FLYPOINT_SNOWTOP_MOUNTAIN
 	setflag ENGINE_FLYPOINT_OLIVINE
 	setflag ENGINE_FLYPOINT_CIANWOOD
 	setflag ENGINE_FLYPOINT_YELLOW_FOREST
@@ -190,6 +201,7 @@ endr
 	setflag ENGINE_FLYPOINT_BLACKTHORN
 	setflag ENGINE_FLYPOINT_SILVER_CAVE
 	setflag ENGINE_FLYPOINT_INDIGO_PLATEAU
+	setflag ENGINE_FLYPOINT_POKEMON_LEAGUE
 	setflag ENGINE_FLYPOINT_PALLET
 	setflag ENGINE_FLYPOINT_VIRIDIAN
 	setflag ENGINE_FLYPOINT_PEWTER
@@ -203,115 +215,135 @@ endr
 	setflag ENGINE_FLYPOINT_FUCHSIA
 	setflag ENGINE_FLYPOINT_SAFFRON
 	setflag ENGINE_FLYPOINT_CINNABAR
-	; magnet train works
-	setevent EVENT_RESTORED_POWER_TO_KANTO
+	setflag ENGINE_FLYPOINT_SHAMOUTI
+	setflag ENGINE_FLYPOINT_VALENCIA
+	setflag ENGINE_FLYPOINT_NAVEL
+;	setevent EVENT_RESTORED_POWER_TO_KANTO ; magnet train works
 	; post-e4
 	setflag ENGINE_CREDITS_SKIP
-	setflag ENGINE_HAVE_SHINY_CHARM
 	; good party
-	givepoke MEWTWO, NO_FORM, 100, BRIGHTPOWDER
-	loadmem wPartyMon1EVs+0, 252
-	loadmem wPartyMon1EVs+1, 252
-	loadmem wPartyMon1EVs+2, 252
-	loadmem wPartyMon1EVs+3, 252
-	loadmem wPartyMon1EVs+4, 252
-	loadmem wPartyMon1EVs+5, 252
-	loadmem wPartyMon1DVs+0, $ff
-	loadmem wPartyMon1DVs+1, $ff
-	loadmem wPartyMon1DVs+2, $ff
+	givepoke MEWTWO, PLAIN_FORM, 100, BRIGHTPOWDER
+for x, NUM_STATS
+	loadmem wPartyMon1EVs+x, 252
+endr
+for x, 3
+	loadmem wPartyMon1DVs+x, $ff
+endr
 	loadmem wPartyMon1Personality, ABILITY_2 | NAT_SATK_UP_ATK_DOWN
-	loadmem wPartyMon1Stats+0, HIGH(999)
-	loadmem wPartyMon1Stats+1, LOW(999)
-	loadmem wPartyMon1Stats+2, HIGH(999)
-	loadmem wPartyMon1Stats+3, LOW(999)
-	loadmem wPartyMon1Stats+4, HIGH(999)
-	loadmem wPartyMon1Stats+5, LOW(999)
-	loadmem wPartyMon1Stats+6, HIGH(999)
-	loadmem wPartyMon1Stats+7, LOW(999)
-	loadmem wPartyMon1Stats+8, HIGH(999)
-	loadmem wPartyMon1Stats+9, LOW(999)
-	; hm slaves
-	givepoke MEW, NO_FORM, 100, LEFTOVERS
-	givepoke MEW, NO_FORM, 100, LEFTOVERS
+for x, NUM_BATTLE_STATS
+	loadmem wPartyMon1Stats + x * 2 + 0, HIGH(999)
+	loadmem wPartyMon1Stats + x * 2 + 1, LOW(999)
+endr
+	; hm slave
+	givepoke MEW, PLAIN_FORM, 100, LEFTOVERS
 	loadmem wPartyMon2Moves+0, FLY
-	loadmem wPartyMon2Moves+1, SURF
-	loadmem wPartyMon2Moves+2, STRENGTH
-	loadmem wPartyMon2Moves+3, CUT
+	loadmem wPartyMon2Moves+1, HEADBUTT
+	loadmem wPartyMon2Moves+2, DIG
+	loadmem wPartyMon2Moves+3, FRESH_SNACK
 	loadmem wPartyMon2PP+0, 15
 	loadmem wPartyMon2PP+1, 15
-	loadmem wPartyMon2PP+2, 15
-	loadmem wPartyMon2PP+3, 30
-	loadmem wPartyMon3Moves+0, FLASH
-	loadmem wPartyMon3Moves+1, ROCK_SMASH
-	loadmem wPartyMon3Moves+2, HEADBUTT
-	loadmem wPartyMon3Moves+3, WATERFALL
-	loadmem wPartyMon3PP+0, 20
-	loadmem wPartyMon3PP+1, 15
-	loadmem wPartyMon3PP+2, 15
-	loadmem wPartyMon3PP+3, 15
+	loadmem wPartyMon2PP+2, 10
+	loadmem wPartyMon2PP+3, 10
+	loadmem wPartyMon2PokerusStatus, 1
 	; variant form test
-	givepoke SLOWKING, GALARIAN_FORM, 50
-;	givepoke ARTICUNO, GALARIAN_FORM, 50
-;	givepoke ZAPDOS, GALARIAN_FORM, 50
-;	givepoke MOLTRES, GALARIAN_FORM, 50
+	givepoke TYPHLOSION, HISUIAN_FORM, 50
+	loadmem wPartyMon3Shiny, SHINY_MASK
+	loadmem wPartyMon3PokerusStatus, POKERUS_CURED
+	; ext species test
+	givepoke URSALUNA, URSALUNA_BLOODMOON_FORM, 50
+	givepoke DUDUNSPARCE, DUDUNSPARCE_THREE_SEGMENT_FORM, 50
+	; evolve during battle
+	givepoke PUPITAR, 54
+	loadmem wPartyMon6Exp+0, 207967 >> 16
+	loadmem wPartyMon6Exp+1, HIGH(207967)
+	loadmem wPartyMon6Exp+2, LOW(207967)
+	; max modern evs
+	loadmem wPartyMon6HPEV, MODERN_MAX_EV
+	loadmem wPartyMon6AtkEV, MODERN_MAX_EV
+	loadmem wPartyMon6SpeEV, MODERN_EV_LIMIT - MODERN_MAX_EV * 2
+	; hyper training
+	loadmem wPartyMon6HyperTraining, %01000000
 	; fill pokedex
-;	callasm FillPokedex
-	; intro events
+	callasm FillPokedex
+;	; new bark events
 	addcellnum PHONE_MOM
-	setmapscene PLAYERS_HOUSE_1F, $1
+	setmapscene PLAYERS_HOUSE_1F, SCENE_PLAYERSHOUSE1F_NOOP
 	setevent EVENT_PLAYERS_HOUSE_MOM_1
 	clearevent EVENT_PLAYERS_HOUSE_MOM_2
-	setmapscene VERMILION_CITY, $1
-;	; prof.elm events
-;	addcellnum PHONE_ELM
+	addcellnum PHONE_ELM
 ;	setevent EVENT_GOT_CYNDAQUIL_FROM_ELM
 ;	setevent EVENT_CYNDAQUIL_POKEBALL_IN_ELMS_LAB
 ;	setevent EVENT_CHIKORITA_POKEBALL_IN_ELMS_LAB
 ;	setevent EVENT_GOT_A_POKEMON_FROM_ELM
 ;	setevent EVENT_RIVAL_CHERRYGROVE_CITY
 ;	setevent EVENT_LYRA_IN_ELMS_LAB
-;	setmapscene ELMS_LAB, $5
-;	setmapscene NEW_BARK_TOWN, $2
+;	setmapscene ELMS_LAB, SCENE_ELMSLAB_AIDE_GIVES_POTION
+;	setmapscene NEW_BARK_TOWN, SCENE_NEWBARKTOWN_NOOP
+	; cherrygrove events
+	setevent EVENT_GUIDE_GENT_IN_HIS_HOUSE
+	clearevent EVENT_GUIDE_GENT_VISIBLE_IN_CHERRYGROVE
+	setmapscene CHERRYGROVE_CITY, SCENE_CHERRYGROVECITY_NOOP
+	; route 31 events
+	setevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
+	setevent EVENT_INTRODUCED_ROUTE_LEADERS
+	; azalea events
+	setevent EVENT_AZALEA_TOWN_SLOWPOKETAIL_ROCKET
+	setevent EVENT_KURTS_HOUSE_KURT_1
+	; goldenrod events
+	setevent EVENT_BEAT_CAMPER_TODD
+	addcellnum PHONE_LYRA
+	setmapscene DAYCARE, SCENE_DAYCARE_NOOP
+	setevent EVENT_LYRA_DAYCARE
+	setevent EVENT_NURSE_SAW_TRAINER_STAR
+	setevent EVENT_INTRODUCED_TEALA
+	addcellnum PHONE_BILL
+	setevent EVENT_BEAT_PICNICKER_KIM
+	setevent EVENT_BEAT_BREEDER_THERESA
+	; ecruteak events
+	setmapscene BURNED_TOWER_1F, SCENE_BURNEDTOWER1F_FIREBREATHER_DICK
+	; olivine events
+	;setevent EVENT_RIVAL_OLIVINE_CITY
+	;setmapscene OLIVINE_CITY, SCENE_OLIVINECITY_NOOP
+	; blackthorn events
+	setevent EVENT_BEAT_DRAGON_TAMER_DARIN
+	; vermilion events
+	setmapscene VERMILION_CITY, SCENE_VERMILIONCITY_NOOP
 	closetext
+	warpfacing DOWN, GOLDENROD_CITY, 13, 14
 	end
 
 FillPokedex:
-	ld a, 1
-;	ld [wUnlockedUnownMode], a
-	ld [wFirstUnownSeen], a
-	ld [wFirstMagikarpSeen], a
-;	ld hl, wUnownDex
-;	ld a, 1
-;rept NUM_UNOWN
-;	ld [hli], a
-;	inc a
-;endr
 	ld hl, wPokedexSeen
 	call .Fill
 	ld hl, wPokedexCaught
 .Fill:
 	ld a, %11111111
-	ld bc, 31 ; 001-248
+	ld bc, NUM_UNIQUE_POKEMON / 8
 	rst ByteFill
-	ld [hl], %00111111 ; 249-254
+if NUM_UNIQUE_POKEMON % 8
+	ld [hl], 2**(NUM_UNIQUE_POKEMON % 8) - 1
+endc
 	ret
 
 else
+	; fallthrough
+endc
 
+InitialRadio:
 	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
-	iftrue .NormalRadio
+	iftruefwd .NormalRadio
 	checkevent EVENT_LISTENED_TO_INITIAL_RADIO
-	iftrue .AbbreviatedRadio
+	iftruefwd .AbbreviatedRadio
 	playmusic MUSIC_POKEMON_TALK
 	opentext
-	writetext PlayerRadioText1
+	writetext InitialRadioText1
 	pause 45
-	writetext PlayerRadioText2
+	writetext InitialRadioText2
 	pause 45
-	writetext PlayerRadioText3
+	writetext InitialRadioText3
 	pause 45
 	musicfadeout MUSIC_NEW_BARK_TOWN, 16
-	writetext PlayerRadioText4
+	writetext InitialRadioText4
 	pause 45
 	closetext
 	setevent EVENT_LISTENED_TO_INITIAL_RADIO
@@ -322,24 +354,22 @@ else
 
 .AbbreviatedRadio:
 	opentext
-	writetext PlayerRadioText4
+	writetext InitialRadioText4
 	pause 45
 	endtext
-
-endc
 
 PokemonJournalProfElmScript:
 	setflag ENGINE_READ_PROF_ELM_JOURNAL
 	jumpthistext
 
-	text "#MON JOURNAL"
+	text "#mon Journal"
 
-	para "SPECIAL FEATURE:"
-	line "#MON PROF.ELM!"
+	para "Special Feature:"
+	line "#mon Prof.Elm!"
 
-	para "PROF.ELM was the"
+	para "Prof.Elm was the"
 	line "top student of"
-	cont "PROF.OAK."
+	cont "Prof.Oak."
 
 	para "They're said to"
 	line "often argue about"
@@ -349,28 +379,27 @@ PokemonJournalProfElmScript:
 PlayersHousePC:
 	opentext
 	special Special_PlayersHousePC
-	iftrue .Warp
-	endtext
+	iffalse_endtext
 .Warp:
 	warp NONE, 0, 0
 	end
 
-PlayerRadioText1:
-	text "PROF.OAK's #MON"
-	line "TALK! Please tune"
+InitialRadioText1:
+	text "Prof.Oak's #mon"
+	line "Talk! Please tune"
 	cont "in next time!"
 	done
 
-PlayerRadioText2:
-	text "#MON CHANNEL!"
+InitialRadioText2:
+	text "#mon Channel!"
 	done
 
-PlayerRadioText3:
-	text "This is DJ MARY,"
+InitialRadioText3:
+	text "This is DJ Mary,"
 	line "your co-host!"
 	done
 
-PlayerRadioText4:
-	text "#MON!"
-	line "#MON CHANNEL…"
+InitialRadioText4:
+	text "#mon!"
+	line "#mon Channel…"
 	done

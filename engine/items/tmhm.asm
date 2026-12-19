@@ -1,8 +1,4 @@
 CanLearnTMHMMove:
-	ld a, [wPutativeTMHMMove]
-	and a
-	jmp z, GetForgottenMoves
-
 	ld a, [wCurPartySpecies]
 	ld [wCurSpecies], a
 	call GetBaseData
@@ -27,7 +23,7 @@ CanLearnTMHMMove:
 	ld b, CHECK_FLAG
 	push de
 	ld d, 0
-	predef FlagPredef
+	farcall SmallFlagAction
 	pop de
 	ret
 

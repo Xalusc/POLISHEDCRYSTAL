@@ -1,5 +1,6 @@
 Cries:
-	table_width 3, Cries
+; entries correspond to CRY_* constants (see constants/cry_constants.asm)
+	table_width 3
 	dba Cry_Nidoran_M
 	dba Cry_Nidoran_F
 	dba Cry_Slowpoke
@@ -68,4 +69,42 @@ Cries:
 	dba Cry_Tyrogue
 	dba Cry_Dunsparce
 	dba Cry_Donphan
+	dba Cry_Azurill
+	dba Cry_Wynaut
+	dba Cry_Ambipom
+	dba Cry_Mismagius
+	dba Cry_Honchkrow
+	dba Cry_Bonsly
+	dba Cry_Mime_Jr
+	dba Cry_Happiny
+	dba Cry_Munchlax
+	dba Cry_Mantyke
+	dba Cry_Weavile
+	dba Cry_Magnezone
+	dba Cry_Lickilicky
+	dba Cry_Rhyperior
+	dba Cry_Tangrowth
+	dba Cry_Electivire
+	dba Cry_Magmortar
+	dba Cry_Togekiss
+	dba Cry_Yanmega
+	dba Cry_Leafeon
+	dba Cry_Glaceon
+	dba Cry_Gliscor
+	dba Cry_Mamoswine
+	dba Cry_Porygon_Z
+	dba Cry_Sylveon
+	dba Cry_Perrserker
+	dba Cry_Cursola
+	dba Cry_Sirfetch_d
+	dba Cry_Mr_Rime
+	dba Cry_Wyrdeer
+	dba Cry_Kleavor
+	dba Cry_Ursaluna
+	dba Cry_Sneasler
+	dba Cry_Overqwil
+	dba Cry_Dudunsparce
+	dba Cry_Farigiraf
+	dba Cry_Clodsire
+	dba Cry_Annihilape
 	assert_table_length NUM_CRIES

@@ -10,47 +10,18 @@ LyrasHouse2F_MapScriptHeader:
 
 	def_bg_events
 	bg_event  4,  1, BGEVENT_JUMPTEXT, LyrasHousePCText
-	bg_event  5,  1, BGEVENT_READ, LyrasHouseRadio
+	bg_event  5,  1, BGEVENT_READ, InitialRadio
 	bg_event  7,  1, BGEVENT_READ, PokemonJournalProfElmScript
 
 	def_object_events
-	object_event  2,  3, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LyrasHouseLyraText, EVENT_LYRA_IN_HER_ROOM
-	pokemon_event  3,  3, PIDGEOT, -1, -1, PAL_NPC_BROWN, LyrasHousePidgeotText, EVENT_LYRA_IN_HER_ROOM
-	object_event  6,  2, SPRITE_N64, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_COMMAND, jumptext, LyrasHouseN64Text, -1
-
-LyrasHouseRadio:
-	checkevent EVENT_GOT_A_POKEMON_FROM_ELM
-	iftrue .NormalRadio
-	checkevent EVENT_LISTENED_TO_INITIAL_RADIO
-	iftrue .AbbreviatedRadio
-	playmusic MUSIC_POKEMON_TALK
-	opentext
-	writetext LyrasRadioText1
-	pause 45
-	writetext LyrasRadioText2
-	pause 45
-	writetext LyrasRadioText3
-	pause 45
-	musicfadeout MUSIC_NEW_BARK_TOWN, 16
-	writetext LyrasRadioText4
-	pause 45
-	closetext
-	setevent EVENT_LISTENED_TO_INITIAL_RADIO
-	end
-
-.NormalRadio:
-	jumpstd radio1
-
-.AbbreviatedRadio:
-	opentext
-	writetext LyrasRadioText4
-	pause 45
-	endtext
+	object_event  2,  3, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LyrasHouseLyraText, EVENT_LYRA_IN_HER_ROOM
+	pokemon_event  3,  3, PIDGEOT, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, LyrasHousePidgeotText, EVENT_LYRA_IN_HER_ROOM
+	object_event  6,  2, SPRITE_N64, SPRITEMOVEDATA_STILL, 0, 0, -1, PAL_NPC_N64, OBJECTTYPE_COMMAND, jumptext, LyrasHouseN64Text, -1
 
 LyrasHouseLyraText:
-	text "LYRA: Hi, <PLAYER>!"
+	text "Lyra: Hi, <PLAYER>!"
 
-	para "Hmm… My #MON"
+	para "Hmm… My #mon"
 	line "may be putting"
 
 	para "on some weight"
@@ -58,27 +29,7 @@ LyrasHouseLyraText:
 	done
 
 LyrasHousePidgeotText:
-	text "PIDGEOT: Pijiii!"
-	done
-
-LyrasRadioText1:
-	text "PROF.OAK's #MON"
-	line "TALK! Please tune"
-	cont "in next time!"
-	done
-
-LyrasRadioText2:
-	text "#MON CHANNEL!"
-	done
-
-LyrasRadioText3:
-	text "This is DJ MARY,"
-	line "your co-host!"
-	done
-
-LyrasRadioText4:
-	text "#MON!"
-	line "#MON CHANNEL…"
+	text "Pidgeot: Pijiii!"
 	done
 
 LyrasHousePCText:
@@ -89,6 +40,6 @@ LyrasHousePCText:
 
 LyrasHouseN64Text:
 	text "It's a limited-"
-	line "edition PIKACHU"
+	line "edition Pikachu"
 	cont "N64!"
 	done

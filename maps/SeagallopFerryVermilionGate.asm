@@ -1,7 +1,7 @@
 SeagallopFerryVermilionGate_MapScriptHeader:
 	def_scene_scripts
-	scene_script SeagallopFerryVermilionGateTrigger0
-	scene_script SeagallopFerryVermilionGateTrigger1
+	scene_script SeagallopFerryVermilionGateAskEnterScene, SCENE_SEAGALLOPFERRYVERMILIONGATE_ASK_ENTER
+	scene_script SeagallopFerryVermilionGateLeaveScene, SCENE_SEAGALLOPFERRYVERMILIONGATE_LEAVE
 
 	def_callbacks
 
@@ -13,14 +13,14 @@ SeagallopFerryVermilionGate_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event  6,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SeagallopFerryVermilionGateSailorScript, EVENT_OLIVINE_PORT_SAILOR_AT_GANGWAY
+	object_event  6,  4, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SeagallopFerryVermilionGateSailorScript, EVENT_OLIVINE_PORT_SAILOR_AT_GANGWAY
 
 	object_const_def
 	const SEAGALLOPFERRYVERMILIONGATE_SAILOR
 
-SeagallopFerryVermilionGateTrigger1:
+SeagallopFerryVermilionGateLeaveScene:
 	sdefer SeagallopFerryVermilionGate_PlayerArrives
-SeagallopFerryVermilionGateTrigger0:
+SeagallopFerryVermilionGateAskEnterScene:
 	end
 
 SeagallopFerryVermilionGate_PlayerArrives:
@@ -28,7 +28,7 @@ SeagallopFerryVermilionGate_PlayerArrives:
 	applymovement PLAYER, SeagallopFerryVermilionGatePlayerArriveMovementData
 	showtext SeagallopFerryVermilionCityRefusedText
 	applymovement SEAGALLOPFERRYVERMILIONGATE_SAILOR, SeagallopFerryVermilionGateSailorArrive2MovementData
-	setscene $0
+	setscene SCENE_SEAGALLOPFERRYVERMILIONGATE_ASK_ENTER
 	end
 
 SeagallopFerryVermilionGateSailorScript:
@@ -37,64 +37,68 @@ SeagallopFerryVermilionGateSailorScript:
 	writetext SeagallopFerryWelcomeText
 	waitbutton
 	checkevent EVENT_GOT_ORANGE_TICKET
-	iftrue .got_orangeticket
+	iftruefwd .got_orangeticket
 	writetext SeagallopFerryGiveOrangeTicketText
 	waitbutton
 	verbosegivekeyitem ORANGETICKET
 	setevent EVENT_GOT_ORANGE_TICKET
 .got_orangeticket
 	checkkeyitem ORANGETICKET
-	iftrue .have_orangeticket
+	iftruefwd .have_orangeticket
 	checkkeyitem MYSTICTICKET
-	iftrue .have_mysticticket_no_orangeticket
+	iftruefwd .have_mysticticket_no_orangeticket
 	checkkeyitem OLD_SEA_MAP
-	iftrue .use_old_sea_map
-	jumpopenedtext SeagallopFerryClosedText
+	iftruefwd .use_old_sea_map
+	jumpthisopenedtext
+
+	text "I'm sorry, you don't"
+	line "have a ticket."
+	done
 
 .have_orangeticket
 	checkkeyitem MYSTICTICKET
-	iftrue .have_orangeticket_and_mysticticket
+	iftruefwd .have_orangeticket_and_mysticticket
 	checkkeyitem OLD_SEA_MAP
-	iftrue .use_orangeticket_or_old_sea_map
+	iftruefwd .use_orangeticket_or_old_sea_map
 .use_orangeticket
 	writetext SeagallopFerryOrangeTicketQuestionText
 	yesorno
-	iffalse .no_ferry
+	iffalsefwd .no_ferry
 	scall SeagallopFerryDepartureScript
-	setmapscene SEAGALLOP_FERRY_SHAMOUTI_GATE, $1
+	setmapscene SEAGALLOP_FERRY_SHAMOUTI_GATE, SCENE_SEAGALLOPFERRYSHAMOUTIGATE_LEAVE
 	warp SEAGALLOP_FERRY_SHAMOUTI_GATE, 6, 5
 	end
 
 .have_mysticticket_no_orangeticket
 	checkkeyitem OLD_SEA_MAP
-	iftrue .use_mysticticket_or_old_sea_map
+	iftruefwd .use_mysticticket_or_old_sea_map
 .use_mysticticket
 	writetext SeagallopFerryMysticTicketQuestionText
 	yesorno
-	iffalse .no_ferry
+	iffalsefwd .no_ferry
 	scall SeagallopFerryDepartureScript
-	setmapscene SEAGALLOP_FERRY_NAVEL_GATE, $1
+	setmapscene SEAGALLOP_FERRY_NAVEL_GATE, SCENE_SEAGALLOPFERRYNAVELGATE_LEAVE
 	warp SEAGALLOP_FERRY_NAVEL_GATE, 6, 5
 	end
 
 .have_orangeticket_and_mysticticket
 	checkkeyitem OLD_SEA_MAP
-	iftrue .have_three_tickets
+	iftruefwd .have_three_tickets
 	writetext SeagallopFerryWhichTicketText
 	loadmenu OrangeMysticMenuDataHeader
 	verticalmenu
 	closewindow
 	ifequal $1, .use_orangeticket
 	ifequal $2, .use_mysticticket
-	sjump .no_ferry
+	sjumpfwd .no_ferry
 
 .use_old_sea_map
 	writetext SeagallopFerryOldSeaMapQuestionText
 	yesorno
-	iffalse .no_ferry
+	iffalsefwd .no_ferry
 	scall SeagallopFerryDepartureScript
-	setmapscene FARAWAY_ISLAND, $1
-	warp FARAWAY_ISLAND, 12, 42
+	setmapscene FARAWAY_ISLAND_SOUTH, SCENE_FARAWAYISLANDSOUTH_ARRIVAL
+	warp FARAWAY_ISLAND_SOUTH, 12, 12
 	end
 
 .use_mysticticket_or_old_sea_map
@@ -104,7 +108,7 @@ SeagallopFerryVermilionGateSailorScript:
 	closewindow
 	ifequal $1, .use_mysticticket
 	ifequal $2, .use_old_sea_map
-	sjump .no_ferry
+	sjumpfwd .no_ferry
 
 .use_orangeticket_or_old_sea_map
 	writetext SeagallopFerryWhichTicketText
@@ -113,7 +117,7 @@ SeagallopFerryVermilionGateSailorScript:
 	closewindow
 	ifequal $1, .use_orangeticket
 	ifequal $2, .use_old_sea_map
-	sjump .no_ferry
+	sjumpfwd .no_ferry
 
 .have_three_tickets
 	writetext SeagallopFerryWhichTicketText
@@ -127,9 +131,8 @@ SeagallopFerryVermilionGateSailorScript:
 	jumpopenedtext SeagallopFerryVermilionCityRefusedText
 
 OrangeMysticMenuDataHeader:
-	db $40 ; flags
-	db 04, 00 ; start coords
-	db 11, 15 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 4, 15, 11
 	dw .MenuData2
 	db 1 ; default option
 
@@ -141,9 +144,8 @@ OrangeMysticMenuDataHeader:
 	db "CANCEL@"
 
 MysticOldSeaMapMenuDataHeader:
-	db $40 ; flags
-	db 04, 00 ; start coords
-	db 11, 15 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 4, 15, 11
 	dw .MenuData2
 	db 1 ; default option
 
@@ -155,9 +157,8 @@ MysticOldSeaMapMenuDataHeader:
 	db "CANCEL@"
 
 OrangeOldSeaMapMenuDataHeader:
-	db $40 ; flags
-	db 04, 00 ; start coords
-	db 11, 15 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 4, 15, 11
 	dw .MenuData2
 	db 1 ; default option
 
@@ -169,9 +170,8 @@ OrangeOldSeaMapMenuDataHeader:
 	db "CANCEL@"
 
 ThreeTicketsMenuDataHeader:
-	db $40 ; flags
-	db 02, 00 ; start coords
-	db 11, 15 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 2, 15, 11
 	dw .MenuData2
 	db 1 ; default option
 
@@ -237,10 +237,6 @@ SeagallopFerryGiveOrangeTicketText:
 	line "You can have it."
 	done
 
-SeagallopFerryClosedText:
-	text "I'm sorry, you don't"
-	line "have a ticket."
-	done
 
 SeagallopFerryOrangeTicketQuestionText:
 	text "That ORANGETICKET"

@@ -18,7 +18,7 @@ CinnabarIsland_MapScriptHeader:
 	bg_event 11, 12, BGEVENT_ITEM + RARE_CANDY, EVENT_CINNABAR_ISLAND_HIDDEN_RARE_CANDY
 
 	def_object_events
-	object_event 20, 14, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
+	object_event 20, 14, SPRITE_BLUE, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CinnabarIslandBlue, EVENT_BLUE_IN_CINNABAR
 	itemball_event 22,  2, MAGMARIZER, 1, EVENT_CINNABAR_ISLAND_MAGMARIZER
 
 	object_const_def
@@ -32,7 +32,7 @@ CinnabarIslandBlue:
 	faceplayer
 	opentext
 	checkevent EVENT_LISTENED_TO_BLUE_INTRO
-	iftrue .HeardIntro
+	iftruefwd .HeardIntro
 	writetext CinnabarIslandBlueText
 	waitbutton
 	setevent EVENT_LISTENED_TO_BLUE_INTRO
@@ -41,7 +41,18 @@ CinnabarIslandBlue:
 	waitbutton
 	readvar VAR_BADGES
 	ifgreater 14, .Ready
-	jumpopenedtext CinnabarIslandBlueNotReadyText
+	jumpthisopenedtext
+
+	text "If you want to"
+	line "battle me, show me"
+
+	para "how many Kanto"
+	line "Badges you've got."
+
+	para "Less than seven…"
+	line "You're not ready"
+	cont "to battle me."
+	done
 
 .Ready
 	writetext CinnabarIslandBlueReadyText
@@ -61,10 +72,10 @@ if !DEF(DEBUG)
 	line "to see that you're"
 	cont "a trainer…"
 
-	para "My name's BLUE."
+	para "My name's Blue."
 
 	para "I was once the"
-	line "CHAMPION, although"
+	line "Champion, although"
 
 	para "it was for only a"
 	line "short time…"
@@ -96,7 +107,7 @@ if !DEF(DEBUG)
 	para "We can go on win-"
 	line "ning and losing in"
 
-	para "#MON. But if"
+	para "#mon. But if"
 	line "nature so much as"
 
 	para "twitches, we can"
@@ -121,37 +132,26 @@ CinnabarIslandBlueBattleText:
 CinnabarIslandBlueReadyText:
 	text "If you want to"
 	line "battle me, come to"
-	cont "the VIRIDIAN GYM."
+	cont "the Viridian Gym."
 
 	para "I'll take you on"
 	line "then."
 	done
 
-CinnabarIslandBlueNotReadyText:
-	text "If you want to"
-	line "battle me, show me"
-
-	para "how many KANTO"
-	line "BADGES you've got."
-
-	para "Less than seven…"
-	line "You're not ready"
-	cont "to battle me."
-	done
 
 CinnabarIslandGymSignText:
 	text "There's a notice"
 	line "here…"
 
-	para "“CINNABAR GYM has"
-	line "relocated to SEA-"
-	cont "FOAM ISLANDS.”"
+	para "“Cinnabar Gym has"
+	line "relocated to Sea-"
+	cont "foam Islands.”"
 
-	para "-- BLAINE"
+	para "-- Blaine"
 	done
 
 CinnabarIslandSignText:
-	text "CINNABAR ISLAND"
+	text "Cinnabar Island"
 
 	para "The Fiery Town of"
 	line "Burning Desire"
@@ -160,12 +160,11 @@ CinnabarIslandSignText:
 CinnabarIslandVolcanoWarningSignText:
 	text "CAUTION"
 
-	para "CINNABAR VOLCANO"
+	para "Cinnabar Volcano"
 	line "is dormant, but"
 	cont "still active!"
 
-	para "Do not explore"
-	line "the volcano"
-	cont "without a means"
-	cont "of escape!"
+	para "Do not enter the"
+	line "volcano without"
+	cont "a means of escape!"
 	done

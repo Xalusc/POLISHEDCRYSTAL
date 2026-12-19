@@ -6,6 +6,7 @@ _SafeCopyTilemapAtOnce::
 	ldh a, [hVBlank]
 	push af
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	ldh [hMapAnims], a
 
@@ -25,7 +26,7 @@ _SafeCopyTilemapAtOnce::
 	jr .gotPalUpdate
 .doNotUseOldValue
 	dec a
-	call nz, SetPalettes
+	call nz, SetDefaultBGPAndOBP
 	lb de, 0, 1
 .gotPalUpdate
 	xor a
@@ -47,15 +48,20 @@ _SafeCopyTilemapAtOnce::
 	ldh [hOAMUpdate], a
 .noForceOAMUpdate
 	bit 3, b
-	ld a, 3
-	jr z, .gotTileCount
-	ld a, 9
-.gotTileCount
-	ldh [hTilesPerCycle], a
+def NB_ROWS_TILEMAP_ONLY equ 9
+; If we're copying both maps, we won't have enough time to copy as many rows.
+; Thus, the remainder gets copied outside of VBlank, in chunks of 5 rows; this leaves a remainder of 3,
+; which is suitable to be transferred during VBlank (twice: once for each of the two maps).
+def NB_ROWS_BOTH_MAPS equ 3
+	ld a, NB_ROWS_BOTH_MAPS
+	jr z, .gotRowCount
+	ld a, NB_ROWS_TILEMAP_ONLY
+.gotRowCount
+	ldh [hBGMapCopyNRows], a
 	ld a, b
 	and %1000
 	swap a
-	or 5
+	or TRANSFER_TILEMAP_OFS
 	ldh [hBGMapMode], a ; bit 7 = skip attr map
 	ld a, 1 << 7 | 7 ; execute actual VBlank7
 	ldh [hVBlank], a
@@ -65,32 +71,6 @@ _SafeCopyTilemapAtOnce::
 	ldh [hCGBPalUpdate], a
 	pop af
 	ldh [hVBlank], a
-	pop af
-	ldh [hMapAnims], a
-	pop af
-	ldh [hBGMapMode], a
-	ret
-
-_CopyTilemapAtOnce::
-	ldh a, [hBGMapMode]
-	push af
-	ldh a, [hMapAnims]
-	push af
-
-	xor a
-	ldh [hBGMapMode], a
-	ldh [hMapAnims], a
-
-	di
-	hlcoord 0, 0, wAttrMap
-	ld a, 1 ; BANK(vStandingFrameTiles)
-	call CopyFullTilemapInHBlank
-	hlcoord 0, 0
-	xor a ; BANK(vObjTiles)
-	call CopyFullTilemapInHBlank
-
-	ei ; in case we've passed vblank
-
 	pop af
 	ldh [hMapAnims], a
 	pop af
@@ -113,7 +93,7 @@ VBlankSafeCopyTilemapAtOnce::
 	ldh a, [hBGMapMode]
 	bit 7, a
 	jr nz, .skipAttr
-	ld a, 6
+	ld a, TRANSFER_ATTRMAP_OFS
 	ldh [hBGMapMode], a
 	call UpdateBGMap
 .skipAttr
@@ -123,28 +103,21 @@ VBlankSafeCopyTilemapAtOnce::
 	jr z, .attrAndBGCopy
 ; if we only need to update tiles, copy the remaining half in hblank
 	hlcoord 0, 9
-	ld de, BG_MAP_WIDTH * 9
+	ld de, TILEMAP_WIDTH * 9
 	ld b, 9
 	jr CopyTilemapInHBlank
+
 .attrAndBGCopy
-; now copy both tile and attr map, of alternating groups of 5/5/4
-	hlcoord 0, 3, wAttrMap
-	ld de, BG_MAP_WIDTH * 3
+for x, NB_ROWS_BOTH_MAPS, SCREEN_HEIGHT, 5
+	hlcoord 0, x, wAttrmap
+	ld de, TILEMAP_WIDTH * x
 	call Copy5RowsOfTilemapInHBlank_VBK1
-	hlcoord 0, 3
-	ld de, BG_MAP_WIDTH * 3
-	call Copy5RowsOfTilemapInHBlank_VBK0
-	hlcoord 0, 8, wAttrMap
-	ld de, BG_MAP_WIDTH * 8
-	call Copy5RowsOfTilemapInHBlank_VBK1
-	hlcoord 0, 8
-	ld de, BG_MAP_WIDTH * 8
-	call Copy5RowsOfTilemapInHBlank_VBK0
-	hlcoord 0, 13, wAttrMap
-	ld de, BG_MAP_WIDTH * 13
-	call Copy5RowsOfTilemapInHBlank_VBK1
-	hlcoord 0, 13
-	ld de, BG_MAP_WIDTH * 13
+	hlcoord 0, x
+	ld de, TILEMAP_WIDTH * x
+	if x != SCREEN_HEIGHT - 5 ; omit the last call for a fallthrough
+		call Copy5RowsOfTilemapInHBlank_VBK0
+	endc
+endr
 
 ; fallthrough
 Copy5RowsOfTilemapInHBlank_VBK0:
@@ -169,7 +142,7 @@ Copy5RowsOfTilemapInHBlank:
 ; fallthrough
 CopyTilemapInHBlank:
 ; Copy all tiles to vBGMap
-	ld [hSPBuffer], sp
+	ld [wSPBuffer], sp
 
 	ld sp, hl
 	ldh a, [hBGMapAddress + 1]
@@ -180,7 +153,7 @@ CopyTilemapInHBlank:
 
 	ld a, b
 .loop
-	ldh [hTilesPerCycle], a
+	ldh [hNbRowsToCopy], a
 ; if in v/hblank, wait until not in v/hblank
 	pop bc
 	pop de
@@ -189,11 +162,11 @@ CopyTilemapInHBlank:
 	jr nc, .inVBlank1
 .waitnohbl1
 	ldh a, [rSTAT]
-	and %10
+	and STAT_OAM ; wait until mode 2-3
 	jr z, .waitnohbl1
 .waithbl1
 	ldh a, [rSTAT]
-	and %10
+	and STAT_OAM ; wait until mode 0-1
 	jr nz, .waithbl1
 ; load BGMap0
 .inVBlank1
@@ -218,8 +191,8 @@ CopyTilemapInHBlank:
 	pop de
 	ld a, e
 	ld [hli], a
-	ld [hl], d
-	inc hl
+	ld a, d
+	ld [hli], a
 
 	pop bc
 	pop de
@@ -228,11 +201,11 @@ CopyTilemapInHBlank:
 	jr nc, .inVBlank2
 .waitnohbl2
 	ldh a, [rSTAT]
-	and %10
+	and STAT_OAM ; wait until mode 2-3
 	jr z, .waitnohbl2
 .waithbl2
 	ldh a, [rSTAT]
-	and %10
+	and STAT_OAM ; wait until mode 0-1
 	jr nz, .waithbl2
 ; load BGMap0
 .inVBlank2
@@ -259,14 +232,41 @@ CopyTilemapInHBlank:
 	ld [hli], a
 	ld [hl], d
 
-	ld de, BG_MAP_WIDTH - (SCREEN_WIDTH - 1)
+	ld de, TILEMAP_WIDTH - (SCREEN_WIDTH - 1)
 	add hl, de
 
-	ldh a, [hTilesPerCycle]
+	ldh a, [hNbRowsToCopy]
 	dec a
 	jr nz, .loop
 
-	ld sp, hSPBuffer
+	ld sp, wSPBuffer
 	pop hl
 	ld sp, hl
+	ret
+
+_CopyTilemapAtOnce::
+	ldh a, [hBGMapMode]
+	push af
+	ldh a, [hMapAnims]
+	push af
+
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	ldh [hMapAnims], a
+
+	di
+	hlcoord 0, 0, wAttrmap
+	ld a, 1 ; BANK(vStandingFrameTiles)
+	call CopyFullTilemapInHBlank
+	hlcoord 0, 0
+	xor a ; BANK(vObjTiles)
+	call CopyFullTilemapInHBlank
+
+	ei ; in case we've passed vblank
+
+	pop af
+	ldh [hMapAnims], a
+	pop af
+	ldh [hBGMapMode], a
 	ret

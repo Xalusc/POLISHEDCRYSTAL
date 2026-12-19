@@ -14,19 +14,19 @@ CeladonGym_MapScriptHeader:
 	bg_event  6, 15, BGEVENT_READ, CeladonGymStatue
 
 	def_object_events
-	object_event  5,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
-	object_event  7,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerLassMichelle, -1
-	object_event  2,  8, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPicnickerTanya, -1
-	object_event  3,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerBeautyJulia, -1
-	object_event  6,  5, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerAroma_ladyDahlia, -1
-	object_event  4, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsJoandzoe1, -1
-	object_event  5, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsJoandzoe2, -1
+	object_event  5,  3, SPRITE_ERIKA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CeladonGymErikaScript, -1
+	object_event  7,  8, SPRITE_LASS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerLassMichelle, -1
+	object_event  2,  8, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPicnickerTanya, -1
+	object_event  3,  5, SPRITE_BEAUTY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerBeautyJulia, -1
+	object_event  6,  5, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerAroma_ladyDahlia, -1
+	object_event  4, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsJoandzoe1, -1
+	object_event  5, 10, SPRITE_TWIN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, GenericTrainerTwinsJoandzoe2, -1
 
 CeladonGymErikaScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_RAINBOWBADGE
-	iftrue .FightDone
+	iftruefwd .FightDone
 	writetext ErikaBeforeBattleText
 	waitbutton
 	closetext
@@ -41,25 +41,8 @@ CeladonGymErikaScript:
 	setevent EVENT_BEAT_AROMA_LADY_DAHLIA
 	setevent EVENT_BEAT_TWINS_JO_AND_ZOE
 	opentext
-	writetext PlayerReceivedRainbowBadgeText
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_RAINBOWBADGE
-	readvar VAR_BADGES
-	ifequal 9, .FirstBadge
-	ifequal 10, .SecondBadge
-	ifequal 12, .LyrasEgg
-	sjump .FightDone
-.FirstBadge:
-	specialphonecall SPECIALCALL_FIRSTBADGE
-	sjump .FightDone
-.SecondBadge:
-	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
-	iftrue .FightDone
-	specialphonecall SPECIALCALL_SECONDBADGE
-	sjump .FightDone
-.LyrasEgg:
-	specialphonecall SPECIALCALL_LYRASEGG
+	givebadge RAINBOWBADGE, KANTO_REGION
+	callstd kantopostgymevents
 .FightDone:
 	checkevent EVENT_GOT_TM19_GIGA_DRAIN
 	iftrue_jumpopenedtext ErikaAfterBattleText
@@ -67,7 +50,20 @@ CeladonGymErikaScript:
 	promptbutton
 	verbosegivetmhm TM_GIGA_DRAIN
 	setevent EVENT_GOT_TM19_GIGA_DRAIN
-	jumpopenedtext ErikaOutroText
+	jumpthisopenedtext
+
+	text "It is Giga Drain."
+
+	para "It is a wonderful"
+	line "move that drains"
+
+	para "half the damage it"
+	line "inflicts to heal"
+	cont "your #mon."
+
+	para "Please use it if"
+	line "it pleases you…"
+	done
 
 GenericTrainerLassMichelle:
 	generictrainer LASS, MICHELLE, EVENT_BEAT_LASS_MICHELLE, LassMichelleSeenText, LassMichelleBeatenText
@@ -80,7 +76,7 @@ GenericTrainerPicnickerTanya:
 	generictrainer PICNICKER, TANYA, EVENT_BEAT_PICNICKER_TANYA, PicnickerTanyaSeenText, PicnickerTanyaBeatenText
 
 	text "Oh, look at all"
-	line "your BADGES. No"
+	line "your Badges. No"
 
 	para "wonder I couldn't"
 	line "win!"
@@ -91,16 +87,16 @@ GenericTrainerBeautyJulia:
 
 	text "How do I go about"
 	line "becoming ladylike"
-	cont "like ERIKA?"
+	cont "like Erika?"
 	done
 
 GenericTrainerAroma_ladyDahlia:
 	generictrainer AROMA_LADY, DAHLIA, EVENT_BEAT_AROMA_LADY_DAHLIA, Aroma_ladyDahliaSeenText, Aroma_ladyDahliaBeatenText
 
-	text "GLOOM releases a"
+	text "Gloom releases a"
 	line "foul fragrance,"
 
-	para "but ERIKA knows"
+	para "but Erika knows"
 	line "how to turn it"
 
 	para "into a sweet"
@@ -110,27 +106,27 @@ GenericTrainerAroma_ladyDahlia:
 GenericTrainerTwinsJoandzoe1:
 	generictrainer TWINS, JOANDZOE1, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoandzoe1SeenText, TwinsJoandzoe1BeatenText
 
-	text "ERIKA will get you"
+	text "Erika will get you"
 	line "back for us!"
 	done
 
 GenericTrainerTwinsJoandzoe2:
 	generictrainer TWINS, JOANDZOE2, EVENT_BEAT_TWINS_JO_AND_ZOE, TwinsJoandzoe2SeenText, TwinsJoandzoe2BeatenText
 
-	text "ERIKA is much,"
+	text "Erika is much,"
 	line "much stronger!"
 	done
 
 CeladonGymStatue:
-	gettrainername ERIKA, 1, $1
+	gettrainername ERIKA, 1, STRING_BUFFER_4
 	checkflag ENGINE_RAINBOWBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	jumpstd gymstatue2
 
 ErikaBeforeBattleText:
-	text "ERIKA: Hello…"
+	text "Erika: Hello…"
 	line "Lovely weather,"
 
 	para "isn't it?"
@@ -139,12 +135,12 @@ ErikaBeforeBattleText:
 	para "…I'm afraid I may"
 	line "doze off…"
 
-	para "My name is ERIKA."
-	line "I am the LEADER of"
-	cont "CELADON GYM."
+	para "My name is Erika."
+	line "I am the Leader of"
+	cont "Celadon Gym."
 
 	para "…Oh? All the way"
-	line "from JOHTO, you"
+	line "from Johto, you"
 	cont "say? How nice…"
 
 	para "Oh. I'm sorry, I"
@@ -158,23 +154,18 @@ ErikaBeforeBattleText:
 	done
 
 ErikaBeatenText:
-	text "ERIKA: Oh!"
+	text "Erika: Oh!"
 	line "I concede defeat…"
 
 	para "You are remarkably"
 	line "strong…"
 
 	para "I shall give you"
-	line "the RAINBOW BADGE…"
-	done
-
-PlayerReceivedRainbowBadgeText:
-	text "<PLAYER> received"
-	line "the RAINBOW BADGE."
+	line "the Rainbow Badge…"
 	done
 
 ErikaExplainTMText:
-	text "ERIKA: That was a"
+	text "Erika: That was a"
 	line "delightful match."
 
 	para "I felt inspired."
@@ -182,22 +173,9 @@ ErikaExplainTMText:
 	cont "to have this TM."
 	done
 
-ErikaOutroText:
-	text "It is GIGA DRAIN."
-
-	para "It is a wonderful"
-	line "move that drains"
-
-	para "half the damage it"
-	line "inflicts to heal"
-	cont "your #MON."
-
-	para "Please use it if"
-	line "it pleases you…"
-	done
 
 ErikaAfterBattleText:
-	text "ERIKA: Losing"
+	text "Erika: Losing"
 	line "leaves a bitter"
 	cont "aftertaste…"
 
@@ -210,7 +188,7 @@ ErikaAfterBattleText:
 
 LassMichelleSeenText:
 	text "Do you think a"
-	line "girls-only GYM"
+	line "girls-only Gym"
 	cont "is rare?"
 	done
 
@@ -251,8 +229,8 @@ Aroma_ladyDahliaBeatenText:
 
 TwinsJoandzoe1SeenText:
 	text "We'll show you"
-	line "#MON moves that"
-	cont "ERIKA taught us!"
+	line "#mon moves that"
+	cont "Erika taught us!"
 	done
 
 TwinsJoandzoe1BeatenText:
@@ -261,10 +239,9 @@ TwinsJoandzoe1BeatenText:
 
 TwinsJoandzoe2SeenText:
 	text "We're going to"
-	line "protect ERIKA!"
+	line "protect Erika!"
 	done
 
 TwinsJoandzoe2BeatenText:
 	text "We couldn't win…"
 	done
-

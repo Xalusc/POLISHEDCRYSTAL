@@ -44,21 +44,21 @@ SaffronGym_MapScriptHeader:
 	bg_event  8, 15, BGEVENT_READ, SaffronGymStatue
 
 	def_object_events
-	object_event  9,  8, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1
-	object_event  2,  3, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerMediumDoris, -1
-	object_event  9,  3, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicLeon, -1
-	object_event 17,  3, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicJared, -1
-	object_event  2,  9, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHexManiacLuna, -1
-	object_event 17,  9, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHexManiacNatalie, -1
-	object_event  2, 15, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicFranklin, -1
-	object_event 17, 15, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerMediumRebecca, -1
-	object_event  9, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronGymGuyScript, -1
+	object_event  9,  8, SPRITE_SABRINA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, SaffronGymSabrinaScript, -1
+	object_event  2,  3, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerMediumDoris, -1
+	object_event  9,  3, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicLeon, -1
+	object_event 17,  3, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicJared, -1
+	object_event  2,  9, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHexManiacLuna, -1
+	object_event 17,  9, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerHexManiacNatalie, -1
+	object_event  2, 15, SPRITE_PSYCHIC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPsychicFranklin, -1
+	object_event 17, 15, SPRITE_GRANNY, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerMediumRebecca, -1
+	object_event  9, 14, SPRITE_GYM_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SaffronGymGuyScript, -1
 
 SaffronGymSabrinaScript:
 	faceplayer
 	opentext
 	checkflag ENGINE_SOULBADGE
-	iftrue .FightDone
+	iftruefwd .FightDone
 	writetext SabrinaIntroText
 	waitbutton
 	closetext
@@ -75,25 +75,8 @@ SaffronGymSabrinaScript:
 	setevent EVENT_BEAT_PSYCHIC_FRANKLIN
 	setevent EVENT_BEAT_MEDIUM_REBECCA
 	opentext
-	writetext ReceivedMarshBadgeText
-	playsound SFX_GET_BADGE
-	waitsfx
-	setflag ENGINE_SOULBADGE
-	readvar VAR_BADGES
-	ifequal 9, .FirstBadge
-	ifequal 10, .SecondBadge
-	ifequal 12, .LyrasEgg
-	sjump .FightDone
-.FirstBadge:
-	specialphonecall SPECIALCALL_FIRSTBADGE
-	sjump .FightDone
-.SecondBadge:
-	checkevent EVENT_GOT_GS_BALL_FROM_POKECOM_CENTER
-	iftrue .FightDone
-	specialphonecall SPECIALCALL_SECONDBADGE
-	sjump .FightDone
-.LyrasEgg:
-	specialphonecall SPECIALCALL_LYRASEGG
+	givebadge SOULBADGE, KANTO_REGION
+	callstd kantopostgymevents
 .FightDone:
 	checkevent EVENT_GOT_TM29_PSYCHIC
 	iftrue_jumpopenedtext SabrinaFightDoneText
@@ -103,15 +86,14 @@ SaffronGymSabrinaScript:
 	setevent EVENT_GOT_TM29_PSYCHIC
 	jumpthisopenedtext
 
-	text "TM29 is PSYCHIC."
+	text "TM29 is Psychic."
 
 	para "It may lower the"
-	line "target's SPCL.DEF."
+	line "target's Sp.Def."
 
 	para "You will become a"
 	line "celebrated and"
-
-	para "beloved CHAMPION!"
+	cont "beloved Champion!"
 	done
 
 GenericTrainerMediumDoris:
@@ -125,28 +107,28 @@ GenericTrainerMediumDoris:
 GenericTrainerPsychicLeon:
 	generictrainer PSYCHIC_T, LEON, EVENT_BEAT_PSYCHIC_LEON, PsychicLeonSeenText, PsychicLeonBeatenText
 
-	text "SABRINA's power is"
+	text "Sabrina's power is"
 	line "greater than mine!"
 	done
 
 GenericTrainerPsychicJared:
 	generictrainer PSYCHIC_T, JARED, EVENT_BEAT_PSYCHIC_JARED, PsychicJaredSeenText, PsychicJaredBeatenText
 
-	text "KARATE KING, the"
+	text "Karate King, the"
 	line "master of the"
 
-	para "FIGHTING DOJO, was"
+	para "Fighting Dojo, was"
 	line "just destroyed by"
-	cont "SABRINA."
+	cont "Sabrina."
 	done
 
 GenericTrainerHexManiacLuna:
 	generictrainer HEX_MANIAC, LUNA, EVENT_BEAT_HEX_MANIAC_LUNA, HexManiacLunaSeenText, HexManiacLunaBeatenText
 
-	text "ALAKAZAM is a pow-"
-	line "erful #MON,"
+	text "Alakazam is a pow-"
+	line "erful #mon,"
 
-	para "so HEX MANIACS use"
+	para "so Hex Maniacs use"
 	line "its name for"
 	cont "powerful spells."
 	done
@@ -155,8 +137,8 @@ GenericTrainerHexManiacNatalie:
 	generictrainer HEX_MANIAC, NATALIE, EVENT_BEAT_HEX_MANIAC_NATALIE, HexManiacNatalieSeenText, HexManiacNatalieBeatenText
 
 	text "Maybe I'm not cut"
-	line "out to be a HEX"
-	cont "MANIAC…"
+	line "out to be a Hex"
+	cont "Maniac…"
 	done
 
 GenericTrainerPsychicFranklin:
@@ -177,18 +159,36 @@ GenericTrainerMediumRebecca:
 SaffronGymGuyScript:
 	checkevent EVENT_BEAT_SABRINA
 	iftrue_jumptextfaceplayer SaffronGymGuyWinText
-	jumptextfaceplayer SaffronGymGuyText
+	jumpthistextfaceplayer
+
+	text "Yo, Champ in"
+	line "making!"
+
+	para "A trainer as"
+	line "skilled as you"
+
+	para "doesn't need to be"
+	line "told how to deal"
+
+	para "with Psychic-type"
+	line "#mon, right?"
+
+	para "I expect great"
+	line "things from you!"
+
+	para "Good luck!"
+	done
 
 SaffronGymStatue:
-	gettrainername SABRINA, 1, $1
+	gettrainername SABRINA, 1, STRING_BUFFER_4
 	checkflag ENGINE_SOULBADGE
-	iftrue .Beaten
+	iftruefwd .Beaten
 	jumpstd gymstatue1
 .Beaten:
 	jumpstd gymstatue2
 
 SabrinaIntroText:
-	text "SABRINA: I knew"
+	text "Sabrina: I knew"
 	line "you were coming…"
 
 	para "Three years ago I"
@@ -196,13 +196,13 @@ SabrinaIntroText:
 	cont "your arrival."
 
 	para "You're after my"
-	line "BADGE."
+	line "Badge."
 
 	para "I don't enjoy bat-"
 	line "tling, but it's my"
 
-	para "duty as a LEADER"
-	line "to confer BADGES"
+	para "duty as a Leader"
+	line "to confer Badges"
 
 	para "on anyone who has"
 	line "proven themselves"
@@ -214,7 +214,7 @@ SabrinaIntroText:
 	done
 
 SabrinaWinLossText:
-	text "SABRINA: Your"
+	text "Sabrina: Your"
 	line "power…"
 
 	para "It far exceeds"
@@ -229,23 +229,14 @@ SabrinaWinLossText:
 	para "OK, you win. You"
 	line "earned yourself"
 if DEF(FAITHFUL)
-	cont "the MARSH BADGE."
+	cont "the Marsh Badge."
 else
-	cont "the SOUL BADGE."
-endc
-	done
-
-ReceivedMarshBadgeText:
-	text "<PLAYER> received"
-if DEF(FAITHFUL)
-	line "the MARSH BADGE."
-else
-	line "the SOUL BADGE."
+	cont "the Soul Badge."
 endc
 	done
 
 SabrinaMarshBadgeText:
-	text "SABRINA: I failed"
+	text "Sabrina: I failed"
 	line "to accurately pre-"
 
 	para "dict your power."
@@ -259,8 +250,8 @@ SabrinaMarshBadgeText:
 	done
 
 SabrinaFightDoneText:
-	text "SABRINA: Your love"
-	line "for your #MON"
+	text "Sabrina: Your love"
+	line "for your #mon"
 
 	para "overwhelmed my"
 	line "psychic power…"
@@ -296,9 +287,9 @@ PsychicLeonBeatenText:
 	done
 
 PsychicJaredSeenText:
-	text "The FIGHTING DOJO"
+	text "The Fighting Dojo"
 	line "next door was once"
-	cont "this city's GYM."
+	cont "this city's Gym."
 	done
 
 PsychicJaredBeatenText:
@@ -306,8 +297,8 @@ PsychicJaredBeatenText:
 	done
 
 HexManiacLunaSeenText:
-	text "ABRA, KADABRA,"
-	line "ALAKAZAM!"
+	text "Abra, Kadabra,"
+	line "Alakazam!"
 	done
 
 HexManiacLunaBeatenText:
@@ -345,24 +336,6 @@ MediumRebeccaBeatenText:
 	line "Far too strong…"
 	done
 
-SaffronGymGuyText:
-	text "Yo, CHAMP in"
-	line "making!"
-
-	para "A trainer as"
-	line "skilled as you"
-
-	para "doesn't need to be"
-	line "told how to deal"
-
-	para "with psychic-type"
-	line "#MON, right?"
-
-	para "I expect great"
-	line "things from you!"
-
-	para "Good luck!"
-	done
 
 SaffronGymGuyWinText:
 	text "That was another"

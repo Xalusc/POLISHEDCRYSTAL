@@ -9,7 +9,13 @@
 OpenMartDialog::
 	ld a, c
 	ld [wMartType], a
-	call GetMart
+	ld hl, Marts
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	ld b, BANK(Marts)
 	call LoadMartPointer
 	ld a, [wMartType]
 	call StackJumpTable
@@ -27,6 +33,7 @@ OpenMartDialog::
 	dw TMMart
 	dw BlueCardMart
 	dw BTMart
+	dw ExpCandyMart
 
 MartDialog:
 	xor a ; MARTTYPE_STANDARD, STANDARDMART_HOWMAYIHELPYOU
@@ -42,6 +49,36 @@ HerbShop:
 	call BuyMenu
 	ld hl, Text_HerbShop_ComeAgain
 	jmp MartTextbox
+
+ExpCandyMart:
+	ld b, BANK(ExpCandyShopData)
+	ld de, ExpCandyShopData
+	call LoadMartPointer
+	call ReadMart
+	call LoadStandardMenuHeader
+	ld hl, .Text_ExpCandyMart_Intro
+	call MartTextbox
+	call ExpCandyBuyMenu
+	ld hl, .Text_ExpCandyMart_ComeAgain
+	jmp MartTextbox
+
+.Text_ExpCandyMart_Intro:
+	text "You again? Guess"
+	line "you liked that"
+	cont "candy."
+
+	para "I can hook you up."
+	line "For a price, of"
+	cont "course."
+	done
+
+.Text_ExpCandyMart_ComeAgain
+	text "Don't tell anyone"
+	line "where you got"
+	cont "these, okay?"
+	done
+
+INCLUDE "data/items/exp_candy_shop.asm"
 
 BargainShop:
 	ld b, BANK(BargainShopData)
@@ -78,7 +115,7 @@ RooftopSale:
 	ld b, BANK(RooftopSaleData1) ; BANK(RooftopSaleData2)
 	ld de, RooftopSaleData1
 	ld hl, wStatusFlags
-	bit 6, [hl] ; hall of fame
+	bit STATUSFLAGS_HALL_OF_FAME_F, [hl]
 	jr z, .ok
 	ld de, RooftopSaleData2
 .ok
@@ -178,16 +215,6 @@ LoadMartPointer:
 	ld [wFacingDirection], a
 	ret
 
-GetMart:
-	ld hl, Marts
-	add hl, de
-	add hl, de
-	ld e, [hl]
-	inc hl
-	ld d, [hl]
-	ld b, BANK(Marts)
-	ret
-
 StandardMart:
 .loop
 	ld a, [wMartJumptableIndex]
@@ -219,9 +246,9 @@ StandardMart:
 	call VerticalMenu
 	jr c, .quit
 	ld a, [wMenuCursorY]
-	cp $1
+	dec a ; 1?
 	jr z, .buy
-	cp $2
+	dec a ; 2?
 	jr z, .sell
 .quit
 	ld a, $4 ;  Come again!
@@ -420,12 +447,12 @@ GetMartPrice:
 .CharToNybble:
 	ld a, [de]
 	inc de
-	cp " "
+	cp ' '
 	jr nz, .not_space
-	ld a, "0"
+	ld a, '0'
 
 .not_space
-	sub "0"
+	sub '0'
 	ret
 
 BuyMenu:
@@ -438,6 +465,13 @@ BuyMenu_Finish:
 	call ReturnToMapWithSpeechTextbox
 	and a
 	ret
+
+ExpCandyBuyMenu:
+	call BuyMenu_InitGFX
+.loop
+	call ExpCandyBuyMenuLoop ; menu loop
+	jr nc, .loop
+	jr BuyMenu_Finish
 
 BuyTMMenu:
 	call BuyMenu_InitGFX
@@ -462,6 +496,7 @@ BTBuyMenu:
 
 BuyMenu_InitGFX:
 	xor a
+	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
 	farcall FadeOutPalettes
 	call ClearBGPalettes
@@ -507,7 +542,7 @@ BuyMenu_InitGFX:
 	call ApplyTilemapInVBlank
 	ld a, CGB_BUYMENU_PALS
 	call GetCGBLayout
-	call SetPalettes
+	call SetDefaultBGPAndOBP
 ; Not graphics-related, but common to all BuyMenu_InitGFX callers
 	xor a
 	ld [wMenuScrollPositionBackup], a
@@ -551,9 +586,9 @@ MartAskPurchaseQuantity:
 	inc hl
 	inc hl
 	ld a, [hl]
-	and a
+	and a ; 0?
 	jmp z, StandardMartAskPurchaseQuantity
-	cp 1
+	dec a ; 1?
 	jmp z, BargainShopAskPurchaseQuantity
 	jmp RooftopSaleAskPurchaseQuantity
 
@@ -580,6 +615,7 @@ GetMartDialogGroup:
 	dwb .TMMartPointers, 0
 	dwb .BlueCardMartPointers, 0
 	dwb .BTMartPointers, 0
+	dwb .ExpCandyMartPointers, 2
 
 .StandardMartPointers:
 	dw Text_Mart_HowMany
@@ -669,6 +705,14 @@ GetMartDialogGroup:
 	dw Text_BTMart_HereYouGo
 	dw BlueCardBuyMenuLoop
 
+.ExpCandyMartPointers:
+	dw Text_Mart_HowMany
+	dw Text_Mart_CostsThisMuch
+	dw Text_Mart_InsufficientFunds
+	dw Text_Mart_BagFull
+	dw Text_Mart_HereYouGo
+	dw ExpCandyBuyMenuLoop
+
 BuyMenuLoop:
 	farcall PlaceMoneyTopRight
 	call UpdateSprites
@@ -677,7 +721,7 @@ BuyMenuLoop:
 	call DoMartScrollingMenu
 	call SpeechTextbox
 	ld a, [wMenuJoypad]
-	cp B_BUTTON
+	cp PAD_B
 	jmp z, MartMenuLoop_SetCarry
 	call MartAskPurchaseQuantity
 	jr c, .cancel
@@ -729,8 +773,55 @@ BuyMenuLoop:
 	ret
 
 .PremierBallText
-	text_far MartPremierBallText
-	text_end
+	text_farend MartPremierBallText
+ExpCandyBuyMenuLoop:
+	farcall PlaceMoneyTopRight
+	call UpdateSprites
+	ld hl, MenuDataHeader_ExpCandyBuy
+	call CopyMenuHeader
+	call DoMartScrollingMenu
+	call SpeechTextbox
+	ld a, [wMenuJoypad]
+	cp PAD_B
+	jmp z, MartMenuLoop_SetCarry
+	call MartAskPurchaseQuantity
+	jr c, .cancel
+	call ExpCandyConfirmPurchase
+	jr c, .cancel
+	ld de, wMoney
+	ld bc, hMoneyTemp
+	call CompareMoney
+	jmp c, MartMenuLoop_InsufficientFunds
+	call ReceiveExpCandy
+	jmp nc, MartMenuLoop_InsufficientBagSpace
+	call PlayTransactionSound
+	ld de, wMoney
+	ld bc, hMoneyTemp
+	call TakeMoney
+	ld a, MARTTEXT_HERE_YOU_GO
+	call LoadBuyMenuText
+	call JoyWaitAorB
+.cancel
+	call SpeechTextbox
+	and a
+	ret
+
+ReceiveExpCandy:
+	ld hl, wCandyAmounts
+	ld a, [wCurItem]
+	dec a
+	ld d, 0
+	ld e, a
+	add hl, de
+	ld a, [wItemQuantityChangeBuffer]
+	ld c, a
+	ld a, [hl]
+	add c
+	cp 100
+	ret nc
+	ld [hl], a
+	scf
+	ret
 
 BuyTMMenuLoop:
 	farcall PlaceMoneyTopRight
@@ -740,7 +831,7 @@ BuyTMMenuLoop:
 	call DoMartScrollingMenu
 	call SpeechTextbox
 	ld a, [wMenuJoypad]
-	cp B_BUTTON
+	cp PAD_B
 	jmp z, MartMenuLoop_SetCarry
 	call TMMartAskPurchaseQuantity
 	jr c, .cancel
@@ -771,7 +862,7 @@ BlueCardBuyMenuLoop:
 	call DoMartScrollingMenu
 	call SpeechTextbox
 	ld a, [wMenuJoypad]
-	cp B_BUTTON
+	cp PAD_B
 	jmp z, MartMenuLoop_SetCarry
 	call MartConfirmPurchase
 	jr c, .cancel
@@ -801,7 +892,7 @@ BTBuyMenuLoop:
 	call DoMartScrollingMenu
 	call SpeechTextbox
 	ld a, [wMenuJoypad]
-	cp B_BUTTON
+	cp PAD_B
 	jr z, MartMenuLoop_SetCarry
 	call BTMartAskPurchaseQuantity
 	jr c, .cancel
@@ -861,7 +952,16 @@ StandardMartAskPurchaseQuantity:
 
 MartConfirmPurchase:
 BTMartConfirmPurchase:
-	predef PartyMonItemName
+	farcall PartyMonItemName
+	ld a, MARTTEXT_COSTS_THIS_MUCH
+	call LoadBuyMenuText
+	jmp YesNoBox
+
+ExpCandyConfirmPurchase:
+	ld a, [wCurItem]
+	ld [wNamedObjectIndex], a
+	call GetExpCandyName
+	call CopyName1
 	ld a, MARTTEXT_COSTS_THIS_MUCH
 	call LoadBuyMenuText
 	jmp YesNoBox
@@ -877,7 +977,7 @@ TMMartConfirmPurchase:
 	inc a
 	ld [wTempTMHM], a
 
-	predef GetTMHMMove
+	farcall GetTMHMMove
 	ld a, [wTempTMHM]
 	ld [wPutativeTMHMMove], a
 	call GetMoveName
@@ -942,9 +1042,9 @@ RooftopSaleAskPurchaseQuantity:
 	add hl, de
 	add hl, de
 	inc hl
-	ld e, [hl]
-	inc hl
+	ld a, [hli]
 	ld d, [hl]
+	ld e, a
 
 	farcall RooftopSale_SelectQuantityToBuy
 	jmp ExitMenu
@@ -985,9 +1085,7 @@ TMMartAskPurchaseQuantity:
 	ret
 
 .AlreadyHaveTMText
-	text_far AlreadyHaveTMText
-	text_end
-
+	text_farend AlreadyHaveTMText
 BTMartAskPurchaseQuantity:
 	ld a, MARTTEXT_HOW_MANY
 	call LoadBuyMenuText
@@ -1049,19 +1147,14 @@ BTMartCompareBP:
 Text_Mart_HowMany:
 Text_BTMart_HowMany:
 	; How many?
-	text_far _MartHowManyText
-	text_end
-
+	text_farend _MartHowManyText
 Text_Mart_CostsThisMuch:
 Text_AdventurerMart_CostsThisMuch:
 	; @ (S) will be ¥@ .
-	text_far _MartFinalPriceText
-	text_end
-
+	text_farend _MartFinalPriceText
 MenuDataHeader_Buy:
-	db $40 ; flags
-	db 03, 06 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 6, 3, 19, 11
 	dw .menudata2
 	db 1 ; default option
 
@@ -1070,14 +1163,28 @@ MenuDataHeader_Buy:
 	db 4, 8 ; rows, columns
 	db 1 ; horizontal spacing
 	dbw 0, wCurMart
-	dba PlaceMartItemName
+	dba PlaceMenuItemName
 	dba MartMenu_PrintBCDPrices
 	dba UpdateItemIconAndDescriptionAndBagQuantity
 
+MenuDataHeader_ExpCandyBuy:
+	db MENU_BACKUP_TILES
+	menu_coords 6, 3, 19, 11
+	dw .menudata2
+	db 1 ; default option
+
+.menudata2
+	db $30 ; pointers
+	db 4, 8 ; rows, columns
+	db 1 ; horizontal spacing
+	dbw 0, wCurMart
+	dba PlaceMenuExpCandyName
+	dba MartMenu_PrintBCDPrices
+	dba UpdateExpCandyIconAndDescriptionAndBagQuantity
+
 TMMenuDataHeader_Buy:
-	db $40 ; flags
-	db 03, 06 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 6, 3, 19, 11
 	dw .menudata2
 	db 1 ; default option
 
@@ -1105,9 +1212,8 @@ MartMenu_PrintBCDPrices:
 	jmp PrintBCDNumber
 
 BlueCardMenuDataHeader_Buy:
-	db $40 ; flags
-	db 03, 06 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 6, 3, 19, 11
 	dw .menudata2
 	db 1 ; default option
 
@@ -1116,7 +1222,7 @@ BlueCardMenuDataHeader_Buy:
 	db 4, 8 ; rows, columns
 	db 1 ; horizontal spacing
 	dbw 0, wCurMart
-	dba PlaceMartItemName
+	dba PlaceMenuItemName
 	dba .PrintPointCosts
 	dba UpdateItemIconAndDescriptionAndBagQuantity
 
@@ -1134,9 +1240,8 @@ BlueCardMenuDataHeader_Buy:
 	db " Pts@"
 
 BTMenuDataHeader_Buy:
-	db $40 ; flags
-	db 03, 06 ; start coords
-	db 11, 19 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 6, 3, 19, 11
 	dw .menudata2
 	db 1 ; default option
 
@@ -1145,7 +1250,7 @@ BTMenuDataHeader_Buy:
 	db 4, 8 ; rows, columns
 	db 1 ; horizontal spacing
 	dbw 0, wCurMart
-	dba PlaceMartItemName
+	dba PlaceMenuItemName
 	dba .PrintPointCosts
 	dba UpdateItemIconAndDescriptionAndBagQuantity
 
@@ -1172,79 +1277,51 @@ GetCursorItemPointCost:
 
 Text_HerbShop_Intro:
 	; Hello, dear. I sell inexpensive herbal medicine. They're good, but a trifle bitter. Your #MON may not like them. Hehehehe…
-	text_far _HerbShopLadyIntroText
-	text_end
-
+	text_farend _HerbShopLadyIntroText
 Text_HerbShop_CostsThisMuch:
 	; @ (S) will be ¥@ .
-	text_far _HerbalLadyFinalPriceText
-	text_end
-
+	text_farend _HerbalLadyFinalPriceText
 Text_HerbShop_HereYouGo:
 	; Thank you, dear. Hehehehe…
-	text_far _HerbalLadyThanksText
-	text_end
-
+	text_farend _HerbalLadyThanksText
 Text_HerbShop_BagFull:
 	; Oh? Your PACK is full, dear.
-	text_far _HerbalLadyPackFullText
-	text_end
-
+	text_farend _HerbalLadyPackFullText
 Text_HerbShop_InsufficientFunds:
 	; Hehehe… You don't have the money.
-	text_far _HerbalLadyNoMoneyText
-	text_end
-
+	text_farend _HerbalLadyNoMoneyText
 Text_HerbShop_ComeAgain:
 	; Come again, dear. Hehehehe…
-	text_far _HerbalLadyComeAgainText
-	text_end
-
+	text_farend _HerbalLadyComeAgainText
 Text_BargainShop_Intro:
 	; Hiya! Care to see some bargains? I sell rare items that nobody else carries--but only one of each item.
-	text_far _BargainShopIntroText
-	text_end
-
+	text_farend _BargainShopIntroText
 Text_BargainShop_CostsThisMuch:
 	; costs ¥@ . Want it?
-	text_far _BargainShopFinalPriceText
-	text_end
-
+	text_farend _BargainShopFinalPriceText
 Text_BargainShop_HereYouGo:
 Text_SilphMart_HereYouGo:
 Text_AdventurerMart_HereYouGo:
 Text_BazaarMart_HereYouGo:
 	; Thanks.
-	text_far _BargainShopThanksText
-	text_end
-
+	text_farend _BargainShopThanksText
 Text_BargainShop_BagFull:
 Text_AdventurerMart_BagFull:
 	; Uh-oh, your PACK is chock-full.
-	text_far _BargainShopPackFullText
-	text_end
-
+	text_farend _BargainShopPackFullText
 Text_BargainShop_SoldOut:
 	; You bought that already. I'm all sold out of it.
-	text_far _BargainShopSoldOutText
-	text_end
-
+	text_farend _BargainShopSoldOutText
 Text_BargainShop_InsufficientFunds:
 Text_AdventurerMart_InsufficientFunds:
 	; Uh-oh, you're short on funds.
-	text_far _BargainShopNoFundsText
-	text_end
-
+	text_farend _BargainShopNoFundsText
 Text_BargainShop_ComeAgain:
 	; Come by again sometime.
-	text_far _BargainShopComeAgainText
-	text_end
-
+	text_farend _BargainShopComeAgainText
 Text_Pharmacist_Intro:
 	; What's up? Need some medicine?
-	text_far _PharmacyIntroText
-	text_end
-
+	text_farend _PharmacyIntroText
 Text_HerbShop_HowMany:
 Text_Pharmacy_HowMany:
 Text_SilphMart_HowMany:
@@ -1252,136 +1329,88 @@ Text_AdventurerMart_HowMany:
 Text_InformalMart_HowMany:
 Text_BazaarMart_HowMany:
 	; How many?
-	text_far _PharmacyHowManyText
-	text_end
-
+	text_farend _HowManyText
 Text_Pharmacy_CostsThisMuch:
 Text_SilphMart_CostsThisMuch:
 Text_InformalMart_CostsThisMuch:
 Text_BazaarMart_CostsThisMuch:
 	; @ (S) will cost ¥@ .
-	text_far _PharmacyFinalPriceText
-	text_end
-
+	text_farend _PharmacyFinalPriceText
 Text_Pharmacy_HereYouGo:
 Text_InformalMart_HereYouGo:
 	; Thanks much!
-	text_far _PharmacyThanksText
-	text_end
-
+	text_farend _PharmacyThanksText
 Text_Pharmacy_BagFull:
 Text_SilphMart_BagFull:
 Text_InformalMart_BagFull:
 Text_BazaarMart_BagFull:
 	; You don't have any more space.
-	text_far _PharmacyPackFullText
-	text_end
-
+	text_farend _PharmacyPackFullText
 Text_Pharmacy_InsufficientFunds:
 Text_SilphMart_InsufficientFunds:
 Text_InformalMart_InsufficientFunds:
 Text_BazaarMart_InsufficientFunds:
 	; Huh? That's not enough money.
-	text_far _PharmacyNoMoneyText
-	text_end
-
+	text_farend _PharmacyNoMoneyText
 Text_Pharmacist_ComeAgain:
 Text_InformalMart_ComeAgain:
 	; All right. See you around.
-	text_far _PharmacyComeAgainText
-	text_end
-
+	text_farend _PharmacyComeAgainText
 Text_SilphMart_Intro:
 	; Employees like me have access to company swag! Want to buy some?
-	text_far SilphMartIntroText
-	text_end
-
+	text_farend SilphMartIntroText
 Text_SilphMart_ComeAgain:
 	; Come again! I could use the side income.
-	text_far SilphMartComeAgainText
-	text_end
-
+	text_farend SilphMartComeAgainText
 Text_AdventurerMart_Intro:
 	; I picked up some rare items abroad!
-	text_far AdventurerMartIntroText
-	text_end
-
+	text_farend AdventurerMartIntroText
 Text_AdventurerMart_ComeAgain:
 Text_BazaarMart_ComeAgain:
 	; Come by again!
-	text_far AdventurerMartComeAgainText
-	text_end
-
+	text_farend AdventurerMartComeAgainText
 Text_InformalMart_Intro:
 	; What's up? Need some supplies?
-	text_far InformalMartIntroText
-	text_end
-
+	text_farend InformalMartIntroText
 Text_BazaarMart_Intro:
 	; Come take a look at my wares!
-	text_far BazaarMartIntroText
-	text_end
-
+	text_farend BazaarMartIntroText
 Text_TMMart_CostsThisMuch:
 	; @  @  will be ¥@ .
-	text_far TMMartCostsThisMuchText
-	text_end
-
+	text_farend TMMartCostsThisMuchText
 Text_BlueCardMart_HowMayIHelpYou:
 	; Which prize would you like?
-	text_far _BuenaAskWhichPrizeText
-	text_end
-
+	text_farend _BuenaAskWhichPrizeText
 Text_BlueCardMart_CostsThisMuch:
 	; ? Is that right?
-	text_far _BuenaIsThatRightText
-	text_end
-
+	text_farend _BuenaIsThatRightText
 Text_BlueCardMart_InsufficientFunds:
 	; You don't have enough points.
-	text_far _BuenaNotEnoughPointsText
-	text_end
-
+	text_farend _BuenaNotEnoughPointsText
 Text_BlueCardMart_BagFull:
 	; You have no room for it.
-	text_far _BuenaNoRoomText
-	text_end
-
+	text_farend _BuenaNoRoomText
 Text_BlueCardMart_HereYouGo:
 	; Here you go!
-	text_far _BuenaHereYouGoText
-	text_end
-
+	text_farend _BuenaHereYouGoText
 Text_BlueCardMart_ComeAgain:
 	; Oh. Please come back again!
-	text_far _BuenaComeAgainText
-	text_end
-
+	text_farend _BuenaComeAgainText
 Text_BTMart_HowMayIHelpYou:
 	; Welcome to the Exchange Service Corner! You can trade in your BP for prizes.
-	text_far BTMartHowMayIHelpYouText
-	text_end
-
+	text_farend BTMartHowMayIHelpYouText
 Text_BTMart_CostsThisMuch:
 	; @  @(s)  will cost @ BP.
-	text_far BTMartCostsThisMuchText
-	text_end
-
+	text_farend BTMartCostsThisMuchText
 Text_BTMart_InsufficientFunds:
 	; I'm sorry, but you don’t have enough BP.
-	text_far BTMartInsufficientFundsText
-	text_end
-
+	text_farend BTMartInsufficientFundsText
 Text_BTMart_BagFull:
 	; I'm sorry, but your Bag is full.
-	text_far BTMartBagFullText
-	text_end
-
+	text_farend BTMartBagFullText
 Text_BTMart_ComeAgain:
 	; Please come back any time you want!
-	text_far BTMartComeAgainText
-	text_end
-
+	text_farend BTMartComeAgainText
 SellMenu:
 	call DisableSpriteUpdates
 	farcall DepositSellInitPackBuffers
@@ -1439,7 +1468,7 @@ SellMenu:
 	ld a, [wMartItemID]
 	ld hl, wNumItems
 	call TossItem
-	predef PartyMonItemName
+	farcall PartyMonItemName
 	call ClearSpeechBox
 	ld hl, Text_Mart_SoldForAmount
 	call PrintTextboxText
@@ -1454,23 +1483,16 @@ SellMenu:
 
 Text_Mart_SellHowMany:
 	; How many?
-	text_far _MartSellHowManyText
-	text_end
-
+	text_farend _MartSellHowManyText
 Text_Mart_ICanPayThisMuch:
 	; I can pay you ¥@ . Is that OK?
-	text_far _MartSellPriceText
-	text_end
-
+	text_farend _MartSellPriceText
 Text_Mart_HowMayIHelpYou:
 	; Welcome! How may I help you?
-	text_far _MartWelcomeText
-	text_end
-
+	text_farend _MartWelcomeText
 MenuDataHeader_BuySell:
-	db $40 ; flags
-	db 00, 00 ; start coords
-	db 08, 07 ; end coords
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 7, 8
 	dw .menudata2
 	db 1 ; default option
 
@@ -1484,37 +1506,23 @@ MenuDataHeader_BuySell:
 Text_Mart_HereYouGo:
 Text_BTMart_HereYouGo:
 	; Here you are. Thank you!
-	text_far _MartThanksText
-	text_end
-
+	text_farend _MartThanksText
 Text_Mart_InsufficientFunds:
 	; You don't have enough money.
-	text_far _MartNoMoneyText
-	text_end
-
+	text_farend _MartNoMoneyText
 Text_Mart_BagFull:
 	; You can't carry any more items.
-	text_far _MartPackFullText
-	text_end
-
+	text_farend _MartPackFullText
 TextMart_CantBuyFromYou:
 	; Sorry, I can't buy that from you.
-	text_far _MartCantBuyText
-	text_end
-
+	text_farend _MartCantBuyText
 Text_Mart_ComeAgain:
 	; Please come again!
-	text_far _MartComeAgainText
-	text_end
-
+	text_farend _MartComeAgainText
 Text_Mart_AnythingElse:
-	text_far _MartAskMoreText
-	text_end
-
+	text_farend _MartAskMoreText
 Text_Mart_SoldForAmount:
-	text_far _MartBoughtText
-	text_end
-
+	text_farend _MartBoughtText
 PlayTransactionSound:
 	call WaitSFX
 	ld de, SFX_TRANSACTION
