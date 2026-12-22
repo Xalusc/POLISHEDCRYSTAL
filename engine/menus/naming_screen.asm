@@ -186,16 +186,16 @@ NamingScreen:
 INCLUDE "data/player/sprite_anims.asm"
 
 .PlayerNameString:
-	db "Your name?@"
+	db "YOUR NAME?@"
 
 .RivalNameString:
-	db "Rival's name?@"
+	db "RIVAL'S NAME?@"
 
 .TrendyPhraseString:
 	db "What's trendy?@"
 
 .BoxNameString:
-	db "Box name?@"
+	db "BOX NAME?@"
 
 NamingScreen_InitText:
 	call WaitTop
@@ -1095,4 +1095,4 @@ NamingScreen_DrawBorders:
 	db NAMINGSCREEN_BORDER + 7
 
 .ShiftDelEnd:
-	db "Shift  Del   End@"
+	db "SHIFT  DEL   END@"

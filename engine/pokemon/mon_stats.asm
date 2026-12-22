@@ -122,11 +122,11 @@ endr
 AllStatNames:
 	db   "Health<NEXT>"
 MostStatNames:
-	db   "Attack"
-	next "Defense"
-	next "Sp.Atk"
-	next "Sp.Def"
-	next "Speed"
+	db   "ATTACK"
+	next "DEFENSE"
+	next "SPCL.ATK"
+	next "SPCL.DEF"
+	next "SPEED"
 	next "@"
 
 PrintStatDifferences:

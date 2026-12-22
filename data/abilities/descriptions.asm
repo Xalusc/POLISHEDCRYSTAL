@@ -178,7 +178,7 @@ DrizzleDescription:
 	done
 
 SpeedBoostDescription:
-	text "Its Speed stat is"
+	text "Its SPEED stat is"
 	next "gradually boosted."
 	done
 
@@ -215,12 +215,12 @@ StaticDescription:
 
 VoltAbsorbDescription:
 	text "Restores HP if hit"
-	next "by Electric moves."
+	next "by electric moves."
 	done
 
 WaterAbsorbDescription:
 	text "Restores HP if hit"
-	next "by Water moves."
+	next "by water moves."
 	done
 
 ObliviousDescription:
@@ -234,8 +234,8 @@ CloudNineDescription:
 	done
 
 CompoundEyesDescription:
-	text "Boosts the Poké-"
-	next "mon's accuracy."
+	text "Boosts the POKé-"
+	next "MON's accuracy."
 	done
 
 InsomniaDescription:
@@ -251,7 +251,7 @@ PastelVeilDescription:
 	done
 
 FlashFireDescription:
-	text "Boosts Fire moves"
+	text "Boosts fire moves"
 	next "if hit by one."
 	done
 
@@ -272,7 +272,7 @@ SuctionCupsDescription:
 
 IntimidateDescription:
 	text "Lowers the foe's"
-	next "Attack stat."
+	next "ATTACK stat."
 	done
 
 ShadowTagDescription:
@@ -282,17 +282,17 @@ ShadowTagDescription:
 
 LevitateDescription:
 	text "Gives immunity to"
-	next "Ground-type moves."
+	next "ground-type moves."
 	done
 
 EffectSporeDescription:
 	text "Contact may cause"
-	next "Par, Psn, or Slp."
+	next "PRZ, PSN, or SLP."
 	done
 
 SynchronizeDescription:
-	text "Passes Psn, Par,"
-	next "or Brn to foes."
+	text "Passes PSN, PRZ,"
+	next "or BRN to foes."
 	done
 
 ClearBodyDescription:
@@ -308,7 +308,7 @@ NaturalCureDescription:
 
 LightningRodDescription:
 	text "Electric moves"
-	next "boost Sp.Atk."
+	next "boost SPCL.ATK."
 	done
 
 SereneGraceDescription:
@@ -317,27 +317,27 @@ SereneGraceDescription:
 	done
 
 SwiftSwimDescription:
-	text "Boosts its Speed"
+	text "Boosts its SPEED"
 	next "in rain."
 	done
 
 ChlorophyllDescription:
-	text "Boosts its Speed"
+	text "Boosts its SPEED"
 	next "in sunshine."
 	done
 
 IlluminateDescription:
 	text "Raises the rate"
-	next "of wild #mon."
+	next "of wild #MON."
 	done
 
 TraceDescription:
 	text "Copies the foe's"
-	next "Ability."
+	next "ability."
 	done
 
 HugePowerDescription:
-	text "Boosts its Attack"
+	text "Boosts its ATTACK"
 	next "stat."
 	done
 
@@ -363,7 +363,7 @@ WaterVeilDescription:
 
 MagnetPullDescription:
 	text "Prevents escape by"
-	next "Steel-type foes."
+	next "steel-type foes."
 	done
 
 SoundproofDescription:
@@ -388,7 +388,7 @@ PressureDescription:
 
 ThickFatDescription:
 	text "Ups resistance to"
-	next "Fire and Ice."
+	next "fire and ice."
 	done
 
 EarlyBirdDescription:
@@ -403,7 +403,7 @@ FlameBodyDescription:
 
 RunAwayDescription:
 	text "Sure getaway from"
-	next "wild #mon."
+	next "wild #MON."
 	done
 
 KeenEyeDescription:
@@ -413,16 +413,16 @@ KeenEyeDescription:
 
 HyperCutterDescription:
 	text "Prevents foes from"
-	next "lowering Attack."
+	next "lowering ATTACK."
 	done
 
 PickupDescription:
-	text "The #mon may"
+	text "The #MON may"
 	next "pick up items."
 	done
 
 HustleDescription:
-	text "Boosts Attack, but"
+	text "Boosts ATTACK, but"
 	next "lowers accuracy."
 	done
 
@@ -442,12 +442,12 @@ ShedSkinDescription:
 	done
 
 GutsDescription:
-	text "Boosts Attack on"
+	text "Boosts ATTACK on"
 	next "status problems."
 	done
 
 MarvelScaleDescription:
-	text "Boosts Defense on"
+	text "Boosts DEFENSE on"
 	next "status problems."
 	done
 
@@ -457,12 +457,12 @@ LiquidOozeDescription:
 	done
 
 OvergrowDescription:
-	text "Boosts Grass moves"
+	text "Boosts grass moves"
 	next "in a pinch."
 	done
 
 BlazeDescription:
-	text "Boosts Fire moves"
+	text "Boosts fire moves"
 	next "in a pinch."
 	done
 
@@ -472,7 +472,7 @@ TorrentDescription:
 	done
 
 SwarmDescription:
-	text "Boosts Bug moves"
+	text "Boosts bug moves"
 	next "in a pinch."
 	done
 
@@ -498,7 +498,7 @@ TangledFeetDescription:
 
 MotorDriveDescription:
 	text "Electric moves"
-	next "boost Speed."
+	next "boost SPEED."
 	done
 
 RivalryDescription:
@@ -507,7 +507,7 @@ RivalryDescription:
 	done
 
 SteadfastDescription:
-	text "Boosts Speed when"
+	text "Boosts SPEED when"
 	next "it flinches."
 	done
 
@@ -518,16 +518,16 @@ SnowCloakDescription:
 
 GluttonyDescription:
 	text "Encourages early"
-	next "Berry use."
+	next "BERRY use."
 	done
 
 AngerPointDescription:
-	text "Maxes Attack after"
+	text "Maxes ATTACK after"
 	next "a critical hit."
 	done
 
 UnburdenDescription:
-	text "Boosts Speed when"
+	text "Boosts SPEED when"
 	next "held item is lost."
 	done
 
@@ -567,12 +567,12 @@ HydrationDescription:
 	done
 
 SolarPowerDescription:
-	text "Boosts Sp.Atk but"
+	text "Boosts SP.ATK but"
 	next "lowers HP in sun."
 	done
 
 QuickFeetDescription:
-	text "Boosts Speed with"
+	text "Boosts SPEED with"
 	next "status problems."
 	done
 
@@ -644,7 +644,7 @@ SolidRockDescription:
 
 ScrappyDescription:
 	text "Enables moves to"
-	next "hit Ghost-types."
+	next "hit ghost-types."
 	done
 
 IceBodyDescription:
@@ -658,11 +658,11 @@ SnowWarningDescription:
 	done
 
 HoneyGatherDescription:
-	text "The #mon may"
+	text "The #MON may"
 if DEF(FAITHFUL)
-	next "gather Honey."
+	next "gather HONEY."
 else
-	next "find Sweet Honey."
+	next "find SWEET HONEY."
 endc
 	done
 
@@ -698,11 +698,11 @@ ContraryDescription:
 
 UnnerveDescription:
 	text "Prevents foes from"
-	next "eating Berries."
+	next "eating BERRIES."
 	done
 
 DefiantDescription:
-	text "Boosts Attack when"
+	text "Boosts ATTACK when"
 	next "stats are lowered."
 	done
 
@@ -713,12 +713,12 @@ CursedBodyDescription:
 
 WeakArmorDescription:
 	text "Physical attacks"
-	next "trade Def for Spe."
+	next "trade DEF for SPE."
 	done
 
 LightMetalDescription:
-	text "Halves the Poké-"
-	next "mon's weight."
+	text "Halves the POKé-"
+	next "MON's weight."
 	done
 
 MultiscaleDescription:
@@ -728,7 +728,7 @@ MultiscaleDescription:
 
 HarvestDescription:
 	text "May recreate a"
-	next "Berry after use."
+	next "BERRY after use."
 	done
 
 MoodyDescription:
@@ -753,11 +753,11 @@ RegeneratorDescription:
 
 BigPecksDescription:
 	text "Prevents foes from"
-	next "lowering Defense."
+	next "lowering DEFENSE."
 	done
 
 SandRushDescription:
-	text "Boosts Speed in"
+	text "Boosts SPEED in"
 	next "a sandstorm."
 	done
 
@@ -782,18 +782,18 @@ InfiltratorDescription:
 	done
 
 MoxieDescription:
-	text "Boosts Attack when"
+	text "Boosts ATTACK when"
 	next "knocking out foes."
 	done
 
 JustifiedDescription:
-	text "Boosts Attack when"
+	text "Boosts ATTACK when"
 	next "hit by Dark moves."
 	done
 
 RattledDescription:
-	text "Dark, Ghost or Bug"
-	next "moves boost Speed."
+	text "Dark, ghost or bug"
+	next "moves boost SPEED."
 	done
 
 MagicBounceDescription:
@@ -802,8 +802,8 @@ MagicBounceDescription:
 	done
 
 SapSipperDescription:
-	text "Boosts Attack when"
-	next "hit by Grass."
+	text "Boosts ATTACK when"
+	next "hit by grass."
 	done
 
 PranksterDescription:
@@ -812,8 +812,8 @@ PranksterDescription:
 	done
 
 SandForceDescription:
-	text "Ups Rock, Ground,"
-	next "and Steel in sand."
+	text "Ups rock, ground,"
+	next "and steel in sand."
 	done
 
 IronBarbsDescription:
@@ -832,7 +832,7 @@ BulletproofDescription:
 	done
 
 CompetitiveDescription:
-	text "Boosts Sp.Atk on"
+	text "Boosts SP.ATK on"
 	next "stat reduction."
 	done
 
@@ -848,7 +848,7 @@ ToughClawsDescription:
 
 PixilateDescription:
 	text "Normal-type moves"
-	next "become Fairy-type."
+	next "become fairy-type."
 	done
 
 ParentalBondDescription:
@@ -857,18 +857,18 @@ ParentalBondDescription:
 	done
 
 BerserkDescription:
-	text "Boosts Sp.Atk when"
+	text "Boosts SP.ATK when"
 	next "damaged over half."
 	done
 
 SlushRushDescription:
-	text "Boosts Speed in"
+	text "Boosts SPEED in"
 	next "a hailstorm."
 	done
 
 GalvanizeDescription:
 	text "Normal-type moves"
-	next "become Electric."
+	next "become electric."
 	done
 
 CorrosionDescription:
@@ -878,22 +878,22 @@ CorrosionDescription:
 
 FluffyDescription:
 	text "Resists contact,"
-	next "but weak to Fire."
+	next "but weak to fire."
 	done
 
 TanglingHairDescription:
 	text "Contact may lower"
-	next "the foe's Speed."
+	next "the foe's SPEED."
 	done
 
 GorillaTacticsDescription:
-	text "Boosts Attack, but"
+	text "Boosts ATTACK, but"
 	next "allows one move."
 	done
 
 NeutralizingGasDescription:
 	text "Suppresses all"
-	next "other Abilities."
+	next "other abilities."
 	done
 
 QuickDrawDescription:
@@ -907,13 +907,13 @@ WindRiderDescription:
 	done
 
 SteelySpiritDescription:
-	text "Boosts Steel-type"
+	text "Boosts steel-type"
 	next "moves."
 	done
 
 PerishBodyDescription:
-	text "Contact causes Pe-"
-	next "rish Song status."
+	text "Contact causes PE-"
+	next "RISH SONG status."
 	done
 
 ScreenCleanerDescription:
@@ -922,7 +922,7 @@ ScreenCleanerDescription:
 	done
 
 CudChewDescription:
-	text "Eats a Berry again"
+	text "Eats a BERRY again"
 	next "after first use."
 	done
 
@@ -938,7 +938,7 @@ ArmorTailDescription:
 
 MindsEyeDescription:
 	text "Bypass evasion and"
-	next "Ghost immunity."
+	next "ghost immunity."
 	done
 
 MegaSolDescription:

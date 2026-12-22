@@ -16,28 +16,28 @@ OptionNames:
 	assert_table_length NUM_OPTIONS
 
 .TextSpeed:
-	db "Text Speed@"
+	db "TEXT SPEED@"
 .TextAutoscroll:
-	db "Text Autoscroll@"
+	db "TEXT AUTOSCROLL@"
 .Frame:
-	db "Frame@"
+	db "FRAME@"
 .Typeface:
-	db "Typeface@"
+	db "TYPEFACE@"
 .Keyboard:
-	db "Keyboard@"
+	db "KEYBOARD@"
 .Sound:
-	db "Sound@"
+	db "SOUND@"
 .BattleEffects:
-	db "Battle Effects@"
+	db "BATTLE EFFECTS@"
 .BattleStyle:
-	db "Battle Style@"
+	db "BATTLE STYLE@"
 .Nicknames:
-	db "Nicknames@"
+	db "NICKNAMES@"
 .RunningShoes:
-	db "Running Shoes@"
+	db "RUNNING SHOES@"
 .TurningSpeed:
-	db "Turning Speed@"
+	db "TURNING SPEED@"
 .ClockFormat:
-	db "Clock Format@"
+	db "CLOCK FORMAT@"
 .PokedexUnits:
-	db "#dex Units@"
+	db "#DEX UNITS@"

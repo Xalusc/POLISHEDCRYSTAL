@@ -41,7 +41,7 @@ Route23North_MapScriptHeader:
 	const ROUTE23NORTH_OFFICER8
 
 VictoryRoadSignText:
-	text "Victory Road"
+	text "VICTORY ROAD"
 	done
 
 Route23NorthHealOfficerScript:
@@ -55,7 +55,7 @@ Route23NorthHealOfficerScript:
 	special RestartMapMusic
 	jumpthistext
 
-	text "The #mon League"
+	text "The #MON LEAGUE"
 	line "awaits you!"
 
 	para "Just don't give up,"
@@ -67,7 +67,7 @@ Route23NorthHealOfficerScript:
 	line "ready to face"
 
 	para "anything on"
-	line "Victory Road."
+	line "VICTORY ROAD."
 
 	para "Let me give you a"
 	line "bit of encourage-"
@@ -90,7 +90,7 @@ Route23NorthMineralBadgeTriggerScript:
 	sjumpfwd Route23OfficerHaveBadgeScript
 
 .MineralBadgeText:
-	db "Mineral Badge@"
+	db "MINERAL BADGE@"
 
 Route23NorthGlacierBadgeOfficerScript:
 Route23NorthGlacierBadgeTriggerScript:
@@ -108,7 +108,7 @@ Route23NorthGlacierBadgeTriggerScript:
 	sjumpfwd Route23OfficerHaveBadgeScript
 
 .GlacierBadgeText:
-	db "Glacier Badge@"
+	db "GLACIER BADGE@"
 
 Route23NorthRisingBadgeOfficerScript:
 Route23NorthRisingBadgeTriggerScript:
@@ -126,7 +126,7 @@ Route23NorthRisingBadgeTriggerScript:
 	sjumpfwd Route23OfficerHaveBadgeScript
 
 .RisingBadgeText:
-	db "Rising Badge@"
+	db "RISING BADGE@"
 
 Route23OfficerNoBadgeScript:
 	writetext .NoBadgeText
@@ -143,7 +143,7 @@ Route23OfficerNoBadgeScript:
 
 	para "You have to have"
 	line "it to get to the"
-	cont "#mon League!"
+	cont "#MON LEAGUE!"
 	done
 
 Route23OfficerHaveBadgeScript:

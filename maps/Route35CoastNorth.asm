@@ -24,16 +24,16 @@ GenericTrainerLassRose:
 	generictrainer LASS, ROSE, EVENT_BEAT_LASS_ROSE, LassRoseSeenText, LassRoseBeatenText
 
 	text "You hurt my poor"
-	line "worldly #mon!"
+	line "worldly #MON!"
 
 	para "I demand that you"
 	line "heal them at a"
-	cont "#mon Center!"
+	cont "#MON CENTER!"
 	done
 
 LassRoseSeenText:
 	text "I collected these"
-	line "#mon from all"
+	line "#MON from all"
 	cont "around the world!"
 	done
 
@@ -44,11 +44,11 @@ LassRoseBeatenText:
 	done
 
 Route35CoastNorthAdvancedTipsSignText:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
 	para "You can cast a"
 	line "fishing line even"
 
-	para "from a Surfing"
-	line "#mon's back!"
+	para "from a SURFing"
+	line "#MON's back!"
 	done

@@ -22,9 +22,9 @@ SafariZoneNorthRestHouse_MapScriptHeader:
 GenericTrainerCoupleErikandsara1:
 	generictrainer COUPLE, ERIKANDSARA1, EVENT_BEAT_COUPLE_ERIK_AND_SARA, .SeenText, .BeatenText
 
-	text "Erik: I used to"
+	text "ERIK: I used to"
 	line "get lost in the"
-	cont "Safari Zone."
+	cont "SAFARI ZONE."
 
 	para "Now it's become"
 	line "our favorite"
@@ -32,32 +32,32 @@ GenericTrainerCoupleErikandsara1:
 	done
 
 .SeenText:
-	text "Erik: You found"
+	text "ERIK: You found"
 	line "our secret spot?!"
 	done
 
 .BeatenText:
-	text "Erik: Not so"
+	text "ERIK: Not so"
 	line "secret now…"
 	done
 
 GenericTrainerCoupleErikandsara2:
 	generictrainer COUPLE, ERIKANDSARA2, EVENT_BEAT_COUPLE_ERIK_AND_SARA, .SeenText, .BeatenText
 
-	text "Sara: We had our"
+	text "SARA: We had our"
 	line "first date at the"
-	cont "Safari Zone."
+	cont "SAFARI ZONE."
 
 	para "It's been three"
 	line "years now!"
 	done
 
 .SeenText:
-	text "Sara: You found"
+	text "SARA: You found"
 	line "our secret spot?!"
 	done
 
 .BeatenText:
-	text "Sara: Not so"
+	text "SARA: Not so"
 	line "secret now…"
 	done

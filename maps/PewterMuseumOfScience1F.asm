@@ -57,7 +57,7 @@ Museum1FReceptionistScript:
 
 	para "Thanks to a gene-"
 	line "rous donation"
-	cont "by Silph Co.,"
+	cont "by SILPH CO.,"
 
 	para "admission is free"
 	line "of charge!"
@@ -79,11 +79,11 @@ KabutopsFossilSignpostScript:
 	closepokepic
 	jumpthistext
 
-	text "Kabutops Fossil"
-	line "(Dome)"
+	text "KABUTOPS FOSSIL"
+	line "(DOME)"
 
 	para "A primitive and"
-	line "rare #mon."
+	line "rare #MON."
 	done
 
 OmastarFossilSignpostScript:
@@ -93,11 +93,11 @@ OmastarFossilSignpostScript:
 	closepokepic
 	jumpthistext
 
-	text "Omastar Fossil"
-	line "(Helix)"
+	text "OMASTAR FOSSIL"
+	line "(HELIX)"
 
 	para "A primitive and"
-	line "rare #mon."
+	line "rare #MON."
 	done
 
 AerodactylFossilSignpostScript:
@@ -107,10 +107,10 @@ AerodactylFossilSignpostScript:
 	closepokepic
 	jumpthistext
 
-	text "Aerodactyl Fossil"
+	text "AERODACTYL FOSSIL"
 
 	para "A primitive and"
-	line "rare #mon."
+	line "rare #MON."
 	done
 
 Museum1FScientistText:
@@ -118,7 +118,7 @@ Museum1FScientistText:
 	line "three fossils of"
 
 	para "rare, prehistoric"
-	line "#mon."
+	line "#MON."
 
 	para "I helped assemble"
 	line "them!"
@@ -128,7 +128,7 @@ Museum1FFossilScientistText:
 	text "Did you know that"
 	line "you can extract"
 
-	para "#mon from"
+	para "#MON from"
 	line "fossils?"
 
 	para "If you ever need"
@@ -147,11 +147,11 @@ Museum1FYoungsterText:
 	line "places that I"
 	cont "love!"
 
-	para "One is the Ruins"
-	line "of Alph in Johto."
+	para "One is the RUINS"
+	line "OF ALPH in JOHTO."
 
 	para "The other is the"
-	line "Pewter Museum!"
+	line "PEWTER MUSEUM!"
 
 	para "I get a sense of"
 	line "history from both"
@@ -163,10 +163,10 @@ Museum1FBookshelfSignpostText:
 	line "read books!"
 
 	para "Archaeology Man-"
-	line "ual, Lost #mon,"
-	cont "#mon Ancestors,"
+	line "ual, Lost #MON,"
+	cont "#MON Ancestors,"
 
 	para "Caring at the"
 	line "Loamy Layer of"
-	cont "Kanto…"
+	cont "KANTO…"
 	done

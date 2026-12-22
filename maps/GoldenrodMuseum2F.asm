@@ -78,7 +78,7 @@ KabutoPuzzleScript:
 
 .Text:
 	text "It's the completed"
-	line "Kabuto panel!"
+	line "KABUTO panel!"
 	done
 
 OmanytePuzzleScript:
@@ -92,7 +92,7 @@ OmanytePuzzleScript:
 
 .Text:
 	text "It's the completed"
-	line "Omanyte panel!"
+	line "OMANYTE panel!"
 	done
 
 AerodactylPuzzleScript:
@@ -106,7 +106,7 @@ AerodactylPuzzleScript:
 
 .Text:
 	text "It's the completed"
-	line "Aerodactyl panel!"
+	line "AERODACTYL panel!"
 	done
 
 HoOhPuzzleScript:
@@ -120,11 +120,11 @@ HoOhPuzzleScript:
 
 .Text:
 	text "It's the completed"
-	line "Ho-Oh panel!"
+	line "HO-OH panel!"
 	done
 
 EmptyPuzzleText:
-	text "Ruins of Alph"
+	text "RUINS OF ALPH"
 	line "panel replica"
 
 	para "(restoration"
@@ -135,24 +135,24 @@ PokemonJournalCynthiaScript:
 	setflag ENGINE_READ_CYNTHIA_JOURNAL
 	jumpthistext
 
-	text "#mon Journal"
+	text "#MON JOURNAL"
 
-	para "Special Feature:"
-	line "Researcher"
-	cont "Cynthia!"
+	para "SPECIAL FEATURE:"
+	line "RESEARCHER"
+	cont "CYNTHIA!"
 
-	para "Cynthia is said to"
+	para "CYNTHIA is said to"
 	line "have learned many"
 
 	para "legends and myths"
 	line "from her grand-"
-	cont "mother in Sinnoh."
+	cont "mother in SINNOH."
 	done
 
 TowerRelicText:
 	text "An ancient mural"
 	line "depicting a mys-"
-	cont "terious #mon."
+	cont "terious #MON."
 	done
 
 GoldenrodMuseum2FSightseerMText:
@@ -167,7 +167,7 @@ GoldenrodMuseum2FSightseerMText:
 	done
 
 GoldenrodMuseum2FSmeargleText:
-	text "Smeargle: Smeer!"
+	text "SMEARGLE: Smeer!"
 	done
 
 GoldenrodMuseum2FScientistScript:
@@ -186,7 +186,7 @@ GoldenrodMuseum2FScientistScript:
 	cont "exhibits…"
 
 	para "Where are the"
-	line "Alph carvings?"
+	line "ALPH carvings?"
 	done
 
 GoldenrodMuseum2FScientistSomeArtifactsText:
@@ -232,23 +232,23 @@ GoldenrodMuseum2FTutorBatonPassScript:
 	jumpthisopenedtext
 
 	text "You don't have a"
-	line "Silver Leaf!"
+	line "SILVER LEAF!"
 	done
 
 .TeachMove
 	takeitem SILVER_LEAF
 	jumpthisopenedtext
 
-	text "Now your #mon"
+	text "Now your #MON"
 	line "knows how to use"
-	cont "Baton Pass!"
+	cont "BATON PASS!"
 	done
 
 GoldenrodMuseum2FTutorIntroText:
 	text "Before the con-"
 	line "struction of the"
 
-	para "new Radio Tower,"
+	para "new RADIO TOWER,"
 	line "there once stood"
 
 	para "an ancient wooden"
@@ -262,10 +262,10 @@ GoldenrodMuseum2FTutorIntroText:
 	line "was necessary"
 
 	para "to preserve a"
-	line "piece of Johto's"
+	line "piece of JOHTO's"
 	cont "history."
 
-	para "Even #mon"
+	para "Even #MON"
 	line "can understand"
 
 	para "the value of"
@@ -274,15 +274,15 @@ GoldenrodMuseum2FTutorIntroText:
 
 GoldenrodMuseum2FTutorBatonPassText:
 	text "I can teach your"
-	line "#mon to use"
+	line "#MON to use"
 
-	para "Baton Pass for one"
-	line "Silver Leaf."
+	para "BATON PASS for one"
+	line "SILVER LEAF."
 	done
 
 
 GoldenrodMuseum2FTutorQuestion:
 	text "Should I teach"
-	line "your #mon"
-	cont "Baton Pass?"
+	line "your #MON"
+	cont "BATON PASS?"
 	done

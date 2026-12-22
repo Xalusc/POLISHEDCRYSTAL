@@ -81,7 +81,7 @@ INCLUDE "gfx/stats/egg_page.pal"
 	done
 
 .EggString:
-	text "Egg"
+	text "EGG"
 	done
 
 .OTString:
@@ -111,7 +111,7 @@ INCLUDE "gfx/stats/egg_page.pal"
 	done
 
 .ALotMoreTimeString:
-	text "This Egg needs a"
+	text "This EGG needs a"
 	next "lot more time to"
 	next "hatch."
 	done

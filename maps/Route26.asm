@@ -144,7 +144,7 @@ GenericTrainerCooltrainerfJoyce:
 	generictrainer COOLTRAINERF, JOYCE, EVENT_BEAT_COOLTRAINERF_JOYCE, CooltrainerfJoyceSeenText, CooltrainerfJoyceBeatenText
 
 	text "I've defeated"
-	line "eight Gym Leaders,"
+	line "eight GYM LEADERS,"
 
 	para "so I was feeling"
 	line "confident."

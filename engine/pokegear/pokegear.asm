@@ -281,7 +281,7 @@ InitPokegearTilemap:
 	jmp Pokegear_UpdateClock
 
 .switch
-	db " Switch▶@"
+	db " SWITCH▶@"
 
 .Map:
 	call PokegearMap
@@ -1094,7 +1094,7 @@ LoadStation_BuenasPassword:
 	ld a, BUENAS_PASSWORD
 	jr LoadRadioStation
 
-BuenasPasswordName: db "Buena's Password@"
+BuenasPasswordName: db "BUENA'S PASSWORD@"
 
 LoadStation_UnownRadio:
 	ld a, UNOWN_RADIO
@@ -1165,13 +1165,13 @@ NoRadioName:
 	ld bc, $412
 	jmp Textbox
 
-OaksPkmnTalkName:     db "Oak's <PK><MN> Talk@"
-PokemonMusicName:     db "#mon Music@"
+OaksPkmnTalkName:     db "OAK's <PK><MN> Talk@"
+PokemonMusicName:     db "#MON Music@"
 LuckyChannelName:     db "Lucky Channel@"
 UnknownStationName:   db "?????@"
 PlacesAndPeopleName:  db "Places & People@"
 LetsAllSingName:      db "Let's All Sing!@"
-PokeFluteStationName: db "# Flute@"
+PokeFluteStationName: db "# FLUTE@"
 
 _TownMap:
 	ld hl, wOptions1
@@ -1637,7 +1637,7 @@ TownMapBubble:
 	ret
 
 .PokemonLeagueFlyName:
-	rawchar "Pokémon League@"
+	rawchar "POKÉMON LEAGUE@"
 
 GetMapCursorCoordinates:
 	ld a, [wTownMapPlayerIconLandmark]

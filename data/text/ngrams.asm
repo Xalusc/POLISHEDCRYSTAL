@@ -11,5 +11,5 @@ NgramStrings:
 .Player:  dw wPlayerName
 .Rival:   dw wRivalName
 .Trendy:  dw wTrendyPhrase
-.Poke:    rawchar "Poké@"
-.Pokemon: rawchar "Pokémon@"
+.Poke:    rawchar "POKé@"
+.Pokemon: rawchar "POKéMON@"

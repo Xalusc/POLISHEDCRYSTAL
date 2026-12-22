@@ -38,8 +38,8 @@ ProfOaksAide3Script:
 .Explain
 	jumpthisopenedtext
 
-	text "That Macho Brace"
-	line "helps a #mon"
+	text "That MACHO BRACE"
+	line "helps a #MON"
 
 	para "grow more from"
 	line "battling, but"
@@ -57,16 +57,16 @@ ProfOaksAide3Script:
 GenericTrainerGruntM12:
 	generictrainer GRUNTM, 12, EVENT_BEAT_ROCKET_GRUNTM_12, GruntM12SeenText, GruntM12BeatenText
 
-	text "Yellow Forest is"
+	text "YELLOW FOREST is"
 	line "full of rare"
-	cont "#mon."
+	cont "#MON."
 
 	para "We're nabbing them"
 	line "all for ourselves!"
 	done
 
 CliffEdgeGateReceptionistText:
-	text "Yellow Forest is"
+	text "YELLOW FOREST is"
 	line "this way!"
 
 	para "It's a popular"
@@ -75,10 +75,10 @@ CliffEdgeGateReceptionistText:
 
 ProfOaksAide3HiText:
 	text "Hello there! I'm"
-	line "Prof.Oak's aide."
+	line "PROF.OAK's AIDE."
 
 	para "If you caught 45"
-	line "kinds of #mon,"
+	line "kinds of #MON,"
 
 	para "I'm supposed to"
 	line "give you an item."
@@ -87,7 +87,7 @@ ProfOaksAide3HiText:
 	line "have you caught"
 
 	para "at least 45 kinds"
-	line "of #mon?"
+	line "of #MON?"
 	done
 
 ProfOaksAide3UhOhText:
@@ -97,7 +97,7 @@ ProfOaksAide3UhOhText:
 	para "caught "
 	text_decimal wTempDexOwn, 2, 3
 	text " kinds"
-	line "of #mon."
+	line "of #MON."
 
 	para "Come back and see"
 	line "me when you catch"
@@ -111,7 +111,7 @@ ProfOaksAide3HereYouGoText:
 	para "caught "
 	text_decimal wTempDexOwn, 2, 3
 	text " kinds"
-	line "of #mon."
+	line "of #MON."
 
 	para "Congratulations!"
 	line "Here you go!"

@@ -172,8 +172,8 @@ LinkReceptionistScript_HasMail:
 		text "I am sorry, but"
 		line "we are unable to"
 
-		para "trade #mon"
-		line "carrying mail"
+		para "trade #MON"
+		line "carrying MAIL"
 		cont "at this time."
 		done
 	waitbutton

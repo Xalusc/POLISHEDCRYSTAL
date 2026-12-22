@@ -216,7 +216,7 @@ DragonsDenB1FRivalScript:
 .PartyAndBoxFullText:
 	text "Humph. You don't"
 	line "have any room…"
-	cont "Even in your Box…"
+	cont "Even in your BOX…"
 	done
 
 .Training1Text:

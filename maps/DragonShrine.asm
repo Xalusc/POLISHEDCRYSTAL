@@ -193,7 +193,7 @@ DragonShrineElder1Script:
 	iftrue_jumptextfaceplayer DragonShrineSilverIsInTrainingText
 	jumpthistextfaceplayer
 
-	text "Clair appears to"
+	text "CLAIR appears to"
 	line "have learned an"
 
 	para "invaluable lesson"
@@ -350,7 +350,7 @@ DragonShrineElderGreetingText:
 	para "No need to explain"
 	line "why you came."
 
-	para "Clair sent you"
+	para "CLAIR sent you"
 	line "here, didn't she?"
 
 	para "That girl is a"
@@ -367,7 +367,7 @@ DragonShrineElderGreetingText:
 	done
 
 DragonShrineQuestion1Text:
-	text "What are #mon"
+	text "What are #MON"
 	line "to you?"
 	done
 
@@ -385,12 +385,12 @@ DragonShrineQuestion3Text:
 DragonShrineQuestion4Text:
 	text "What is most"
 	line "important for"
-	cont "raising #mon?"
+	cont "raising #MON?"
 	done
 
 DragonShrineQuestion5Text:
-	text "Strong #mon."
-	line "Weak #mon."
+	text "Strong #MON."
+	line "Weak #MON."
 
 	para "Which is more"
 	line "important?"
@@ -400,7 +400,7 @@ DragonShrinePassedTestText:
 	text "Hm… I see…"
 
 	para "You care deeply"
-	line "for #mon."
+	line "for #MON."
 
 	para "Very commendable."
 
@@ -412,26 +412,26 @@ DragonShrinePassedTestText:
 
 	para "It will see you"
 	line "through at the"
-	cont "#mon League."
+	cont "#MON LEAGUE."
 	done
 
 DragonShrineMustIInformLanceText:
-	text "Clair!"
+	text "CLAIR!"
 
 	para "This child is"
 	line "impeccable, in"
 	cont "skill and spirit!"
 
 	para "Admit defeat and"
-	line "confer the Rising"
-	cont "Badge!"
+	line "confer the RISING"
+	cont "BADGE!"
 
 	para "…Or must I inform"
-	line "Lance of this?"
+	line "LANCE of this?"
 	done
 
 DragonShrineElderScoldsClairText:
-	text "Clair…"
+	text "CLAIR…"
 
 	para "Reflect upon what"
 	line "it is that you"
@@ -455,7 +455,7 @@ DragonShrineTakeThisDratiniText:
 	para "I have something"
 	line "for you."
 
-	para "Take this Dratini"
+	para "Take this DRATINI"
 	line "as proof that I"
 
 	para "have recognized"
@@ -464,11 +464,11 @@ DragonShrineTakeThisDratiniText:
 
 DragonShrinePartyAndBoxFullText:
 	text "Hm? Your party and"
-	line "Box are both full."
+	line "BOX are both full."
 	done
 
 DragonShrineSymbolicDragonText:
-	text "Dragon #mon are"
+	text "Dragon #MON are"
 	line "symbolic of our"
 	cont "clan."
 
@@ -486,7 +486,7 @@ DragonShrineSilverIsInTrainingText:
 	cont "training here."
 
 	para "He is much like"
-	line "Clair when she was"
+	line "CLAIR when she was"
 
 	para "younger. It is a"
 	line "little worrisome…"
@@ -511,19 +511,19 @@ DragonShrineElder2Text:
 	line "some time since a"
 
 	para "trainer has gained"
-	line "our Master's rare"
+	line "our MASTER's rare"
 	cont "approval."
 
 	para "In fact, not since"
-	line "Master Lance."
+	line "Master LANCE."
 	done
 
 DragonShrineElder3Text:
 	text "You know young"
-	line "Master Lance?"
+	line "Master LANCE?"
 
 	para "He looks so much"
-	line "like our Master"
+	line "like our MASTER"
 	cont "did in his youth."
 
 	para "It's in their"
@@ -560,20 +560,20 @@ DragonShrineIUnderstandText:
 
 DragonShrineHereRisingBadgeText:
 	text "Here, this is the"
-	line "Rising Badge…"
+	line "RISING BADGE…"
 
 	para "Hurry up! Take it!"
 	done
 
 DragonShrineRisingBadgeExplanationText:
-	text "The Rising Badge"
+	text "The RISING BADGE"
 	line "will enable your"
 
-	para "#mon to use the"
+	para "#MON to use the"
 	line "move for climbing"
 	cont "waterfalls."
 
-	para "Also, all #mon"
+	para "Also, all #MON"
 	line "will recognize you"
 
 	para "as a trainer and"
@@ -620,12 +620,12 @@ KimonoGirlMinaScript:
 
 .OutroText:
 	text "Coming here from"
-	line "Ecruteak City"
+	line "ECRUTEAK CITY"
 
 	para "was worth the"
 	line "trouble."
 
-	para "Dragon's Den is an"
+	para "DRAGON'S DEN is an"
 	line "ideal place for me"
 	cont "to train."
 	done
@@ -633,16 +633,16 @@ KimonoGirlMinaScript:
 .BagFullText:
 	text "…That is, once you"
 	line "have freed up some"
-	cont "space in your Bag."
+	cont "space in your PACK."
 	done
 
 .IntroText:
-	text "I am a Kimono"
-	line "Girl."
+	text "I am a KIMONO"
+	line "GIRL."
 
 	para "Haven't you met my"
 	line "five dancing cou-"
-	cont "sins in Ecruteak?"
+	cont "sins in ECRUTEAK?"
 
 	para "Let me know if"
 	line "you do."
@@ -655,7 +655,7 @@ KimonoGirlMinaScript:
 
 	para "Allow me to cha-"
 	line "llenge you and"
-	cont "your #mon!"
+	cont "your #MON!"
 	done
 
 .BeatenText:
@@ -665,7 +665,7 @@ KimonoGirlMinaScript:
 
 .AfterText:
 	text "You are quite the"
-	line "Trainer."
+	line "trainer."
 
 	para "You are worthy of"
 	line "this item!"

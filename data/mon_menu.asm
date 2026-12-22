@@ -10,12 +10,12 @@ DEF NUM_MONMENUVALUES EQU const_value - 1
 
 MonMenuOptionStrings:
 	list_start
-	li "Summary"
-	li "Switch"
-	li "Item"
-	li "Cancel"
-	li "Mail"
-	li "Error!"
+	li "SUMMARY"
+	li "SWITCH"
+	li "ITEM"
+	li "CANCEL"
+	li "MAIL"
+	li "ERROR!"
 	assert_list_length NUM_MONMENUVALUES
 
 MonMenuOptions:

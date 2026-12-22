@@ -1,12 +1,12 @@
 StatNames:
 ; entries correspond to stat ids
 	list_start
-	li "Attack"
-	li "Defense"
-	li "Speed"
-	li "Sp.Atk"
-	li "Sp.Def"
-	li "Accuracy"
-	li "Evasion"
+	li "ATTACK"
+	li "DEFENSE"
+	li "SPEED"
+	li "SPCL.ATK"
+	li "SPCL.DEF"
+	li "accuracy"
+	li "evasion"
 	li "stats" ; used for Curse
 	assert_list_length NUM_LEVEL_STATS

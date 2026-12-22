@@ -26,5 +26,5 @@ Route28SetUpPaletteSwap:
 	db -1 ; end
 
 Route28SignText: ; text > text
-	text "Route 28"
+	text "ROUTE 28"
 	done

@@ -157,7 +157,7 @@ BattleFactory1FReceptionistScript:
 		line "welcomes you!"
 
 		para "I can show you to"
-		line "the Battle Floor."
+		line "the BATTLE FLOOR."
 		done
 	promptbutton
 	checkevent EVENT_BATTLE_FACTORY_INTRO
@@ -185,7 +185,7 @@ BattleFactory1FReceptionistScript:
 
 		para "from all over to"
 		line "hold battles on"
-		cont "the Battle Floor."
+		cont "the BATTLE FLOOR."
 
 		para "Each challenge"
 		line "has 7 trainers."
@@ -282,13 +282,13 @@ PokemonJournalThortonScript:
 	setflag ENGINE_READ_THORTON_JOURNAL
 	jumpthistext
 
-	text "#mon Journal"
+	text "#MON JOURNAL"
 
-	para "Special Feature:"
-	line "Factory Head"
-	cont "Thorton!"
+	para "SPECIAL FEATURE:"
+	line "FACTORY HEAD"
+	cont "THORTON!"
 
-	para "Thorton is said to"
+	para "THORTON is said to"
 	line "only believe in"
 
 	para "what he can prove"

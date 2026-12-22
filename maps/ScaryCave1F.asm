@@ -305,7 +305,7 @@ GenericTrainerHex_maniacBethany:
 	done
 
 .SeenText: ; text > text
-	text "BOO!"
+	text "Boo!"
 	done
 
 .BeatenText:

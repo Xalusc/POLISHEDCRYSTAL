@@ -399,16 +399,16 @@ PokemonJournalPalmerScript:
 	setflag ENGINE_READ_PALMER_JOURNAL
 	jumpthistext
 
-	text "#mon Journal"
+	text "#MON JOURNAL"
 
-	para "Special Feature:"
-	line "Tower Tycoon"
-	cont "Palmer!"
+	para "SPECIAL FEATURE:"
+	line "TOWER TYCOON"
+	cont "PALMER!"
 
-	para "Palmer is reported"
+	para "PALMER is reported"
 	line "to have a son in"
 
-	para "the Sinnoh region"
+	para "the SINNOH region"
 	line "who wants to be a"
 	cont "trainer like him."
 	done

@@ -577,7 +577,7 @@ GenericTrainerGruntM16:
 TeamRocketBaseB1FSecurityCamera:
 	jumpthistext
 
-	text "It's a Persian"
+	text "It's a PERSIAN"
 	line "statue…"
 
 	para "Its eyes are oddly"
@@ -711,7 +711,7 @@ CameraGrunt2SeenText:
 
 CameraGrunt2BeatenText:
 	text "Surveillance cams"
-	line "are in the #mon"
+	line "are in the #MON"
 	cont "statues."
 
 	para "We'll keep appear-"

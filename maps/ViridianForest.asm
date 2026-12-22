@@ -105,7 +105,7 @@ BugManiacDionBeatenText:
 	done
 
 BugManiacStaceySeenText:
-	text "Wow, that's a HUGE"
+	text "Wow, that's a huge"
 	line "#MON!"
 
 	para "…"

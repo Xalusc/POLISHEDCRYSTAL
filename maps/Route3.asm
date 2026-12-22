@@ -176,11 +176,11 @@ GenericTrainerHikerBruce:
 
 	text "All right, guess I"
 	line "should carry my"
-	cont "BAG again!"
+	cont "PACK again!"
 	done
 
 .SeenText:
-	text "My BAG is digging"
+	text "My PACK is digging"
 	line "into my shoulders!"
 
 	para "I'll take a break"

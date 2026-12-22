@@ -60,8 +60,8 @@ Route39RuggedRoadGateSwimmerScript:
 	para "harbor when I swam"
 	line "near the boat."
 
-	para "And I lost my Go-"
-	line "Goggles too…"
+	para "And I lost my GO-"
+	line "GOGGLES too…"
 
 	para "Man, this is not"
 	line "my day!"
@@ -79,7 +79,7 @@ Route39RuggedRoadGateSwimmerScript:
 	prompt
 
 .NoRoom:
-	text "Uh-oh, your Bag"
+	text "Uh-oh, your PACK"
 	line "looks rather full…"
 	done
 
@@ -128,21 +128,21 @@ Route39RuggedRoadGateOfficerCannotPassText:
 	text "Whoa, where are"
 	line "you going?"
 
-	para "The Rugged Road to"
-	line "Snowtop Mountain"
+	para "The RUGGED ROAD to"
+	line "SNOWTOP MOUNTAIN"
 	cont "is really harsh!"
 
 	para "I can't let you"
 	line "risk it without"
-	cont "any Go-Goggles."
+	cont "any GO-GOGGLES."
 	done
 
 Route39RuggedRoadGateOfficerText:
-	text "The trek to Snow-"
-	line "top Mountain can"
+	text "The trek to SNOW-"
+	line "TOP MOUNTAIN can"
 	cont "be dangerous!"
 
 	para "That's why a #-"
-	line "mon Center was"
+	line "MON CENTER was"
 	cont "built there."
 	done

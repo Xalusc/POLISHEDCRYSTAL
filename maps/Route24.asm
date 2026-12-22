@@ -211,10 +211,10 @@ Route24RocketDisappearsText:
 	done
 
 Route24AdvancedTipsSignText:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
-	para "The Sheer Force"
-	line "Ability negates"
+	para "The SHEER FORCE"
+	line "ability negates"
 
 	para "side effects of"
 	line "moves, but it"
@@ -225,6 +225,6 @@ Route24AdvancedTipsSignText:
 	para "In particular,"
 	line "the damage done"
 
-	para "by a held Life Orb"
+	para "by a held LIFE ORB"
 	line "is ignored!"
 	done

@@ -135,7 +135,7 @@ KimonoGirlMakoScript:
 	jumpthisopenedtext
 
 .OutroText:
-	text "We Kimono Girls"
+	text "We KIMONO GIRLS"
 	line "dance, but we also"
 	cont "battle."
 	done
@@ -143,13 +143,13 @@ KimonoGirlMakoScript:
 .IntroText:
 	text "Hello, trainer."
 
-	para "I am a Kimono"
-	line "Girl."
+	para "I am a KIMONO"
+	line "GIRL."
 
 	para "I journeyed here"
-	line "from Ecruteak"
+	line "from ECRUTEAK"
 
-	para "City, through for-"
+	para "CITY, through for-"
 	line "est and cavern,"
 
 	para "to train in this"
@@ -157,7 +157,7 @@ KimonoGirlMakoScript:
 
 	para "Have you met my"
 	line "five dancing cou-"
-	cont "sins in Ecruteak?"
+	cont "sins in ECRUTEAK?"
 
 	para "Come back and"
 	line "tell me if you do!"
@@ -172,7 +172,7 @@ KimonoGirlMakoScript:
 
 	para "Then allow me to"
 	line "challenge you and"
-	cont "your #mon!"
+	cont "your #MON!"
 	done
 
 .BeatenText:

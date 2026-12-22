@@ -118,7 +118,7 @@ RuggedRoadNorthHikerScript:
 	line "your side to reach"
 	cont "the top!"
 
-	para "This Oval Stone I"
+	para "This OVAL STONE I"
 	line "found feels lucky."
 
 	para "Here, take it!"
@@ -137,7 +137,7 @@ RuggedRoadNorthFirebreatherScript:
 
 	para "but without it,"
 	line "I'd turn into a"
-	cont "NeverMeltIce."
+	cont "NEVERMELTICE."
 	done
 
 .FireText:
@@ -148,7 +148,7 @@ RuggedRoadNorthFirebreatherScript:
 
 	para "but without it,"
 	line "I'd turn into a"
-	cont "NeverMeltIce."
+	cont "NEVERMELTICE."
 	done
 
 RuggedRoadNorthCampfireText:

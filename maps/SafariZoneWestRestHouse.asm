@@ -24,6 +24,6 @@ SafariZoneWestRestHouseTamerText:
 	cont "houses any more,"
 
 	para "so I'm catching up"
-	line "on the old #mon"
-	cont "Journal issues."
+	line "on the old #MON"
+	cont "JOURNAL issues."
 	done

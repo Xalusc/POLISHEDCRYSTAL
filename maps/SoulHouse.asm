@@ -101,7 +101,7 @@ MrFujiUseThisText:
 	line "to help ease the"
 
 	para "souls of any"
-	line "restless #mon."
+	line "restless #MON."
 	done
 
 SoulHouseTeacherText:

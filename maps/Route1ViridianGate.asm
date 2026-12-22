@@ -30,6 +30,6 @@ Route1ViridianGateRockerText:
 	line "think about it,"
 
 	para "aren't we all on"
-	line "the road to VIR-"
-	cont "IDIAN CITY?"
+	line "the road to "
+	cont "VIRIDIAN CITY?"
 	done

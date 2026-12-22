@@ -40,7 +40,7 @@ SilphCo2FEmployee1Script:
 
 .Text1:
 	text "You traveled here"
-	line "from Johto?"
+	line "from JOHTO?"
 
 	para "Since you came"
 	line "such a long way,"
@@ -50,7 +50,7 @@ SilphCo2FEmployee1Script:
 	done
 
 .Text2:
-	text "It's Silph Co.'s"
+	text "It's SILPH CO.'s"
 	line "latest product."
 
 	para "It's not for sale"
@@ -89,8 +89,8 @@ SilphCo2FScientist2Text:
 	done
 
 SilphCo2FDeptSignText:
-	text "Silph Co. 2F"
-	line "Software Dev."
+	text "SILPH CO. 2F"
+	line "SOFTWARE DEV."
 	done
 
 SilphCo2FPrinterText:

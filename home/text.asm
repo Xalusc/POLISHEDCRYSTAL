@@ -390,14 +390,14 @@ _PlaceBattleNickname:
 	jr PlaceCommandCharacter
 
 .EnemyText:
-	db "Foe" ; fallthrough, no " @"
+	db "Enemy" ; fallthrough, no " @"
 SpaceText::
 	db " " ; fallthrough, no "@"
 EmptyString::
 	db "@"
 
 GhostNicknameText:
-	db "Ghost@"
+	db "GHOST@"
 
 PlaceEnemysName::
 	push de

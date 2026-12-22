@@ -151,13 +151,13 @@ Options_TextSpeed:
 	assert_table_length TEXT_DELAY_MASK >> TZCOUNT(TEXT_DELAY_MASK) + 1
 
 .Slow:
-	db "Slow   @"
+	db "SLOW   @"
 .Medium:
-	db "Medium @"
+	db "MEDIUM @"
 .Fast:
-	db "Fast   @"
+	db "FAST   @"
 .Instant:
-	db "Instant@"
+	db "INSTANT@"
 
 Options_BattleEffects:
 	ld hl, wOptions1
@@ -224,11 +224,11 @@ Options_BattleStyle:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 .Set:
-	db "Set    @"
+	db "SET    @"
 .Switch:
-	db "Switch @"
+	db "SWITCH @"
 .Predict:
-	db "Predict@"
+	db "PREDICT@"
 
 Options_Nicknames:
 	ld hl, wOptions3
@@ -273,11 +273,11 @@ Options_Nicknames:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 .Ask:
-	db "Ask   @"
+	db "ASK   @"
 .Always:
-	db "Always@"
+	db "ALWAYS@"
 .Never:
-	db "Never @"
+	db "NEVER @"
 
 Options_RunningShoes:
 	ld hl, wOptions2
@@ -303,9 +303,9 @@ Options_RunningShoes:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 OffString:
-	db "Off@"
+	db "OFF@"
 OnString:
-	db "On @"
+	db "ON @"
 
 Options_Frame:
 	ld hl, wTextboxFrame
@@ -369,9 +369,9 @@ Options_Sound:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 .Mono:
-	db "Mono  @"
+	db "MONO  @"
 .Stereo:
-	db "Stereo@"
+	db "STEREO@"
 
 Options_ClockFormat:
 	ld hl, wOptions2
@@ -397,9 +397,9 @@ Options_ClockFormat:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 .Twelve:
-	db "12-hour@"
+	db "12-HOUR@"
 .TwentyFour:
-	db "24-hour@"
+	db "24-HOUR@"
 
 Options_PokedexUnits:
 	ld hl, wOptions2
@@ -425,9 +425,9 @@ Options_PokedexUnits:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 .Imperial:
-	db "Imperial@"
+	db "IMPERIAL@"
 .Metric:
-	db "Metric  @"
+	db "METRIC  @"
 
 Options_TextAutoscroll:
 	ldh a, [hJoyPressed]
@@ -471,9 +471,9 @@ endr
 	assert_table_length (AUTOSCROLL_MASK >> TZCOUNT(AUTOSCROLL_MASK)) + 1
 
 .None:
-	db "None  @"
+	db "NONE  @"
 .Start:
-	db "Start @"
+	db "START @"
 .B:
 	db "B     @"
 .AorB:
@@ -507,9 +507,9 @@ endr
 	assert_table_length (TURNING_SPEED_MASK >> TZCOUNT(TURNING_SPEED_MASK)) + 1
 
 .Slow:
-	db "Slow@"
+	db "SLOW@"
 .Fast:
-	db "Fast@"
+	db "FAST@"
 
 Options_Typeface:
 	ld hl, wOptions2
@@ -574,21 +574,21 @@ Options_Typeface:
 	assert_table_length NUM_FONTS
 
 .Normal:
-	db "Normal @"
+	db "NORMAL @"
 .Narrow:
-	db "Narrow @"
+	db "NARROW @"
 .Bold:
-	db "Bold   @"
+	db "BOLD   @"
 .Italic:
-	db "Italic @"
+	db "ITALIC @"
 .Serif:
-	db "Serif  @"
+	db "SERIF  @"
 .Chicago:
-	db "Chicago@"
+	db "CHICAGO@"
 .MICR:
 	db "MICR   @"
 .Unown:
-	db "Unown  @"
+	db "UNOWN  @"
 
 Options_Keyboard:
 	ld hl, wOptions3

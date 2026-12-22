@@ -44,10 +44,10 @@ SummaryScreen_OrangePage:
 INCLUDE "gfx/stats/orange_page.pal"
 
 .NatureString:
-	db "Nature/@"
+	db "NATURE/@"
 
 .CharacterString:
-	db "Character/@"
+	db "CHARACTER/@"
 
 .TN_PrintToD:
 	hlcoord 1, 14
@@ -73,10 +73,10 @@ INCLUDE "gfx/stats/orange_page.pal"
 	ret
 
 .battle_factory
-	db "Battle Factory@"
+	db "BATTLE FACTORY@"
 
 .event
-	db "Event #mon@"
+	db "EVENT #MON@"
 
 .TN_PrintLV:
 	ld a, [wTempMonCaughtLevel]
@@ -111,7 +111,7 @@ INCLUDE "gfx/stats/orange_page.pal"
 	db "at <LV>@"
 
 .str_hatched
-	db "from Egg@"
+	db "from EGG@"
 
 .str_traded
 	db "by trade@"

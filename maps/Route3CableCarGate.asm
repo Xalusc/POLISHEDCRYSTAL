@@ -123,20 +123,20 @@ Route3CableCarGateNurseScript:
 	special RestartMapMusic
 	jumpthistext
 
-	text "Your #mon"
+	text "Your #MON"
 	line "are fully healed."
 	done
 
 .IntroText:
 	text "Hello!"
 	line "Welcome to our"
-	cont "#mon Ce--"
+	cont "#MON CE--"
 
 	para "Oops! Sorry,"
 	line "force of habit."
 
 	para "This used to be"
-	line "the #mon Center"
+	line "the #MON CENTER"
 	cont "where I worked."
 
 	para "It's a cable car"
@@ -146,7 +146,7 @@ Route3CableCarGateNurseScript:
 
 .HealText:
 	text "I can heal your"
-	line "#mon to perfect"
+	line "#MON to perfect"
 	cont "health."
 	done
 
@@ -154,7 +154,7 @@ Route3CableCarGatePokefanMText:
 	text "A few years ago"
 	line "I sold a weird-"
 
-	para "colored Magikarp"
+	para "colored MAGIKARP"
 	line "to this boy…"
 
 	para "I thought there"
@@ -163,7 +163,7 @@ Route3CableCarGatePokefanMText:
 
 	para "Turns out it was"
 	line "a rare shiny"
-	cont "#mon!"
+	cont "#MON!"
 
 	para "I could have made"
 	line "a lot more money!"
@@ -173,7 +173,7 @@ Route3CableCarGateYoungsterText:
 	text "Many trainers are"
 	line "on the mountain."
 
-	para "Many wild #mon"
+	para "Many wild #MON"
 	line "too."
 
 	para "You never know who"

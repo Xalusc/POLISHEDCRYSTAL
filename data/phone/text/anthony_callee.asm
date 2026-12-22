@@ -2,7 +2,7 @@ AnthonyAnswerPhoneText:
 	text "Yeah, "
 	text_ram wStringBuffer3
 	text " the"
-	line "Hiker here."
+	line "HIKER here."
 
 	para "Ah, <PLAYER>!"
 	done
@@ -11,7 +11,7 @@ AnthonyAnswerPhoneDayText:
 	text "Yeah, "
 	text_ram wStringBuffer3
 	text " the"
-	line "Hiker here."
+	line "HIKER here."
 
 	para "Ah, <PLAYER>,"
 	line "right?"
@@ -21,7 +21,7 @@ AnthonyAnswerPhoneNiteText:
 	text "Yeah, "
 	text_ram wStringBuffer3
 	text " the"
-	line "Hiker here."
+	line "HIKER here."
 
 	para "Ah, <PLAYER>, isn't"
 	line "it?"
@@ -32,7 +32,7 @@ AnthonyGreetText:
 
 	para "This is "
 	text_ram wStringBuffer3
-	line "the Hiker!"
+	line "the HIKER!"
 	done
 
 AnthonyGreetDayText:
@@ -41,7 +41,7 @@ AnthonyGreetDayText:
 
 	para "This is "
 	text_ram wStringBuffer3
-	line "the Hiker!"
+	line "the HIKER!"
 	done
 
 AnthonyGreetNiteText:
@@ -50,11 +50,11 @@ AnthonyGreetNiteText:
 
 	para "This is "
 	text_ram wStringBuffer3
-	line "the Hiker!"
+	line "the HIKER!"
 	done
 
 AnthonyGenericText:
-	text "Are your #mon"
+	text "Are your #MON"
 	line "as feisty as ever?"
 
 	para "My "

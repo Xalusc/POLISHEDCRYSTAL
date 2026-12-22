@@ -119,7 +119,7 @@ BattleTowerOutsideAnabelScript:
 
 .ChallengeText:
 	text "Greetings… My name"
-	line "is Anabel."
+	line "is ANABEL."
 
 	para "…You are <PLAYER>?"
 	line "I have heard sev-"
@@ -159,7 +159,7 @@ BattleTowerOutsideAnabelScript:
 
 	para "I will be waiting"
 	line "for you in this"
-	cont "Battle Tower."
+	cont "BATTLE TOWER."
 
 	para "Until the next"
 	line "time we meet…"

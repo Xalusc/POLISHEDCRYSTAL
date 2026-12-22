@@ -41,7 +41,7 @@ RocketHideoutB1FBlackBeltRylan:
 	jumpthistextfaceplayer
 
 .SeenText:
-	text "In Team Valor, we"
+	text "In TEAM VALOR, we"
 	line "push our limits."
 
 	para "Strength is all"
@@ -66,7 +66,7 @@ RocketHideoutB1FBlackBeltRylan:
 	text "You've got guts…"
 
 	para "Perhaps you should"
-	line "join Team Valor."
+	line "join TEAM VALOR."
 	done
 
 .BeatenText:
@@ -77,7 +77,7 @@ RocketHideoutB1FBlackBeltRylan:
 RocketHideoutB1FScientistSanders:
 	generictrainer SCIENTIST, SANDERS, EVENT_BEAT_SCIENTIST_SANDERS, .SeenText, .BeatenText
 
-	text "Leader Blanche ex-"
+	text "LEADER BLANCHE ex-"
 	line "cels in strategy."
 
 	para "They decide where"
@@ -85,7 +85,7 @@ RocketHideoutB1FScientistSanders:
 	done
 
 .SeenText:
-	text "Team Mystic"
+	text "TEAM MYSTIC"
 	line "values strategy."
 
 	para "Only a strong mind"
@@ -100,7 +100,7 @@ RocketHideoutB1FScientistSanders:
 RocketHideoutB1FPicnickerZane:
 	generictrainer PICNICKER, ZANE, EVENT_BEAT_PICNICKER_ZANE, .SeenText, .BeatenText
 
-	text "Spark would be"
+	text "SPARK would be"
 	line "impressed."
 
 	para "Let's see if you"
@@ -108,7 +108,7 @@ RocketHideoutB1FPicnickerZane:
 	done
 
 .SeenText:
-	text "Team Instinct is"
+	text "TEAM INSTINCT is"
 	line "all about trusting"
 	cont "your gut."
 
@@ -126,16 +126,16 @@ RocketHideoutB1FPicnickerZane:
 RocketHideoutB1FBattleGirlSasha:
 	generictrainer BATTLE_GIRL, SASHA, EVENT_BEAT_BATTLE_GIRL_SASHA, .SeenText, .BeatenText
 
-	text "The flame of Valor"
+	text "The flame of VALOR"
 	line "burns within you."
 
-	para "Candela's trial"
+	para "CANDELA's trial"
 	line "will test your"
 	cont "limits."
 	done
 
 .SeenText:
-	text "Team Valor's all"
+	text "TEAM VALOR's all"
 	line "about passion and"
 	cont "taking risks."
 
@@ -152,7 +152,7 @@ RocketHideoutB1FBattleGirlSasha:
 RocketHideoutB1FLassMavis:
 	generictrainer LASS, MAVIS, EVENT_BEAT_LASS_MAVIS, .SeenText, .BeatenText
 
-	text "Spark's battles"
+	text "SPARK's battles"
 	line "are unpredictable."
 
 	para "Thats why I mix"

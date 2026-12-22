@@ -52,10 +52,10 @@ Bug_maniacKaiBeatenText:
 	done
 
 SafariZoneHubAreaSignText:
-	text "Safari Zone"
-	line "Center Area"
+	text "SAFARI ZONE"
+	line "CENTER AREA"
 	done
 
 SafariZoneHubRestHouseSignText:
-	text "Rest House"
+	text "REST HOUSE"
 	done

@@ -134,8 +134,8 @@ Route36FloriaScript:
 	iftrue_jumptextfaceplayer FloriaTextAfterSquirtBottle
 	jumpthistextfaceplayer
 
-	text "I'm the Flower"
-	line "Shop's Floria!"
+	text "I'm the FLOWER"
+	line "SHOP's FLORIA!"
 
 	para "Listen, listen!"
 
@@ -146,7 +146,7 @@ Route36FloriaScript:
 	line "jumped right up!"
 
 	para "It just has to be"
-	line "a #mon."
+	line "a #MON."
 
 	para "I bet it would be"
 	line "shocked out of its"
@@ -190,9 +190,9 @@ Route36RockSmashGuyScript:
 
 	text "That happens to be"
 if DEF(FAITHFUL)
-	line "Rock Smash."
+	line "ROCK SMASH."
 else
-	line "Brick Break."
+	line "BRICK BREAK."
 endc
 
 	para "You can shatter"
@@ -217,12 +217,12 @@ Route36LassScript:
 
 	text "An odd tree is"
 	line "blocking the way"
-	cont "to Goldenrod City."
+	cont "to GOLDENROD CITY."
 
 	para "I wanted to go see"
-	line "the huge #mon"
+	line "the huge #MON"
 
-	para "Center they just"
+	para "CENTER they just"
 	line "opened…"
 	done
 
@@ -387,18 +387,18 @@ Route36CooltrainerfChiaraScript:
 
 .IntroText:
 	text "I saw how you woke"
-	line "up that Sudowoodo."
+	line "up that SUDOWOODO."
 
 	para "You did great!"
 
 	para "And you have a"
-	line "Plain Badge."
+	line "PLAIN BADGE."
 	cont "So do I!"
 
 	para "How about this?"
 	line "Take out all the"
 
-	para "trainers on Routes"
+	para "trainers on ROUTES"
 	line "36 and 37."
 
 	para "Then I'll fight"
@@ -413,8 +413,8 @@ Route36CooltrainerfChiaraScript:
 	para "Then it's time for"
 	line "our showdown!"
 
-	para "I use a Binding"
-	line "Band to press my"
+	para "I use a BINDING"
+	line "BAND to press my"
 	cont "advantage."
 
 	para "Think you're ready"
@@ -485,13 +485,13 @@ ArthurScript:
 	setevent EVENT_GOT_HARD_STONE_FROM_ARTHUR
 	jumpthisopenedtext
 
-	text "Arthur: A #mon"
-	line "that uses Rock-"
+	text "ARTHUR: A #MON"
+	line "that uses rock-"
 
 	para "type moves should"
 	line "hold on to that."
 
-	para "It pumps up Rock-"
+	para "It pumps up rock-"
 	line "type attacks."
 	done
 
@@ -504,7 +504,7 @@ ArthurScript:
 ArthurNotThursdayScript:
 	jumpthisopenedtext
 
-	text "Arthur: Today's"
+	text "ARTHUR: Today's"
 	line "not Thursday. How"
 	cont "disappointing."
 	done
@@ -550,18 +550,18 @@ Route36SuicuneMovement:
 
 UseSquirtbottleText:
 	text "It's a weird tree."
-	line "Use SquirtBottle?"
+	line "Use SQUIRTBOTTLE?"
 	done
 
 UsedSquirtbottleText:
 	text "<PLAYER> used the"
-	line "SquirtBottle."
+	line "SQUIRTBOTTLE."
 	done
 
 SudowoodoAttackedText:
 	text "The weird tree"
 	line "doesn't like the"
-	cont "SquirtBottle!"
+	cont "SQUIRTBOTTLE!"
 
 	para "The weird tree"
 	line "attacked!"
@@ -569,8 +569,8 @@ SudowoodoAttackedText:
 
 
 FloriaTextAfterSquirtBottle:
-	text "I'm the Flower"
-	line "Shop's Floria!"
+	text "I'm the FLOWER"
+	line "SHOP's FLORIA!"
 
 	para "When I told my sis"
 	line "about the jiggly"
@@ -593,7 +593,7 @@ FloriaTextAfterSquirtBottle:
 FloriaTextAfterSudowoodo:
 	text "I just knew that"
 	line "wiggly tree was a"
-	cont "#mon!"
+	cont "#MON!"
 
 	para "I was going to"
 	line "shock it out of"
@@ -602,10 +602,10 @@ FloriaTextAfterSudowoodo:
 	line "you beat me to it!"
 
 	para "Oh well, I'll head"
-	line "back to the Flower"
-	cont "Shop."
+	line "back to the FLOWER"
+	cont "SHOP."
 
-	para "I'm Floria, by the"
+	para "I'm FLORIA, by the"
 	line "way."
 
 	para "Ta-ta!"
@@ -629,7 +629,7 @@ Route36LassText_ClearedSudowoodo:
 	cont "trace."
 
 	para "Oh! That tree was"
-	line "really a #mon?"
+	line "really a #MON?"
 	done
 
 PsychicMarkSeenText:
@@ -642,9 +642,9 @@ PsychicMarkBeatenText:
 	done
 
 SchoolgirlMollySeenText:
-	text "Mr.Earl taught me"
+	text "Mr.EARL taught me"
 	line "how to battle with"
-	cont "#mon!"
+	cont "#MON!"
 	done
 
 SchoolgirlMollyBeatenText:
@@ -654,7 +654,7 @@ SchoolgirlMollyBeatenText:
 SchoolboyAlan1SeenText:
 	text "Thanks to my stud-"
 	line "ies, I'm ready for"
-	cont "any #mon!"
+	cont "any #MON!"
 	done
 
 SchoolboyAlan1BeatenText:
@@ -672,10 +672,10 @@ SchoolboyAlanBooksText:
 	done
 
 MeetArthurText:
-	text "Arthur: Who are"
+	text "ARTHUR: Who are"
 	line "you?"
 
-	para "I'm Arthur of"
+	para "I'm ARTHUR of"
 	line "Thursday."
 	done
 
@@ -686,7 +686,7 @@ ArthurGivesGiftText:
 
 
 ArthurThursdayText:
-	text "Arthur: I'm Arthur"
+	text "ARTHUR: I'm ARTHUR"
 	line "of Thursday. I'm"
 
 	para "the second son out"
@@ -695,18 +695,18 @@ ArthurThursdayText:
 
 
 Route36SignText:
-	text "Route 36"
+	text "ROUTE 36"
 	done
 
 RuinsOfAlphNorthSignText:
-	text "Ruins of Alph"
-	line "North Entrance"
+	text "RUINS OF ALPH"
+	line "NORTH ENTRANCE"
 	done
 
 Route36TrainerTips1Text:
-	text "Trainer Tips"
+	text "TRAINER TIPS"
 
-	para "#mon stats"
+	para "#MON stats"
 	line "vary--even within"
 	cont "the same species."
 
@@ -717,13 +717,13 @@ Route36TrainerTips1Text:
 	line "ences will become"
 
 	para "pronounced as the"
-	line "#mon grow."
+	line "#MON grow."
 	done
 
 Route36TrainerTips2Text:
-	text "Trainer Tips"
+	text "TRAINER TIPS"
 
-	para "Use Dig to return"
+	para "Use DIG to return"
 	line "to the entrance of"
 	cont "any place."
 
@@ -735,7 +735,7 @@ Route36TrainerTips2Text:
 	done
 
 Route36AdvancedTips1Text:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
 	assert NUM_FRAMES == 20
 	para "You can pick from"
@@ -745,14 +745,14 @@ Route36AdvancedTips1Text:
 	assert NUM_FONTS == 8
 	para "eight different"
 	line "text typefaces in"
-	cont "the Options!"
+	cont "the OPTIONS!"
 	done
 
 Route36AdvancedTips2Text:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
 	para "Treating your"
-	line "#mon with hair-"
+	line "#MON with hair-"
 	cont "cuts, blessings or"
 
 	para "massages can make"

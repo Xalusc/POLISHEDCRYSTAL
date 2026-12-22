@@ -34,7 +34,7 @@ BeautifulBeachWelcomeSignText:
 	done
 
 BeautifulBeachVillaSignText:
-	text "Island Villa"
+	text "ISLAND VILLA"
 	done
 
 GenericTrainerAromaLadyBryony:

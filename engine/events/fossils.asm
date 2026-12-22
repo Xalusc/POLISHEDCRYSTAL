@@ -85,9 +85,9 @@ HelixDomeMenuDataHeader:
 .MenuData2:
 	db $80 ; flags
 	db 3 ; items
-	db "Helix Fossil@"
-	db "Dome Fossil@"
-	db "Cancel@"
+	db "HELIX FOSSIL@"
+	db "DOME FOSSIL@"
+	db "CANCEL@"
 
 HelixAmberMenuDataHeader:
 	db MENU_BACKUP_TILES
@@ -98,9 +98,9 @@ HelixAmberMenuDataHeader:
 .MenuData2:
 	db $80 ; flags
 	db 3 ; items
-	db "Helix Fossil@"
-	db "Old Amber@"
-	db "Cancel@"
+	db "HELIX FOSSIL@"
+	db "OLD AMBER@"
+	db "CANCEL@"
 
 DomeAmberMenuDataHeader:
 	db MENU_BACKUP_TILES
@@ -111,9 +111,9 @@ DomeAmberMenuDataHeader:
 .MenuData2:
 	db $80 ; flags
 	db 3 ; items
-	db "Dome Fossil@"
-	db "Old Amber@"
-	db "Cancel@"
+	db "DOME FOSSIL@"
+	db "OLD AMBER@"
+	db "CANCEL@"
 
 HelixDomeAmberMenuDataHeader:
 	db MENU_BACKUP_TILES
@@ -124,10 +124,10 @@ HelixDomeAmberMenuDataHeader:
 .MenuData2:
 	db $80 ; flags
 	db 4 ; items
-	db "Helix Fossil@"
-	db "Dome Fossil@"
-	db "Old Amber@"
-	db "Cancel@"
+	db "HELIX FOSSIL@"
+	db "DOME FOSSIL@"
+	db "OLD AMBER@"
+	db "CANCEL@"
 
 ResurrectHelixFossil:
 	takeitem HELIX_FOSSIL
@@ -177,29 +177,29 @@ ResurrectAFossilScript:
 AskHelixFossilText:
 	text "Do you want to"
 	line "resurrect the"
-	cont "Helix Fossil?"
+	cont "HELIX FOSSIL?"
 	done
 
 AskDomeFossilText:
 	text "Do you want to"
 	line "resurrect the"
-	cont "Dome Fossil?"
+	cont "DOME FOSSIL?"
 	done
 
 AskOldAmberText:
 	text "Do you want to"
 	line "resurrect the"
-	cont "Old Amber?"
+	cont "OLD AMBER?"
 	done
 
 ResurrectingPokemonText:
 	text "OK! I'll resurrect"
-	line "the #mon!"
+	line "the #MON!"
 	done
 
 NoRoomForFossilPokemonText:
 	text "Hey! You can't"
 	line "carry another"
-	cont "#mon, and your"
-	cont "Box is full, too!"
+	cont "#MON, and your"
+	cont "BOX is full, too!"
 	done

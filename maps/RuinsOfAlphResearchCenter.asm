@@ -183,7 +183,7 @@ RuinsOfAlphResearchCenterScientist1Script:
 .UnownAppeared:
 	jumpthisopenedtext
 
-	text "#mon appeared"
+	text "#MON appeared"
 	line "in the ruins?"
 
 	para "That's incredible"
@@ -197,7 +197,7 @@ RuinsOfAlphResearchCenterScientist1Script:
 	jumpthisopenedtext
 
 	text "I wonder how many"
-	line "kinds of #mon"
+	line "kinds of #MON"
 	cont "are in the ruins?"
 	done
 
@@ -233,7 +233,7 @@ RuinsOfAlphResearchCenterScientist2Script:
 	jumpthisopenedtext
 
 	text "The strange #-"
-	line "mon you saw in the"
+	line "MON you saw in the"
 	cont "ruins?"
 
 	para "They appear to be"
@@ -294,7 +294,7 @@ RuinsOfAlphResearchCenterScientist4Script:
 	jumpthistextfaceplayer
 
 	text "You're investigat-"
-	line "ing the Unown too?"
+	line "ing the UNOWN too?"
 
 	para "Maybe with your"
 	line "help, I'll have"
@@ -302,7 +302,7 @@ RuinsOfAlphResearchCenterScientist4Script:
 	para "time to finish my"
 	line "research on the"
 
-	para "#mon fossils"
+	para "#MON fossils"
 	line "around here."
 	done
 
@@ -344,7 +344,7 @@ RuinsOfAlphResearchCenterScientist4Script:
 .IntroText:
 	text "You're the kid who"
 	line "figured out the"
-	cont "Unown's secrets!"
+	cont "UNOWN's secrets!"
 
 	para "Thanks to you,"
 	line "I've had time to"
@@ -354,7 +354,7 @@ RuinsOfAlphResearchCenterScientist4Script:
 
 	para "I found a way to"
 	line "extract living"
-	cont "#mon from them!"
+	cont "#MON from them!"
 	done
 
 .QuestionText:
@@ -374,7 +374,7 @@ MapRuinsofAlphResearchCenterSignpost1Script:
 	iftruefwd .SkipChecking
 	jumpthisopenedtext
 
-	text "Ruins of Alph"
+	text "RUINS OF ALPH"
 
 	para "Exploration"
 	line "Year 10"
@@ -395,12 +395,12 @@ RuinsOfAlphResearchCenterModifiedDexText:
 	text "Done!"
 
 	para "I modified your"
-	line "#dex."
+	line "#DEX."
 
 	para "I added an"
-	line "optional #dex"
+	line "optional #DEX"
 
-	para "to store Unown"
+	para "to store UNOWN"
 	line "data."
 
 	para "It records them"
@@ -409,12 +409,12 @@ RuinsOfAlphResearchCenterModifiedDexText:
 	done
 
 RuinsOfAlphResearchCenterDexUpgradedText:
-	text "<PLAYER>'s #dex"
+	text "<PLAYER>'s #DEX"
 	line "was upgraded."
 	done
 
 RuinsOfAlphResearchCenterScientist3Text:
-	text "The Unown you"
+	text "The UNOWN you"
 	line "catch will all be"
 	cont "recorded."
 
@@ -431,7 +431,7 @@ RuinsOfAlphResearchCenterScientist3Text:
 
 RuinsOfAlphResearchCenterScientist3_PrinterAvailable:
 	text "You caught all the"
-	line "Unown variations?"
+	line "UNOWN variations?"
 
 	para "That's a great"
 	line "achievement!"
@@ -446,11 +446,11 @@ RuinsOfAlphResearchCenterScientist3_PrinterAvailable:
 
 GotUnownDollText:
 	text "<PLAYER> received"
-	line "Unown Doll."
+	line "UNOWN DOLL."
 	done
 
 UnownDollSentText:
-	text "Unown Doll"
+	text "UNOWN DOLL"
 	line "was sent home."
 	done
 
@@ -464,7 +464,7 @@ RuinsofAlphResearchCenterScientistInterruptedText:
 	done
 
 RuinsofAlphResearchCenterScientistShockedText:
-	text "What was THAT?!"
+	text "What was that?!"
 	done
 
 RuinsOfAlphResearchCenterScientist1Text_GotAllUnown:
@@ -478,7 +478,7 @@ RuinsOfAlphResearchCenterScientist1Text_GotAllUnown:
 	line "to have been built"
 
 	para "as a habitat for"
-	line "#mon."
+	line "#MON."
 	done
 
 RuinsOfAlphResearchCenterScientist2Text_RadioWaves:
@@ -488,8 +488,8 @@ RuinsOfAlphResearchCenterScientist2Text_RadioWaves:
 	para "Those mysterious"
 	line "patterns appeared"
 
-	para "when the #Com"
-	line "Center was built."
+	para "when the #COM"
+	line "CENTER was built."
 
 	para "It must mean that"
 	line "radio waves have"
@@ -499,8 +499,8 @@ RuinsOfAlphResearchCenterScientist2Text_RadioWaves:
 	done
 
 RuinsOfAlphResearchCenterComputerText_GotAllUnown:
-	text "Mystery #mon"
-	line "Name: Unown"
+	text "Mystery #MON"
+	line "Name: UNOWN"
 
 	para "A total of "
 	text_decimal hScriptVar, 1, 2
@@ -510,7 +510,7 @@ RuinsOfAlphResearchCenterComputerText_GotAllUnown:
 RuinsOfAlphResearchCenterPrinterText_DoesntWork:
 	text "It's a printer."
 	line "The display says"
-	cont "“PC LOAD LETTER”."
+	cont "“PC load letter”."
 
 	para "…What does that"
 	line "mean?"
@@ -518,10 +518,10 @@ RuinsOfAlphResearchCenterPrinterText_DoesntWork:
 
 RuinsOfAlphResearchCenterProfSilktreePhotoText:
 	text "It's a photo of"
-	line "the Research"
+	line "the RESEARCH"
 
-	para "Center's founder,"
-	line "Prof.Silktree."
+	para "CENTER's founder,"
+	line "PROF.SILKTREE."
 	done
 
 RuinsOfAlphResearchCenterFossilComputerText:
@@ -529,7 +529,7 @@ RuinsOfAlphResearchCenterFossilComputerText:
 	line "the Past”…"
 
 	para "It's a paper on"
-	line "#mon fossils."
+	line "#MON fossils."
 	done
 
 RuinsOfAlphResearchCenterAcademicBooksText:

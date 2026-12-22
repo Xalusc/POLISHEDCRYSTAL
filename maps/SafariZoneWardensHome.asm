@@ -38,7 +38,7 @@ WardensGranddaughter:
 	text "Many people were"
 	line "disappointed that"
 
-	para "the Safari Game"
+	para "the SAFARI GAME"
 	line "closed down,"
 
 	para "but I don't really"
@@ -50,8 +50,8 @@ WardensGranddaughter:
 
 WardensGranddaughterText1:
 	text "My grandpa is the"
-	line "Warden for the"
-	cont "Safari Zone."
+	line "WARDEN for the"
+	cont "SAFARI ZONE."
 
 	para "At least he was…"
 
@@ -70,14 +70,14 @@ WardensGranddaughterText3:
 	text "Three years ago,"
 	line "it turned out he"
 
-	para "had allowed Team"
-	line "Rocket to poach"
+	para "had allowed TEAM"
+	line "ROCKET to poach"
 
-	para "#mon from the"
-	line "Safari Zone to be"
+	para "#MON from the"
+	line "SAFARI ZONE to be"
 
-	para "sold at the Rocket"
-	line "Game Corner."
+	para "sold at the ROCKET"
+	line "GAME CORNER."
 
 	para "He took off over-"
 	line "seas to avoid"
@@ -85,14 +85,14 @@ WardensGranddaughterText3:
 
 	para "…It's not fair."
 
-	para "I hear Silph's"
+	para "I hear SILPH's"
 	line "chief was just as"
 
-	para "involved with Team"
-	line "Rocket, but he"
+	para "involved with TEAM"
+	line "ROCKET, but he"
 
 	para "paid for charity"
-	line "work doing #mon"
+	line "work doing #MON"
 
 	para "conservation, and"
 	line "still has his job."
@@ -103,14 +103,14 @@ WardenPhotoText:
 	line "grinning old man"
 
 	para "who's surrounded"
-	line "by #mon."
+	line "by #MON."
 	done
 
 SafariZonePhotoText:
 	text "It's a photo of a"
 	line "huge grassy plain"
 
-	para "with rare #mon"
+	para "with rare #MON"
 	line "frolicking in it."
 	done
 
@@ -119,6 +119,6 @@ WardensHouseCuriosText:
 	line "cabinet full of"
 
 	para "fossils and old"
-	line "#mon merchan-"
+	line "#MON merchan-"
 	cont "dise."
 	done

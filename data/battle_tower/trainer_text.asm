@@ -670,7 +670,7 @@ BattleFactoryText_GreetingHead:
 	text "Bzweeeeep!"
 
 	para "Sorry, don't mind"
-	line "me. I'm Thorton."
+	line "me. I'm THORTON."
 
 	para "I'm using my data-"
 	line "analyzing machine"

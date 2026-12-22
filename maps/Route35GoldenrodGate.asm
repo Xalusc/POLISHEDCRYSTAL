@@ -46,7 +46,7 @@ RandyScript:
 
 	text "You can read it,"
 	line "but don't lose it!"
-	cont "Route 31!"
+	cont "ROUTE 31!"
 
 	para "Oh, yeah. There"
 	line "was a weird tree"
@@ -60,7 +60,7 @@ RandyScript:
 	jumpthisopenedtext
 
 	text "You can't carry"
-	line "another #mon…"
+	line "another #MON…"
 	done
 
 .refused
@@ -84,15 +84,15 @@ RandyScript:
 GiftSpearowMail:
 	db   FLOWER_MAIL
 	setcharmap no_ngrams
-	db   "Dark Cave leads"
+	db   "DARK CAVE leads"
 	next "to another road@"
 	setcharmap default
 
 GiftSpearowName:
-	rawchar "Kenya@"
+	rawchar "KENYA@"
 
 GiftSpearowOTName:
-	rawchar "Randy@"
+	rawchar "RANDY@"
 
 Route35GoldenrodGatePokefanFScript:
 	faceplayer
@@ -111,13 +111,13 @@ Route35GoldenrodGatePokefanFScript:
 	line "wild when someone"
 
 	para "watered it with a"
-	line "SquirtBottle."
+	line "SQUIRTBOTTLE."
 	done
 
 .aftersudowoodo
 	jumpthisopenedtext
 
-	text "I like the #mon"
+	text "I like the #MON"
 	line "Lullaby they play"
 	cont "on the radio."
 	done
@@ -128,10 +128,10 @@ Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText:
 	cont "a favor?"
 
 	para "Can you take this"
-	line "#mon with Mail"
+	line "#MON with MAIL"
 	cont "to my friend?"
 
-	para "He's on Route 31."
+	para "He's on ROUTE 31."
 	done
 
 Route35GoldenrodGateRandyThanksText:
@@ -148,7 +148,7 @@ Route35GoldenrodGateRandyThanksText:
 
 Route35GoldenrodGatePlayerReceivedAMonWithMailText:
 	text "<PLAYER> received a"
-	line "#mon with Mail."
+	line "#MON with MAIL."
 	done
 
 

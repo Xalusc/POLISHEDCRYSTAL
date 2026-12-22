@@ -16,30 +16,30 @@ VermilionHouseFishingSpeechHouse_MapScriptHeader:
 	object_event  2,  4, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, FishingGuruText, -1
 
 FishingGuruText:
-	text "I am the Fishing"
-	line "Guru, the middle"
+	text "I am the FISHING"
+	line "GURU, the middle"
 
 	para "child of the three"
-	line "Fishing Bros."
+	line "FISHING BROS."
 
 	para "Have you met my"
 	line "friend the"
 
-	para "Fishing Dude at"
-	line "Lake of Rage?"
+	para "FISHING DUDE at"
+	line "LAKE OF RAGE?"
 
 	para "He dreams about"
 	line "seeing the world's"
-	cont "greatest Magikarp."
+	cont "greatest MAGIKARP."
 
 	para "If you don't mind,"
 	line "could you show him"
 
-	para "any Magikarp you"
+	para "any MAGIKARP you"
 	line "catch?"
 
 	para "Who knows, you may"
-	line "catch the Magikarp"
+	line "catch the MAGIKARP"
 	cont "of his dreams."
 	done
 

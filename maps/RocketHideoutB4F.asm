@@ -118,7 +118,7 @@ RocketHideoutB4FMeetLeadersScript:
 
 
 .CandelaIntro1Text:
-	text "Candela: I'm tell-"
+	text "CANDELA: I'm tell-"
 	line "ing you, raw power"
 	cont "wins every time!"
 
@@ -128,7 +128,7 @@ RocketHideoutB4FMeetLeadersScript:
 	done
 
 .BlancheIntro1Text:
-	text "Blanche: Strength"
+	text "BLANCHE: Strength"
 	line "is pointless with-"
 	cont "out strategy."
 
@@ -137,7 +137,7 @@ RocketHideoutB4FMeetLeadersScript:
 	done
 
 .SparkIntro1Text:
-	text "Spark: Both of you"
+	text "SPARK: Both of you"
 	line "are missing the"
 	cont "point!"
 
@@ -146,7 +146,7 @@ RocketHideoutB4FMeetLeadersScript:
 	done
 
 .CandelaIntro2Text:
-	text "Candela: Instinct?"
+	text "CANDELA: Instinct?"
 	line "That's just guess-"
 	cont "work!"
 
@@ -155,17 +155,17 @@ RocketHideoutB4FMeetLeadersScript:
 	done
 
 .BlancheIntro2Text:
-	text "Blanche: Candela,"
-	line "Spark, this isn't"
+	text "BLANCHE: CANDELA,"
+	line "SPARK, this isn't"
 	cont "the time!"
 
 	para "What about the"
-	line "the Great Tree"
+	line "the GREAT TREE"
 	cont "project?"
 	done
 
 .SparkIntro2Text:
-	text "Spark: Right! The"
+	text "SPARK: Right! The"
 	line "big cherry tree--"
 	done
 
@@ -174,7 +174,7 @@ RocketHideoutB4FMeetLeadersScript:
 	done
 
 .CandelaIntro3Text:
-	text "Candela: Looks"
+	text "CANDELA: Looks"
 	line "like this one has"
 	cont "power!"
 
@@ -225,7 +225,7 @@ RocketHideoutB4FSparkScript:
 	jumpopenedtext .RefusedText
 
 .GreetingText:
-	text "Spark: Hey! Ready"
+	text "SPARK: Hey! Ready"
 	line "to trust your gut?"
 	cont "In a battle?"
 	done
@@ -245,12 +245,12 @@ RocketHideoutB4FSparkScript:
 	done
 
 .AfterText1:
-	text "Spark: Here's the"
-	line "Malign Lure."
+	text "SPARK: Here's the"
+	line "MALIGN LURE."
 	done
 
 .AfterText2:
-	text "The Malign Lure"
+	text "The MALIGN LURE"
 	line "draws on bold"
 	cont "energy."
 
@@ -302,7 +302,7 @@ RocketHideoutB4FCandelaScript:
 	jumpopenedtext .RefusedText
 
 .GreetingText:
-	text "Candela: Ready to"
+	text "CANDELA: Ready to"
 	line "test out your"
 	cont "strength?"
 	done
@@ -322,13 +322,13 @@ RocketHideoutB4FCandelaScript:
 	done
 
 .AfterText1:
-	text "Candela: Here's the"
-	line "Harsh Lure."
+	text "CANDELA: Here's the"
+	line "HARSH LURE."
 	done
 
 .AfterText2:
-	text "Candela: The Harsh"
-	line "Lure draws fierce"
+	text "Candela: The HARSH"
+	line "LURE draws fierce"
 	cont "power."
 
 	para "This is my contri-"
@@ -378,7 +378,7 @@ RocketHideoutB4FBlancheScript:
 	jumpopenedtext .RefusedText
 
 .GreetingText:
-	text "Blanche: Do you"
+	text "BLANCHE: Do you"
 	line "value strategy?"
 
 	para "Shall we test"
@@ -399,12 +399,12 @@ RocketHideoutB4FBlancheScript:
 	done
 
 .AfterText1:
-	text "Blanche: This is"
-	line "the Potent Lure."
+	text "BLANCHE: This is"
+	line "the POTENT LURE."
 	done
 
 .AfterText2:
-	text "The Potent Lure"
+	text "The POTENT LURE"
 	line "amplifies its"
 	cont "precision."
 
@@ -444,7 +444,7 @@ RocketHideoutB4FYoungsterArdenScript:
 	end
 
 .GreetingText
-	text "Team Valor is…"
+	text "TEAM VALOR is…"
 
 	para "Wait--no!"
 
@@ -459,9 +459,9 @@ RocketHideoutB4FYoungsterArdenScript:
 
 .AfterText:
 	text "Aww, I dropped"
-	line "the lift key!"
+	line "the LIFT KEY!"
 
-	para "Candela is going"
+	para "CANDELA is going"
 	line "to be so mad!"
 	done
 
@@ -573,7 +573,7 @@ RocketHideoutB4FDefeatedAllLeadersScript:
 	end
 
 .FinalText:
-	text "Candela: You're"
+	text "CANDELA: You're"
 	line "stronger than I"
 	cont "expected."
 
@@ -581,12 +581,12 @@ RocketHideoutB4FDefeatedAllLeadersScript:
 	line "given you are more"
 	cont "than they seem."
 
-	para "Blanche: Each"
+	para "BLANCHE: Each"
 	line "lure contains the"
 
 	para "essence of a"
 	line "legendary bird"
-	cont "#mon."
+	cont "#MON."
 
 	para "They were created"
 	line "to call out to"
@@ -594,15 +594,15 @@ RocketHideoutB4FDefeatedAllLeadersScript:
 	para "others of their"
 	line "kind."
 
-	para "Spark: But they're"
+	para "SPARK: But they're"
 	line "only useful in the"
 	cont "right place."
 
 	para "That's why the"
-	line "Great Tree is"
+	line "GREAT TREE is"
 	cont "important."
 
-	para "Candela: The tree"
+	para "CANDELA: The tree"
 	line "is ancient,"
 
 	para "a sacred site for"
@@ -612,7 +612,7 @@ RocketHideoutB4FDefeatedAllLeadersScript:
 	line "the energy of the"
 	cont "region."
 
-	para "Blanche: Birds of"
+	para "BLANCHE: Birds of"
 	line "great power have"
 
 	para "gathered there for"
@@ -622,7 +622,7 @@ RocketHideoutB4FDefeatedAllLeadersScript:
 	line "the call of the"
 	cont "lures."
 
-	para "Spark: So if you"
+	para "SPARK: So if you"
 	line "use them there,"
 
 	para "who knows what"

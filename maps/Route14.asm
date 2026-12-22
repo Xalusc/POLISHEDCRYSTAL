@@ -134,7 +134,7 @@ GenericTrainerSchoolboyConnor:
 .SeenText:
 	text "I can't wait to go"
 	line "home and drop off"
-	cont "my BAG!"
+	cont "my PACK!"
 	done
 
 .BeatenText:
@@ -202,8 +202,8 @@ GenericTrainerTeacherClarice:
 	done
 
 Route14SignText:
-	text "Route 14"
+	text "ROUTE 14"
 
-	para "Fuchsia City -"
-	line "Lavender Town"
+	para "FUCHSIA CITY -"
+	line "LAVENDER TOWN"
 	done

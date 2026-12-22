@@ -59,16 +59,16 @@ Museum2FTutorSeismicTossScript:
 	jumpthisopenedtext
 
 	text "You don't have a"
-	line "Silver Leaf!"
+	line "SILVER LEAF!"
 	done
 
 .TeachMove
 	takeitem SILVER_LEAF
 	jumpthisopenedtext
 
-	text "Now your #mon"
+	text "Now your #MON"
 	line "knows how to use"
-	cont "Seismic Toss!"
+	cont "SEISMIC TOSS!"
 	done
 
 Museum2FMoonStoneSignpostScript:
@@ -79,14 +79,14 @@ Museum2FMoonStoneSignpostScript:
 	jumpthistext
 
 	text "Meteorite that"
-	line "fell on Mt.Moon."
-	cont "(Moon Stone)"
+	line "fell on MT.MOON."
+	cont "(MOON STONE)"
 	done
 
 Museum2FScientistText:
 	text "Meteorites struck"
-	line "Mt.Moon near"
-	cont "Pewter City."
+	line "MT.MOON near"
+	cont "PEWTER CITY."
 
 	para "We have one"
 	line "on display."
@@ -97,10 +97,10 @@ Museum2FScientistText:
 
 
 Museum2FLassText:
-	text "#mon revived"
+	text "#MON revived"
 	line "from fossils are"
 
-	para "all part Rock-"
+	para "all part rock-"
 	line "type."
 
 	para "Were they always"
@@ -113,7 +113,7 @@ Museum2FLassText:
 
 Museum2FPokefanMImperialText:
 	text "This space shuttle"
-	line "used to fly 160"
+	line "used to fly 257"
 
 	para "miles above the"
 	line "earth, defying"
@@ -122,7 +122,7 @@ Museum2FPokefanMImperialText:
 	para "You know what else"
 	line "can defy gravity?"
 
-	para "Seismic Toss,"
+	para "SEISMIC TOSS,"
 	line "of course!"
 	done
 
@@ -155,23 +155,23 @@ Museum2FPokefanMMetricText:
 	para "You know what else"
 	line "can defy gravity?"
 
-	para "Seismic Toss,"
+	para "SEISMIC TOSS,"
 	line "of course!"
 	done
 
 Text_Museum2FTutorSeismicToss:
 	text "I can teach your"
-	line "#mon to use"
+	line "#MON to use"
 
-	para "Seismic Toss for"
-	line "one Silver Leaf."
+	para "SEISMIC TOSS for"
+	line "one SILVER LEAF."
 	done
 
 
 Text_Museum2FTutorQuestion:
 	text "Should I teach"
-	line "your #mon"
-	cont "Seismic Toss?"
+	line "your #MON"
+	cont "SEISMIC TOSS?"
 	done
 
 
@@ -185,17 +185,17 @@ PokemonJournalStevenScript:
 	setflag ENGINE_READ_STEVEN_JOURNAL
 	jumpthistext
 
-	text "#mon Journal"
+	text "#MON JOURNAL"
 
-	para "Special Feature:"
-	line "Rock Hound Steven!"
+	para "SPECIAL FEATURE:"
+	line "ROCK HOUND STEVEN!"
 
-	para "Steven Stone is"
+	para "STEVEN STONE is"
 	line "said to assist"
-	cont "Devon Corp, which"
+	cont "DEVON CORP, which"
 
 	para "is run by his fa-"
-	line "ther Joseph Stone,"
+	line "ther JOSEPH STONE,"
 
 	para "by hunting down"
 	line "rare minerals and"

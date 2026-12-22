@@ -60,7 +60,7 @@ TrainerSwimmerfMarina:
 	line "ded on a desert"
 	cont "island, I'd take…"
 
-	para "my #mon, of"
+	para "my #MON, of"
 	line "course!"
 	done
 
@@ -84,8 +84,8 @@ GenericTrainerFisherDallas:
 	text "No matter where I"
 	line "fish, I just keep"
 
-	para "reeling in Bottle"
-	line "Caps."
+	para "reeling in BOTTLE"
+	line "CAPS."
 
 	para "It's driving me"
 	line "nuts!"

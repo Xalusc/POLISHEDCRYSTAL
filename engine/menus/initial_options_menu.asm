@@ -205,7 +205,7 @@ InitialOptions_EVs:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 .AllString:
-	db "All@"
+	db "ALL@"
 .ModernString:
 	db "{-3d:MODERN_EV_LIMIT}@"
 
@@ -262,9 +262,9 @@ InitialOptions_ExpScaling:
 	jmp OptionsShared_PlaceStringAtValueCoord
 
 .Old:
-	db "Old@"
+	db "OLD@"
 .New:
-	db "New@"
+	db "NEW@"
 
 InitialOptions_AffectionBonus:
 	ld hl, wInitialOptions

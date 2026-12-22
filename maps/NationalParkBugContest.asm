@@ -34,7 +34,7 @@ NationalParkBugContest_MapScriptHeader:
 BugCatchingContestant1AScript:
 	jumpthistextfaceplayer
 
-	text "Don: I'm going to"
+	text "DON: I'm going to"
 	line "win! Don't bother"
 	cont "me."
 	done
@@ -42,35 +42,35 @@ BugCatchingContestant1AScript:
 BugCatchingContestant2AScript:
 	jumpthistextfaceplayer
 
-	text "Lou: My Parasect"
-	line "puts #mon to"
-	cont "sleep with Spore."
+	text "LOU: My PARASECT"
+	line "puts #MON to"
+	cont "sleep with SPORE."
 	done
 
 BugCatchingContestant3AScript:
 	jumpthistextfaceplayer
 
-	text "Nick: I'm raising"
-	line "fast #mon for"
+	text "NICK: I'm raising"
+	line "fast #MON for"
 	cont "battles."
 	done
 
 BugCatchingContestant4AScript:
 	jumpthistextfaceplayer
 
-	text "William: I'm not"
+	text "WILLIAM: I'm not"
 	line "concerned about"
 	cont "winning."
 
 	para "I'm just looking"
-	line "for rare #mon."
+	line "for rare #MON."
 	done
 
 BugCatchingContestant5AScript:
 	jumpthistextfaceplayer
 
-	text "Benny: Ssh! You'll"
-	line "scare off Scyther."
+	text "BENNY: Ssh! You'll"
+	line "scare off SCYTHER."
 
 	para "I'll talk to you"
 	line "later."
@@ -79,18 +79,18 @@ BugCatchingContestant5AScript:
 BugCatchingContestant6AScript:
 	jumpthistextfaceplayer
 
-	text "Barry: You should"
-	line "weaken Bug #mon"
+	text "BARRY: You should"
+	line "weaken bug #MON"
 
 	para "first, then throw"
-	line "a Ball."
+	line "a BALL."
 	done
 
 BugCatchingContestant7AScript:
 	jumpthistextfaceplayer
 
-	text "Cindy: I love Bug"
-	line "#mon."
+	text "CINDY: I love bug"
+	line "#MON."
 
 	para "I guess you must"
 	line "like them too."
@@ -99,10 +99,10 @@ BugCatchingContestant7AScript:
 BugCatchingContestant8AScript:
 	jumpthistextfaceplayer
 
-	text "Josh: I've been"
-	line "collecting Bug"
+	text "JOSH: I've been"
+	line "collecting bug"
 
-	para "#mon since I"
+	para "#MON since I"
 	line "was just a baby."
 
 	para "There's no way I'm"
@@ -112,18 +112,18 @@ BugCatchingContestant8AScript:
 BugCatchingContestant9AScript:
 	jumpthistextfaceplayer
 
-	text "Johnny: If you've"
+	text "JOHNNY: If you've"
 	line "got the time to"
 
 	para "chat, go find some"
-	line "Bug #mon."
+	line "bug #MON."
 	done
 
 BugCatchingContestant10AScript:
 	jumpthistextfaceplayer
 
-	text "Kipp: I've studied"
-	line "about Bug #mon"
+	text "KIPP: I've studied"
+	line "about bug #MON"
 	cont "a lot."
 
 	para "I'm going to win"

@@ -80,7 +80,7 @@ BellchimeTrailPanUpTrigger:
 	step_end
 
 TinTowerSignText:
-	text "BELL TOWER"
+	text "TIN TOWER"
 
 	para "A legendary #-"
 	line "MON is said to"
@@ -275,7 +275,7 @@ BellchimeTrailValerieScript:
 	para "self the right to"
 	line "a battle."
 
-	para "The elusive Fairy"
+	para "The elusive fairy"
 	line "may appear frail"
 
 	para "as the breeze and"

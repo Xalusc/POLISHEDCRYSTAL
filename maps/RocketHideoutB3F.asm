@@ -21,7 +21,7 @@ RocketHideoutB3F_MapScriptHeader:
 RocketHideoutB3FCosplayerLyric:
 	generictrainer COSPLAYER, LYRIC, EVENT_BEAT_COSPLAYER_LYRIC, .SeenText, .BeatenText
 
-	text "Leader Spark's"
+	text "LEADER SPARK's"
 	line "energy is high!"
 
 	para "Hope you're ready"
@@ -43,7 +43,7 @@ RocketHideoutB3FCosplayerLyric:
 RocketHideoutB3FCoolDudeDaric:
 	generictrainer COOLTRAINERM, DARIC, EVENT_BEAT_COOL_DUDE_DARIC, .SeenText, .BeatenText
 
-	text "Leader Blanche ex-"
+	text "LEADER BLANCHE ex-"
 	line "pects no less than"
 	cont "maximum effort!"
 	done

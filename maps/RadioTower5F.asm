@@ -350,7 +350,7 @@ RadioTower5FDirectorDescribeClearBellText:
 	para "That bell has some"
 	line "connection to the"
 
-	para "BELL TOWER in"
+	para "TIN TOWER in"
 	line "ECRUTEAK CITY…"
 
 	para "Ah!"
@@ -362,7 +362,7 @@ RadioTower5FDirectorDescribeClearBellText:
 
 	para "Apparently, some-"
 	line "thing is going on"
-	cont "at the BELL TOWER."
+	cont "at the TIN TOWER."
 
 	para "I have no idea"
 	line "what is happening,"

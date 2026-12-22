@@ -158,9 +158,9 @@ GenericTrainerHikerElijah:
 	generictrainer HIKER, ELIJAH, EVENT_BEAT_HIKER_ELIJAH, .SeenText, .BeatenText
 
 	text "I didn't choose to"
-	line "be a Hiker."
+	line "be a HIKER."
 
-	para "Being a Hiker"
+	para "Being a HIKER"
 	line "chose me."
 	done
 
@@ -193,23 +193,23 @@ RuggedRoadSouthBlackBeltScript:
 	jumpthisopenedtext
 
 .GotPunchinGloveText
-	text "With that Glove,"
-	line "your #mon will"
+	text "With that GLOVE,"
+	line "your #MON will"
 	cont "punch even harder!"
 	done
 
 .IntroText:
-	text "Hi-YAH!"
+	text "Hi-yah!"
 
 	para "With my powerful"
 	line "punches, I can"
 	cont "smash these rocks!"
 
-	para "Huh? Your #mon"
+	para "Huh? Your #MON"
 	line "can too?"
 
 	para "Prove it! Bring me"
-	line "a Brick Piece from"
+	line "a BRICK PIECE from"
 	cont "a broken rock!"
 	done
 
@@ -224,14 +224,14 @@ RuggedRoadSouthBlackBeltScript:
 
 .GaveBrickPieceText:
 	text "Huh! That's a real"
-	line "Brick Piece!"
+	line "BRICK PIECE!"
 
-	para "Your Pokemon must"
+	para "Your #MON must"
 	line "be seriously"
 	cont "tough. Like me!"
 
-	para "Here--this padded"
-	line "Glove will help"
+	para "Here--this PADDED"
+	line "GLOVE will help"
 	cont "them out!"
 	done
 
@@ -256,21 +256,21 @@ RuggedRoadSouthCamperText:
 	done
 
 RuggedRoadSouthAdvancedTipsSignText:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
-	para "If your #mon"
+	para "If your #MON"
 	line "KOs its opponent,"
 
 	para "and it's holding a"
-	line "Power item that"
+	line "POWER item that"
 	cont "ups effort gain,"
 
-	para "every #mon that"
+	para "every #MON that"
 	line "participated in"
 
 	para "the battle or"
 	line "that's holding an"
 
-	para "Exp.Share will"
+	para "EXP.SHARE will"
 	line "gain from it!"
 	done

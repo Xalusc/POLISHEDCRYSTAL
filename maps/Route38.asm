@@ -401,21 +401,21 @@ Route38TrainerTipsText:
 	done
 
 Route38AdvancedTipsText:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
-	para "Press Start in the"
+	para "Press START in the"
 	line "PC Storage System"
 
 	para "to quickly focus"
-	line "on the Box name!"
+	line "on the BOX name!"
 
 	para "You can change the"
 	line "name and theme of"
-	cont "each Box!"
+	cont "each BOX!"
 
-	para "Press Select to"
+	para "Press SELECT to"
 	line "change what the"
 
 	para "A button does"
-	line "for #mon!"
+	line "for #MON!"
 	done

@@ -84,11 +84,11 @@ EcruteakTinTowerEntranceSageScript:
 	iftrue_jumpopenedtext EcruteakTinTowerEntranceSageText_GotFogBadge
 	jumpthisopenedtext
 
-	text "Bell Tower is off"
+	text "TIN TOWER is off"
 	line "limits to anyone"
 
-	para "without Ecruteak"
-	line "Gym's Badge."
+	para "without ECRUTEAK"
+	line "GYM's BADGE."
 
 	para "Sorry, but you'll"
 	line "have to leave."
@@ -113,7 +113,7 @@ EcruteakTinTowerEntranceSageScript:
 	para "…What soothes the"
 	line "soul…"
 
-	para "The Wise Trio say"
+	para "The WISE TRIO say"
 	line "things that are so"
 
 	para "very difficult to"
@@ -135,7 +135,7 @@ EcruteakTinTowerEntranceWanderingSageScript:
 	iftrue_jumptextfaceplayer EcruteakTinTowerEntranceWanderingSageText_GotClearBell
 	jumpthistextfaceplayer
 
-	text "The Bell Tower"
+	text "The TIN TOWER"
 	line "ahead is a nine-"
 
 	para "tier tower of"
@@ -162,16 +162,16 @@ EcruteakTinTowerEntranceSageBlocksRightMovement:
 
 
 EcruteakTinTowerEntranceSageText_GotFogBadge:
-	text "Bell Tower is off"
+	text "TIN TOWER is off"
 	line "limits to anyone"
 
-	para "without Ecruteak"
-	line "Gym's Badge."
+	para "without ECRUTEAK"
+	line "GYM's BADGE."
 
 	para "Ah!"
 
-	para "Ecruteak's Gym"
-	line "Badge! Please, go"
+	para "ECRUTEAK's GYM"
+	line "BADGE! Please, go"
 	cont "right through."
 	done
 
@@ -189,7 +189,7 @@ EcruteakTinTowerEntranceSageText_HearsClearBell:
 	para "Ah!"
 
 	para "The sound of that"
-	line "Clear Bell!"
+	line "CLEAR BELL!"
 
 	para "It… It's sublime!"
 
@@ -205,7 +205,7 @@ EcruteakTinTowerEntranceSageText_HearsClearBell:
 
 	para "You may be able to"
 	line "make it through"
-	cont "Bell Tower."
+	cont "TIN TOWER."
 
 	para "Please, do go on."
 	done
@@ -223,15 +223,15 @@ EcruteakTinTowerEntranceSageText_HeardClearBell:
 
 	para "You may be able to"
 	line "make it through"
-	cont "Bell Tower."
+	cont "TIN TOWER."
 
 	para "Please, do go on."
 	done
 
 
 EcruteakTinTowerEntranceWanderingSageText_GotClearBell:
-	text "The Bell Tower"
-	line "shook! A #mon"
+	text "The TIN TOWER"
+	line "shook! A #MON"
 
 	para "must have returned"
 	line "to the top!"
@@ -239,11 +239,11 @@ EcruteakTinTowerEntranceWanderingSageText_GotClearBell:
 
 EcruteakTinTowerEntranceGrampsText:
 	text "Two towers…"
-	line "Two #mon…"
+	line "Two #MON…"
 
 	para "But when one"
 	line "burned down, both"
 
-	para "#mon flew away,"
+	para "#MON flew away,"
 	line "never to return."
 	done

@@ -56,18 +56,18 @@ NewGamePlus:
 	jr _NewGame_FinishSetup
 
 .text
-	text "New Game+ will"
+	text "NEW GAME+ will"
 	line "keep your previous"
 
 	para "game's money,"
-	line "Battle Points, and"
+	line "BATTLE POINTS, and"
 
-	para "any #mon stored"
+	para "any #MON stored"
 	line "in the PC!"
 
 	para "Are you sure you"
 	line "you want to start"
-	cont "New Game+?"
+	cont "NEW GAME+?"
 	done
 
 NewGame:

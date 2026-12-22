@@ -48,7 +48,7 @@ GoldenrodUndergroundEntrancesVeteranMScript:
 	text "I tried to use"
 	line "this item in the"
 
-	para "Game Corner, but"
+	para "GAME CORNER, but"
 	line "they caught me."
 
 	para "You may as well"
@@ -91,9 +91,9 @@ GoldenrodUndergroundEntrances_SuperNerd2Text:
 
 GoldenrodUndergroundEntrances_BeautyText:
 	text "I went on a tour"
-	line "of the Radio"
+	line "of the RADIO"
 
-	para "Tower. I saw all"
+	para "TOWER. I saw all"
 	line "three studios and"
 
 	para "even ate in the"

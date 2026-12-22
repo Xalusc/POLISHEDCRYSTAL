@@ -50,8 +50,8 @@ VioletOutskirtsSetUpPaletteSwap:
 	db -1 ; end
 
 VioletOutskirtsCemeterySignText:
-	text "Violet Cemetery"
-	line "Caretaker's House"
+	text "VIOLET CEMETERY"
+	line "CARETAKER'S HOUSE"
 	done
 
 VioletOutskirtsHeadstoneText:

@@ -69,7 +69,7 @@ PewterCityYoungsterScript:
 	iffalse_endtext
 	jumpthisopenedtext
 
-	text "You beat the Gym?"
+	text "You beat the GYM?"
 	line "Then you're tough"
 	cont "as rock too!"
 	done
@@ -95,9 +95,9 @@ PewterCityPokefanMScript:
 	endtext
 
 .Text1:
-	text "The Pewter City"
+	text "The PEWTER CITY"
 	line "specialty--"
-	cont "PewterCrunch!"
+	cont "PEWTERCRUNCH!"
 
 	para "I'll sell you a"
 	line "package for ¥300!"
@@ -127,7 +127,7 @@ PewterCityPokefanMScript:
 	done
 
 PewterCitySuperNerdText:
-	text "Since Pewter City"
+	text "Since PEWTER CITY"
 	line "is surrounded by"
 	cont "mountains,"
 
@@ -139,12 +139,12 @@ PewterCitySuperNerdText:
 	done
 
 PewterCityCooltrainerFText:
-	text "#mon can only"
+	text "#MON can only"
 	line "be two types at"
 	cont "once, but if it"
 	cont "were possible for"
 
-	para "a #mon to be"
+	para "a #MON to be"
 	line "every type, it"
 	cont "would only have"
 	cont "one weakness."
@@ -158,7 +158,7 @@ PewterCityCooltrainerFText:
 
 PewterCityCooltrainermText:
 	text "This gal thinks"
-	line "Rock-type #mon"
+	line "rock-type #MON"
 	cont "are all that,"
 
 	para "but it's tied for"
@@ -171,9 +171,9 @@ PewterCityCooltrainermText:
 	done
 
 PewterCityBugCatcherText:
-	text "At night, Clefairy"
+	text "At night, CLEFAIRY"
 	line "come out to play"
-	cont "at Mt.Moon."
+	cont "at MT.MOON."
 
 	para "But not every"
 	line "night."
@@ -182,13 +182,13 @@ PewterCityBugCatcherText:
 PewterCityGrampsText:
 	text "Ah, you came all"
 	line "the way out here"
-	cont "from Johto?"
+	cont "from JOHTO?"
 
 	para "That brings back"
 	line "memories. When I"
 
 	para "was young, I went"
-	line "to Johto to train."
+	line "to JOHTO to train."
 
 	para "You remind me so"
 	line "much of what I was"
@@ -198,7 +198,7 @@ PewterCityGrampsText:
 
 	para "Here. I want you"
 	line "to have this item"
-	cont "I found in Johto."
+	cont "I found in JOHTO."
 	done
 
 PewterCityGrampsText_GotSilverWing:
@@ -211,7 +211,7 @@ PewterCityGrampsText_GotSilverWing:
 	done
 
 PewterCityYoungsterText1:
-	text "The Pewter Gym is"
+	text "The PEWTER GYM is"
 	line "as rough and tough"
 	cont "as rock itself."
 
@@ -220,49 +220,49 @@ PewterCityYoungsterText1:
 	done
 
 PewterCityLadyText:
-	text "Pewter City stays"
+	text "PEWTER CITY stays"
 	line "cool since it"
 
 	para "lies at the base"
-	line "of Mt.Moon."
+	line "of MT.MOON."
 	done
 
 PewterCityMeowthText:
-	text "Meowth: Miao!"
+	text "MEOWTH: Miao!"
 	done
 
 PewterCitySignText:
-	text "Pewter City"
+	text "PEWTER CITY"
 	line "A Stone Gray City"
 	done
 
 PewterGymSignText:
-	text "Pewter City"
-	line "#mon Gym"
-	cont "Leader: Brock"
+	text "PEWTER CITY"
+	line "#MON GYM"
+	cont "LEADER: BROCK"
 
 	para "The Rock Solid"
-	line "#mon Trainer"
+	line "#MON Trainer"
 	done
 
 PewterMuseumOfScienceSignText:
-	text "Pewter Museum of"
-	line "Science"
+	text "PEWTER MUSEUM OF"
+	line "SCIENCE"
 	done
 
 PewterCityMtMoonGiftShopSignText:
 	text "There's a notice"
 	line "here…"
 
-	para "Mt.Moon Gift Shop"
+	para "MT.MOON GIFT SHOP"
 	line "Now open!"
 	done
 
 PewterCityTrainerTipsText:
-	text "Trainer Tips"
+	text "TRAINER TIPS"
 
-	para "A #mon holding"
-	line "an Ability Cap"
+	para "A #MON holding"
+	line "an ABILITY CAP"
 	cont "is more likely to"
 	cont "have a baby with"
 	cont "a rare ability."

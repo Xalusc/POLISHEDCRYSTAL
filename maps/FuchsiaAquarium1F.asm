@@ -72,7 +72,7 @@ FuchsiaAquarium1FGoldeenOrQwilfishSign:
 	end
 
 .GoldeenText:
-	text "Name: Goldeen"
+	text "Name: GOLDEEN"
 
 	para "Known as the"
 	line "“Water Queen” for"
@@ -83,7 +83,7 @@ FuchsiaAquarium1FGoldeenOrQwilfishSign:
 	done
 
 .QwilfishText:
-	text "Name: Qwilfish"
+	text "Name: QWILFISH"
 
 	para "It eats toxic min-"
 	line "erals to build up"
@@ -104,14 +104,14 @@ FuchsiaAquarium1FMagikarpSign:
 	end
 
 .MagikarpText:
-	text "Name: Magikarp"
+	text "Name: MAGIKARP"
 
 	para "Legend has it that"
-	line "a Magikarp which"
+	line "a MAGIKARP which"
 	cont "climbs a waterfall"
 
 	para "will evolve into a"
-	line "powerful Gyarados."
+	line "powerful GYARADOS."
 	done
 
 FuchsiaAquarium1FCorsolaSign:
@@ -126,7 +126,7 @@ FuchsiaAquarium1FCorsolaSign:
 	end
 
 .CorsolaText:
-	text "Name: Corsola"
+	text "Name: CORSOLA"
 
 	para "It continuously"
 	line "sheds and grows."
@@ -163,7 +163,7 @@ FuchsiaAquarium1FTentacoolOrHorseaSign:
 	end
 
 .TentacoolText:
-	text "Name: Tentacool"
+	text "Name: TENTACOOL"
 
 	para "Its body is almost"
 	line "entirely water."
@@ -174,11 +174,11 @@ FuchsiaAquarium1FTentacoolOrHorseaSign:
 	done
 
 .HorseaText:
-	text "Name: Horsea"
+	text "Name: HORSEA"
 
 	para "It makes its nest"
 	line "in the shade of"
-	cont "Corsola clusters."
+	cont "CORSOLA clusters."
 	done
 
 FuchsiaAquarium1FChinchouSign:
@@ -193,23 +193,23 @@ FuchsiaAquarium1FChinchouSign:
 	end
 
 .ChinchouText:
-	text "Name: Chinchou"
+	text "Name: CHINCHOU"
 
 	para "It flashes lights"
 	line "on its antennae to"
 
 	para "communicate with"
-	line "other Chinchou."
+	line "other CHINCHOU."
 	done
 
 FuchsiaAquarium1FLaprasStatueSignText:
-	text "Lapras were once"
+	text "LAPRAS were once"
 	line "near extinction"
 	cont "due to poaching."
 
 	para "Thanks to captive"
 	line "breeding efforts"
-	cont "run by Silph Co."
+	cont "run by SILPH CO."
 
 	para "and new protective"
 	line "regulations, there"
@@ -231,19 +231,19 @@ FuchsiaAquarium1FPoster2Text:
 
 FuchsiaAquarium1FReceptionistText:
 	text "Welcome to"
-	line "Fuchsia Aquarium!"
+	line "FUCHSIA AQUARIUM!"
 
 	para "Our exhibits have"
 	line "been generously"
 
-	para "funded by Silph"
-	line "Co. donations."
+	para "funded by SILPH"
+	line "CO. donations."
 	done
 
 FuchsiaAquarium1FOfficerText:
 	text "I went from wrang-"
-	line "ling #mon for"
-	cont "the Safari Game,"
+	line "ling #MON for"
+	cont "the SAFARI GAME,"
 
 	para "to cleaning their"
 	line "tanks in here."
@@ -254,7 +254,7 @@ FuchsiaAquarium1FOfficerText:
 
 FuchsiaAquarium1FCuteGirlText:
 	text "There used to be"
-	line "an Octillery here,"
+	line "an OCTILLERY here,"
 
 	para "but it kept get-"
 	line "thing out of its"
@@ -278,7 +278,7 @@ FuchsiaAquarium1FSchoolboyText:
 	done
 
 FuchsiaAquarium1FFisherText:
-	text "I can see #mon"
+	text "I can see #MON"
 	line "here that I've"
 
 	para "never been able"
@@ -287,7 +287,7 @@ FuchsiaAquarium1FFisherText:
 	done
 
 FuchsiaAquarium1FAromaLadyText:
-	text "Don't the #mon"
+	text "Don't the #MON"
 	line "just look like"
 	cont "living jewels?"
 

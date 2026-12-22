@@ -45,7 +45,7 @@ Route1617Gate2FTutorTrickRoomScript:
 	jumpthisopenedtext
 
 	text "But I'll need a"
-	line "Silver Leaf first,"
+	line "SILVER LEAF first,"
 
 	para "so come back when"
 	line "you get one."
@@ -81,14 +81,14 @@ Route1617Gate2FBinoculars2:
 	done
 
 Route1617Gate2FPsychicText:
-	text "There's a Psychic"
+	text "There's a PSYCHIC"
 	line "not far from here"
 
 	para "who has the power"
 	line "to change his"
 
 	para "surroundings in a"
-	line "#mon battle."
+	line "#MON battle."
 
 	para "He's an inspiration"
 	line "of mine, so I've"
@@ -99,17 +99,17 @@ Route1617Gate2FPsychicText:
 
 Text_Route1617Gate2FTutorTrickRoom:
 	text "I can teach your"
-	line "#mon the move"
-	cont "Trick Room."
+	line "#MON the move"
+	cont "TRICK ROOM."
 
 	para "This will let"
-	line "slower #mon"
+	line "slower #MON"
 
 	para "outspeed faster"
 	line "ones for a time."
 	done
 
 Text_Route1617Gate2FTutorQuestion:
-	text "Is a Silver Leaf"
+	text "Is a SILVER LEAF"
 	line "a fair price?"
 	done

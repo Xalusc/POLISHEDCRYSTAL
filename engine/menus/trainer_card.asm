@@ -338,13 +338,13 @@ TrainerCard_PrintTopHalfOfCard:
 	jmp PrintNum
 
 .Top_Headings:
-	db     '┌' - 4, "Name/<LNBRK>"
+	db     '┌' - 4, "NAME/<LNBRK>"
 	db     '┌' - 4, "<ID>№.<LNBRK>"
 	db     '┌' - 3
 	ds 11, '┌' - 2
 	db     '┌' - 1, "<LNBRK>"
 	db     "<LNBRK>"
-	db     " Money@"
+	db     " MONEY@"
 
 TrainerCardSetup_ClearBottomHalf:
 	hlcoord 1, 10
@@ -410,10 +410,10 @@ TrainerCard_Page1_PrintDexCaught_GameTime:
 	jr .star_loop
 
 .Dex_PlayTime_BP:
-	text "#dex"
-	next "Play Time"
-	next "Battle Pts"
-	next "          Badges"
+	text "#DEX"
+	next "PLAY TIME"
+	next "BATTLE PTS"
+	next "          BADGES"
 	done
 
 TrainerCard_Page1_PrintGameTime:

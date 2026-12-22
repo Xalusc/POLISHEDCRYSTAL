@@ -29,7 +29,7 @@ GoldenrodPokecomCenterOffice_MapScriptHeader:
 	object_event  4,  1, SPRITE_MON_ICON, SPRITEMOVEDATA_ADMIN_MEOWTH, 0, MEOWTH, -1, PAL_MON_BROWN, OBJECTTYPE_SCRIPT, NO_FORM, AdminEldredScript, -1
 
 AdminRangiText:
-	text "Rangi: I hope"
+	text "RANGI: I hope"
 	line "you're enjoying"
 
 	para "your journey"
@@ -56,8 +56,8 @@ RangiComputerScript:
 	done
 
 AdminLunaText:
-	text "Luna: When you"
-	line "Wonder Traded"
+	text "LUNA: When you"
+	line "WONDER TRADED"
 
 	para "with someone in"
 	line "another region"
@@ -68,7 +68,7 @@ AdminLunaText:
 
 	para "I built the orig-"
 	line "inal system right"
-	cont "here in Goldenrod!"
+	cont "here in GOLDENROD!"
 	done
 
 LunaComputerScript:
@@ -80,13 +80,13 @@ LunaComputerScript:
 	para "of unfamiliar"
 	line "places, and a"
 
-	para "picture of Johto"
+	para "picture of JOHTO"
 	line "covered in snow."
 	done
 
 AdminFredrikText:
-	text "Fredrik: Bill's PC"
-	line "Storage System"
+	text "FREDRIK: BILL's PC"
+	line "storage system"
 	cont "is open-source,"
 
 	para "so I was able to"
@@ -107,19 +107,19 @@ FredrikComputerScript:
 	done
 
 AdminEmiText:
-	text "Emi: Have you"
-	line "seen the Summary"
-	cont "of your #mon?"
+	text "EMI: Have you"
+	line "seen the summary"
+	cont "of your #MON?"
 
 	para "I'm visiting from"
-	line "the Beria region"
+	line "the BERIA region"
 
 	para "to bring UI like"
-	line "that to Johto!"
+	line "that to JOHTO!"
 
 	para "Come say hello if"
 	line "you're ever in"
-	cont "Amethyst Town!"
+	cont "AMETHYST TOWN!"
 	done
 
 EmiComputerScript:
@@ -131,13 +131,13 @@ EmiComputerScript:
 	done
 
 AdminAizawaText:
-	text "Aizawa: Dialog,"
+	text "AIZAWA: Dialog,"
 	line "map designs,"
 	cont "character sprites,"
 	cont "trainer parties…"
 
-	para "Game Freak over"
-	line "in Kanto is lucky"
+	para "GAME FREAK over"
+	line "in KANTO is lucky"
 
 	para "to have a whole"
 	line "company for this!"
@@ -155,7 +155,7 @@ AizawaComputerScript:
 	done
 
 AdminVulcanText:
-	text "Vulcan: How's the"
+	text "VULCAN: How's the"
 	line "weather?"
 
 	para "That's no small"
@@ -177,11 +177,11 @@ VulcanComputerScript:
 	cont "the screen."
 
 	para "It's showing"
-	line "rain in Johto."
+	line "rain in JOHTO."
 	done
 
 AdminSourText:
-	text "Sour: How do you"
+	text "SOUR: How do you"
 	line "like the move"
 
 	para "animations in"
@@ -209,10 +209,10 @@ AdminEldredScript:
 	jumpthisopenedtext
 
 	text "A mischievous"
-	line "Meowth is pawing"
+	line "MEOWTH is pawing"
 	cont "at the keyboard."
 	done
 
 AdminMeowthText:
-	text "Eldred: Miaou!"
+	text "ELDRED: Miaou!"
 	done

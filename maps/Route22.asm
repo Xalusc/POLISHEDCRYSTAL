@@ -157,15 +157,15 @@ VictoryRoadEntranceSignText:
 	done
 
 Route22AdvancedTipsSignText:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
-	para "Starting a New"
-	line "Game+ will keep"
+	para "Starting a NEW"
+	line "GAME+ will keep"
 
 	para "your previous"
 	line "game's money,"
-	cont "Battle Points, and"
+	cont "BP, and any"
 
-	para "any #mon stored"
+	para "#MON stored"
 	line "in the PC!"
 	done

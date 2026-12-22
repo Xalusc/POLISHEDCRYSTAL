@@ -77,9 +77,9 @@ LarryScript:
 
 	para "decadent dessert"
 if DEF(FAITHFUL)
-	line "with Honey."
+	line "with HONEY."
 else
-	line "with Sweet Honey."
+	line "with SWEET HONEY."
 endc
 
 	para "Let me share some"
@@ -88,7 +88,7 @@ endc
 
 .IntroText:
 	text "Hello."
-	line "I'm Larry."
+	line "I'm LARRY."
 
 	para "My boss sent me"
 	line "out here on"
@@ -100,7 +100,7 @@ endc
 	line "at it."
 
 	para "I just ate at the"
-	line "Oasis Restaurant"
+	line "OASIS RESTAURANT"
 	cont "in the hotel."
 
 	para "It whet my appe-"
@@ -126,7 +126,7 @@ endc
 	done
 
 .SeenText:
-	text "I, Larry, will be"
+	text "I, LARRY, will be"
 	line "at your service."
 	done
 

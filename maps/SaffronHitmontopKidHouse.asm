@@ -36,11 +36,11 @@ SaffronHitmontopKidHouseChildScript:
 
 .Text1:
 	text "Top! Top!"
-	line "Hit-mon-TOP!"
+	line "Hit-mon-top!"
 	done
 
 .Text2:
-	text "Top… Top? TOP!"
+	text "Top… Top? Top!"
 	line "HITMONTOP! ♥"
 	done
 

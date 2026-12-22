@@ -190,8 +190,8 @@ CeladonGameCornerRichBoyTobin:
 	cont "here?"
 
 	para "You better not be"
-	line "messing with Team"
-	cont "Valor!"
+	line "messing with TEAM"
+	cont "VALOR!"
 	done
 
 .BeatenText:
@@ -314,8 +314,8 @@ CeladonGameCornerFisherNoCoinCaseText:
 	done
 
 CeladonGameCornerFisherFullCoinCaseText:
-	text "Hey, your Coin"
-	line "Case is full, kid."
+	text "Hey, your COIN"
+	line "CASE is full, kid."
 
 	para "You must be riding"
 	line "a winning streak"
@@ -349,7 +349,7 @@ FisherNotEnoughText:
 	done
 
 CeladonGymGuyText:
-	text "Hey! Champ in"
+	text "Hey! CHAMP in"
 	line "making!"
 
 	para "Are you playing"
@@ -357,7 +357,7 @@ CeladonGymGuyText:
 
 	para "I'm trying to get"
 	line "enough coins for a"
-	cont "prize #mon."
+	cont "prize #MON."
 
 	para "But I don't have"
 	line "enough coins yet…"
@@ -367,7 +367,7 @@ CeladonGameCornerGrampsText:
 	text "Hmmm… The odds are"
 	line "surely better for"
 
-	para "Pikachu's line,"
+	para "PIKACHU's line,"
 	line "but… What to do?"
 	done
 

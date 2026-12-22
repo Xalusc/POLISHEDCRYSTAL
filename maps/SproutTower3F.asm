@@ -86,18 +86,18 @@ ElderLiScript:
 	cont "of all places."
 
 	para "You need not teach"
-	line "it to your #mon"
+	line "it to your #MON"
 
 	para "unless you wish"
-	line "to use Flash in"
+	line "to use FLASH in"
 	cont "battle."
 
 	para "Simply press A in"
 	line "the darkness, and"
 
 	para "if any of your"
-	line "#mon can use"
-	cont "Flash, they will."
+	line "#MON can use"
+	cont "FLASH, they will."
 	done
 
 GenericTrainerSageJin:

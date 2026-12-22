@@ -97,4 +97,4 @@ FuchsiaSafariBallHouseOfficerScript:
 	db 3 ; items
 	db "× 1   ¥2000@"
 	db "×10  ¥20000@"
-	db "Cancel@"
+	db "CANCEL@"

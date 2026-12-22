@@ -735,11 +735,11 @@ Special_HyperTrain:
 
 .Strings:
 	db "HP@"
-	db "Speed@"
-	db "Attack@"
-	db "Sp.Atk@"
-	db "Defense@"
-	db "Sp.Def@"
+	db "SPEED@"
+	db "ATTACK@"
+	db "SPCL.ATK@"
+	db "DEFENSE@"
+	db "SPCL.DEF@"
 
 .TrainWhichStat:
 	text "Train which of"
@@ -749,7 +749,7 @@ Special_HyperTrain:
 	done
 
 .TextCantTrainEgg:
-	text "An Egg? I get that"
+	text "An EGG? I get that"
 	line "you're hyped to"
 	cont "have it, but I"
 	cont "can't train it yet!"
@@ -1298,7 +1298,7 @@ GiftEggSentToPCText:
 	; The Egg was sent to <BOX>.
 	text_farend _EggSentToPCText
 String_Egg:
-	rawchar "Egg@"
+	rawchar "EGG@"
 
 InitNickname:
 	push de

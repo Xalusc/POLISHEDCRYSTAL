@@ -16,8 +16,8 @@ FuchsiaFishingSpeechHouse_MapScriptHeader:
 	object_event  2,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, FuchsiaCityFishingGuruText, -1
 
 FuchsiaCityFishingGuruText:
-	text "I'm the Fishing"
-	line "Guru's older"
+	text "I'm the FISHING"
+	line "GURU's older"
 	cont "brother."
 
 	para "I simply looove"

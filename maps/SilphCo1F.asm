@@ -71,8 +71,8 @@ SilphCoOfficerScript:
 
 SilphCoReceptionistText:
 	text "Welcome. This is"
-	line "Silph Co.'s Head"
-	cont "Office Building."
+	line "SILPH CO.'s HEAD"
+	cont "OFFICE BUILDING."
 	done
 
 
@@ -81,7 +81,7 @@ SilphCo1FGentlemanText:
 	line "ment with the"
 
 	para "chief engineer"
-	line "here at Silph Co."
+	line "here at SILPH CO."
 	done
 
 SilphCo1FCooltrainerfText:
@@ -98,5 +98,5 @@ SilphCo1FCooltrainerfText:
 	done
 
 SilphCoElevatorText:
-	text "Out Of Order"
+	text "Out of Order"
 	done

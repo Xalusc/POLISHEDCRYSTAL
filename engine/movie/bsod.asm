@@ -90,8 +90,8 @@ BSODPalette:
 INCLUDE "gfx/splash/bsod.pal"
 
 BSODMessage:
-	text  "      #mon"
-	next1 " Polished Crystal"
+	text  "      #MON"
+	next1 " POLISHED CRYSTAL"
 	next  "       ERROR"
 	next1 "------------------"
 	next  "Please report this"
@@ -102,8 +102,8 @@ BSODMessage:
 	done
 
 VBABSODMessage:
-	text  "      #mon"
-	next1 " Polished Crystal"
+	text  "      #MON"
+	next1 " POLISHED CRYSTAL"
 	next  "       ERROR"
 	next1 "------------------"
 	next  "Please use a more"
@@ -137,15 +137,15 @@ BSODErrorStrings:
 .Rst0:             text "rst 00h@"
 .Rst38:            text "rst 38h@"
 .DivZero:          text "Division by zero@"
-.EggSpecies:       text "<PK><MN> species is Egg@"
+.EggSpecies:       text "<PK><MN> species is EGG@"
 .ExecutingRAM:     text "Executing RAM@"
 .StackOverflow:    text "Stack overflow@"
 .StackUnderflow:   text "Stack underflow@"
 .OldBTState:       text "Old Battle Tower@"
 .ChecksumMismatch: text "Checksum mismatch@"
-.PCBoxOld:         text "Old PC Box storage@"
-.PCBoxZero:        text "Accessed PC Box 0@"
-.PCBoxCollision:   text "PC Box collision@"
+.PCBoxOld:         text "Old PC BOX storage@"
+.PCBoxZero:        text "Accessed PC BOX 0@"
+.PCBoxCollision:   text "PC BOX collision@"
 .WindowOverflow:   text "Window overflow@"
 .WindowUnderflow:  text "Window underflow@"
 .SRAMMismatch:     text "SRAM/WRAM mismatch@"

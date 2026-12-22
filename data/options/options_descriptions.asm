@@ -59,28 +59,28 @@ OptionsDescriptions:
 	text "After you KO an"
 	line "opponent:"
 
-	para "Set: just sends"
+	para "SET: just sends"
 	line "out the next foe."
 
-	para "Switch: lets you"
+	para "SWITCH: lets you"
 	line "switch first."
 
-	para "Predict: tells"
+	para "PREDICT: tells"
 	line "you the next foe."
 	prompt
 
 .Nicknames:
 	text "Whether to give"
 	line "nicknames to new"
-	cont "#mon."
+	cont "#MON."
 	prompt
 
 .RunningShoes:
 	text "Hold B to run if"
-	line "Running Shoes are"
+	line "RUNNING SHOES are"
 
-	para "Off, or to walk"
-	line "if they are On."
+	para "OFF, or to walk"
+	line "if they are ON."
 	prompt
 
 .TurningSpeed:
@@ -96,13 +96,13 @@ OptionsDescriptions:
 	prompt
 
 .PokedexUnits:
-	text "#dex height"
+	text "#DEX height"
 	line "and weight units:"
 
-	para "Imperial: feet,"
+	para "IMPERIAL: feet,"
 	line "inches and pounds."
 
-	para "Metric: meters"
+	para "METRIC: meters"
 	line "and kilograms."
 	prompt
 

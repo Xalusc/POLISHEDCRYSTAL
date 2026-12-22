@@ -185,11 +185,11 @@ UndergroundRivalBattleScript2:
 	text "…I don't under-"
 	line "stand…"
 
-	para "Is what that Lance"
+	para "Is what that LANCE"
 	line "guy said true?"
 
 	para "That I don't treat"
-	line "#mon properly?"
+	line "#MON properly?"
 
 	para "Love…"
 
@@ -214,7 +214,7 @@ UndergroundRivalBattleScript2:
 	line "dream of becoming"
 
 	para "the world's best"
-	line "#mon trainer!"
+	line "#MON trainer!"
 	done
 
 GenericTrainerGruntM11:
@@ -252,8 +252,8 @@ GenericTrainerBurglarDuncan:
 GenericTrainerBurglarOrson:
 	generictrainer BURGLAR, ORSON, EVENT_BEAT_BURGLAR_ORSON, BurglarOrsonSeenText, BurglarOrsonBeatenText
 
-	text "Underground Ware-"
-	line "house?"
+	text "UNDERGROUND WARE-"
+	line "HOUSE?"
 
 	para "What do you want"
 	line "to go there for?"
@@ -267,7 +267,7 @@ GenericTrainerGruntM13:
 
 	text "You must have ice"
 	line "in your veins to"
-	cont "dis Team Rocket."
+	cont "dis TEAM ROCKET."
 	done
 
 GenericTrainerGruntF3:
@@ -345,8 +345,8 @@ UndergroundRivalBeforeText:
 	para "I don't need you"
 	line "underfoot while I"
 
-	para "take care of Team"
-	line "Rocket."
+	para "take care of TEAM"
+	line "ROCKET."
 
 	para "…Wait a second."
 	line "You beat me be-"
@@ -364,7 +364,7 @@ UndergroundRivalWinText:
 	line "Why do I lose?"
 
 	para "I've assembled the"
-	line "toughest #mon."
+	line "toughest #MON."
 
 	para "I didn't ease up"
 	line "on the gas."
@@ -376,11 +376,11 @@ UndergroundRivalLossText:
 	text "Humph. This is my"
 	line "real power, wimp."
 
-	para "I'll make Team"
-	line "Rocket history."
+	para "I'll make TEAM"
+	line "ROCKET history."
 
 	para "And I'm going to"
-	line "grind that Lance"
+	line "grind that LANCE"
 	cont "under my heels."
 	done
 

@@ -18,16 +18,16 @@ PlayersNeighborsHouse_MapScriptHeader:
 	object_event  5,  4, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, (1 << EVE) | (1 << NITE), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, PlayersNeighborsHusbandText, -1
 
 PlayersNeighborsDaughterText:
-	text "Pikachu is an"
-	line "evolved #mon."
+	text "PIKACHU is an"
+	line "evolved #MON."
 
 	para "I was amazed by"
-	line "Prof.Elm's find-"
+	line "PROF.ELM's find-"
 	cont "ings."
 
 	para "He's so famous for"
 	line "his research on"
-	cont "#mon evolution."
+	cont "#MON evolution."
 
 	para "…sigh…"
 
@@ -41,18 +41,18 @@ PlayersNeighborsHusbandText:
 	line "farthest south-"
 
 	para "east one in all"
-	line "of Johto."
+	line "of JOHTO."
 	done
 
 PlayersNeighborText:
 	text "My daughter is"
 	line "adamant about"
 
-	para "becoming Prof."
-	line "Elm's assistant."
+	para "becoming PROF."
+	line "ELM's assistant."
 
 	para "She really loves"
-	line "#mon!"
+	line "#MON!"
 
 	para "But then, so do I!"
 	done

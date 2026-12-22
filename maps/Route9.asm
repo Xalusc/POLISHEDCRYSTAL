@@ -157,19 +157,19 @@ Route9SignText:
 	done
 
 Route9AdvancedTipsSignText:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
-	para "A #mon holding"
-	line "a Toxic Orb will"
+	para "A #MON holding"
+	line "a TOXIC ORB will"
 	cont "be poisoned, and"
 
 	para "one holding a"
-	line "Flame Orb will"
+	line "FLAME ORB will"
 	cont "be burned."
 
-	para "But the Ability"
-	line "Guts makes this"
+	para "But the ability"
+	line "GUTS makes this"
 
 	para "an advantage by"
-	line "boosting Attack!"
+	line "boosting ATTACK!"
 	done

@@ -257,15 +257,15 @@ INCLUDE "gfx/stats/pink_page.pal"
 	done
 
 .Rental_OT:
-	text  "Rental"
-	next1 "  #mon"
+	text  "RENTAL"
+	next1 "  #MON"
 	done
 
 .ExpPointStr:
-	db "Exp.Points@"
+	db "EXP.Points@"
 
 .LevelUpStr:
-	db "Level Up@"
+	db "Level up@"
 
 .ToStr:
 	db "to@"

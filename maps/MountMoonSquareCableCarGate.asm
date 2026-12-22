@@ -114,17 +114,17 @@ MountMoonSquareCableCarGateHikerScript:
 	jumpthisopenedtext
 
 .Text2:
-	text "If your #mon's"
+	text "If your #MON's"
 	line "stats get dropped,"
 
-	para "that Eject Pack"
+	para "that EJECT PACK"
 	line "will zip them back"
 	cont "out of the battle."
 	done
 
 .Text1:
 	text "The first time I"
-	line "climbed Mt.Moon,"
+	line "climbed MT.MOON,"
 
 	para "there was nothing"
 	line "at the top but"
@@ -134,7 +134,7 @@ MountMoonSquareCableCarGateHikerScript:
 	line "zips me back down."
 
 	para "I won't be needing"
-	line "this Eject Pack"
+	line "this EJECT PACK"
 	cont "after all."
 	done
 
@@ -148,7 +148,7 @@ MountMoonSquareCableCarGateLadyText:
 	para "square who could"
 	line "never have hiked"
 
-	para "up Mt.Moon on our"
+	para "up MT.MOON on our"
 	line "own."
 
 	para "Isn't technology"

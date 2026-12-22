@@ -434,9 +434,9 @@ Route47QuietCaveSignText:
 	done
 
 Route47AdvancedTipsSignText:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
-	para "Some #mon found"
+	para "Some #MON found"
 	line "in certain areas"
 
 	para "may know a move"

@@ -346,7 +346,7 @@ ExchangeBytes:
 	ret
 
 String_PleaseWait:
-	text "Please wait!"
+	text "PLEASE WAIT!"
 	done
 
 ClearLinkData:
@@ -1192,7 +1192,7 @@ LinkTrade_TradeSummaryMenu:
 	; If you trade that #MON, you won't be able to battle.
 	text_farend _LinkTradeCantBattleText
 .String_Summary_Trade:
-	text "Summary   Trade"
+	text "SUMMARY   TRADE"
 	done
 
 .Text_Abnormal:
@@ -1685,8 +1685,8 @@ LinkTrade:
 	jmp Gen2ToGen2LinkComms
 
 .TradeCancel:
-	text "Trade"
-	next "Cancel"
+	text "TRADE"
+	next "CANCEL"
 	done
 
 .TradeThisForThat:

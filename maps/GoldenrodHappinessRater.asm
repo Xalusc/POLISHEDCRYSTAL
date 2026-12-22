@@ -51,7 +51,7 @@ GoldenrodHappinessRaterTeacherScript:
 .Egg:
 	jumpthisopenedtext
 
-	text "That's an Egg."
+	text "That's an EGG."
 	line "It hasn't formed"
 	cont "any feelings yet."
 	done
@@ -125,13 +125,13 @@ GoldenrodHappinessRaterTeacherScript:
 
 GoldenrodHappinessRaterAskCheckText:
 	text "If you treat your"
-	line "#mon nicely,"
+	line "#MON nicely,"
 
 	para "they will love you"
 	line "in return."
 
 	para "Want me to check"
-	line "your #mon's"
+	line "your #MON's"
 	cont "happiness?"
 	done
 
@@ -146,16 +146,16 @@ GoldenrodHappinessRaterPokefanMText:
 	text "I keep losing in"
 	line "battles, and my"
 
-	para "#mon end up"
+	para "#MON end up"
 	line "fainting…"
 
 	para "Maybe that's why"
-	line "my #mon don't"
+	line "my #MON don't"
 	cont "like me much…"
 	done
 
 GoldenrodHappinessRaterTwinText:
 	text "When I use an item"
-	line "on my #mon, it"
+	line "on my #MON, it"
 	cont "acts really glad!"
 	done

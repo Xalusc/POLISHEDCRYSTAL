@@ -20,7 +20,7 @@ Route15FuchsiaGate2FBinoculars1:
 	text "Looked into the"
 	line "binoculars."
 
-	para "The Safari Zone"
+	para "The SAFARI ZONE"
 	line "looks verdant!"
 	done
 

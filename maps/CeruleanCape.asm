@@ -456,5 +456,5 @@ BillsHouseSignText:
 
 CeruleanCapeSailboatText:
 	text "It's a sailboat"
-	line "named FriendShip."
+	line "named FRIENDSHIP."
 	done

@@ -295,18 +295,18 @@ LanceScript:
 	done
 
 .OakRematchSpeechText:
-	text "Prof.Oak: Ah,"
+	text "PROF.OAK: Ah,"
 	line "<PLAYER>!"
 
 	para "Your rematch with"
-	line "the League was"
+	line "the LEAGUE was"
 	cont "just fantastic!"
 
 	para "It's clear to me"
 	line "that you deeply"
 
 	para "understand, trust,"
-	line "and love #mon."
+	line "and love #MON."
 
 	para "Your team's out-"
 	line "standing skills"

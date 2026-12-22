@@ -1458,7 +1458,7 @@ ManageBoxes:
 	jmp .loop
 
 .ContinueBoxUse:
-	text "Continue Box"
+	text "Continue BOX"
 	line "operations?"
 	done
 
@@ -1531,27 +1531,27 @@ ManageBoxes:
 	db -1
 
 BillsPC_MenuStrings:
-	db "Cancel@"
+	db "CANCEL@"
 	; pokémon management options
-	db "Withdraw@"
-	db "Deposit@"
-	db "Summary@"
-	db "Switch@"
-	db "Item@"
-	db "Release@"
+	db "WITHDRAW@"
+	db "DEPOSIT@"
+	db "SUMMARY@"
+	db "SWITCH@"
+	db "ITEM@"
+	db "RELEASE@"
 	; box options
-	db "Change@"
-	db "Rename@"
-	db "Theme@"
-	db "Release@"
+	db "CHANGE@"
+	db "RENAME@"
+	db "THEME@"
+	db "RELEASE@"
 	; holding a mail
-	db "Take@"
-	db "Read@"
+	db "TAKE@"
+	db "READ@"
 	; holding an item
-	db "Move@"
-	db "Bag@"
+	db "MOVE@"
+	db "PACK@"
 	; doesn't hold an item
-	db "Give@"
+	db "GIVE@"
 
 BillsPC_MenuJumptable:
 	dw DoNothing
@@ -2538,18 +2538,18 @@ BillsPC_UpdateStorage_CheckMewtwo:
 	jmp PopBCDEHL
 
 BillsPC_CantPutMailIntoPackText:
-	text "The Mail would"
+	text "The MAIL would"
 	line "lose its message."
 	prompt
 
 BillsPC_PackFullText:
-	text "The Bag is full…"
+	text "The PACK is full…"
 	prompt
 
 BillsPC_MovedToPackText:
 	text "Moved "
 	text_ram wStringBuffer1
-	line "to Bag."
+	line "to PACK."
 	prompt
 
 BillsPC_Menu:
@@ -2682,7 +2682,7 @@ BillsPC_Item:
 	db -1
 
 BillsPC_EggsCantHoldItemsText:
-	text "Eggs can't hold"
+	text "EGGS can't hold"
 	line "items."
 	prompt
 
@@ -2859,17 +2859,17 @@ BillsPC_ReleaseAll:
 
 .ReallyReleaseBox:
 	text "Really release the"
-	line "entire Box?"
+	line "entire BOX?"
 	done
 
 .CantRecallReleasedMons:
 	text "You can't recall"
-	line "released #mon."
+	line "released #MON."
 	cont "Are you sure?"
 	done
 
 .NothingThere:
-	text "The Box is empty."
+	text "The BOX is empty."
 	prompt
 
 ; The only possible reason a Pokémon cannot be released is if it is an Egg *and*
@@ -2879,17 +2879,17 @@ BillsPC_ReleaseAll:
 
 .NothingReleased:
 	text "You can't release"
-	line "Eggs."
+	line "EGGS."
 	prompt
 
 .ReleasedXMon:
 	text "Released "
 	text_decimal wTextDecimalByte, 1, 2
-	line "#mon."
+	line "#MON."
 	prompt
 
 .TheRestWasnt:
-	text "The rest are Eggs."
+	text "The rest are EGGS."
 	prompt
 
 BillsPC_Release:
@@ -2953,8 +2953,8 @@ BillsPC_Release:
 	jmp CloseWindow
 
 .ReleasedEgg:
-	text "The Egg was sent"
-	line "to Prof.Elm."
+	text "The EGG was sent"
+	line "to PROF.ELM."
 	prompt
 
 .ReallyReleaseMon:
@@ -3103,7 +3103,7 @@ BillsPC_Change:
 
 .PickABoxToChangeToText:
 	text "Pick a"
-	line "Box to change to."
+	line "BOX to change to."
 	done
 
 .ChangeMenuDataHeader:
@@ -3438,27 +3438,27 @@ BillsPC_SwapStorage:
 	prompt
 
 .BoxIsFull:
-	text "The Box is full."
+	text "The BOX is full."
 	prompt
 
 .IsHoldingMail:
-	text "Held Mail must be"
+	text "Held MAIL must be"
 	line "removed first."
 	prompt
 
 .CantStoreMail:
-	text "Can't place Mail in"
+	text "Can't place MAIL in"
 	line "storage."
 	prompt
 
 BillsPC_LastPartyMon:
 	text "That's your last"
-	line "healthy #mon!"
+	line "healthy #MON!"
 	prompt
 
 BillsPC_MysteriousEgg:
 	text "That's a mysterious"
-	line "#mon Egg!"
+	line "#MON EGG!"
 	prompt
 
 BillsPC_MustSaveToContinue:

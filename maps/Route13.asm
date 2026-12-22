@@ -35,8 +35,8 @@ Route13GrampsScript:
 	iftruefwd .lucky
 	jumpthistextfaceplayer
 
-	text "I can't see Lucky"
-	line "Island today…"
+	text "I can't see LUCKY"
+	line "ISLAND today…"
 
 	para "But I know it's"
 	line "appeared before!"
@@ -45,8 +45,8 @@ Route13GrampsScript:
 .lucky
 	jumpthistextfaceplayer
 
-	text "I can see Lucky"
-	line "Island today!"
+	text "I can see LUCKY"
+	line "ISLAND today!"
 	cont "What a spectacle!"
 	done
 
@@ -67,7 +67,7 @@ GenericTrainerCamperClark:
 	cont "go out!"
 
 	para "Look out for wild"
-	line "#mon!"
+	line "#MON!"
 
 	para "Let's go,"
 	line "Campfire!"
@@ -81,7 +81,7 @@ GenericTrainerPicnickerGinger:
 	generictrainer PICNICKER, GINGER, EVENT_BEAT_PICNICKER_GINGER, .SeenText, .BeatenText
 
 	text "You can communi-"
-	line "cate with #mon"
+	line "cate with #MON"
 
 	para "through whistling"
 	line "instead of words!"
@@ -100,7 +100,7 @@ GenericTrainerPicnickerGinger:
 GenericTrainerBird_keeperPerry:
 	generictrainer BIRD_KEEPER, PERRY, EVENT_BEAT_BIRD_KEEPER_PERRY, Bird_keeperPerrySeenText, Bird_keeperPerryBeatenText
 
-	text "Your #mon are"
+	text "Your #MON are"
 	line "remarkably well-"
 	cont "trained."
 	done
@@ -108,7 +108,7 @@ GenericTrainerBird_keeperPerry:
 Bird_keeperPerrySeenText:
 	text "Agility is the key"
 	line "attribute of bird"
-	cont "#mon."
+	cont "#MON."
 	done
 
 Bird_keeperPerryBeatenText:
@@ -125,7 +125,7 @@ GenericTrainerBird_keeperBret:
 
 Bird_keeperBretSeenText:
 	text "Check out my #-"
-	line "mon. Just look at"
+	line "MON. Just look at"
 
 	para "their coloring and"
 	line "their plumage."
@@ -164,7 +164,7 @@ GenericTrainerPicnickerPiper:
 
 .SeenText:
 	text "How about we bring"
-	line "out your #mon"
+	line "out your #MON"
 
 	para "and mine for a"
 	line "battle?"
@@ -178,13 +178,13 @@ GenericTrainerPicnickerPiper:
 GenericTrainerCoupleTimandsue1:
 	generictrainer COUPLE, TIMANDSUE1, EVENT_BEAT_COUPLE_TIM_AND_SUE, .SeenText, .BeatenText
 
-	text "Tim: If you've"
+	text "TIM: If you've"
 	line "beaten her, you"
 	cont "must be strong!"
 	done
 
 .SeenText:
-	text "Tim: I'll give you"
+	text "TIM: I'll give you"
 	line "a little hint."
 
 	para "My girlfriend's"
@@ -192,14 +192,14 @@ GenericTrainerCoupleTimandsue1:
 	done
 
 .BeatenText:
-	text "Tim: You're the"
+	text "TIM: You're the"
 	line "strongest!"
 	done
 
 GenericTrainerCoupleTimandsue2:
 	generictrainer COUPLE, TIMANDSUE2, EVENT_BEAT_COUPLE_TIM_AND_SUE, .SeenText, .BeatenText
 
-	text "Sue: That strength"
+	text "SUE: That strength"
 	line "of yours…"
 	cont "I've got it!"
 
@@ -207,7 +207,7 @@ GenericTrainerCoupleTimandsue2:
 	done
 
 .SeenText:
-	text "Sue: Women who"
+	text "SUE: Women who"
 	line "don't take love"
 
 	para "seriously might"
@@ -215,7 +215,7 @@ GenericTrainerCoupleTimandsue2:
 	done
 
 .BeatenText:
-	text "Sue: Wa ha…"
+	text "SUE: Wa ha…"
 	done
 
 GenericTrainerPokefanmAlex:
@@ -228,7 +228,7 @@ GenericTrainerPokefanmAlex:
 
 PokefanmAlexSeenText:
 	text "Bow down before my"
-	line "regal #mon!"
+	line "regal #MON!"
 	done
 
 PokefanmAlexBeatenText:
@@ -240,20 +240,20 @@ GenericTrainerPokefanmJoshua:
 	generictrainer POKEFANM, JOSHUA, EVENT_BEAT_POKEFANM_JOSHUA, PokefanmJoshuaSeenText, PokefanmJoshuaBeatenText
 
 	text "You look like you"
-	line "have many #mon,"
+	line "have many #MON,"
 
-	para "but Pikachu is"
+	para "but PIKACHU is"
 	line "still the best."
 	done
 
 PokefanmJoshuaSeenText:
 	text "Nihihi! Would you"
 	line "like to battle my"
-	cont "Pikachu gang?"
+	cont "PIKACHU gang?"
 	done
 
 PokefanmJoshuaBeatenText:
-	text "Pi-Pikachu!"
+	text "Pi-PIKACHU!"
 	done
 
 GenericTrainerHikerKenny:
@@ -270,8 +270,8 @@ GenericTrainerHikerKenny:
 
 HikerKennySeenText:
 	text "I should go to"
-	line "Rock Tunnel to get"
-	cont "myself an Onix."
+	line "ROCK TUNNEL to get"
+	cont "myself an ONIX."
 	done
 
 HikerKennyBeatenText:
@@ -279,7 +279,7 @@ HikerKennyBeatenText:
 	done
 
 Route13TrainerTips1Text:
-	text "Trainer Tips"
+	text "TRAINER TIPS"
 
 	para "Look! Right there,"
 	line "at the left side"
@@ -287,13 +287,13 @@ Route13TrainerTips1Text:
 	done
 
 Route13TrainerTips2Text:
-	text "Trainer Tips"
+	text "TRAINER TIPS"
 
-	para "Some #mon need"
+	para "Some #MON need"
 	line "items to evolve."
 
 	para "If you're lucky,"
-	line "a wild #mon can"
+	line "a wild #MON can"
 
 	para "be found holding"
 	line "its own evolution"
@@ -301,16 +301,16 @@ Route13TrainerTips2Text:
 	done
 
 Route13SignText:
-	text "Route 13"
+	text "ROUTE 13"
 
-	para "North to Silence"
-	line "Bridge"
+	para "North to SILENCE"
+	line "BRIDGE"
 	done
 
 Route13DirectionsSignText:
-	text "North to Lavender"
-	line "Town"
+	text "North to LAVENDER"
+	line "TOWN"
 
-	para "West to Fuchsia"
-	line "City"
+	para "West to FUCHSIA"
+	line "CITY"
 	done

@@ -32,14 +32,14 @@ PlaceDiplomaPage1OnScreen:
 	jmp DelayFrame
 
 .PlayerString:
-	text "Player"
+	text "PLAYER"
 	done
 
 .DiplomaString:
 	text "This certifies"
 	next "that you have"
 	next "completed the"
-	next "National #dex."
+	next "NATIONAL #DEX."
 	next "Congratulations!"
 	done
 
@@ -69,11 +69,11 @@ PlaceDiplomaPage2OnScreen:
 	jmp PrintNum
 
 .PlayTime:
-	text "Play Time"
+	text "PLAY TIME"
 	done
 
 .PolishedCrystal:
-	text "Polished Crystal"
+	text "POLISHED CRYSTAL"
 	done
 
 DiplomaGFX:

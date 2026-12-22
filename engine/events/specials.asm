@@ -82,7 +82,7 @@ SpecialNameRival:
 	jmp InitName
 
 .DefaultRivalName:
-	rawchar "Silver@"
+	rawchar "SILVER@"
 
 SpecialTrendyPhrase:
 	ld b, $3 ; trendy phrase
@@ -94,7 +94,7 @@ SpecialTrendyPhrase:
 	jmp InitName
 
 .DefaultTrendyPhrase:
-	rawchar "Nothing@"
+	rawchar "NOTHING@"
 
 SpecialNameRater:
 	farjp NameRater
@@ -323,7 +323,7 @@ CheckIfTrendyPhraseIsLucky:
 	ret
 
 .KeyPhrase:
-	rawchar "Lucky@"
+	rawchar "LUCKY@"
 
 RespawnOneOffs:
 	eventflagreset EVENT_BEAT_FLANNERY

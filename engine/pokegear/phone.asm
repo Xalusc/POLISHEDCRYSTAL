@@ -461,9 +461,9 @@ PokegearPhoneContactSubmenu:
 .CallDeleteCancelStrings:
 	dwcoord 10, 6
 	db 3
-	text "Call"
-	next "Delete"
-	next "Cancel"
+	text "CALL"
+	next "DELETE"
+	next "CANCEL"
 	done
 
 .CallDeleteCancelJumptable:
@@ -474,8 +474,8 @@ PokegearPhoneContactSubmenu:
 .CallCancelStrings:
 	dwcoord 10, 8
 	db 2
-	text "Call"
-	next "Cancel"
+	text "CALL"
+	next "CANCEL"
 	done
 
 .CallCancelJumptable:

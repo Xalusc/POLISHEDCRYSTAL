@@ -116,25 +116,25 @@ CherrygroveBayGalarianBirdsScript:
 	endtext
 
 .GreatTreeText
-	text "It's the Great"
-	line "Tree of Cherry-"
-	cont "grove!"
+	text "It's the GREAT"
+	line "TREE of CHERRY-"
+	cont "GROVE!"
 	done
 
 .LikeToUseItemText
 	text "Would you like to"
-	line "use a Lure on"
-	cont "the Great Tree?"
+	line "use a LURE on"
+	cont "the GREAT TREE?"
 	done
 
 .WhichLureText
-	text "Which Lure would"
+	text "Which LURE would"
 	line "you like to use?"
 	done
 
 .YouSprayedTheLureText
 	text "You sprayed the"
-	line "Lure on the tree."
+	line "LURE on the tree."
 	done
 
 .NothingHappensText
@@ -171,23 +171,23 @@ CherrygroveBayTutorEarthPowerScript:
 	jumpthisopenedtext
 
 	text "You don't have any"
-	line "Silver Leaves…"
+	line "SILVER LEAVES…"
 	done
 
 .TeachMove
 	takeitem SILVER_LEAF
 	jumpthisopenedtext
 
-	text "Now your #mon"
+	text "Now your #MON"
 	line "knows how to use"
-	cont "Earth Power."
+	cont "EARTH POWER."
 	done
 
 GenericTrainerSwimmermThomas:
 	generictrainer SWIMMERM, THOMAS, EVENT_BEAT_SWIMMERM_THOMAS, .SeenText, .BeatenText
 
-	text "My #mon knows"
-	line "how to Surf, but"
+	text "My #MON knows"
+	line "how to SURF, but"
 	cont "I prefer swimming."
 	done
 
@@ -206,7 +206,7 @@ GenericTrainerSwimmerfSally:
 
 	text "I like drifting on"
 	line "the waves along-"
-	cont "side my #mon!"
+	cont "side my #MON!"
 	done
 
 .SeenText:
@@ -230,11 +230,11 @@ TrainerSwimmerfTara:
 	jumpthistextfaceplayer
 
 	text "North of here is"
-	line "the Great Tree of"
-	cont "Cherrygrove."
+	line "the GREAT TREE of"
+	cont "CHERRYGROVE."
 
 	para "Some say rare bird"
-	line "#mon come from"
+	line "#MON come from"
 
 	para "far away to nest"
 	line "there."
@@ -270,7 +270,7 @@ GenericTrainerHikerTony:
 
 	para "just to see the"
 	line "legendary bird"
-	cont "#mon!"
+	cont "#MON!"
 	done
 
 .BeatenText:
@@ -279,7 +279,7 @@ GenericTrainerHikerTony:
 
 CherrygroveBayFisherText:
 	text "I can watch"
-	line "Cherrygrove City"
+	line "CHERRYGROVE CITY"
 
 	para "from afar while"
 	line "I fish."
@@ -297,10 +297,10 @@ CherrygroveBayFisherText:
 
 CherrygroveBayHikerText:
 	text "I don't believe in"
-	line "legendary #mon"
+	line "legendary #MON"
 	cont "creation myths."
 
-	para "Johto was formed"
+	para "JOHTO was formed"
 	line "over millions of"
 
 	para "years by the power"
@@ -309,15 +309,15 @@ CherrygroveBayHikerText:
 
 Text_CherrygroveBayTutorEarthPower:
 	text "I can teach your"
-	line "#mon how to"
+	line "#MON how to"
 
-	para "use Earth Power"
-	line "for a Silver Leaf."
+	para "use EARTH POWER"
+	line "for a SILVER LEAF."
 	done
 
 
 Text_CherrygroveBayTutorQuestion:
 	text "Should I teach"
-	line "your #mon"
-	cont "Earth Power?"
+	line "your #MON"
+	cont "EARTH POWER?"
 	done

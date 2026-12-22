@@ -14,24 +14,24 @@ InitialOptionNames:
 	assert_table_length NUM_INITIAL_MENU_OPTIONS
 
 .Natures:
-	db "Natures@"
+	db "NATURES@"
 .Abilities:
-	db "Abilities@"
+	db "ABILITIES@"
 .PSS:
-	db "Phys/Spcl split@"
+	db "PHYS/SPCL SPLIT@"
 .EVs:
-	db "EV gain@"
+	db "EV GAIN@"
 .Experience:
-	db "Experience gain@"
+	db "EXP. GAIN@"
 .Affection:
-	db "Affection bonus@"
+	db "AFFECTION BONUS@"
 .RTC:
-	db "Real-time clock@"
+	db "REAL-TIME CLOCK@"
 .PerfectStats:
-	db "Perfect stats@"
+	db "PERFECT STATS@"
 .TradedMon:
-	db "Traded <PK><MN> obey@"
+	db "TRADED <PK><MN> OBEY@"
 .EvolveInBattle:
-	db "Evolve in battle@"
+	db "EVOLVE IN BATTLE@"
 .ColorVariation:
-	db "Color variation@"
+	db "COLOR VARIATION@"

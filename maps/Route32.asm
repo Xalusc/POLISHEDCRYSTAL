@@ -129,7 +129,7 @@ Route32CooltrainerMTrigger:
 
 .AfterText2:
 	text "Your experiences"
-	line "in Violet City"
+	line "in VIOLET CITY"
 
 	para "should be useful"
 	line "for your journey."
@@ -137,13 +137,13 @@ Route32CooltrainerMTrigger:
 
 .IntroText:
 	text "You have some good"
-	line "#mon there."
+	line "#MON there."
 
 	para "It must be from"
 	line "the training you"
 
 	para "gave them around"
-	line "Violet City."
+	line "VIOLET CITY."
 
 	para "You should have no"
 	line "trouble beating"
@@ -162,13 +162,13 @@ Route32CooltrainerMTrigger:
 	cont "here."
 
 	para "Your training at"
-	line "the Gym must have"
+	line "the GYM must have"
 
 	para "been especially"
 	line "helpful."
 
 	para "I, too, have a"
-	line "Zephyr Badge."
+	line "ZEPHYR BADGE."
 
 	para "Will you battle"
 	line "with me?"
@@ -181,8 +181,8 @@ Route32CooltrainerMTrigger:
 
 .SeenText:
 	text "My training in"
-	line "Sprout Tower over-"
-	cont "came even Falkner."
+	line "SPROUT TOWER over-"
+	cont "came even FALKNER."
 
 	para "Let's see how you"
 	line "compare!"
@@ -202,7 +202,7 @@ Route32CooltrainerMTrigger:
 	cont "this."
 
 	para "It increases the"
-	line "power of Grass-"
+	line "power of grass-"
 	cont "type moves."
 	done
 
@@ -308,9 +308,9 @@ Route32LyraIntroducesHiddenGrottoesMainScript:
 	text "<PLAYER>!"
 	line "Hi there!"
 
-	para "Prof.Elm said his"
-	line "aide was deliver-"
-	cont "ing an Egg to you."
+	para "PROF.ELM said his"
+	line "AIDE was deliver-"
+	cont "ing an EGG to you."
 	done
 
 .NoEggText:
@@ -318,7 +318,7 @@ Route32LyraIntroducesHiddenGrottoesMainScript:
 	line "it with you."
 
 	para "I'm so curious"
-	line "what #mon it"
+	line "what #MON it"
 	cont "could be!"
 	done
 
@@ -328,7 +328,7 @@ Route32LyraIntroducesHiddenGrottoesMainScript:
 	cont "like he wanted."
 
 	para "I'm so curious"
-	line "what #mon it"
+	line "what #MON it"
 	cont "could be!"
 	done
 
@@ -337,11 +337,11 @@ Route32LyraIntroducesHiddenGrottoesMainScript:
 	line "hatched it?"
 
 	para "Oh my gosh! So it"
-	line "was a Togepi!"
+	line "was a TOGEPI!"
 	cont "They're so rare!"
 
 	para "You should show"
-	line "it to Prof.Elm"
+	line "it to PROF.ELM"
 
 	para "while you're not"
 	line "too far from home!"
@@ -395,16 +395,16 @@ Route32LyraIntroducesHiddenGrottoesOutroScript:
 	para "I've heard of these"
 	line "places before."
 
-	para "It's a Hidden"
-	line "Grotto!"
+	para "It's a HIDDEN"
+	line "GROTTO!"
 
-	para "Hidden Grottoes"
+	para "HIDDEN GROTTOES"
 	line "are found among"
 	cont "trees and cliff-"
 	cont "sides."
 
 	para "Some amazing #-"
-	line "mon might be"
+	line "MON might be"
 	cont "hiding in there!"
 
 	para "I wish I had time"
@@ -415,7 +415,7 @@ Route32LyraIntroducesHiddenGrottoesOutroScript:
 
 	para "<PLAYER>, keep an"
 	line "eye out for more"
-	cont "Hidden Grottoes!"
+	cont "HIDDEN GROTTOES!"
 	done
 
 .LeaveMovement1:
@@ -485,7 +485,7 @@ GenericTrainerFisherJustin:
 	line "The essence of"
 
 	para "fishing and #-"
-	line "mon is the same."
+	line "MON is the same."
 	done
 
 TrainerFisherRalph1:
@@ -604,7 +604,7 @@ GenericTrainerFisherHenry:
 	generictrainer FISHER, HENRY, EVENT_BEAT_FISHER_HENRY, FisherHenrySeenText, FisherHenryBeatenText
 
 	text "Freshly caught"
-	line "#mon are no"
+	line "#MON are no"
 
 	para "match for properly"
 	line "raised ones."
@@ -715,7 +715,7 @@ GenericTrainerYoungsterAlbert:
 	cont "with my favorites."
 
 	para "I'm not using the"
-	line "same tough #mon"
+	line "same tough #MON"
 	cont "as everyone else."
 	done
 
@@ -730,8 +730,8 @@ GenericTrainerBird_keeperPeter:
 	generictrainer BIRD_KEEPER, PETER, EVENT_BEAT_BIRD_KEEPER_PETER, Bird_keeperPeterSeenText, Bird_keeperPeterBeatenText
 
 	text "I should train"
-	line "again at the Gym"
-	cont "in Violet City."
+	line "again at the GYM"
+	cont "in VIOLET CITY."
 	done
 
 FriedaScript:
@@ -753,9 +753,9 @@ FriedaScript:
 	setevent EVENT_GOT_POISON_BARB_FROM_FRIEDA
 	jumpthisopenedtext
 
-	text "Frieda: Give it to"
-	line "a #mon that has"
-	cont "Poison-type moves."
+	text "FRIEDA: Give it to"
+	line "a #MON that has"
+	cont "poison-type moves."
 
 	para "Oh!"
 
@@ -763,13 +763,13 @@ FriedaScript:
 
 	para "You'll be shocked"
 	line "how good it makes"
-	cont "Poison moves!"
+	cont "poison moves!"
 	done
 
 .NotFriday:
 	jumpthistextfaceplayer
 
-	text "Frieda: Isn't it"
+	text "FRIEDA: Isn't it"
 	line "Friday today?"
 
 	para "It's so boring"
@@ -801,16 +801,16 @@ Route32CooltrainerMText_AideIsWaiting:
 	para "See for yourself."
 	line "He's waiting for"
 
-	para "you at the #mon"
-	line "Center."
+	para "you at the #MON"
+	line "CENTER."
 	done
 
 Route32CooltrainerMText_VioletGym:
 	text "Have you gone to"
-	line "the #mon Gym?"
+	line "the #MON GYM?"
 
 	para "You can test your"
-	line "#mon and your-"
+	line "#MON and your-"
 	cont "self there."
 
 	para "It's a rite of"
@@ -823,7 +823,7 @@ Text_MillionDollarSlowpokeTail:
 	line "to have this"
 
 	para "tasty, nutritious"
-	line "SlowpokeTail?"
+	line "SLOWPOKETAIL?"
 
 	para "For you right now,"
 	line "just ¥10,000,000!"
@@ -847,7 +847,7 @@ FisherJustinBeatenText:
 FisherRalph1SeenText:
 	text "I'm really good at"
 	line "both fishing and"
-	cont "#mon."
+	cont "#MON."
 
 	para "I'm not about to"
 	line "lose to any kid!"
@@ -862,13 +862,13 @@ FisherRalphAfterText:
 	text "Fishing is a life-"
 	line "long passion."
 
-	para "#mon are life-"
+	para "#MON are life-"
 	line "long friends!"
 	done
 
 
 FisherHenrySeenText:
-	text "My #mon?"
+	text "My #MON?"
 	line "Freshly caught!"
 	done
 
@@ -890,7 +890,7 @@ YoungsterAlbertBeatenText:
 
 YoungsterGordonSeenText:
 	text "I found some good"
-	line "#mon in the"
+	line "#MON in the"
 	cont "grass!"
 
 	para "I think they'll do"
@@ -934,10 +934,10 @@ PicnickerLiz1AfterText:
 	done
 
 Bird_keeperPeterSeenText:
-	text "That Badge! It's"
-	line "from Violet City!"
+	text "That BADGE! It's"
+	line "from VIOLET CITY!"
 
-	para "You beat Falkner?"
+	para "You beat FALKNER?"
 	done
 
 Bird_keeperPeterBeatenText:
@@ -946,42 +946,42 @@ Bird_keeperPeterBeatenText:
 	done
 
 Text_RoarIntro: ; text > text
-	text "WROOOOAR!"
-	line "PEOPLE RUN WHEN I"
+	text "Wrooooar!"
+	line "People run when I"
 
-	para "ROAR! BUT YOU"
-	line "CAME LOOKING!"
+	para "ROAR! But you"
+	line "came looking!"
 
-	para "THAT PLEASES ME!"
-	line "NOW TAKE THIS!"
+	para "that pleases me!"
+	line "now take this!"
 	done
 
 Text_RoarOutro: ; text > text
-	text "WROOOAR!"
-	line "IT'S ROAR!"
+	text "Wroooar!"
+	line "It's ROAR!"
 
-	para "EVEN POKéMON RUN"
-	line "FROM A GOOD ROAR!"
+	para "Even #MON run"
+	line "from a good ROAR!"
 	done
 
 MeetFriedaText:
-	text "Frieda: Yahoo!"
+	text "FRIEDA: Yahoo!"
 	line "It's Friday!"
 
-	para "I'm Frieda of"
+	para "I'm FRIEDA of"
 	line "Friday!"
 
 	para "Nice to meet you!"
 	done
 
 FriedaGivesGiftText:
-	text "Here's a Poison"
-	line "Barb for you!"
+	text "Here's a POISON"
+	line "BARB for you!"
 	done
 
 
 FriedaFridayText:
-	text "Frieda: Hiya! What"
+	text "FRIEDA: Hiya! What"
 	line "day do you like?"
 
 	para "I love Friday. No"
@@ -993,24 +993,24 @@ FriedaFridayText:
 
 
 Route32SignText:
-	text "Route 32"
+	text "ROUTE 32"
 
-	para "Violet City -"
-	line "Azalea Town"
+	para "VIOLET CITY -"
+	line "AZALEA TOWN"
 	done
 
 Route32RuinsSignText:
-	text "Ruins of Alph"
-	line "East Entrance"
+	text "RUINS OF ALPH"
+	line "EAST ENTRANCE"
 	done
 
 Route32UnionCaveSignText:
-	text "Union Cave"
-	line "Ahead"
+	text "UNION CAVE"
+	line "AHEAD"
 	done
 
 Route32AdvancedTips1Text:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
 	para "Items may be found"
 	line "by fishing or by"
@@ -1018,13 +1018,13 @@ Route32AdvancedTips1Text:
 	done
 
 Route32AdvancedTips2Text:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
 	para "If you lose a bat-"
 	line "tle with another"
 	cont "trainer, you pay"
 
 	para "them money based"
-	line "on how many Badges"
+	line "on how many BADGES"
 	cont "you own!"
 	done

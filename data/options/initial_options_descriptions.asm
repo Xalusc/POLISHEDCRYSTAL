@@ -85,13 +85,13 @@ InitialOptionDescriptions:
 	line "be turned off for"
 	cont "a challenge, but"
 
-	para "Exp.Candy and Rare"
-	line "Candy will still"
+	para "EXP.CANDY and RARE"
+	line "CANDY will still"
 	cont "work if you do so."
 	prompt
 
 .AffectionBonus:
-	text "Your #mon will"
+	text "Your #MON will"
 	line "gain benefits in"
 	cont "battle when they"
 
@@ -122,12 +122,12 @@ InitialOptionDescriptions:
 	line "lated as if IVs"
 
 	para "were perfect 15s,"
-	line "for your #mon"
+	line "for your #MON"
 	cont "and opponents'."
 	prompt
 
 .TradedMon:
-	text "Traded #mon"
+	text "Traded #MON"
 	line "will obey you and"
 	cont "can be nicknamed,"
 
@@ -136,7 +136,7 @@ InitialOptionDescriptions:
 	prompt
 
 .EvolveInBattle:
-	text "Your #mon can"
+	text "Your #MON can"
 	line "evolve during"
 	cont "trainer battles."
 
@@ -146,7 +146,7 @@ InitialOptionDescriptions:
 
 .ColorVariation:
 	text "Individual #-"
-	line "mon, both regular"
+	line "MON, both regular"
 	cont "and shiny, will"
 
 	para "have their colors"

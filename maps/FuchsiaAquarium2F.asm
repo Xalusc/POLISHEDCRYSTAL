@@ -42,13 +42,13 @@ FuchsiaAquarium1FRemoraidSign:
 	end
 
 .RemoraidText:
-	text "Name: Remoraid"
+	text "Name: REMORAID"
 
 	para "Using its dorsal"
 	line "fin as a suction"
 	cont "pad, it clings to"
 
-	para "a Mantine's under-"
+	para "a MANTINE's under-"
 	line "side to scavenge"
 	cont "for leftovers."
 	done
@@ -65,7 +65,7 @@ FuchsiaAquarium1FMantineSign:
 	end
 
 .MantineText:
-	text "Name: Mantine"
+	text "Name: MANTINE"
 
 	para "It may fly out of"
 	line "the water and over"
@@ -100,7 +100,7 @@ FuchsiaAquarium1FSquirtleOrSeelSign:
 	end
 
 .SquirtleText:
-	text "Name: Squirtle"
+	text "Name: SQUIRTLE"
 
 	para "Its shell pattern"
 	line "resembles an old"
@@ -110,13 +110,13 @@ FuchsiaAquarium1FSquirtleOrSeelSign:
 	line "made commemorative"
 
 	para "¥100 coins featur-"
-	line "ing Squirtle."
+	line "ing SQUIRTLE."
 	done
 
 .SeelText:
-	text "Name: Seel"
+	text "Name: SEEL"
 
-	para "This #mon does"
+	para "This #MON does"
 	line "not drink water--"
 
 	para "it gets all its"
@@ -149,13 +149,13 @@ FuchsiaAquarium1FShellderOrKrabbySign:
 	end
 
 .ShellderText:
-	text "Name: Shellder"
+	text "Name: SHELLDER"
 
 	para "It changes shape"
 	line "drastically when"
 
-	para "it bites a Slow-"
-	line "poke to coevolve,"
+	para "it bites a SLOW-"
+	line "POKE to coevolve,"
 
 	para "but this is not"
 	line "considered a"
@@ -163,10 +163,10 @@ FuchsiaAquarium1FShellderOrKrabbySign:
 	done
 
 .KrabbyText:
-	text "Name: Krabby"
+	text "Name: KRABBY"
 
 	para "Fishers used to"
-	line "release Krabby"
+	line "release KRABBY"
 
 	para "they caught with"
 	line "shells resembling"
@@ -175,7 +175,7 @@ FuchsiaAquarium1FShellderOrKrabbySign:
 	para "This may have re-"
 	line "sulted in more"
 
-	para "surviving Krabby"
+	para "surviving KRABBY"
 	line "today with shell"
 
 	para "patterns that look"
@@ -194,7 +194,7 @@ FuchsiaAquarium1FStaryuSign:
 	end
 
 .StaryuText:
-	text "Name: Staryu"
+	text "Name: STARYU"
 
 	para "A popular science"
 	line "fiction show for"
@@ -203,14 +203,14 @@ FuchsiaAquarium1FStaryuSign:
 	line "superheroes using"
 
 	para "powers based on"
-	line "Staryu's gem."
+	line "STARYU's gem."
 	done
 
 FuchsiaAquarium2FPosterText:
 	text "We rotate exhibits"
 	line "on weekends to"
 
-	para "keep the #mon"
+	para "keep the #MON"
 	line "from being bored."
 	done
 
@@ -227,19 +227,19 @@ FuchsiaAquarium2FPokefanMScript:
 
 .Text2:
 	text "One time I hit a"
-	line "Chansey with a"
+	line "CHANSEY with a"
 	cont "rock, and it fled"
 
 	para "as fast as if it"
 	line "had been holding"
-	cont "an Eject Button."
+	cont "an EJECT BUTTON."
 
 	para "Ah, the good old"
 	line "days…"
 	done
 
 .Text1:
-	text "All these Pokemon"
+	text "All these POKéMON"
 	line "behind glass, but"
 
 	para "I can't throw any-"
@@ -247,7 +247,7 @@ FuchsiaAquarium2FPokefanMScript:
 
 	para "I miss tossing"
 	line "bait and rocks in"
-	cont "the Safari Game…"
+	cont "the SAFARI GAME…"
 
 	para "Right up until"
 	line "they'd call time"
@@ -260,7 +260,7 @@ FuchsiaAquarium2FPokefanMScript:
 	done
 
 FuchsiaAquarium2FPokefanFText:
-	text "The Warden's sudden"
+	text "The WARDEN's sudden"
 	line "departure was a"
 
 	para "blessing in dis-"
@@ -279,8 +279,8 @@ FuchsiaAquarium2FLassScript:
 	end
 
 .Text1:
-	text "Remoraid clings to"
-	line "Mantine and shares"
+	text "REMORAID clings to"
+	line "MANTINE and shares"
 	cont "in its prosperity…"
 
 	para "That's romantic,"
@@ -289,7 +289,7 @@ FuchsiaAquarium2FLassScript:
 
 .Text2:
 	text "I memorized lots"
-	line "of #dex facts"
+	line "of #DEX facts"
 
 	para "to interest my"
 	line "date!"
@@ -305,7 +305,7 @@ FuchsiaAquarium2FBattleGirlScript:
 	text "This girl has been"
 	line "nerding out about"
 
-	para "water #mon for"
+	para "water #MON for"
 	line "the past hour…"
 
 	para "You think for Val-"

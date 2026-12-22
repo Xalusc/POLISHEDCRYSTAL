@@ -58,21 +58,21 @@ CeladonDeptStore3FTutorCounterScript:
 	jumpthisopenedtext
 
 	text "You don't have a"
-	line "Silver Leaf…"
+	line "SILVER LEAF…"
 	done
 
 .TeachMove
 	takeitem SILVER_LEAF
 	jumpthisopenedtext
 
-	text "Now your #mon"
-	line "knows Counter."
+	text "Now your #MON"
+	line "knows COUNTER."
 	done
 
 VideoGameClerkNoMoneyScript:
 	jumpthisopenedtext
 
-	text "Clerk: You can't"
+	text "CLERK: You can't"
 	line "afford it!"
 	done
 
@@ -138,7 +138,7 @@ CeladonDeptStore3FGameCubeScript:
 	waitbutton
 	jumpthisopenedtext
 
-	text "GameCube"
+	text "GAMECUBE"
 	line "was sent home."
 	done
 
@@ -166,7 +166,7 @@ CeladonDeptStore3FWiiScript:
 
 CeladonDeptStore3FClerk2Text:
 	text "There's a neat move"
-	line "called Counter."
+	line "called COUNTER."
 
 	para "Not the kind of"
 	line "counter I'm leaning"
@@ -177,15 +177,15 @@ Text_CeladonDeptStore3FTutorCounter:
 	text "I'll teach your"
 	line "#mon how to use"
 
-	para "Counter if you pay"
-	line "me a Silver Leaf."
+	para "COUNTER if you pay"
+	line "me a SILVER LEAF."
 	done
 
 
 Text_CeladonDeptStore3FTutorQuestion:
 	text "Should I teach"
-	line "your #mon"
-	cont "Counter?"
+	line "your #MON"
+	cont "COUNTER?"
 	done
 
 
@@ -200,13 +200,13 @@ VideoGameClerkText:
 	done
 
 VideoGameClerkNoSaleText:
-	text "Clerk: Well, if"
+	text "CLERK: Well, if"
 	line "you say so."
 	done
 
 
 VideoGameClerkSellSnesText:
-	text "Clerk: That SNES"
+	text "CLERK: That SNES"
 	line "can be yours for"
 
 	para "just ¥20,000!"
@@ -214,7 +214,7 @@ VideoGameClerkSellSnesText:
 	done
 
 VideoGameClerkSellN64Text:
-	text "Clerk: That N64"
+	text "CLERK: That N64"
 	line "can be yours for"
 
 	para "just ¥25,000!"
@@ -222,15 +222,15 @@ VideoGameClerkSellN64Text:
 	done
 
 VideoGameClerkSellGameCubeText:
-	text "Clerk: That Game-"
-	line "Cube can be yours"
+	text "CLERK: That GAME-"
+	line "CUBE can be yours"
 
 	para "for just ¥30,000!"
 	line "Want one?"
 	done
 
 VideoGameClerkSellWiiText:
-	text "Clerk: That Wii"
+	text "CLERK: That Wii"
 	line "can be yours for"
 
 	para "just ¥40,000!"
@@ -251,7 +251,7 @@ BoughtN64Text:
 
 BoughtGameCubeText:
 	text "<PLAYER> bought"
-	line "GameCube."
+	line "GAMECUBE."
 	done
 
 
@@ -263,7 +263,7 @@ BoughtWiiText:
 
 CeladonDeptStore3FYoungsterText:
 	text "I can't decide"
-	line "which #mon I"
+	line "which #MON I"
 
 	para "should use this"
 	line "TM on…"
@@ -273,7 +273,7 @@ CeladonDeptStore3FYoungsterText:
 	done
 
 CeladonDeptStore3FSuperNerdText:
-	text "The Tech Shop"
+	text "The TECH SHOP"
 	line "sells some cool"
 	cont "game systems."
 	done
@@ -282,7 +282,7 @@ CeladonDeptStore3FDirectoryText:
 	text "Make Your #mon"
 	line "Stronger!"
 
-	para "3F: Tech Shop"
+	para "3F: TECH SHOP"
 	done
 
 CeladonDeptStore3FSnesText:
@@ -300,7 +300,7 @@ CeladonDeptStore3FN64Text:
 	done
 
 CeladonDeptStore3FGameCubeText:
-	text "It's a GameCube!"
+	text "It's a GAMECUBE!"
 
 	para "I have one of"
 	line "those at home!"

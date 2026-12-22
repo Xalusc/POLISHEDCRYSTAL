@@ -81,17 +81,17 @@ Route41MarlonScript:
 	end
 
 .IntroText:
-	text "Marlon: Uihaa!"
+	text "MARLON: Uihaa!"
 
 	para "Sup, so you're"
 	line "<PLAYER>!"
 
-	para "The name's Marlon,"
+	para "The name's MARLON,"
 	line "man of the sea!"
 
-	para "Me 'n' my #mon"
+	para "Me 'n' my #MON"
 	line "swam here from"
-	cont "the Unova region!"
+	cont "the UNOVA region!"
 	done
 
 .ChallengeText:
@@ -127,7 +127,7 @@ Route41MarlonScript:
 	text "You totally rocked"
 	line "that!"
 
-	para "You got this Trai-"
+	para "You got this trai-"
 	line "ner thing down!"
 	done
 

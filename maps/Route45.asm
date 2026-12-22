@@ -555,5 +555,5 @@ Route45SignText:
 	done
 
 Route45DarkCaveSignText:
-	text "Dark Cave"
+	text "DARK CAVE"
 	done

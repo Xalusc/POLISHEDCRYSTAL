@@ -28,14 +28,14 @@ Route26HealHouseTeacherScript:
 
 	text "There!"
 
-	para "Your #mon are"
+	para "Your #MON are"
 	line "looking good!"
 
 	para "Keep at it!"
 	done
 
 Route26HealHouseRestAWhileText:
-	text "Your #mon look"
+	text "Your #MON look"
 	line "a little tired."
 
 	para "You should rest"

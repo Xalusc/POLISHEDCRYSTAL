@@ -2173,7 +2173,7 @@ CandyJar_MonSelected:
 .GivesExp:
 	text "Gives "
 	text_decimal wStringBuffer2, 2, 5
-	text " Exp."
+	text " EXP."
 	done
 
 .CancelStr:
@@ -2315,13 +2315,13 @@ ApricornBox:
 	db 0 ; default option
 
 .Text
-	text  " Red   Blu"
+	text  " RED   BLU"
 	next1 "   ×     ×"
-	next1 " Ylw   Grn"
+	next1 " YLW   GRN"
 	next1 "   ×     ×"
-	next1 " Wht   Blk"
+	next1 " WHT   BLK"
 	next1 "   ×     ×"
-	next1 " Pnk"
+	next1 " PNK"
 	next1 "   ×"
 	done
 

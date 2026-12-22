@@ -1617,7 +1617,7 @@ Pokedex_Main:
 	jmp Pokedex_ScheduleScreenUpdateWithHBlank
 
 .ResultString:
-	db " Results/  @"
+	db " RESULTS/  @"
 
 Pokedex_Bio:
 	ld a, DEXDISP_BIO
@@ -2205,7 +2205,7 @@ _Pokedex_Mode:
 	jr .change_menu
 
 .UnownMode:
-	db "Unown Mode@"
+	db "UNOWN MODE@"
 
 .MenuDescriptions:
 	db   "<PK><MN> are listed in"
@@ -2214,7 +2214,7 @@ _Pokedex_Mode:
 	db   "<PK><MN> are listed in"
 	next "national order.@"
 
-	db   "Display Unown"
+	db   "Display UNOWN"
 	next "information.@"
 
 	db   "Return to the <PK><MN>"
@@ -2541,7 +2541,7 @@ _Pokedex_Search:
 	dr .byNameString
 
 .byNameString:
-	db "by Name  @"
+	db "BY NAME  @"
 
 .BlankDefaultString:
 	; Blanks the default "----" string.

@@ -30,15 +30,15 @@ PokemonJournalKarenScript:
 	setflag ENGINE_READ_KAREN_JOURNAL
 	jumpthistext
 
-	text "#mon Journal"
+	text "#MON JOURNAL"
 
-	para "Special Feature:"
-	line "Elite Four Karen!"
+	para "SPECIAL FEATURE:"
+	line "ELITE FOUR KAREN!"
 
-	para "Karen supposedly"
+	para "KAREN supposedly"
 	line "began training"
 
-	para "Dark-type #mon"
+	para "dark-type #MON"
 	line "to help overcome"
 
 	para "their sinister"

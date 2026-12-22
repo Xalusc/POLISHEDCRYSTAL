@@ -137,15 +137,15 @@ IlexForestCharcoalApprenticeScript:
 	line "is going to be"
 	cont "steaming…"
 
-	para "The Farfetch'd"
-	line "that Cuts trees"
+	para "The FARFETCH'D"
+	line "that CUTs trees"
 
 	para "for charcoal took"
 	line "off on me."
 
 	para "I can't go looking"
 	line "for it here in the"
-	cont "Ilex Forest."
+	cont "ILEX FOREST."
 
 	para "It's too big, dark"
 	line "and scary for me…"
@@ -419,13 +419,13 @@ IlexForestTutorHeadbuttScript:
 	jumpthisopenedtext
 
 	text "Oh, but you don't"
-	line "have any Silver"
-	cont "Leaves."
+	line "have any SILVER"
+	cont "LEAVES."
 
 	para "Sometimes you can"
 	line "find them on wild"
 
-	para "Oddish, or lying"
+	para "ODDISH, or lying"
 	line "on the ground."
 	done
 
@@ -434,23 +434,23 @@ IlexForestTutorHeadbuttScript:
 	jumpthisopenedtext
 
 	text "Rattle trees with"
-	line "Headbutt. Some-"
+	line "HEADBUTT. Some-"
 	cont "times, sleeping"
-	cont "#mon fall out."
+	cont "#MON fall out."
 	done
 
 GenericTrainerBugCatcherWayne:
 	generictrainer BUG_CATCHER, WAYNE, EVENT_BEAT_BUG_CATCHER_WAYNE, BugCatcherWayneSeenText, BugCatcherWayneBeatenText
 
-	text "A #mon I've"
+	text "A #MON I've"
 	line "never seen before"
 
 	para "fell out of the"
 	line "tree when I used"
-	cont "Headbutt."
+	cont "HEADBUTT."
 
 	para "I ought to use"
-	line "Headbutt in other"
+	line "HEADBUTT in other"
 	cont "places too."
 	done
 
@@ -858,23 +858,23 @@ IlexForestApprenticeAfterText:
 	text "Wow! Thanks a"
 	line "whole bunch!"
 
-	para "My boss's #mon"
+	para "My boss's #MON"
 	line "won't obey me be-"
 	cont "cause I don't have"
-	cont "a Badge."
+	cont "a BADGE."
 	done
 
 Text_ItsTheMissingPokemon:
 	text "It's the missing"
-	line "#mon!"
+	line "#MON!"
 	done
 
 Text_Kwaaaa:
-	text "Farfetch'd: Kwaa!"
+	text "FARFETCH'D: Kwaa!"
 	done
 
 Text_CharcoalMasterIntro:
-	text "Ah! My Farfetch'd!"
+	text "Ah! My FARFETCH'D!"
 
 	para "You found it for"
 	line "us, kid?"
@@ -882,7 +882,7 @@ Text_CharcoalMasterIntro:
 	para "Without it, we"
 	line "wouldn't be able"
 
-	para "to Cut trees for"
+	para "to CUT trees for"
 	line "charcoal."
 
 	para "Thanks, kid!"
@@ -895,27 +895,27 @@ Text_CharcoalMasterIntro:
 	done
 
 Text_CharcoalMasterOutro:
-	text "That's the Cut HM."
-	line "Any #mon you"
+	text "That's the CUT HM."
+	line "Any #MON you"
 
 	para "have that's compat-"
 	line "ible with it can"
 
-	para "use Cut to clear"
+	para "use CUT to clear"
 	line "small trees."
 
 	para "You don't have to"
 	line "teach it to them"
 
 	para "unless you want"
-	line "them to use Cut"
+	line "them to use CUT"
 	cont "in a battle."
 
 	para "Of course, you"
 	line "have to have the"
 
-	para "Gym Badge from"
-	line "Azalea to use it"
+	para "GYM BADGE from"
+	line "AZALEA to use it"
 	cont "outside of battle."
 	done
 
@@ -934,10 +934,10 @@ Text_HeadbuttIntro:
 	text "What am I doing?"
 
 	para "I'm shaking trees"
-	line "using Headbutt."
+	line "using HEADBUTT."
 
 	para "Sometimes I flush"
-	line "out a #mon,"
+	line "out a #MON,"
 
 	para "sometimes just"
 	line "their feathers."
@@ -946,39 +946,39 @@ Text_HeadbuttIntro:
 	line "are useful!"
 
 	para "They seem to make"
-	line "my own #mon"
+	line "my own #MON"
 	cont "a little stronger."
 
 	para "It's fun. Here,"
 	line "you try it too!"
 
 	para "You'll just need a"
-	line "Case to hold any"
-	cont "delicate Wings…"
+	line "CASE to hold any"
+	cont "delicate WINGS…"
 	done
 
 Text_HeadbuttIntro2:
 	text "Oh, and if none"
-	line "of your #mon"
-	cont "know Headbutt?"
+	line "of your #MON"
+	cont "know HEADBUTT?"
 
 	para "No problem!"
 	done
 
 Text_IlexForestTutorHeadbutt:
 	text "I can teach your"
-	line "#mon to use"
+	line "#MON to use"
 
-	para "Headbutt in ex-"
+	para "HEADBUTT in ex-"
 	line "change for a"
-	cont "Silver Leaf."
+	cont "SILVER LEAF."
 	done
 
 
 Text_IlexForestTutorQuestion:
 	text "Should I teach"
-	line "your #mon"
-	cont "Headbutt?"
+	line "your #MON"
+	cont "HEADBUTT?"
 	done
 
 
@@ -998,7 +998,7 @@ Text_IlexForestMossRock:
 	done
 
 IlexForestSignpost:
-	text "Ilex Forest is"
+	text "ILEX FOREST is"
 	line "so overgrown with"
 
 	para "trees that you"
@@ -1010,13 +1010,13 @@ IlexForestSignpost:
 	done
 
 IlexForestTrainerTips:
-	text "Trainer Tips"
+	text "TRAINER TIPS"
 
 	para "As long as you"
 	line "have an HM in"
-	cont "your Bag,"
+	cont "your PACK,"
 
-	para "and a #mon in"
+	para "and a #MON in"
 	line "your party that's"
 
 	para "compatible with"
@@ -1030,8 +1030,8 @@ IlexForestTrainerTips:
 	done
 
 Text_IlexForestShrine:
-	text "Ilex Forest"
-	line "Shrine…"
+	text "ILEX FOREST"
+	line "SHRINE…"
 
 	para "It's in honor of"
 	line "the forest's"
@@ -1039,8 +1039,8 @@ Text_IlexForestShrine:
 	done
 
 Text_ShrineCelebiEvent:
-	text "Ilex Forest"
-	line "Shrine…"
+	text "ILEX FOREST"
+	line "SHRINE…"
 
 	para "It's in honor of"
 	line "the forest's"
@@ -1051,16 +1051,16 @@ Text_ShrineCelebiEvent:
 	para "It's a hole."
 	line "It looks like the"
 
-	para "GS Ball would fit"
+	para "GS BALL would fit"
 	line "inside it."
 
 	para "Want to put the GS"
-	line "Ball here?"
+	line "BALL here?"
 	done
 
 Text_InsertGSBall:
 	text "<PLAYER> put in the"
-	line "GS Ball."
+	line "GS BALL."
 	done
 
 Text_KurtCaughtCelebi:
@@ -1071,7 +1071,7 @@ Text_KurtCaughtCelebi:
 	line "fantastic. Thanks!"
 
 	para "The legends about"
-	line "that Shrine were"
+	line "that SHRINE were"
 	cont "real after all."
 
 	para "Maybe the legend"
@@ -1085,18 +1085,18 @@ Text_KurtCaughtCelebi:
 	line "what I just saw."
 
 	para "It motivates me to"
-	line "make better Balls!"
+	line "make better BALLS!"
 
 	para "I'm going!"
 	done
 
 Text_CelebiDancedBeautifully:
-	text "Celebi danced"
+	text "CELEBI danced"
 	line "beautifully!"
 	done
 
 Text_IlexForestLyraHello:
-	text "Lyra: Hi, <PLAYER>."
+	text "LYRA: Hi, <PLAYER>."
 	line "Have you heard of"
 
 	para "the legend of the"
@@ -1110,16 +1110,16 @@ Text_IlexForestLyraHello:
 	done
 
 Text_IlexForestLyraWhatWasThat:
-	text "Lyra: …"
+	text "LYRA: …"
 	line "What was that?"
 	done
 
 Text_IlexForestLyraWorried:
-	text "Lyra: …<PLAYER>?"
+	text "LYRA: …<PLAYER>?"
 	line "You're really back?"
 
 	para "I missed you so"
-	line "much! Celebi sent"
+	line "much! CELEBI sent"
 
 	para "me here and you"
 	line "were missing…"
@@ -1136,17 +1136,17 @@ Text_IlexForestLyraWorried:
 	done
 
 Text_IlexForestLyraArmorSuit:
-	text "Lyra: What strange"
+	text "LYRA: What strange"
 	line "adventure did you"
 	cont "have by yourself?"
 
 	para "You dropped this…"
-	line "thing when Celebi"
+	line "thing when CELEBI"
 	cont "brought you back…"
 	done
 
 Text_IlexForestLyraGoodbye:
-	text "Lyra: This sure"
+	text "LYRA: This sure"
 	line "was a bizarre day."
 
 	para "I'm exhausted, I"
@@ -1164,29 +1164,29 @@ BugCatcherWayneSeenText:
 	line "me like that!"
 
 	para "You frightened a"
-	line "#mon away!"
+	line "#MON away!"
 	done
 
 BugCatcherWayneBeatenText:
 	text "I hadn't seen that"
-	line "#mon before…"
+	line "#MON before…"
 	done
 
 IlexForestHoneyBoyText:
 	text "I'm slathering"
 if DEF(FAITHFUL)
-	line "Honey on the"
+	line "HONEY on the"
 	cont "ground."
 else
-	line "Sweet Honey"
+	line "SWEET HONEY"
 	cont "on the ground."
 endc
 
 	para "My sister's #-"
-	line "mon collects it."
+	line "MON collects it."
 
 	para "It helps attract"
-	line "#mon at the"
+	line "#MON at the"
 
 	para "same level as my"
 	line "own, so they're"

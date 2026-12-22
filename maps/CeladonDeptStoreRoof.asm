@@ -24,10 +24,10 @@ CeladonDeptStoreRoofGameboyKid1Script:
 
 .Text:
 	text "I traded my"
-	line "#mon while"
+	line "#MON while"
 
 	para "it was holding"
-	line "an Upgrade."
+	line "an UPGRADE."
 	done
 
 CeladonDeptStoreRoofGameboyKid2Script:
@@ -37,7 +37,7 @@ CeladonDeptStoreRoofGameboyKid2Script:
 
 .Text:
 	text "Yay! I'm finally"
-	line "getting a Porygon!"
+	line "getting a PORYGON!"
 
 	para "I'm no good at the"
 	line "slots, so I could"
@@ -46,7 +46,7 @@ CeladonDeptStoreRoofGameboyKid2Script:
 	line "coins…"
 
 	para "I'll raise it with"
-	line "an Upgrade to make"
+	line "an UPGRADE to make"
 	cont "it evolve!"
 	done
 
@@ -72,6 +72,6 @@ CeladonDeptStoreRoofYoungsterText:
 	done
 
 CeladonDeptStoreRoofDirectoryText:
-	text "6F: Rooftop Square"
-	line "Vending Machines"
+	text "6F: ROOFTOP SQUARE"
+	line "VENDING MACHINES"
 	done

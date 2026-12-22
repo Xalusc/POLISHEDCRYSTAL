@@ -93,7 +93,7 @@ TrainerPokefanmDerek1:
 .WantsPikachu:
 	jumpthisopenedtext
 
-	text "Pikachu is it!"
+	text "PIKACHU is it!"
 	line "Don't you agree?"
 	done
 
@@ -125,7 +125,7 @@ GenericTrainerPokefanfRuth:
 	generictrainer POKEFANF, RUTH, EVENT_BEAT_POKEFANF_RUTH, PokefanfRuthSeenText, PokefanfRuthBeatenText
 
 	text "Do you know about"
-	line "baby #mon?"
+	line "baby #MON?"
 
 	para "I bet they're just"
 	line "adorable!"
@@ -183,12 +183,12 @@ Route39CowgirlAnnieScript:
 .AfterText2:
 	text "We make cheese"
 	line "and yogurt out"
-	cont "of Miltank milk."
+	cont "of MILTANK milk."
 	done
 
 .IntroText:
 	text "Hey! Don't scare"
-	line "the Miltank!"
+	line "the MILTANK!"
 
 	para "…Oh, you want to"
 	line "battle?"
@@ -199,8 +199,8 @@ Route39CowgirlAnnieScript:
 	para "Tell ya what--"
 	line "beat everyone else"
 
-	para "from Ecruteak to"
-	line "Olivine and I'll"
+	para "from ECRUTEAK to"
+	line "OLIVINE and I'll"
 	cont "fight ya."
 
 	para "Some o' them"
@@ -218,7 +218,7 @@ Route39CowgirlAnnieScript:
 	line "these routes."
 
 	para "Now then, my team"
-	line "beat Morty, and I"
+	line "beat MORTY, and I"
 
 	para "reckon we can beat"
 	line "you."
@@ -228,13 +228,13 @@ Route39CowgirlAnnieScript:
 
 .RefusedText:
 	text "Shucks. Back to"
-	line "tending the Mil-"
-	cont "tank, then."
+	line "tending the MIL-"
+	cont "TANK, then."
 	done
 
 .SeenText:
 	text "I'll show ya what"
-	line "a Cowgirl can do!"
+	line "a COWGIRL can do!"
 	done
 
 .BeatenText:
@@ -256,7 +256,7 @@ Route39CowgirlAnnieScript:
 GenericTrainerSailorEugene:
 	generictrainer SAILOR, EUGENE, EVENT_BEAT_SAILOR_EUGENE, SailorEugeneSeenText, SailorEugeneBeatenText
 
-	text "My #mon were"
+	text "My #MON were"
 	line "caught and raised"
 	cont "overseas."
 
@@ -269,7 +269,7 @@ GenericTrainerPsychicNorman:
 	generictrainer PSYCHIC_T, NORMAN, EVENT_BEAT_PSYCHIC_NORMAN, PsychicNormanSeenText, PsychicNormanBeatenText
 
 	text "You know how #-"
-	line "mon have different"
+	line "MON have different"
 	cont "abilities?"
 
 	para "People are like"
@@ -298,9 +298,9 @@ TrainerPokefanfJaime:
 .Beaten:
 	jumpthisopenedtext
 
-	text "I met my Meowth at"
+	text "I met my MEOWTH at"
 	line "night, right here"
-	cont "on Route 39."
+	cont "on ROUTE 39."
 
 	para "I'm not sure why,"
 	line "but it seems to"
@@ -323,15 +323,15 @@ TrainerPokefanfJaime:
 	done
 
 Route39MiltankText:
-	text "Miltank: Mooo!"
+	text "MILTANK: Mooo!"
 	done
 
 SailorEugeneSeenText:
 	text "I just got back to"
-	line "Olivine."
+	line "OLIVINE."
 
 	para "So how about a"
-	line "#mon battle?"
+	line "#MON battle?"
 	done
 
 SailorEugeneBeatenText:
@@ -341,19 +341,19 @@ SailorEugeneBeatenText:
 PokefanmDerek1SeenText:
 	text "This is a good"
 	line "time to brag about"
-	cont "my Pikachu!"
+	cont "my PIKACHU!"
 	done
 
 PokefanmDerek1BeatenText:
 	text "I had no time to"
-	line "show off Pikachu…"
+	line "show off PIKACHU…"
 	done
 
 PokefanMDerekText_NotBragging:
 	text "I'm not listening"
 	line "to your bragging!"
 
-	para "We # Fans have"
+	para "We #FANS have"
 	line "a policy of not"
 
 	para "listening to other"
@@ -362,10 +362,10 @@ PokefanMDerekText_NotBragging:
 
 PokefanfRuthSeenText:
 	text "Such darling"
-	line "#mon."
+	line "#MON."
 
 	para "Let's show our"
-	line "#mon together"
+	line "#MON together"
 	cont "at the same time."
 	done
 
@@ -377,12 +377,12 @@ PokefanfRuthBeatenText:
 
 PsychicNormanSeenText:
 	text "Let me see what"
-	line "your #mon are"
+	line "your #MON are"
 	cont "capable of."
 	done
 
 PsychicNormanBeatenText:
-	text "Ooh, your #mon"
+	text "Ooh, your #MON"
 	line "have potential."
 	done
 
@@ -402,20 +402,20 @@ PokefanfJaimeBeatenText:
 
 Route39BeautyText:
 	text "Which is taller:"
-	line "the Bell Tower in"
-	cont "Ecruteak City,"
+	line "the TIN TOWER in"
+	cont "ECRUTEAK CITY,"
 
-	para "or the Lighthouse"
-	line "in Olivine City?"
+	para "or the LIGHTHOUSE"
+	line "in OLIVINE CITY?"
 
-	para "The Bell Tower,"
+	para "The TIN TOWER,"
 	line "no doubt!"
 	done
 
 Route39HikerText:
-	text "North of Olivine"
+	text "North of OLIVINE"
 	line "is the frontier"
-	cont "of Johto!"
+	cont "of JOHTO!"
 
 	para "An intense hike"
 	line "through rugged"
@@ -425,14 +425,14 @@ Route39HikerText:
 	cont "mountain…"
 
 	para "I've heard that"
-	line "some #mon have"
+	line "some #MON have"
 
 	para "adapted to sur-"
 	line "vive the harsh"
 	cont "climate."
 
 	para "…But without a"
-	line "pair of Go-Goggles"
+	line "pair of GO-GOGGLES"
 	cont "for safety,"
 
 	para "I can't even start"
@@ -440,65 +440,65 @@ Route39HikerText:
 	done
 
 Route39SignText:
-	text "Route 39"
+	text "ROUTE 39"
 
-	para "Olivine City -"
-	line "Ecruteak City"
+	para "OLIVINE CITY -"
+	line "ECRUTEAK CITY"
 	done
 
 Route39AdvancedTips1Text:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
 	para "Sandstorms boost"
-	line "Special Defense of"
-	cont "Rock-type #mon!"
+	line "the SPCL.DEF of"
+	cont "rock-type #MON!"
 
-	para "And, Hail boosts"
-	line "the Defense of"
-	cont "Ice-type #mon!"
+	para "And HAIL boosts"
+	line "the DEFENSE of"
+	cont "ice-type #MON!"
 	done
 
 Route39AdvancedTips2Text:
-	text "Advanced Tips!"
+	text "ADVANCED TIPS!"
 
-	para "A #mon with"
-	line "the Compound Eyes"
+	para "A #MON with"
+	line "the COMPOUND EYES"
 	cont "ability, or one"
 
-	para "holding an Amulet"
-	line "Coin, is more li-"
+	para "holding an AMULET"
+	line "COIN, is more li-"
 	cont "kely to encounter"
 
-	para "a wild #mon"
+	para "a wild #MON"
 	line "holding an item!"
 	done
 
 RuggedRoadAheadSignText:
-	text "Rugged Road"
-	line "ahead"
+	text "RUGGED ROAD"
+	line "AHEAD"
 
 	para "North to"
-	line "Snowtop Mountain"
+	line "SNOWTOP MOUNTAIN"
 	done
 
 MoomooFarmSignText:
-	text "Moomoo Farm"
+	text "MOOMOO FARM"
 
 	para "Enjoy Our Fresh"
 	line "and Tasty Milk"
 	done
 
 Route39TrainerTipsText:
-	text "Trainer Tips"
+	text "TRAINER TIPS"
 
-	para "Use Headbutt on"
+	para "Use HEADBUTT on"
 	line "trees to shake"
-	cont "#mon out."
+	cont "#MON out."
 
 	para "Different kinds of"
-	line "#mon drop out"
+	line "#MON drop out"
 	cont "of trees."
 
-	para "Use Headbutt on"
+	para "Use HEADBUTT on"
 	line "any tree you see!"
 	done

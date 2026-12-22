@@ -66,7 +66,7 @@ PowerPlantOfficerScript:
 	jumpthistextfaceplayer
 
 	text "A thief broke into"
-	line "the Power Plant…"
+	line "the POWER PLANT…"
 
 	para "What is the world"
 	line "coming to?"
@@ -93,7 +93,7 @@ PowerPlantGymGuide2Script:
 	iftrue_jumptextfaceplayer PowerPlantGymGuide2GeneratorIsRunningAgainText
 	jumpthistextfaceplayer
 
-	text "This Power Plant"
+	text "This POWER PLANT"
 	line "had been abandoned"
 	cont "in the past."
 
@@ -101,7 +101,7 @@ PowerPlantGymGuide2Script:
 	line "and running to"
 
 	para "provide power to"
-	line "the Magnet Train."
+	line "the MAGNET TRAIN."
 	done
 
 PowerPlantOfficer2Script:
@@ -109,8 +109,8 @@ PowerPlantOfficer2Script:
 	iftrue_jumptextfaceplayer PowerPlantOfficer2ManagerHasBeenCheerfulText
 	jumpthistextfaceplayer
 
-	text "The Power Plant's"
-	line "Manager is up"
+	text "The POWER PLANT's"
+	line "MANAGER is up"
 	cont "ahead."
 
 	para "But since someone"
@@ -125,7 +125,7 @@ PowerPlantGymGuide4Script:
 	iftrue_jumptextfaceplayer PowerPlantGymGuide4WeCanGetMagnetTrainRunningText
 	jumpthistextfaceplayer
 
-	text "The Magnet Train"
+	text "The MAGNET TRAIN"
 	line "consumes a lot of"
 	cont "electricity."
 
@@ -194,8 +194,8 @@ PowerPlantTutorZapCannonScript:
 .TeachMove
 	jumpthisopenedtext
 
-	text "Now your #mon"
-	line "knows Zap Cannon!"
+	text "Now your #MON"
+	line "knows ZAP CANNON!"
 
 	para "Wahahah!"
 	done
@@ -218,7 +218,7 @@ PowerPlantOfficer1ReturnToPostMovement:
 
 PowerPlantOfficer1CeruleanShadyCharacterText:
 	text "I just got word"
-	line "from Cerulean."
+	line "from CERULEAN."
 
 	para "It appears that a"
 	line "shady character"
@@ -258,7 +258,7 @@ PowerPlantOfficer2ManagerHasBeenCheerfulText:
 	text "Since the gener-"
 	line "ator's been fixed,"
 
-	para "the Manager has"
+	para "the MANAGER has"
 	line "been cheerful."
 	done
 
@@ -267,12 +267,12 @@ PowerPlantGymGuide4WeCanGetMagnetTrainRunningText:
 	text "All right! We can"
 	line "finally get the"
 
-	para "Magnet Train"
+	para "MAGNET TRAIN"
 	line "running again."
 	done
 
 PowerPlantManagerWhoWouldRuinMyGeneratorText:
-	text "Manager: I, I, I'm"
+	text "MANAGER: I, I, I'm"
 	line "ready to blast"
 	cont "someone!"
 
@@ -285,12 +285,12 @@ PowerPlantManagerWhoWouldRuinMyGeneratorText:
 	para "If I catch him,"
 	line "he's going to get"
 
-	para "a taste of my Zap"
-	line "Cannon!"
+	para "a taste of my ZAP"
+	line "CANNON!"
 	done
 
 PowerPlantManagerIWontForgiveCulpritText:
-	text "Manager: I won't"
+	text "MANAGER: I won't"
 	line "forgive him!"
 
 	para "The culprit can"
@@ -303,7 +303,7 @@ PowerPlantManagerIWontForgiveCulpritText:
 	done
 
 PowerPlantManagerThatsThePartText:
-	text "Manager: Ah! Yeah!"
+	text "MANAGER: Ah! Yeah!"
 
 	para "That's the missing"
 	line "part from my be-"
@@ -323,11 +323,11 @@ PowerPlantManagerYouDeserveARewardText:
 	done
 
 Text_PowerPlantTutorZapCannon:
-	text "Manager: I can"
+	text "MANAGER: I can"
 	line "teach your"
 
-	para "#mon to use"
-	line "my Zap Cannon!"
+	para "#MON to use"
+	line "my ZAP CANNON!"
 
 	para "It's not what any-"
 	line "one would consider"
@@ -336,17 +336,17 @@ Text_PowerPlantTutorZapCannon:
 	line "packs a wallop!"
 
 	para "Should I teach"
-	line "your #mon"
-	cont "Zap Cannon?"
+	line "your #MON"
+	cont "ZAP CANNON?"
 	done
 
 PowerPlantForestText:
-	text "Magneton behaves"
-	line "strangely in Rock"
-	cont "Tunnel."
+	text "MAGNETON behaves"
+	line "strangely in ROCK"
+	cont "TUNNEL."
 
-	para "Could the Power"
-	line "Plant's turbines"
+	para "Could the POWER"
+	line "PLANT's turbines"
 
 	para "have something to"
 	line "do with it?"
