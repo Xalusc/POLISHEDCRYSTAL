@@ -3,7 +3,8 @@
 This is a modification of the [Pokémon Polished Crystal ROM Hack](https://github.com/Rangi42/polishedcrystal) by [rangi](https://github.com/Rangi42).
 It's essentially the exact same game, but names have been restored to the Gen 2 naming convention.
 This means that Pokémon names, characters, locations, items, stats, and some other words have been changed to ALL CAPS.
-Here's a few examples (original Polished Crystal on the left, this version on the right - Do note that any changes in graphics or colors are due to the screenshots from the original being from an earlier version; this version changes only text and nothing else.):
+I also restored Chris' overworld sprites from vanilla Crystal.
+Here's a few examples (original Polished Crystal on the left, this version on the right - Do note that any changes in graphics or colors are due to the screenshots being from different updates of Polished Crystal):
 
 ![running-shoes](screenshots/running-shoes.png)
 ![running-shoes2](screenshots/running-shoes2.bmp)
