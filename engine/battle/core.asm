@@ -4646,9 +4646,9 @@ BattleMenuPKMN_Loop:
 .MenuData:
 	db $c0 ; flags
 	db 3 ; items
-	db "Switch@"
-	db "Summary@"
-	db "Cancel@"
+	db "SWITCH@"
+	db "SUMMARY@"
+	db "CANCEL@"
 
 AI_OpponentCanSwitch:
 	call StackCallOpponentTurn
@@ -8274,11 +8274,11 @@ ShowLinkBattleResult:
 	jmp ClearTileMap
 
 .Win:
-	db "You Win@"
+	db "YOU WIN@"
 .Lose:
-	db "You Lose@"
+	db "YOU LOSE@"
 .Draw:
-	db "  Draw@"
+	db "  DRAW@"
 
 DisplayLinkRecord:
 	ld a, BANK(sLinkBattleStats)

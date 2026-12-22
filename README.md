@@ -3,7 +3,7 @@
 This is a modification of the [Pokémon Polished Crystal ROM Hack](https://github.com/Rangi42/polishedcrystal) by [rangi](https://github.com/Rangi42).
 It's essentially the exact same game, but names have been restored to the Gen 2 naming convention.
 This means that Pokémon names, characters, locations, items, stats, and some other words have been changed to ALL CAPS.
-Here's a few examples (original Polished Crystal on the left, this version on the right):
+Here's a few examples (original Polished Crystal on the left, this version on the right - Do note that any changes in graphics or colors are due to the screenshots from the original being from an earlier version; this version changes only text and nothing else.):
 
 ![running-shoes](screenshots/running-shoes.png)
 ![running-shoes2](screenshots/running-shoes2.bmp)
@@ -12,17 +12,17 @@ Here's a few examples (original Polished Crystal on the left, this version on th
 
 ![lyra](screenshots/lyra.png)
 ![lyra2](screenshots/lyra2.bmp)
-![nuzlocke-mode](screenshots/nuzlocke-mode.png)
+![nuzlocke-mode](screenshots/bag.png)
 ![pokeball](screenshots/pokeball.bmp)  
   
-![elder-li](screenshots/elder-li.png)
+![elder-li](screenshots/hex-maniac.png)
 ![trainerlyra](screenshots/trainerlyra.bmp)
 ![remoraid](screenshots/remoraid.png)
 ![sentret](screenshots/sentret.bmp)  
 
-![stats](screenshots/stats.png)
-![stats2](screenshots/stats2.bmp)
-![weavile](screenshots/weavile.png)
+![stats](screenshots/summary.png)
+![stats2](screenshots/summary2.bmp)
+![weavile](screenshots/regional-forms.png)
 ![cyndaquil](screenshots/cyndaquil.bmp)  
 
 The original Polished Crystal README is below, minus the screenshots section.
