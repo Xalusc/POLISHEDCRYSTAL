@@ -28,23 +28,23 @@ RockyBeach_MapScriptHeader:
 	object_event 23, 32, SPRITE_FAT_GUY, SPRITEMOVEDATA_SPINCOUNTERCLOCKWISE, 0, 0, (1 << DAY), PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, ShamoutiIslandFisherText, -1
 
 RockyBeachSign1Text:
-	text "ROCKY BEACH"
+	text "Rocky Beach"
 	done
 
 RockyBeachSign2Text:
-	text "NOISY FOREST"
-	line "AHEAD"
+	text "Noisy Forest"
+	line "Ahead"
 
-	para "THRU TO"
-	line "SHRINE RUINS"
+	para "Thru to"
+	line "Shrine Ruins"
 	done
 
 GenericTrainerSightseermBlaise:
 	generictrainer SIGHTSEERM, BLAISE, EVENT_BEAT_SIGHTSEERM_BLAISE, .SeenText, .BeatenText
 
-	text "I am trraveling"
-	line "ze world with my"
-	cont "#MON."
+	text "Je fais le tour"
+	line "du monde avec mon"
+	cont "#mon."
 	done
 
 .SeenText:
@@ -80,7 +80,7 @@ GenericTrainerBeautyIoana:
 GenericTrainerSightseerfKamila:
 	generictrainer SIGHTSEERF, KAMILA, EVENT_BEAT_SIGHTSEERF_KAMILA, .SeenText, .BeatenText
 
-	text "ALOLA is an archi-"
+	text "Alola is an archi-"
 	line "pelago located far"
 	cont "away from here."
 
@@ -107,8 +107,8 @@ GenericTrainerAromaLadyHeather:
 	text "I studied flower"
 	line "arranging with"
 
-	para "ERIKA at CELADON"
-	line "UNIVERSITY."
+	para "Erika at Celadon"
+	line "University."
 
 	para "She praised this"
 	line "island for its"
@@ -132,17 +132,17 @@ GenericTrainerAromaLadyHeather:
 GenericTrainerBreederBrenda:
 	generictrainer BREEDER, BRENDA, EVENT_BEAT_BREEDER_BRENDA, .SeenText, .BeatenText
 
-	text "To hatch an EGG,"
+	text "To hatch an Egg,"
 	line "you have to walk"
 	cont "a lot."
 
 	para "Where better than"
-	line "sunny SHAMOUTI?"
+	line "sunny Shamouti?"
 	done
 
 .SeenText:
 	text "The key to good"
-	line "#MON breeding"
+	line "#mon breeding"
 
 	para "is a good enviro-"
 	line "nment."
@@ -152,7 +152,7 @@ GenericTrainerBreederBrenda:
 	done
 
 .BeatenText:
-	text "Your #MON are"
+	text "Your #mon are"
 	line "well-bred."
 	done
 
@@ -185,16 +185,23 @@ RockyBeachWilhomenaScript:
 .Text1
 	text "Oh, no. Oh, no…"
 
-	para "My poor PIKABLU"
-	line "is missing."
+	para "My poor little"
+	line "Pikablu is miss-"
+	cont "ing."
 
 	para "No… It couldn't"
 	line "have gone into"
-	cont "NOISY FOREST."
+	cont "Noisy Forest."
 
-	para "I'll never find"
-	line "it in the trees…"
+	para "It could wander"
+	line "around for weeks"
+
+	para "and never find its"
+	line "way home…"
 
 	para "Oh, what should I"
 	line "do…?"
+
+	para "Sob… Sob…"
+	line "Waaaaah!"
 	done

@@ -48,7 +48,7 @@ ShamoutiIslandAlolanExeggutorScript:
 	text "The weird tree is…"
 	line "fast asleep?"
 
-	para "Is it a #MON?"
+	para "Is it a #mon?"
 	done
 
 .Awake:
@@ -68,13 +68,13 @@ ShamoutiIslandAlolanExeggutorScript:
 	end
 
 .PokeFluteText:
-	text "The #GEAR was"
+	text "The #gear was"
 	line "placed near the"
 	cont "weird tree…"
 	done
 
 .WokeUpText:
-	text "The #MON"
+	text "The #mon"
 	line "woke up!"
 	done
 
@@ -98,13 +98,15 @@ ShamoutiIslandWilhomenaScript:
 	jumpthisopenedtext
 
 .Text2:
-	text "A shiny PIKACHU"
+	text "A shiny Pikachu"
 	line "would be a real"
-	cont "PIKABLU."
+	cont "“Pikablu”."
 
 	para "I've never found"
-	line "one, but I'm happy"
-	cont "with my MARILL."
+	line "one, but I'm very"
+
+	para "happy with my"
+	line "little Marill."
 	done
 
 .Text1:
@@ -114,7 +116,7 @@ ShamoutiIslandWilhomenaScript:
 	done
 
 ShamoutiIslandPikabluText:
-	text "PIKABLU: Rill!"
+	text "Pikablu: Rill!"
 	done
 
 ShamoutiIslandFisherText:
@@ -133,14 +135,14 @@ ShamoutiIslandFisherText:
 	done
 
 ShamoutiIslandSignText:
-	text "SHAMOUTI ISLAND"
+	text "Shamouti Island"
 	done
 
 ShamoutiHotelSignText:
-	text "SHAMOUTI HOTEL"
+	text "Shamouti Hotel"
 	done
 
 ShamoutiTouristCenterSignText:
-	text "SHAMOUTI TOURIST"
-	line "CENTER"
+	text "Shamouti Tourist"
+	line "Center"
 	done

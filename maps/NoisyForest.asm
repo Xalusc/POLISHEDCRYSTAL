@@ -49,7 +49,7 @@ GenericTrainerBug_maniacPierre:
 	done
 
 .SeenText:
-	text "My #MON love"
+	text "My #mon love"
 	line "this forest."
 
 	para "They buzz nonstop"
@@ -120,7 +120,7 @@ GenericTrainerGuitaristmEzekiel:
 GenericTrainerHikerLester:
 	generictrainer HIKER, LESTER, EVENT_BEAT_HIKER_LESTER, .SeenText, .BeatenText
 
-	text "What, can't a HIKER"
+	text "What, can't a Hiker"
 	line "explore a forest"
 
 	para "instead of a moun-"
@@ -199,30 +199,34 @@ NoisyForestPikabluScript:
 	sjump .Leave
 
 .PikabluText:
-	text "MARILL: Rill!"
+	text "Marill: Rill!"
 	done
 
 .OwnerText1:
-	text "You found my"
-	line "PIKABLU!"
-	cont "Thank you!"
+	text "My little Pikablu"
+	line "is safe!"
+	cont "Thank goodness!"
+
+	para "I can't thank you"
+	line "enough."
 	done
 
 .OwnerText2:
-	text "Let me give you a"
-	line "little something."
+	text "I'm so grateful…"
+	line "Please, let me"
+	cont "give you this."
 	done
 
 .OwnerText3:
 	text "A souvenir of your"
-	line "time on SHAMOUTI"
-	cont "ISLAND!"
+	line "time on Shamouti"
+	cont "Island!"
 
 	para "Doesn't it look"
 	line "strange?"
 
-	para "Bye, and thanks"
-	line "again!"
+	para "Bye, and take"
+	line "care!"
 	done
 
 .OwnerText4:
@@ -230,7 +234,7 @@ NoisyForestPikabluScript:
 	line "it right now."
 
 	para "Come find me by"
-	line "the #MON CENTER"
+	line "the #mon Center"
 	cont "if you want it."
 	done
 
@@ -257,5 +261,5 @@ NoisyForestPikabluScript:
 	step_end
 
 NoisyForestSignpostText:
-	text "NOISY FOREST"
+	text "Noisy Forest"
 	done
