@@ -120,7 +120,7 @@ endr
 	ret
 
 AllStatNames:
-	db   "Health<NEXT>"
+	db   "HP<NEXT>"
 MostStatNames:
 	db   "ATTACK"
 	next "DEFENSE"

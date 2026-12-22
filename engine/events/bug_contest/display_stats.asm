@@ -80,7 +80,7 @@ DisplayCaughtContestMonStats:
 	jmp SetDefaultBGPAndOBP
 
 .Health:
-	db "Health@"
+	db "HP@"
 .Stock:
 	db " Stock <PK><MN> @"
 .This:
